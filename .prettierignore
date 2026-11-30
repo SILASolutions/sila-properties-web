@@ -6,6 +6,7 @@ pnpm-lock.yaml
 
 # The kit: hand-written docs and the read-only design reference
 CLAUDE.md
+KICKOFF.md
 docs/
 reference/
 
