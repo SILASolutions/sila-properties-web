@@ -319,9 +319,9 @@ export interface HeroFieldBlock {
  * via the `definition` "SectionSettings".
  */
 export interface SectionSettings {
-  theme?: ('cotton' | 'ink' | 'navy') | null;
-  spacingTop?: ('none' | '72' | '96' | '150' | 'custom') | null;
-  spacingBottom?: ('none' | '72' | '96' | '150' | 'custom') | null;
+  theme?: ('limestone' | 'ivory' | 'burgundy') | null;
+  spacingTop?: ('none' | '80' | '120' | '160' | 'custom') | null;
+  spacingBottom?: ('none' | '80' | '120' | '160' | 'custom') | null;
   /**
    * In design pixels: on a 1440-wide laptop design, and on a 390-wide phone design.
    */
@@ -447,10 +447,7 @@ export interface CtaField {
    * Preselects this division in the enquiry form the link leads to.
    */
   division?: (number | null) | Division;
-  /**
-   * The outline button is light, so use it only on dark (ink or navy) sections.
-   */
-  style?: ('ink' | 'light' | 'ghost' | 'arrow') | null;
+  style?: ('outline' | 'clay' | 'link') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3823,8 +3820,50 @@ export interface LinkField {
 export interface Footer {
   id: number;
   tagline: string;
+  /**
+   * The button beside the tagline (the design’s Register your interest).
+   */
+  cta?: {
+    label?: string | null;
+    type?: ('internal' | 'document' | 'external' | 'anchor' | 'email' | 'tel' | 'file') | null;
+    newTab?: boolean | null;
+    page?: (number | null) | Page;
+    document?:
+      | ({
+          relationTo: 'divisions';
+          value: number | Division;
+        } | null)
+      | ({
+          relationTo: 'insights';
+          value: number | Insight;
+        } | null)
+      | ({
+          relationTo: 'jobs';
+          value: number | Job;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: number | Project;
+        } | null);
+    url?: string | null;
+    /**
+     * A section's anchor id, without the #.
+     */
+    anchor?: string | null;
+    email?: string | null;
+    tel?: string | null;
+    file?: (number | null) | Media;
+    /**
+     * Preselects this division in the enquiry form the link leads to.
+     */
+    division?: (number | null) | Division;
+  };
   columns?:
     | {
+        /**
+         * The small heading over the column, e.g. "Portfolio".
+         */
+        label?: string | null;
         links?:
           | {
               link: LinkField;
@@ -3848,6 +3887,10 @@ export interface Footer {
         }[]
       | null;
   };
+  /**
+   * The small heading over the legal links.
+   */
+  legalLabel?: string | null;
   legal?:
     | {
         link: LinkField;
@@ -3884,6 +3927,10 @@ export interface SiteSetting {
    * The company’s name wherever the site writes it: page titles, the footer, labels.
    */
   siteName: string;
+  /**
+   * The disclaimer at the foot of every page and on every project (a project can have its own).
+   */
+  disclaimer?: string | null;
   contact?: {
     emails?:
       | {
@@ -3987,6 +4034,7 @@ export interface UiString {
   footer: {
     links: string;
     social: string;
+    backToTop: string;
   };
   scroll: {
     nudge: string;
@@ -4201,7 +4249,7 @@ export interface AnnouncementBar {
   enabled?: boolean | null;
   text?: string | null;
   link?: LinkField;
-  theme?: ('cotton' | 'ink' | 'navy') | null;
+  theme?: ('limestone' | 'ivory' | 'burgundy') | null;
   startsAt?: string | null;
   endsAt?: string | null;
   dismissible?: boolean | null;
@@ -4341,9 +4389,25 @@ export interface LinkFieldSelect<T extends boolean = true> {
  */
 export interface FooterSelect<T extends boolean = true> {
   tagline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        type?: T;
+        newTab?: T;
+        page?: T;
+        document?: T;
+        url?: T;
+        anchor?: T;
+        email?: T;
+        tel?: T;
+        file?: T;
+        division?: T;
+      };
   columns?:
     | T
     | {
+        label?: T;
         links?:
           | T
           | {
@@ -4370,6 +4434,7 @@ export interface FooterSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  legalLabel?: T;
   legal?:
     | T
     | {
@@ -4392,6 +4457,7 @@ export interface FooterSelect<T extends boolean = true> {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   siteName?: T;
+  disclaimer?: T;
   contact?:
     | T
     | {
@@ -4473,6 +4539,7 @@ export interface UiStringsSelect<T extends boolean = true> {
     | {
         links?: T;
         social?: T;
+        backToTop?: T;
       };
   scroll?:
     | T
