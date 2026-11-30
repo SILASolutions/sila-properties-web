@@ -21,7 +21,7 @@ export const searchSync: BeforeSync = ({ collectionSlug, originalDoc, searchDoc 
         ? text(doc.excerpt)
         : collectionSlug === 'jobs'
           ? text(doc.description)
-          : text(doc.summary)
+          : text(doc.summary ?? doc.tagline)
   return {
     ...searchDoc,
     title: String(doc.title ?? doc.name ?? searchDoc.title ?? ''),
