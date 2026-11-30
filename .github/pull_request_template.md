@@ -9,7 +9,7 @@
 ## How I checked
 
 - [ ] `pnpm lint && pnpm typecheck && pnpm test` pass locally
-- [ ] For visible changes: looked at it in the browser at 1440 and 390 wide (and in the cotton, ink and navy themes for a block)
+- [ ] For visible changes: looked at it in the browser at 1920 and 390 wide (and in every section theme for a block)
 - [ ] Ran the relevant browser tests (`pnpm e2e`, `pnpm e2e:visual`), or said below why not
 
 ## Also
@@ -18,6 +18,7 @@
 - [ ] New setting: added to `.env.example`
 - [ ] New dependency: its one-line reason is here
 - [ ] A design or behaviour decision: a record in `docs/adr/`
+- [ ] Engine change (shared with sila-web): its own `engine`-scoped commit, and ported to the sister site (BLUEPRINT §15)
 - [ ] No secrets, personal data or `.env` files in the diff
 
 ## Screenshots

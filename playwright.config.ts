@@ -5,7 +5,7 @@ import { MAILPIT_SMTP_PORT } from './tests/e2e/mailpit'
 
 // Runs against PREVIEW_URL (a Vercel preview, once Vercel Pro is set up) or a local dev server.
 // The local server gets its own port, so tests never hit another app already running on :3000.
-const port = process.env.E2E_PORT || '3100'
+const port = process.env.E2E_PORT || '3110'
 const baseURL = process.env.PREVIEW_URL || `http://localhost:${port}`
 
 /**

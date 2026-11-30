@@ -1,6 +1,9 @@
 # Local services for development: Postgres (Supabase runs Postgres 17 in staging and
 # production) and Mailpit, a test mailbox that catches every email the app sends (M8).
-# The app itself runs on the host with `pnpm dev`.
+# The app itself runs on the host with `pnpm dev -p 3010`.
+#
+# The host ports differ from sila-web's (5432, 1025, 8025), so both sites' services can run on
+# the same computer: Postgres on 5433, Mailpit's SMTP on 1026 and its inbox on 8026.
 services:
   postgres:
     image: postgres:17-alpine
@@ -8,18 +11,18 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: sila
+      POSTGRES_DB: sila_properties
     ports:
-      - '5432:5432'
+      - '5433:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d sila']
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d sila_properties']
       interval: 5s
       timeout: 5s
       retries: 10
 
-  # SMTP on 1025 (any username and password), inbox and API on http://localhost:8025.
+  # SMTP on 1026 (any username and password), inbox and API on http://localhost:8026.
   mailpit:
     image: axllent/mailpit:v1.22
     restart: unless-stopped
@@ -28,8 +31,8 @@ services:
       MP_SMTP_AUTH_ALLOW_INSECURE: 1
       MP_MAX_MESSAGES: 2000
     ports:
-      - '1025:1025'
-      - '8025:8025'
+      - '1026:1025'
+      - '8026:8025'
 
 volumes:
   pgdata:
