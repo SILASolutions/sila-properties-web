@@ -153,6 +153,15 @@
     .intro .bd {
       grid-column: 1 / -1;
     }
+    /* On phones a split reads straight down, in its order: heading, copy, then what follows. */
+    .split {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .split > .lbl {
+      align-self: flex-start;
+    }
     .split > h1,
     .split > h2 {
       margin-top: calc(34 * var(--k));

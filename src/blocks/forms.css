@@ -606,6 +606,17 @@
   }
 
   @media (max-width: 760px) {
+    /* On phones the band's heading sits at the left, as drawn. */
+    .enq {
+      justify-items: stretch;
+      text-align: left;
+    }
+    .enq .el {
+      align-items: flex-start;
+    }
+    .enq .el .lbl {
+      justify-content: flex-start;
+    }
     .enq .el > h1,
     .enq .el > h2 {
       margin-top: calc(28 * var(--k));
