@@ -7,7 +7,7 @@ import { seedGlobals } from './globals'
 import { jobDescription, JOBS } from './jobs'
 import { resolveImages } from './media'
 import { PAGES, seedPath } from './pages'
-import { PROJECTS, slugOf } from './projects'
+import { PROJECTS, RERA_PLACEHOLDER, slugOf } from './projects'
 import { HOME_CLIENTS, SECTORS } from './sectors'
 import { STATS } from './stats'
 import { imagesIn, type SeedRefs, toInput } from './to-input'
@@ -159,11 +159,10 @@ async function seedProjects(seed: Seed) {
       'projects',
       { slug: { equals: project.slug } },
       {
-        name: project.name,
-        slug: project.slug,
+        ...toInput(project, seed.refs),
         generateSlug: false,
-        city: project.city,
-        state: project.state,
+        // The design's placeholder, for the owner to replace with the real number (ADR-0004).
+        rera: { authority: 'MahaRERA', registrations: [{ number: RERA_PLACEHOLDER }] },
       },
     )
     seed.lookups.projects.set(project.slug, id)
@@ -265,7 +264,7 @@ export async function seedSite(
   log('photos…')
   const { ids, missing } = await resolveImages(
     payload,
-    imagesIn([DIVISIONS, LEADERS, PAGES.map((page) => page.layout)]),
+    imagesIn([DIVISIONS, LEADERS, PROJECTS, PAGES.map((page) => page.layout)]),
   )
   ids.forEach((id, filename) => lookups.media.set(filename, id))
 

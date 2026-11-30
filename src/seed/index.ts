@@ -17,7 +17,7 @@ async function refreshSite(payload: Payload) {
   const secret = process.env.CRON_SECRET
   if (!site || !secret) {
     payload.logger.info(
-      'Set SEED_SITE_URL (and CRON_SECRET) to refresh a running site, or restart it.',
+      'Set SEED_SITE_URL (and CRON_SECRET) to refresh a running site, or POST /api/site/revalidate: a restart keeps the cached content (ADR-0002).',
     )
     return
   }
