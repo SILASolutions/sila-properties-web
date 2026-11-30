@@ -4,7 +4,17 @@
  * queued for later.
  */
 export type AnalyticsEvent =
-  'lead_submit' | 'apply_submit' | 'download' | 'cta_click' | 'scroll_section_view'
+  | 'lead_submit'
+  | 'apply_submit'
+  | 'download'
+  | 'cta_click'
+  | 'scroll_section_view'
+  // An enquiry with a preferred visit date, and a project's brochure (SILA Properties, ADR-0008).
+  | 'visit_request'
+  | 'brochure_download'
+
+/** The events a download link may name for itself (`data-event`); any other is a `download`. */
+export const DOWNLOAD_EVENTS: readonly AnalyticsEvent[] = ['download', 'brochure_download']
 
 export type EventParams = Record<string, string | number | undefined>
 

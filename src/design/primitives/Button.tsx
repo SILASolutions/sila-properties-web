@@ -21,6 +21,8 @@ type LinkButtonProps = CommonProps & {
   cta?: boolean
   /** The id of what the button is about, when its words alone don't say (a role's Apply). */
   describedBy?: string
+  /** The analytics event a download names for itself, and what it's for (src/analytics). */
+  event?: { name: string; item?: string }
 }
 
 type ActionButtonProps = CommonProps & {
@@ -53,6 +55,8 @@ export function Button(props: ButtonProps) {
         style={style}
         data-cta={props.cta ? '' : undefined}
         aria-describedby={props.describedBy}
+        data-event={props.event?.name}
+        data-event-item={props.event?.item}
       >
         {children}
         {line}

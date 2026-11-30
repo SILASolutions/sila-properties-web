@@ -6,7 +6,7 @@ import { ANALYTICS_COOKIES, readConsent } from '@/lib/consent'
 import { sectionName, useSnap } from '@/scroll/SnapScroller'
 
 import { consentSnapshot, subscribeConsent, unknownConsent } from './consent-store'
-import { fileName, track } from './track'
+import { type AnalyticsEvent, DOWNLOAD_EVENTS, fileName, track } from './track'
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[]
@@ -127,7 +127,13 @@ export function Analytics({
       if (!target) return
       const download = target.closest<HTMLAnchorElement>('a[href*="/api/download"]')
       if (download) {
-        track('download', { file_name: fileName(download.href), link_url: download.href })
+        // A download may name its own event and what it's for (a brochure, its project).
+        const named = download.dataset.event as AnalyticsEvent | undefined
+        track(named && DOWNLOAD_EVENTS.includes(named) ? named : 'download', {
+          file_name: fileName(download.href),
+          link_url: download.href,
+          item: download.dataset.eventItem || undefined,
+        })
         return
       }
       const cta = target.closest<HTMLElement>('[data-cta]')

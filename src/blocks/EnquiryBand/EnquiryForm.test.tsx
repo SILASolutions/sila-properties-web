@@ -63,15 +63,9 @@ const ENQUIRY_FORM: Form = {
 const answer = (status: number, body: unknown) =>
   vi.fn(async () => new Response(JSON.stringify(body), { status }))
 
-function renderForm() {
+function renderForm(form: Form = ENQUIRY_FORM) {
   const view = render(
-    <EnquiryForm
-      form={ENQUIRY_FORM}
-      context={context}
-      variant="contact"
-      locale="en"
-      buttonLabel="Send"
-    />,
+    <EnquiryForm form={form} context={context} variant="contact" locale="en" buttonLabel="Send" />,
   )
   const field = (label: string) => screen.getByLabelText(label) as HTMLInputElement
   const fill = () => {
@@ -138,6 +132,37 @@ describe('EnquiryForm', () => {
       website: '',
       data: { name: 'Asha Rao', email: 'asha@example.com', division: '', consent: true },
     })
+  })
+
+  it('counts the enquiry, and its visit request, before going on to its thank-you page', async () => {
+    vi.stubGlobal('fetch', answer(200, { ok: true, redirect: '/thank-you' }))
+    const gtag = vi.fn()
+    vi.stubGlobal('gtag', gtag)
+    const { fill, send, field } = renderForm({
+      ...ENQUIRY_FORM,
+      fields: [
+        ...(ENQUIRY_FORM.fields ?? []),
+        { blockType: 'text', name: 'project', label: 'Project', width: 50 },
+        { blockType: 'text', name: 'visitDate', label: 'Preferred visit date', width: 50 },
+      ],
+    })
+    fill()
+    fireEvent.change(field('Project'), { target: { value: 'inner-circle' } })
+    fireEvent.change(field('Preferred visit date'), { target: { value: '05 / 01 / 2027' } })
+    send()
+    await waitFor(() =>
+      expect(gtag).toHaveBeenCalledWith('event', 'lead_submit', {
+        division: undefined,
+        project: 'inner-circle',
+        form: '1',
+      }),
+    )
+    expect(gtag).toHaveBeenCalledWith('event', 'visit_request', {
+      project: 'inner-circle',
+      form: '1',
+    })
+    // It goes on to the thank-you page rather than thanking here.
+    expect(screen.queryByRole('status')).toBeNull()
   })
 
   it('shows what the server says is wrong, or why it refused', async () => {
