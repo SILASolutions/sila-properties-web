@@ -84,18 +84,8 @@ export const careersPage: PageSeed = {
 export const sendCvPage: PageSeed = {
   slug: 'send-your-cv',
   title: 'Send your CV',
-  description:
-    'There are no open roles right now. Send us your CV and we will be in touch when a suitable role opens.',
+  description: 'Send us your CV and we will be in touch when a suitable role opens.',
   sideways: false,
-  layout: [
-    {
-      blockType: 'pageHero',
-      crumb: 'Send your CV',
-      label: 'Careers',
-      title: 'SEND US\nYOUR CV',
-      sub: 'Careers at SILA Properties',
-      section: { theme: 'limestone', spacingTop: 'none', spacingBottom: 'none' },
-    },
-    careersApplySeed,
-  ],
+  // The open application alone, centred like the enquiry band (M7, ADR-0007).
+  layout: [careersApplySeed],
 }

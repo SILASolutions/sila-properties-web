@@ -464,8 +464,8 @@
   form .f.sel[data-required] .ph-t::after {
     content: '*';
   }
-  form .f:has(input:not([type='checkbox']):focus) > label,
-  form .f:has(input:not([type='checkbox']):not(:placeholder-shown)) > label {
+  form .f:has(input:not([type='checkbox'], [type='file']):focus) > label,
+  form .f:has(input:not([type='checkbox'], [type='file']):not(:placeholder-shown)) > label {
     transform: translateY(calc(-30 * var(--k))) scale(0.8);
   }
   form .f input,
@@ -513,6 +513,7 @@
     border: 0;
     gap: calc(21 * var(--k));
     padding: 0;
+    justify-content: flex-start;
   }
   form .f.chk > label {
     position: static;
@@ -541,6 +542,10 @@
     text-align: center;
     row-gap: 0;
   }
+  /* Opening its page (the open application, /send-your-cv), the band clears the nav. */
+  main > section.enq:first-of-type {
+    padding-top: calc((112 + 160) * var(--k));
+  }
   .enq .el {
     grid-row: 1;
     grid-column: 1 / -1;
@@ -557,6 +562,7 @@
   .enq .el > .b24 {
     margin-top: calc(36 * var(--k));
     max-width: calc(720 * var(--k));
+    text-wrap: pretty;
   }
   form.qf {
     grid-row: 2;
@@ -607,6 +613,9 @@
     }
     .enq .el > .b24 {
       margin-top: calc(20 * var(--k));
+    }
+    main > section.enq:first-of-type {
+      padding-top: calc((64 + 80) * var(--k));
     }
     form.qf {
       grid-template-columns: 1fr;

@@ -19,6 +19,8 @@ type LinkButtonProps = CommonProps & {
   newTab?: boolean
   /** Counted as a call to action (analytics' cta_click; M12). */
   cta?: boolean
+  /** The id of what the button is about, when its words alone don't say (a role's Apply). */
+  describedBy?: string
 }
 
 type ActionButtonProps = CommonProps & {
@@ -50,6 +52,7 @@ export function Button(props: ButtonProps) {
         className={classes(variant, className)}
         style={style}
         data-cta={props.cta ? '' : undefined}
+        aria-describedby={props.describedBy}
       >
         {children}
         {line}

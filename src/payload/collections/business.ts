@@ -26,13 +26,20 @@ export const Jobs: CollectionConfig = {
   admin: {
     group: CAREERS,
     useAsTitle: 'title',
-    defaultColumns: ['title', 'division', 'city', 'status', 'closingDate'],
+    defaultColumns: ['title', 'team', 'city', 'status', 'closingDate'],
     description: 'Open jobs show on /careers until their closing date; an hourly task closes them.',
   },
   hooks: { afterChange: [emitJobClosed] },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
-    { name: 'division', type: 'relationship', relationTo: 'divisions' },
+    {
+      name: 'team',
+      type: 'text',
+      localized: true,
+      admin: { description: 'The team the role sits in, as the list of open roles shows it.' },
+    },
+    // The engine's division: SILA Properties has none (ADR-0004), so it stays out of the admin.
+    { name: 'division', type: 'relationship', relationTo: 'divisions', admin: { hidden: true } },
     { name: 'city', type: 'text', localized: true },
     {
       name: 'type',

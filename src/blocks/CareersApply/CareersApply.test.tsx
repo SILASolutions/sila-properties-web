@@ -40,13 +40,15 @@ afterEach(() => {
 })
 
 describe('CareersApply block', () => {
-  it('sets the band’s title and copy beside the application form', async () => {
+  it('centres the band’s title, in its lines, and copy over the application form', async () => {
     const { container } = render(
       await CareersApplyBlock({ ...careersApplySeed, locale: 'en', isFirst: false }),
     )
     expect(container.querySelector('section')?.className).toContain('enq')
     expect(container.querySelector('section')?.id).toBe('apply')
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('SEND US YOUR CV.')
+    const title = screen.getByRole('heading', { level: 2 })
+    expect(title.className).toContain('t88')
+    expect(title.innerHTML).toBe('SEND US<br>YOUR CV')
     const cv = container.querySelector('input[type="file"]')!
     expect(cv.getAttribute('accept')).toContain('.pdf')
     expect(cv.getAttribute('accept')).toContain('.docx')
@@ -87,6 +89,31 @@ describe('the application form', () => {
     send()
     expect(error()).toBe('cvSize')
     expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('draws the enquiry form’s fields: labels in the row, the CV’s hint kept with its error', () => {
+    vi.stubGlobal('fetch', vi.fn())
+    const { container, field, send } = renderForm()
+    // A space as placeholder keeps the label in the row until the field is filled.
+    expect(field('name').getAttribute('placeholder')).toBe(' ')
+    expect(field('name').closest('.f')?.hasAttribute('data-required')).toBe(true)
+    expect(field('phone').getAttribute('placeholder')).toBe('phonePlaceholder')
+    const cv = field('cv')
+    const row = cv.closest('.f')!
+    const hint = container.querySelector('.fh')!
+    expect(hint.textContent).toBe('cvHint')
+    expect(cv.getAttribute('aria-describedby')).toBe(hint.id)
+    expect(row.hasAttribute('data-filled')).toBe(false)
+    // Wrong, then right: the hint stays described throughout.
+    fireEvent.change(field('name'), { target: { value: 'Asha Rao' } })
+    fireEvent.change(field('email'), { target: { value: 'asha@example.com' } })
+    send()
+    expect(cv.getAttribute('aria-describedby')?.split(' ')).toContain(hint.id)
+    fireEvent.change(cv, { target: { files: [pdf()] } })
+    expect(row.hasAttribute('data-filled')).toBe(true)
+    expect(container.querySelector('.fn')?.textContent).toBe('Asha CV.pdf')
+    send()
+    expect(cv.getAttribute('aria-describedby')).toBe(hint.id)
   })
 
   it('sends the fields, the CV and the role, then thanks the applicant', async () => {
