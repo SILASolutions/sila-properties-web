@@ -29,12 +29,18 @@ export function ProjectHero({
   locale,
   hero,
   brochureHref,
-}: Base & { hero: MediaImage | null; brochureHref: string | null }) {
+  breadcrumb,
+}: Base & {
+  hero: MediaImage | null
+  brochureHref: string | null
+  /** The breadcrumb's name for screen readers (UI Strings). */
+  breadcrumb: string
+}) {
   const registrations = project.rera?.registrations ?? []
   return (
     <Section theme="burgundy" grid spacingTop="none" spacingBottom="none" className="pjh">
       {hero ? <Media image={hero} className="pjh-ph" priority sizes="100vw" /> : null}
-      <nav className="lbl bc pjh-bc" aria-label={words.portfolio}>
+      <nav className="lbl bc pjh-bc" aria-label={breadcrumb}>
         <SmartLink href={localizePath('/', locale)}>{words.home}</SmartLink>
         <SmartLink href={localizePath('/portfolio', locale)}>{words.portfolio}</SmartLink>
         <span aria-current="page">{project.name}</span>
@@ -47,7 +53,12 @@ export function ProjectHero({
         {project.lead ? <p className="b24 pjh-l">{project.lead}</p> : null}
         {brochureHref ? (
           <div className="btns">
-            <Button href={brochureHref}>{words.downloadBrochure}</Button>
+            <Button
+              href={brochureHref}
+              event={{ name: 'brochure_download', item: project.slug ?? undefined }}
+            >
+              {words.downloadBrochure}
+            </Button>
           </div>
         ) : null}
       </div>

@@ -143,9 +143,15 @@ test('a role’s page has its details and JobPosting data Google requires', asyn
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(TITLE)
   const crumbs = page.locator('nav.bc')
   await expect(crumbs.getByRole('link')).toHaveText(['Home', 'Careers'])
-  const data = JSON.parse(
-    (await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}',
-  ) as Record<string, unknown>
+  const nodes = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ?? '[]',
+  ) as Record<string, unknown>[]
+  const data = nodes.find((node) => node['@type'] === 'JobPosting')!
+  // The visible trail, as data: Home, Careers, the role.
+  const trail = nodes.find((node) => node['@type'] === 'BreadcrumbList') as {
+    itemListElement: { name: string }[]
+  }
+  expect(trail.itemListElement.map((step) => step.name)).toEqual(['Home', 'Careers', TITLE])
   expect(data).toMatchObject({
     '@context': 'https://schema.org',
     '@type': 'JobPosting',

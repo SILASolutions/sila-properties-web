@@ -18,6 +18,7 @@ import { getCollection, getGlobal, getStatValues } from '@/lib/cms'
 import { getServerSideURL } from '@/lib/get-url'
 import { localizePath } from '@/lib/links'
 import { docMetadata } from '@/lib/seo/metadata'
+import { breadcrumbLd } from '@/lib/seo/structured-data'
 import { decodeSegment, PayloadRedirects } from '@/lib/redirects/PayloadRedirects'
 import { StaffBar } from '@/visual-editor/StaffBar'
 
@@ -48,7 +49,7 @@ const pathOf = (slug: string) => `/careers/${slug}`
  *   capitals, city and type as the sub-label, and the facts with Apply at the copy column;
  * - the description in the reading column;
  * - the application on the enquiry band's layout.
- * JobPosting structured data for Google for Jobs.
+ * JobPosting structured data for Google for Jobs, and the breadcrumb's trail.
  */
 export default async function JobPage({ params }: Args) {
   const { locale, slug } = await params
@@ -66,6 +67,7 @@ export default async function JobPage({ params }: Args) {
   ])
   const words = strings.careers
   const site = getServerSideURL()
+  const url = `${site}${localizePath(pathOf(job.slug!), locale)}`
   const date = (value: string) =>
     new Intl.DateTimeFormat('en-IN', {
       day: 'numeric',
@@ -90,13 +92,14 @@ export default async function JobPage({ params }: Args) {
         type="application/ld+json"
         // Escaped by ldJson, so the description can't close the script.
         dangerouslySetInnerHTML={{
-          __html: ldJson(
-            jobPostingLd(job, {
-              siteName: settings.siteName,
-              siteUrl: site,
-              url: `${site}${localizePath(pathOf(job.slug!), locale)}`,
-            }),
-          ),
+          __html: ldJson([
+            jobPostingLd(job, { siteName: settings.siteName, siteUrl: site, url }),
+            breadcrumbLd([
+              { name: ui.project.home, url: `${site}${localizePath('/', locale)}` },
+              { name: words.careers, url: `${site}${localizePath('/careers', locale)}` },
+              { name: job.title, url },
+            ]),
+          ]),
         }}
       />
       <Section grid className="pgh jh" spacingTop="none" spacingBottom="none">
