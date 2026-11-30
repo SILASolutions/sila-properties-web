@@ -10,45 +10,309 @@ import { INSIGHT_BODY_BLOCKS } from './insights/body'
 import { withReview } from './with-review'
 
 /**
- * Projects, insights and downloads (BLUEPRINT §6.2). Their full pages and listings arrive in
- * M10 and M11; the schema is here so blocks and relationships can use them now.
+ * Projects, insights and downloads (BLUEPRINT §6.2). A project holds everything its card and its
+ * page show in the SILA Properties design (docs/DESIGN_INVENTORY.md, "Portfolio" and "Project
+ * pages"; ADR-0004): the card, the hero, the RERA line, at a glance, the overview, the gallery and
+ * the disclaimer. The next project is the one after it in `order`.
  */
 const CONTENT = 'Content'
+
+/** The Portfolio's tabs. Their public names are UI Strings (Project pages and portfolio). */
+export const PROJECT_CATEGORIES = [
+  { label: 'City Residences', value: 'city-residences' },
+  { label: 'Second Homes', value: 'second-homes' },
+  { label: 'Grade A Workplaces', value: 'workplaces' },
+] as const
+
+/**
+ * The at-a-glance icons the design draws: thin outline icons in Fired Clay (Material Symbols
+ * Sharp, unfilled; an exception the owner approved, ADR-0002).
+ */
+export const GLANCE_ICONS = [
+  { label: 'Building (storeys, floors)', value: 'building' },
+  { label: 'Home (homes, units, villas)', value: 'home' },
+  { label: 'Bed (BHK)', value: 'bed' },
+  { label: 'Calendar (completion)', value: 'calendar' },
+  { label: 'Tick (delivered, certificate received)', value: 'check' },
+  { label: 'Bars (phases)', value: 'phase' },
+  { label: 'Plan (acres, plots)', value: 'area' },
+  { label: 'Layers (floor plates)', value: 'layers' },
+  { label: 'Height (floor to floor)', value: 'height' },
+  { label: 'Leaf (certification)', value: 'leaf' },
+  { label: 'Pin (location, connectivity)', value: 'location' },
+  { label: 'Architect', value: 'architect' },
+] as const
 
 export const Projects: CollectionConfig = withReview({
   slug: 'projects',
   labels: { singular: 'Project', plural: 'Projects' },
-  access: contentAccess({ divisionField: 'divisions' }),
+  access: contentAccess(),
   admin: {
     group: CONTENT,
     useAsTitle: 'name',
-    defaultColumns: ['name', 'client', 'city', 'featured', '_status'],
+    defaultColumns: ['name', 'category', 'city', 'order', '_status'],
   },
+  defaultSort: 'order',
   fields: [
-    { name: 'name', type: 'text', required: true, localized: true },
-    { name: 'client', type: 'relationship', relationTo: 'clients' },
-    { name: 'sector', type: 'relationship', relationTo: 'sectors' },
-    { name: 'city', type: 'text', localized: true },
-    { name: 'state', type: 'text', localized: true },
     {
-      name: 'geo',
-      type: 'group',
-      admin: { description: 'Where the project sits on the projects map.' },
-      fields: [
+      type: 'tabs',
+      tabs: [
         {
-          type: 'row',
+          label: 'Card and hero',
           fields: [
-            { name: 'lat', type: 'number', min: -90, max: 90, admin: { width: '50%' } },
-            { name: 'lng', type: 'number', min: -180, max: 180, admin: { width: '50%' } },
+            {
+              name: 'name',
+              type: 'text',
+              required: true,
+              localized: true,
+              admin: {
+                description:
+                  'As on the card, e.g. "30 Little Gibbs"; the hero sets it in capitals.',
+              },
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'category',
+                  type: 'select',
+                  required: true,
+                  options: [...PROJECT_CATEGORIES],
+                  admin: {
+                    width: '50%',
+                    description: 'Its Portfolio tab and the start of its kicker.',
+                  },
+                },
+                {
+                  name: 'kickerNote',
+                  type: 'text',
+                  localized: true,
+                  admin: {
+                    width: '50%',
+                    description: 'After the category in the kicker, e.g. "Saral" or "In planning".',
+                  },
+                },
+              ],
+            },
+            {
+              name: 'tagline',
+              type: 'text',
+              required: true,
+              localized: true,
+              admin: { description: 'One line on its card, and when it is the next project.' },
+            },
+            {
+              name: 'subtitle',
+              type: 'text',
+              localized: true,
+              admin: { description: 'The line under the name in the hero, in capitals.' },
+            },
+            {
+              name: 'lead',
+              type: 'text',
+              localized: true,
+              admin: { description: 'The short line under the subtitle in the hero.' },
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'heroImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  admin: {
+                    width: '50%',
+                    description: 'Without one, the hero is Burgundy with the checker pattern.',
+                  },
+                },
+                {
+                  name: 'cardImage',
+                  type: 'upload',
+                  relationTo: 'media',
+                  admin: {
+                    width: '50%',
+                    description:
+                      'For its card and as the next project. Empty: the hero photo, or "Render to follow".',
+                  },
+                },
+              ],
+            },
+            {
+              name: 'heroCaption',
+              type: 'text',
+              localized: true,
+              admin: {
+                description: 'Under the RERA line, e.g. "Artist’s impression" or "The site today".',
+              },
+            },
+            {
+              name: 'brochure',
+              type: 'relationship',
+              relationTo: 'downloads',
+              admin: { description: 'Download brochure. Leave empty to hide the button.' },
+            },
+          ],
+        },
+        {
+          label: 'RERA',
+          fields: [
+            {
+              name: 'rera',
+              type: 'group',
+              admin: {
+                description:
+                  'The registration the law asks every project page to show. Numbers come from the owner.',
+              },
+              fields: [
+                {
+                  name: 'authority',
+                  type: 'text',
+                  defaultValue: 'MahaRERA',
+                  admin: { description: 'The state authority, e.g. MahaRERA.' },
+                },
+                {
+                  name: 'registrations',
+                  type: 'array',
+                  fields: [
+                    {
+                      type: 'row',
+                      fields: [
+                        { name: 'number', type: 'text', required: true, admin: { width: '50%' } },
+                        {
+                          name: 'label',
+                          type: 'text',
+                          localized: true,
+                          admin: {
+                            width: '50%',
+                            description: 'e.g. "Phase 3", when there are several.',
+                          },
+                        },
+                      ],
+                    },
+                  ],
+                },
+                { name: 'website', type: 'text', defaultValue: 'maharera.maharashtra.gov.in' },
+                { name: 'qr', type: 'upload', relationTo: 'media', label: 'QR code' },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'At a glance',
+          fields: [
+            {
+              name: 'glance',
+              type: 'array',
+              maxRows: 5,
+              admin: { description: 'Four or five facts, each with its icon.' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'icon',
+                      type: 'select',
+                      required: true,
+                      options: [...GLANCE_ICONS],
+                      admin: { width: '30%' },
+                    },
+                    {
+                      name: 'text',
+                      type: 'text',
+                      required: true,
+                      localized: true,
+                      admin: { width: '70%', description: 'A figure can be {{stat:key}}.' },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Overview',
+          fields: [
+            {
+              name: 'overview',
+              type: 'group',
+              fields: [
+                {
+                  name: 'title',
+                  type: 'text',
+                  localized: true,
+                  admin: { description: 'In capitals; *one word* in Regular for emphasis.' },
+                },
+                { name: 'body', type: 'textarea', localized: true },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Gallery',
+          fields: [
+            {
+              name: 'gallery',
+              type: 'array',
+              fields: [
+                { name: 'image', type: 'upload', relationTo: 'media', required: true },
+                { name: 'caption', type: 'text', localized: true },
+              ],
+            },
+            {
+              name: 'galleryNote',
+              type: 'text',
+              localized: true,
+              admin: { description: 'After the count, e.g. "artist’s impressions".' },
+            },
+          ],
+        },
+        {
+          label: 'Disclaimer',
+          fields: [
+            {
+              name: 'disclaimer',
+              type: 'textarea',
+              localized: true,
+              admin: { description: 'Leave empty to use the one in Site Settings.' },
+            },
           ],
         },
       ],
     },
-    { name: 'divisions', type: 'relationship', relationTo: 'divisions', hasMany: true },
-    { name: 'photo', type: 'upload', relationTo: 'media' },
-    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
-    { name: 'summary', type: 'textarea', localized: true },
-    { name: 'caseStudy', type: 'relationship', relationTo: 'insights' },
+    {
+      name: 'city',
+      type: 'text',
+      localized: true,
+      admin: { position: 'sidebar', description: 'For search engines and the address.' },
+    },
+    { name: 'state', type: 'text', localized: true, admin: { position: 'sidebar' } },
+    {
+      name: 'geo',
+      type: 'group',
+      admin: {
+        position: 'sidebar',
+        description: 'Its place on a map (the engine’s projects map).',
+      },
+      fields: [
+        { name: 'lat', type: 'number', min: -90, max: 90 },
+        { name: 'lng', type: 'number', min: -180, max: 180 },
+      ],
+    },
+    {
+      name: 'order',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+        description: 'Its place in the Portfolio; the next project follows it.',
+      },
+    },
+    {
+      name: 'featured',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { position: 'sidebar', description: 'Shown among the home page’s featured projects.' },
+    },
     metaGroup(),
     docSlugField('name'),
   ],

@@ -27,7 +27,13 @@ describe('slugs', () => {
   it('are made from the name of a project published on its first save, and kept on rename', async () => {
     const project = (await payload.create({
       collection: 'projects',
-      data: { name: `Riverside & Co ${RUN}`, city: 'Pune', _status: 'published' } as never,
+      data: {
+        name: `Riverside & Co ${RUN}`,
+        category: 'city-residences',
+        tagline: 'A test project',
+        city: 'Pune',
+        _status: 'published',
+      } as never,
     })) as Project
     created.push({ collection: 'projects', id: project.id })
     expect(project.slug).toBe(`riverside-and-co-${RUN}`)
@@ -54,6 +60,8 @@ describe('slugs', () => {
       collection: 'projects',
       data: {
         name: `Lakeside ${RUN}`,
+        category: 'workplaces',
+        tagline: 'A test project',
         slug: `lakeside-campus-${RUN}`,
         _status: 'published',
       } as never,
@@ -62,6 +70,15 @@ describe('slugs', () => {
     expect(project.slug).toBe(`lakeside-campus-${RUN}`)
   })
 })
+
+const SIX = [
+  '30-little-gibbs',
+  'inner-circle',
+  'shubham',
+  'sila-tower',
+  'nine-kemps-corner',
+  'the-collective',
+]
 
 describe('the seeded projects', () => {
   it('are the design’s six, each with its city and state', async () => {
@@ -76,5 +93,40 @@ describe('the seeded projects', () => {
       { name: 'Inner Circle', city: 'Alibaug', state: 'Maharashtra' },
       { name: 'SILA Tower', city: 'Mumbai', state: 'Maharashtra' },
     ])
+  })
+
+  it('carry the design’s card, hero, glance, overview and gallery, in the Portfolio’s order', async () => {
+    const { docs } = await payload.find({
+      collection: 'projects',
+      where: { slug: { in: SIX } },
+      sort: 'order',
+      depth: 1,
+      limit: 10,
+    })
+    expect(docs.map((p) => p.slug)).toEqual(SIX)
+    const [gibbs, inner, , tower, kemps, collective] = docs
+    expect(gibbs).toMatchObject({
+      category: 'city-residences',
+      tagline: 'Art Deco residences on Malabar Hill',
+      subtitle: 'PRIVACY AT THE HEART OF THE HILL',
+      overview: { title: 'OLD MUMBAI, REIMAGINED' },
+    })
+    expect(gibbs!.glance?.map((g) => [g.icon, g.text])).toEqual([
+      ['building', '44 Storeys'],
+      ['home', '21 Homes'],
+      ['bed', '4, 5 and 6 BHK'],
+      ['calendar', 'Completion December 2027'],
+    ])
+    expect(inner).toMatchObject({ category: 'second-homes', kickerNote: 'Saral' })
+    expect(tower!.glance).toHaveLength(5)
+    expect(gibbs!.gallery).toHaveLength(6)
+    expect(kemps!.gallery).toHaveLength(1)
+    // The Collective has no renders yet: no hero, no card photo, no gallery.
+    expect(collective).toMatchObject({ heroImage: null, cardImage: null, gallery: [] })
+    // Every RERA number is the design's placeholder until the owner gives the real one.
+    for (const p of docs) {
+      expect(p.rera?.authority).toBe('MahaRERA')
+      expect(p.rera?.registrations?.map((r) => r.number)).toEqual(['[to confirm]'])
+    }
   })
 })

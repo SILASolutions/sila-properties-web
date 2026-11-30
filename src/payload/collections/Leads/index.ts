@@ -49,6 +49,30 @@ export const Leads: CollectionConfig = {
         { name: 'phone', type: 'text', admin: { width: '50%' } },
       ],
     },
+    // What the enquiry form asks for a project (BLUEPRINT 6.2; ADR-0004).
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'project',
+          type: 'relationship',
+          relationTo: 'projects',
+          admin: { width: '40%', description: 'The project the enquiry is about.' },
+        },
+        {
+          name: 'profile',
+          type: 'text',
+          label: 'I am a',
+          admin: { width: '30%', description: 'e.g. home buyer, investor.' },
+        },
+        {
+          name: 'visitDate',
+          type: 'date',
+          label: 'Preferred visit date',
+          admin: { width: '30%', date: { pickerAppearance: 'dayOnly' } },
+        },
+      ],
+    },
     { name: 'message', type: 'textarea' },
     {
       name: 'timeline',

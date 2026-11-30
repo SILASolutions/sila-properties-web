@@ -1,23 +1,23 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { cache, Fragment, type ReactNode } from 'react'
+import { cache } from 'react'
 
 import { doc, mediaImage } from '@/blocks/content'
-import { divisionHref } from '@/blocks/division-href'
-import { InsightCard } from '@/blocks/InsightsGrid/Component'
-import { ArrowLink } from '@/design/primitives/ArrowLink'
+import { Button } from '@/design/primitives/Button'
 import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
 import { Media } from '@/design/primitives/Media'
 import { Section } from '@/design/primitives/Section'
+import { Slider } from '@/design/primitives/Slider'
+import { SmartLink } from '@/design/primitives/SmartLink'
 import { isLocale, type Locale } from '@/i18n/config'
 import { getCollection, getGlobal } from '@/lib/cms'
 import { getServerSideURL } from '@/lib/get-url'
-import { localizePath } from '@/lib/links'
+import { fill, localizePath } from '@/lib/links'
 import { docMetadata } from '@/lib/seo/metadata'
 import { breadcrumbLd, ldJson } from '@/lib/seo/structured-data'
 import { decodeSegment, PayloadRedirects } from '@/lib/redirects/PayloadRedirects'
-import type { Client, Division, Insight, Project, Sector } from '@/payload-types'
+import type { Download, Project, UiString } from '@/payload-types'
 import { StaffBar } from '@/visual-editor/StaffBar'
 
 type Args = { params: Promise<{ locale: string; slug: string }> }
@@ -28,29 +28,37 @@ const pathOf = (slug: string) => `/projects/${slug}`
 const projectBySlug = cache(async (slug: string, locale: Locale) => {
   const [project] = await getCollection('projects', locale, {
     where: { slug: { equals: decodeURIComponent(slug) } },
-    sort: 'name',
+    sort: 'order',
     depth: 2,
   })
   return project ?? null
 })
 
-/** Its case study: the one it names, or else the newest case study that names it. */
-async function caseStudyOf(project: Project, locale: Locale): Promise<Insight | null> {
-  const named = doc<Insight>(project.caseStudy)
-  if (named) return named
-  const [naming] = await getCollection('insights', locale, {
-    where: { and: [{ type: { equals: 'case-study' } }, { projects: { in: [project.id] } }] },
-    sort: '-publishedAt',
-    depth: 1,
-  })
-  return naming ?? null
+/** The project after this one in the Portfolio's order, wrapping round to the first. */
+async function nextProjectOf(project: Project, locale: Locale): Promise<Project | null> {
+  const all = await getCollection('projects', locale, { sort: 'order', depth: 1 })
+  if (all.length < 2) return null
+  const i = all.findIndex((p) => p.id === project.id)
+  return all[(i + 1) % all.length] ?? null
+}
+
+type ProjectWords = UiString['project']
+
+/** The card's and the hero's kicker: the category's name, then the note ("Saral"). */
+export function kickerOf(project: Pick<Project, 'category' | 'kickerNote'>, words: ProjectWords) {
+  const category = {
+    'city-residences': words.cityResidences,
+    'second-homes': words.secondHomes,
+    workplaces: words.workplaces,
+  }[project.category]
+  return [category, project.kickerNote].filter(Boolean).join(' · ')
 }
 
 /**
- * A project's page (M11, BLUEPRINT §8.4): its sector, its name in display capitals, the facts
- * (client, place, sector and the services delivered, which link to their divisions), the photo,
- * the summary and its case study. No reference design: built like a job's page (ADR-0001), with
- * BreadcrumbList data.
+ * A project's page, from its record (BLUEPRINT §7; ADR-0004): the hero with the RERA line, at a
+ * glance, the overview, the gallery, the disclaimer and the next project, in the design's order.
+ * M5 sets each section to the design (ProjectHero, GlanceRow, ProjectOverview, ProjectGallery,
+ * Disclaimer, NextProject); this renders the same content plainly until then.
  */
 export default async function ProjectPage({ params }: Args) {
   const { locale, slug } = await params
@@ -59,34 +67,25 @@ export default async function ProjectPage({ params }: Args) {
   // Not (or no longer) here: an address moved in Admin → Redirects goes on, the rest is a 404.
   if (!project) return <PayloadRedirects url={`/projects/${decodeSegment(slug)}`} />
 
-  const [strings, modules, settings, caseStudy] = await Promise.all([
+  const [strings, settings, next] = await Promise.all([
     getGlobal('ui-strings', locale),
-    getGlobal('module-strings', locale),
     getGlobal('site-settings', locale),
-    caseStudyOf(project, locale),
+    nextProjectOf(project, locale),
   ])
-  const words = strings.projects
+  const words = strings.project
   const site = getServerSideURL()
-  const listing = localizePath('/projects', locale)
+  const home = localizePath('/', locale)
+  const portfolio = localizePath('/portfolio', locale)
   const url = `${site}${localizePath(pathOf(project.slug!), locale)}`
-  const sector = doc<Sector>(project.sector)
-  const client = doc<Client>(project.client)
-  const divisions = (project.divisions ?? []).filter((d): d is Division => typeof d === 'object')
-  const place = [project.city, project.state].filter(Boolean).join(', ')
-  const services: ReactNode = divisions.map((division, i) => (
-    <Fragment key={division.id}>
-      {i ? ', ' : null}
-      <a href={divisionHref(division, locale)}>{division.name}</a>
-    </Fragment>
-  ))
-  const candidates: ([string, ReactNode] | null)[] = [
-    client ? [words.client, client.name] : null,
-    place ? [words.location, place] : null,
-    sector ? [words.sector, sector.name] : null,
-    divisions.length ? [words.services, services] : null,
-  ]
-  const facts = candidates.filter((fact): fact is [string, ReactNode] => fact !== null)
-  const photo = mediaImage(project.photo)
+  const hero = mediaImage(project.heroImage)
+  const brochure = doc<Download>(project.brochure)
+  const registrations = project.rera?.registrations ?? []
+  const gallery = (project.gallery ?? []).flatMap((item) => {
+    const image = mediaImage(item.image)
+    return image ? [{ image, caption: item.caption, id: item.id }] : []
+  })
+  const disclaimer = project.disclaimer || settings.disclaimer
+  const nextImage = next ? (mediaImage(next.cardImage) ?? mediaImage(next.heroImage)) : null
 
   return (
     <main id="main">
@@ -96,65 +95,116 @@ export default async function ProjectPage({ params }: Args) {
         dangerouslySetInnerHTML={{
           __html: ldJson(
             breadcrumbLd([
-              { name: settings.siteName, url: `${site}${localizePath('/', locale)}` },
-              { name: words.allProjects, url: `${site}${listing}` },
+              { name: words.home, url: `${site}${home}` },
+              { name: words.portfolio, url: `${site}${portfolio}` },
               { name: project.name, url },
             ]),
           ),
         }}
       />
-      <Section grid className="prh" spacingBottom={80}>
-        <p className="back">
-          <ArrowLink href={listing}>{words.allProjects}</ArrowLink>
-        </p>
-        {sector ? <Label className="lb">{sector.name}</Label> : null}
-        <h1 className="t78 prt">
-          <HeadlineText text={project.name} />
-        </h1>
-        {facts.length ? (
-          <dl className="jm">
-            {facts.map(([term, value]) => (
-              <div key={term}>
-                <dt className="cap">{term}</dt>
-                <dd className="b24">{value}</dd>
-              </div>
-            ))}
-          </dl>
+      <Section theme="burgundy" grid className="pjh">
+        <nav className="lbl full" aria-label={words.portfolio}>
+          <SmartLink href={home}>{words.home}</SmartLink>
+          <SmartLink href={portfolio}>{words.portfolio}</SmartLink>
+          <span aria-current="page">{project.name}</span>
+        </nav>
+        {hero ? <Media image={hero} className="full" priority sizes="100vw" /> : null}
+        <p className="cap full">{kickerOf(project, words)}</p>
+        <h1 className="t128 full">{project.name}</h1>
+        {project.subtitle ? <p className="t56 full">{project.subtitle}</p> : null}
+        {project.lead ? <p className="b24 full">{project.lead}</p> : null}
+        {brochure ? (
+          <Button href={`/api/download/${brochure.id}`} className="full">
+            {words.downloadBrochure}
+          </Button>
         ) : null}
+        {registrations.map((registration) => (
+          <p key={registration.id ?? registration.number} className="b15 full">
+            {fill(words.rera, {
+              authority: project.rera?.authority ?? '',
+              number: [registration.number, registration.label].filter(Boolean).join(' · '),
+            })}
+          </p>
+        ))}
+        {project.heroCaption ? <p className="b15 m full">{project.heroCaption}</p> : null}
       </Section>
-      {photo || project.summary ? (
-        <Section grid className="prb" spacingTop="none">
-          {photo ? <Media image={photo} className="prp" priority sizes="100vw" /> : null}
-          {project.summary ? <p className="b24 prs">{project.summary}</p> : null}
+
+      {project.glance?.length ? (
+        <Section theme="burgundy" grid>
+          <Label className="full">{words.atAGlance}</Label>
+          <ul className="full">
+            {project.glance.map((item) => (
+              <li key={item.id ?? item.text} className="t32" data-icon={item.icon}>
+                {item.text}
+              </li>
+            ))}
+          </ul>
         </Section>
       ) : null}
-      {caseStudy ? (
-        <Section grid className="prc" spacingTop={80}>
-          <h2 className="cap ar">{words.caseStudy}</h2>
-          <div className="ig full">
-            <div className="igc">
-              <InsightCard insight={caseStudy} words={modules.insights} locale={locale} />
-            </div>
-          </div>
+
+      {project.overview?.title || project.overview?.body ? (
+        <Section grid>
+          <Label className="full">{words.overview}</Label>
+          {project.overview.title ? (
+            <h2 className="t88 full">
+              <HeadlineText text={project.overview.title} />
+            </h2>
+          ) : null}
+          {project.overview.body ? <p className="b24 full">{project.overview.body}</p> : null}
+        </Section>
+      ) : null}
+
+      {gallery.length ? (
+        <Section theme="ivory" grid>
+          <Label className="full">{words.closerLook}</Label>
+          <h2 className="t88 full">{words.gallery}</h2>
+          <p className="b15 full">
+            {fill(words.galleryCount, { count: gallery.length, note: project.galleryNote ?? '' })}
+          </p>
+          <Slider
+            className="full"
+            kind="gallery"
+            labels={{
+              region: words.galleryRegion,
+              previous: words.previousImage,
+              next: words.nextImage,
+              counter: words.counter,
+            }}
+          >
+            {gallery.map((item) => (
+              <Media
+                key={item.id ?? item.image.url}
+                image={item.image}
+                caption={item.caption ?? undefined}
+                className="aspect-[1240/760]"
+                sizes="(max-width: 760px) 80vw, 65vw"
+              />
+            ))}
+          </Slider>
+        </Section>
+      ) : null}
+
+      {disclaimer ? (
+        <Section grid spacingTop={80} spacingBottom={80}>
+          <Label className="full">{words.disclaimer}</Label>
+          <p className="b15 full">{disclaimer}</p>
+        </Section>
+      ) : null}
+
+      {next?.slug ? (
+        <Section theme="burgundy" grid>
+          <p className="cap full">{words.nextProject}</p>
+          <h2 className="t88 full">{next.name}</h2>
+          <p className="b24 full">{next.tagline}</p>
+          <Button href={localizePath(pathOf(next.slug), locale)} className="full">
+            {words.viewProject}
+          </Button>
+          {nextImage ? <Media image={nextImage} className="full" sizes="33vw" /> : null}
         </Section>
       ) : null}
       <StaffBar edit={{ collection: 'projects', id: project.id }} />
     </main>
   )
-}
-
-/**
- * A project's description when it has no summary: its name, client, sector and place, then the
- * site's own description, so each project's reads differently and in full.
- */
-function projectFacts(project: Project, siteDescription?: string | null): string {
-  const nameOf = (value: unknown) =>
-    value && typeof value === 'object' && 'name' in value ? String(value.name ?? '') : ''
-  const place = [project.city, project.state].filter(Boolean).join(', ')
-  const facts = [project.name, nameOf(project.client), nameOf(project.sector), place]
-    .filter(Boolean)
-    .join(' · ')
-  return [facts, siteDescription].filter(Boolean).join('. ')
 }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
@@ -168,8 +218,8 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
   return docMetadata({
     meta: project.meta,
     title: project.name,
-    // Without a summary, the project's own facts: its client, sector and place.
-    description: project.summary || projectFacts(project, settings.seo?.description),
+    // Without a description of its own, the project's tagline and place.
+    description: [project.tagline, project.city].filter(Boolean).join(', '),
     siteDescription: settings.seo?.description,
     siteName: settings.siteName,
     paths: pathOf(project.slug!),

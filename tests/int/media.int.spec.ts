@@ -41,7 +41,12 @@ describe('deleting media', () => {
     made.push({ collection: 'media', id: image.id })
     const project = await payload.create({
       collection: 'projects',
-      data: { name: `Usage ${RUN}`, photo: image.id },
+      data: {
+        name: `Usage ${RUN}`,
+        category: 'city-residences',
+        tagline: 'Usage',
+        heroImage: image.id,
+      },
       draft: true,
     })
     made.push({ collection: 'projects', id: project.id })
@@ -54,7 +59,7 @@ describe('deleting media', () => {
     await payload.update({
       collection: 'projects',
       id: project.id,
-      data: { photo: null },
+      data: { heroImage: null },
       draft: false,
     })
     await payload.delete({ collection: 'media', id: image.id })
