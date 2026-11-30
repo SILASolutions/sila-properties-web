@@ -21,14 +21,16 @@ describe('toCsv', () => {
 })
 
 describe('leadRow', () => {
-  it('names the division, assignee and form, and keeps the attribution', () => {
+  it('names the project, assignee and form, and keeps the visit and the attribution', () => {
     const lead = {
       id: 1,
       name: 'Asha Rao',
       email: 'asha@example.com',
       createdAt: '2026-11-06T10:00:00.000Z',
       updatedAt: '2026-11-06T10:00:00.000Z',
-      division: { id: 2, name: 'Facilities' },
+      project: { id: 2, name: 'Inner Circle' },
+      profile: 'investor',
+      visitDate: '2027-01-05T12:00:00.000Z',
       assignee: { id: 3, name: 'Sales One', email: 'sales@example.com' },
       sourceForm: { id: 4, title: 'Enquiry' },
       status: 'new',
@@ -39,7 +41,9 @@ describe('leadRow', () => {
     const row = leadRow(lead)
     expect(Object.keys(row)).toEqual(LEAD_COLUMNS)
     expect(row).toMatchObject({
-      division: 'Facilities',
+      project: 'Inner Circle',
+      iAm: 'investor',
+      visitDate: '2027-01-05',
       assignee: 'Sales One',
       form: 'Enquiry',
       utmCampaign: 'launch',

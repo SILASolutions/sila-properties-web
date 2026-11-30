@@ -8,7 +8,8 @@ import { recordAudit } from '../../hooks/audit'
 /**
  * GET /api/leads/export.csv (BLUEPRINT §8.1): the leads the list shows (its filters and search
  * ride along), as a spreadsheet. Sales and super admins only. The audit log records how many were
- * exported, never who.
+ * exported, never who. Each lead's project, who they are and their visit date have their own
+ * columns (ADR-0006); this site has no divisions, so there's no division column.
  */
 type Row = Record<string, string | number | boolean | null | undefined>
 
@@ -37,7 +38,9 @@ export const LEAD_COLUMNS = [
   'company',
   'email',
   'phone',
-  'division',
+  'project',
+  'iAm',
+  'visitDate',
   'status',
   'assignee',
   'source',
@@ -57,7 +60,9 @@ export function leadRow(lead: Lead): Row {
     company: lead.company,
     email: lead.email,
     phone: lead.phone,
-    division: nameOf(lead.division, 'name'),
+    project: nameOf(lead.project, 'name'),
+    iAm: lead.profile,
+    visitDate: lead.visitDate?.slice(0, 10),
     status: lead.status,
     assignee: nameOf(lead.assignee, 'name') || nameOf(lead.assignee, 'email'),
     source: lead.source,
