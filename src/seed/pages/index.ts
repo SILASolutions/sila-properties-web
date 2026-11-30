@@ -1,5 +1,5 @@
 import { aboutPage } from './about'
-import { careersPage } from './careers'
+import { careersPage, sendCvPage } from './careers'
 import { contactPage } from './contact'
 import { homePage } from './home'
 import { disclaimerPage, privacyPage, termsPage } from './legal'
@@ -16,6 +16,7 @@ export const PAGES: PageSeed[] = [
   portfolioPage,
   peoplePage,
   careersPage,
+  sendCvPage,
   contactPage,
   privacyPage,
   termsPage,

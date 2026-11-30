@@ -5,6 +5,7 @@ import type { Division, JobsListBlock as Data } from '@/payload-types'
 
 import { blockText } from '../block-text'
 import { BlockHeader, headerClass } from '../BlockHeader'
+import { Cta } from '../Cta'
 import { type BlockContext, sectionProps } from '../section-props'
 import { type BoardJob, JobBoard } from './Component.client'
 
@@ -29,6 +30,9 @@ export async function JobsListBlock({
   division,
   limit,
   emptyText,
+  emptyCta,
+  moreText,
+  moreCta,
   section,
   locale,
   isFirst,
@@ -102,10 +106,17 @@ export async function JobsListBlock({
           }}
         />
       ) : (
-        <div className="jobs full">
-          <p className="b14 m nm">{text(emptyText)}</p>
+        <div className="jl-e full">
+          <p className="t28">{text(emptyText)}</p>
+          {emptyCta?.label ? <Cta cta={emptyCta} locale={locale} /> : null}
         </div>
       )}
+      {moreText ? (
+        <div className="jl-m full">
+          <p className="b15">{text(moreText)}</p>
+          {moreCta?.label ? <Cta cta={moreCta} locale={locale} /> : null}
+        </div>
+      ) : null}
     </Section>
   )
 }

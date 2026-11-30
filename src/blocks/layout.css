@@ -70,6 +70,11 @@
     align-items: start;
     margin-bottom: calc(84 * var(--k));
   }
+  /* The sub-label sits under the title, across the width. */
+  .shd > .hs {
+    grid-column: 1 / -1;
+    margin-top: calc(7 * var(--k));
+  }
   .shd .lbl {
     grid-column: 1 / -1;
   }

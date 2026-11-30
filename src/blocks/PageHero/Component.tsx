@@ -22,6 +22,7 @@ export async function PageHeroBlock({
   title,
   sub,
   line,
+  lede,
   body,
   copyAt,
   ctas,
@@ -34,6 +35,7 @@ export async function PageHeroBlock({
   const [text, strings] = await Promise.all([blockText(locale), getGlobal('ui-strings', locale)])
   const photo = mediaImage(image)
   const copy = text(body)
+  const leadCopy = text(lede)
 
   return (
     <Section {...sectionProps(section)} grid className="pgh">
@@ -49,8 +51,9 @@ export async function PageHeroBlock({
       </BlockTitle>
       {sub ? <p className="sub hs">{text(sub)}</p> : null}
       {line ? <span className="gl hs" aria-hidden="true" /> : null}
-      {copy || ctas?.length ? (
+      {leadCopy || copy || ctas?.length ? (
         <div className="r" style={cssVars({ '--cx': (copyAt ?? 1180) - 120 })}>
+          {leadCopy ? <p className="b24">{leadCopy}</p> : null}
           {copy ? <Body text={copy} /> : null}
           {ctas?.length ? (
             <div className="btns">

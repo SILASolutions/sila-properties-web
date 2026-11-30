@@ -350,6 +350,8 @@ export const UIStrings: GlobalConfig = withGlobalReview({
     group('general', 'General', [
       s('quote', '“{quote}”', 'How a quote is set: its marks round the words.'),
       s('breadcrumb', 'Breadcrumb', 'Screen-reader name of the trail above a page title.'),
+      s('showMap', 'Show the map', 'Loads the map, which comes from Google, when asked.'),
+      s('mapTitle', 'Map: {place}', 'The map’s name for screen readers.'),
       s('readMore', 'Read more'),
       s('search', 'Search'),
       s('noResults', 'Nothing matches that yet.'),

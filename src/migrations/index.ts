@@ -6,6 +6,7 @@ import * as migration_20261130_132126_m4_home_blocks from './20261130_132126_m4_
 import * as migration_20261130_133611_m4_about_blocks from './20261130_133611_m4_about_blocks';
 import * as migration_20261130_134447_m4_people_blocks from './20261130_134447_m4_people_blocks';
 import * as migration_20261130_135402_m4_portfolio_blocks from './20261130_135402_m4_portfolio_blocks';
+import * as migration_20261130_135945_m4_careers_contact_blocks from './20261130_135945_m4_careers_contact_blocks';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261130_135402_m4_portfolio_blocks.up,
     down: migration_20261130_135402_m4_portfolio_blocks.down,
-    name: '20261130_135402_m4_portfolio_blocks'
+    name: '20261130_135402_m4_portfolio_blocks',
+  },
+  {
+    up: migration_20261130_135945_m4_careers_contact_blocks.up,
+    down: migration_20261130_135945_m4_careers_contact_blocks.down,
+    name: '20261130_135945_m4_careers_contact_blocks'
   },
 ];

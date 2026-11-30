@@ -13,6 +13,7 @@ import { rowListSeed } from './RowList/seed'
 import { ctaBandSeed } from './CTABand/seed'
 import { figureGridSeed, figureMetersSeed } from './FigureGrid/seed'
 import { heroFieldSeed } from './HeroField/seed'
+import { officeMapSeed } from './OfficeMap/seed'
 import { portfolioGridSeed } from './PortfolioGrid/seed'
 import { partnersGridSeed } from './PartnersGrid/seed'
 import { foundersSeed } from './Founders/seed'
@@ -48,6 +49,7 @@ export const BLOCK_SAMPLES: { name: string; block: LayoutBlock }[] = [
   { name: 'Founders', block: foundersSeed },
   { name: 'PartnersGrid', block: partnersGridSeed },
   { name: 'PortfolioGrid', block: portfolioGridSeed },
+  { name: 'OfficeMap', block: officeMapSeed },
   { name: 'RichText', block: richTextSeed },
   { name: 'StatGroups', block: statGroupsSeed },
   { name: 'FigureGrid', block: figureGridSeed },

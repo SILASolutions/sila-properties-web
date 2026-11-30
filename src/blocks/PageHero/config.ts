@@ -44,6 +44,12 @@ export const PageHeroBlock: Block = {
       defaultValue: false,
       label: 'A gradient line under the title (as People’s)',
     },
+    {
+      name: 'lede',
+      type: 'textarea',
+      localized: true,
+      admin: { description: 'Larger copy (lead24), as Careers’; the body below it is t18.' },
+    },
     { name: 'body', type: 'textarea', localized: true },
     {
       name: 'copyAt',

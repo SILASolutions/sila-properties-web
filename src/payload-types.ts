@@ -214,6 +214,7 @@ export interface Page {
         | PageHeroBlock
         | HomeHeroBlock
         | SplitBlock
+        | OfficeMapBlock
         | PortfolioGridBlock
         | PartnersGridBlock
         | FoundersBlock
@@ -375,6 +376,10 @@ export interface PageHeroBlock {
    */
   sub?: string | null;
   line?: boolean | null;
+  /**
+   * Larger copy (lead24), as Careers’; the body below it is t18.
+   */
+  lede?: string | null;
   body?: string | null;
   /**
    * Where the copy starts, in frame px from the left (the design: 1180; Portfolio 1240).
@@ -1476,6 +1481,39 @@ export interface BlockHeader {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OfficeMapBlock".
+ */
+export interface OfficeMapBlock {
+  label?: string | null;
+  /**
+   * In capitals. Each line here is a line of the title.
+   */
+  title: string;
+  sub?: string | null;
+  address: string;
+  /**
+   * The button, e.g. "Open in maps".
+   */
+  mapsLabel?: string | null;
+  /**
+   * The office on Google Maps (a share link).
+   */
+  mapsUrl?: string | null;
+  /**
+   * The pin’s name, e.g. "SILA Properties, Worli".
+   */
+  place?: string | null;
+  /**
+   * Google Maps’ embed address (Share → Embed a map → the src). Without it, only the pin shows.
+   */
+  embedUrl?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'officeMap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "PortfolioGridBlock".
  */
 export interface PortfolioGridBlock {
@@ -1964,9 +2002,15 @@ export interface JobsListBlock {
   division?: (number | null) | Division;
   limit?: number | null;
   /**
-   * Shown when there is nothing to list.
+   * Shown on a panel when there is nothing to list.
    */
   emptyText?: string | null;
+  emptyCta?: CtaField;
+  /**
+   * A line under the list, e.g. pointing to SILA Group’s careers.
+   */
+  moreText?: string | null;
+  moreCta?: CtaField;
   section?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
@@ -2743,6 +2787,7 @@ export interface PagesSelect<T extends boolean = true> {
         pageHero?: T | PageHeroBlockSelect<T>;
         homeHero?: T | HomeHeroBlockSelect<T>;
         split?: T | SplitBlockSelect<T>;
+        officeMap?: T | OfficeMapBlockSelect<T>;
         portfolioGrid?: T | PortfolioGridBlockSelect<T>;
         partnersGrid?: T | PartnersGridBlockSelect<T>;
         founders?: T | FoundersBlockSelect<T>;
@@ -2846,6 +2891,7 @@ export interface PageHeroBlockSelect<T extends boolean = true> {
   title?: T;
   sub?: T;
   line?: T;
+  lede?: T;
   body?: T;
   copyAt?: T;
   ctas?:
@@ -2936,6 +2982,23 @@ export interface BlockHeaderSelect<T extends boolean = true> {
   lede?: T;
   body?: T;
   cta?: T | CtaFieldSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OfficeMapBlock_select".
+ */
+export interface OfficeMapBlockSelect<T extends boolean = true> {
+  label?: T;
+  title?: T;
+  sub?: T;
+  address?: T;
+  mapsLabel?: T;
+  mapsUrl?: T;
+  place?: T;
+  embedUrl?: T;
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3267,6 +3330,9 @@ export interface JobsListBlockSelect<T extends boolean = true> {
   division?: T;
   limit?: T;
   emptyText?: T;
+  emptyCta?: T | CtaFieldSelect<T>;
+  moreText?: T;
+  moreCta?: T | CtaFieldSelect<T>;
   section?: T | SectionSettingsSelect<T>;
   id?: T;
   blockName?: T;
@@ -4784,6 +4850,14 @@ export interface UiString {
      * Screen-reader name of the trail above a page title.
      */
     breadcrumb: string;
+    /**
+     * Loads the map, which comes from Google, when asked.
+     */
+    showMap: string;
+    /**
+     * The map’s name for screen readers.
+     */
+    mapTitle: string;
     readMore: string;
     search: string;
     noResults: string;
@@ -5318,6 +5392,8 @@ export interface UiStringsSelect<T extends boolean = true> {
     | {
         quote?: T;
         breadcrumb?: T;
+        showMap?: T;
+        mapTitle?: T;
         readMore?: T;
         search?: T;
         noResults?: T;
