@@ -1,6 +1,7 @@
 # ADR-0003: Motion and scroll (the section entrance, the slider, the fixed nav)
 
-- **Status:** Proposed. Waiting for the owner's approval of `docs/approvals/m2/`.
+- **Status:** Proposed. The owner reviews the milestones together at the end ("try to complete everything ill
+  review alltogether", 2026-11-30); the pictures are in `docs/approvals/m2/`.
 - **Date:** 2026-11-30
 - **Decided by:** the owner, by quiz on 2026-11-30:
   - the engine's effects the design doesn't show: "Off by default (Recommended)";
