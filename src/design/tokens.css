@@ -67,7 +67,8 @@
   /* Text never smaller than this on any screen (owner, ADR-0002). */
   --min-text: 12px;
 
-  --ease: cubic-bezier(0.2, 0.75, 0.1, 1);
+  /* The design's one ease, for all its motion (reference/index.html `--ease`; ADR-0003). */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (max-width: 760px) {
