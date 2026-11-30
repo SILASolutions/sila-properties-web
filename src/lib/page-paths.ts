@@ -12,7 +12,13 @@ import { payloadClient } from './cms'
  * where the page has none. The home page is the root in every language. Paths are unprefixed:
  * `localizePath` adds a language's prefix.
  */
-export type PagePaths = { id: number; paths: Record<Locale, string>; updatedAt: string }[]
+export type PagePaths = {
+  id: number
+  paths: Record<Locale, string>
+  updatedAt: string
+  /** Kept out of search engines (its SEO settings), so out of the sitemap too. */
+  noindex?: boolean
+}[]
 
 type PerLocale<T> = Partial<Record<Locale, T | null>> | null | undefined
 
@@ -46,11 +52,12 @@ async function load(draft: boolean): Promise<PagePaths> {
     depth: 0,
     limit: 1000,
     pagination: false,
-    select: { slug: true, breadcrumbs: true, updatedAt: true },
+    select: { slug: true, breadcrumbs: true, updatedAt: true, meta: { noindex: true } },
   })
   return docs.map((doc) => ({
     id: doc.id,
     updatedAt: doc.updatedAt,
+    noindex: Boolean(doc.meta?.noindex),
     paths: pathsOf(
       doc.slug as unknown as PerLocale<string>,
       doc.breadcrumbs as unknown as PerLocale<unknown>,

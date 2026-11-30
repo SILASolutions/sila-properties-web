@@ -9,7 +9,8 @@ import { getPagePaths } from '@/lib/page-paths'
 /**
  * /sitemap.xml: every published page, insight and project and every open job, in every
  * language, each entry listing its alternates (BLUEPRINT §9). Each is cached under its
- * collection's tag, so publishing (or a job closing) refreshes it.
+ * collection's tag, so publishing (or a job closing) refreshes it. Anything kept out of search
+ * engines (its SEO settings' noindex) is left out: a sitemap lists only what may be indexed.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getServerSideURL()
@@ -39,9 +40,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getCollection('projects', defaultLocale, { sort: 'name', depth: 0 }),
   ])
   /** A document whose path is its kind's base and its slug, in every language. */
-  const documents = (docs: { slug?: string | null; updatedAt: string }[], base: string) =>
+  const documents = (
+    docs: { slug?: string | null; updatedAt: string; meta?: { noindex?: boolean | null } | null }[],
+    base: string,
+  ) =>
     docs.flatMap((doc) =>
-      doc.slug
+      doc.slug && !doc.meta?.noindex
         ? entries(
             Object.fromEntries(locales.map((locale) => [locale, `${base}/${doc.slug}`])),
             doc.updatedAt,
@@ -49,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         : [],
     )
   return [
-    ...pages.flatMap(({ paths, updatedAt }) => entries(paths, updatedAt)),
+    ...pages.flatMap(({ paths, updatedAt, noindex }) => (noindex ? [] : entries(paths, updatedAt))),
     ...documents(jobs, '/careers'),
     ...documents(insights, '/insights'),
     ...documents(projects, '/projects'),
