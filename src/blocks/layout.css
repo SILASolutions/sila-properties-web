@@ -405,3 +405,169 @@
     }
   }
 }
+
+/*
+ * ---------- People (docs/DESIGN_INVENTORY.md, People 2–4) ----------
+ * The founders: two cards 860 × 1000 at the chrome margins (80), the photo 860 × 700 with the
+ * biography laid over it (a Burgundy wash, fading in over 0.6s), then the name (d44), the role in
+ * Fired Clay, the line (d28) and Read bio. The team's cards: a 360 × 443 photo or the initials
+ * (Marcellus, Champagne on Ivory Stone), the name (d32) and the role. The partners: four across,
+ * cells 420 × 280 ruled 1px apart on a light panel.
+ */
+@layer components {
+  .fdr-g {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--g);
+    margin: calc(85 * var(--k)) calc(-40 * var(--k)) 0;
+  }
+  .fdr-p {
+    position: relative;
+    height: calc(700 * var(--k));
+  }
+  .fdr-p > .fdr-ph {
+    position: absolute;
+    inset: 0;
+  }
+  .fdr-b {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: calc(24 * var(--k));
+    padding: calc(64 * var(--k));
+    background: color-mix(in srgb, var(--burgundy) 90%, transparent);
+    color: var(--limestone);
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+  .fdr-b[data-open] {
+    opacity: 1;
+  }
+  .fdr-b .cap {
+    color: var(--clay);
+  }
+  .fdr-c > h3 {
+    margin-top: calc(50 * var(--k));
+    color: var(--white);
+  }
+  .fdr-r {
+    margin-top: calc(14 * var(--k));
+    color: var(--clay);
+  }
+  .fdr-c > .t28 {
+    margin-top: calc(24 * var(--k));
+  }
+  .fdr-t {
+    margin-top: calc(56 * var(--k));
+    background: none;
+    border: 0;
+    padding-left: 0;
+    padding-right: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+  .fdr-t::before {
+    content: '+';
+    order: 2;
+  }
+  .fdr-t[data-open]::before {
+    content: '−';
+  }
+
+  .tm-p {
+    aspect-ratio: 360 / 443;
+  }
+  .tm-i {
+    display: grid;
+    place-items: center;
+    background: var(--ivory);
+    font-family: var(--font-display);
+    font-size: calc(96 * var(--k));
+    color: var(--champagne);
+  }
+  .tm-c > h3 {
+    margin-top: calc(24 * var(--k));
+  }
+  .tm-c > .b15 {
+    margin-top: calc(8 * var(--k));
+    color: var(--text-2);
+  }
+  .tms {
+    margin-top: calc(96 * var(--k));
+  }
+
+  .ptn {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: calc(96 * var(--k));
+    border: 1px solid var(--rule);
+    background: var(--rule);
+  }
+  .ptn > li {
+    min-height: calc(280 * var(--k));
+    display: flex;
+    flex-direction: column;
+    padding: calc(28 * var(--k)) calc(32 * var(--k)) calc(32 * var(--k));
+    background: color-mix(in srgb, var(--limestone) 65%, var(--ivory));
+  }
+  .ptn .cap {
+    color: var(--terracotta);
+  }
+  .ptn-m {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .ptn-m img {
+    width: auto;
+    max-width: 100%;
+    height: calc(128 * var(--k));
+    /* The logos come on the panel's own tone; darken keeps only their ink. */
+    mix-blend-mode: darken;
+    margin-left: calc(-12 * var(--k));
+  }
+  .ptn li > .b15 {
+    color: var(--text-2);
+  }
+
+  @media (max-width: 760px) {
+    .fdr-g {
+      grid-template-columns: 1fr;
+      margin: calc(40 * var(--k)) 0 0;
+      gap: calc(48 * var(--k));
+    }
+    .fdr-p {
+      height: calc(407 * var(--k));
+    }
+    .fdr-b {
+      padding: calc(24 * var(--k));
+    }
+    .fdr-c > h3 {
+      margin-top: calc(24 * var(--k));
+    }
+    .fdr-t {
+      margin-top: calc(28 * var(--k));
+    }
+    .tm-i {
+      font-size: calc(72 * var(--k));
+    }
+    .tms {
+      margin-top: calc(40 * var(--k));
+    }
+    .ptn {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: calc(40 * var(--k));
+    }
+    .ptn > li {
+      min-height: calc(180 * var(--k));
+      padding: calc(16 * var(--k));
+    }
+    .ptn-m img {
+      height: calc(64 * var(--k));
+    }
+  }
+}

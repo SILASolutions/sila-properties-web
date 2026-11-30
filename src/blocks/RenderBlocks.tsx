@@ -18,6 +18,8 @@ import { CareersBandBlock } from './CareersBand/Component'
 import { CTABandBlock } from './CTABand/Component'
 import { FigureGridBlock } from './FigureGrid/Component'
 import { HeroFieldBlock } from './HeroField/Component'
+import { PartnersGridBlock } from './PartnersGrid/Component'
+import { FoundersBlock } from './Founders/Component'
 import { StatementsBlock } from './Statements/Component'
 import { PageHeroBlock } from './PageHero/Component'
 import { ProjectsShowcaseBlock } from './ProjectsShowcase/Component'
@@ -44,6 +46,8 @@ const blockComponents: {
 } = {
   heroField: HeroFieldBlock,
   split: SplitBlock,
+  partnersGrid: PartnersGridBlock,
+  founders: FoundersBlock,
   statements: StatementsBlock,
   pageHero: PageHeroBlock,
   projectsShowcase: ProjectsShowcaseBlock,

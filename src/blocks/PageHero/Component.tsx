@@ -21,6 +21,7 @@ export async function PageHeroBlock({
   label,
   title,
   sub,
+  line,
   body,
   ctas,
   image,
@@ -46,6 +47,7 @@ export async function PageHeroBlock({
         <TitleLines lines={lines(text(title))} />
       </BlockTitle>
       {sub ? <p className="sub hs">{text(sub)}</p> : null}
+      {line ? <span className="gl hs" aria-hidden="true" /> : null}
       {copy || ctas?.length ? (
         <div className="r">
           {copy ? <Body text={copy} /> : null}

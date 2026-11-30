@@ -38,6 +38,12 @@ export const PageHeroBlock: Block = {
       localized: true,
       admin: { description: 'The small capitals under the title.' },
     },
+    {
+      name: 'line',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'A gradient line under the title (as People’s)',
+    },
     { name: 'body', type: 'textarea', localized: true },
     {
       name: 'ctas',

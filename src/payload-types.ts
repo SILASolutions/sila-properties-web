@@ -214,6 +214,8 @@ export interface Page {
         | PageHeroBlock
         | HomeHeroBlock
         | SplitBlock
+        | PartnersGridBlock
+        | FoundersBlock
         | StatementsBlock
         | ProjectsShowcaseBlock
         | QuoteBandBlock
@@ -371,6 +373,7 @@ export interface PageHeroBlock {
    * The small capitals under the title.
    */
   sub?: string | null;
+  line?: boolean | null;
   body?: string | null;
   ctas?:
     | {
@@ -1465,6 +1468,50 @@ export interface BlockHeader {
    */
   body?: string | null;
   cta?: CtaField;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnersGridBlock".
+ */
+export interface PartnersGridBlock {
+  header?: BlockHeader;
+  partners?:
+    | {
+        /**
+         * e.g. "Architecture".
+         */
+        discipline?: string | null;
+        name: string;
+        /**
+         * Without one, the name shows in the display face.
+         */
+        logo?: (number | null) | Media;
+        /**
+         * The project they worked on, e.g. "SILA Tower".
+         */
+        project?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'partnersGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FoundersBlock".
+ */
+export interface FoundersBlock {
+  header?: BlockHeader;
+  /**
+   * The People group to show, in their order.
+   */
+  group?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'founders';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2680,6 +2727,8 @@ export interface PagesSelect<T extends boolean = true> {
         pageHero?: T | PageHeroBlockSelect<T>;
         homeHero?: T | HomeHeroBlockSelect<T>;
         split?: T | SplitBlockSelect<T>;
+        partnersGrid?: T | PartnersGridBlockSelect<T>;
+        founders?: T | FoundersBlockSelect<T>;
         statements?: T | StatementsBlockSelect<T>;
         projectsShowcase?: T | ProjectsShowcaseBlockSelect<T>;
         quoteBand?: T | QuoteBandBlockSelect<T>;
@@ -2779,6 +2828,7 @@ export interface PageHeroBlockSelect<T extends boolean = true> {
   label?: T;
   title?: T;
   sub?: T;
+  line?: T;
   body?: T;
   ctas?:
     | T
@@ -2868,6 +2918,36 @@ export interface BlockHeaderSelect<T extends boolean = true> {
   lede?: T;
   body?: T;
   cta?: T | CtaFieldSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnersGridBlock_select".
+ */
+export interface PartnersGridBlockSelect<T extends boolean = true> {
+  header?: T | BlockHeaderSelect<T>;
+  partners?:
+    | T
+    | {
+        discipline?: T;
+        name?: T;
+        logo?: T;
+        project?: T;
+        id?: T;
+      };
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FoundersBlock_select".
+ */
+export interface FoundersBlockSelect<T extends boolean = true> {
+  header?: T | BlockHeaderSelect<T>;
+  group?: T;
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4540,6 +4620,12 @@ export interface UiString {
     next: string;
     range: string;
     slider: string;
+    /**
+     * Opens a founder’s biography over the photo.
+     */
+    readBio: string;
+    closeBio: string;
+    biography: string;
   };
   forms: {
     submit: string;
@@ -5106,6 +5192,9 @@ export interface UiStringsSelect<T extends boolean = true> {
         next?: T;
         range?: T;
         slider?: T;
+        readBio?: T;
+        closeBio?: T;
+        biography?: T;
       };
   forms?:
     | T

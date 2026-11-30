@@ -1,4 +1,6 @@
-import type { Milestone, Person } from '@/payload-types'
+import type { Media, Milestone, Person } from '@/payload-types'
+
+import { refImage } from './images'
 
 /**
  * The company's content from the SILA Properties design (reference/v7): the journey on About and
@@ -40,6 +42,22 @@ const ONE_LINERS: Record<string, string> = {
   'Rushabh Vora': 'Global finance experience, applied at scale.',
 }
 
+/**
+ * Portraits from the design (reference/v7: the founders' cards on d-people-1, the team's on
+ * team-d). The rest show their initials until a photo comes.
+ */
+const portrait = (file: string, name: string) => refImage(file, `${name}, portrait`)
+const PORTRAITS: Record<string, Media> = {
+  'Sahil Vora': portrait('founder-sahil-vora', 'Sahil Vora'),
+  'Rushabh Vora': portrait('founder-rushabh-vora', 'Rushabh Vora'),
+  'Hari Kishan Movva': portrait('team-hari-kishan-movva', 'Hari Kishan Movva'),
+  'Preetam Duseja': portrait('team-preetam-duseja', 'Preetam Duseja'),
+  'Brijay Arya': portrait('team-brijay-arya', 'Brijay Arya'),
+  'Aditi Shah': portrait('team-aditi-shah', 'Aditi Shah'),
+  'Dr Shantanu Paul': portrait('team-dr-shantanu-paul', 'Dr Shantanu Paul'),
+  'Rhea Silva': portrait('team-rhea-silva', 'Rhea Silva'),
+}
+
 /** People: the founders, then the Properties team, in the design's order. */
 export const LEADERS: Person[] = (
   [
@@ -73,7 +91,7 @@ export const LEADERS: Person[] = (
   // The founders' line under their names (reference/v7 d-people-1).
   oneLiner: ONE_LINERS[name] ?? null,
   bio,
-  portrait: null,
+  portrait: PORTRAITS[name] ?? null,
   order: i + 1,
   ...stamp,
 }))

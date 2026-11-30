@@ -1,24 +1,41 @@
-import { ctaBandSeed } from '@/blocks/CTABand/seed'
+import { foundersSeed } from '@/blocks/Founders/seed'
 import { leadersSliderSeed } from '@/blocks/LeadersSlider/seed'
+import { partnersGridSeed } from '@/blocks/PartnersGrid/seed'
+import type { PageHeroBlock, SplitBlock } from '@/payload-types'
 
-import { beforeBand, enquiry, hero, type PageSeed } from './parts'
+import { enquiry, type PageSeed } from './parts'
 
-/** People (reference/v7 d-people-*): the founders and the Properties team, then work with us. */
+const hero: PageHeroBlock = {
+  blockType: 'pageHero',
+  crumb: 'People',
+  label: 'People',
+  title: 'GLOBAL EXPERIENCE,\nMUMBAI ROOTS',
+  line: true,
+  section: { theme: 'limestone', spacingTop: 'none', spacingBottom: '160' },
+}
+
+const workWithUs: SplitBlock = {
+  blockType: 'split',
+  header: {
+    layout: 'split',
+    label: 'Work with us',
+    title: 'BUILD WITH SILA',
+    lede: 'We welcome conversations with landowners, architects, consultants and investors who share our long view.',
+    cta: { label: 'Start a conversation', type: 'external', url: '/contact', style: 'outline' },
+  },
+  pictures: 'none',
+  section: { theme: 'burgundy', spacingTop: '120', spacingBottom: '120' },
+}
+
+/**
+ * People (reference/v7 d-people-1…2): the hero, the founders, the Properties team, the partners,
+ * work with us and the enquiry form.
+ */
 export const peoplePage: PageSeed = {
   slug: 'people',
   title: 'People',
   description:
     'The founders and the Properties team behind every SILA address, and the partners we build with.',
   sideways: false,
-  layout: [
-    hero({
-      label: 'People',
-      sub: 'The people behind every address.',
-      title: 'GLOBAL EXPERIENCE,\nMUMBAI ROOTS',
-      pattern: '0',
-    }),
-    beforeBand(leadersSliderSeed),
-    ctaBandSeed,
-    enquiry(),
-  ],
+  layout: [hero, foundersSeed, leadersSliderSeed, partnersGridSeed, workWithUs, enquiry()],
 }

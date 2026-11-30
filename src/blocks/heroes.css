@@ -436,8 +436,12 @@
   .pgh > h2 {
     grid-column: 1 / -1;
     grid-row: 3;
-    max-width: calc(1040 * var(--k));
     margin-top: calc(40 * var(--k));
+  }
+  /* Beside copy, the title keeps to the left of it. */
+  .pgh:has(> .r) > h1,
+  .pgh:has(> .r) > h2 {
+    max-width: calc(1040 * var(--k));
   }
   .pgh > .hs {
     grid-column: 1 / -1;

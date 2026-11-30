@@ -248,10 +248,13 @@ export const UIStrings: GlobalConfig = withGlobalReview({
     ]),
     group('people', 'People', [
       s('portraitToCome', 'Portrait to come'),
-      s('previous', 'Previous leaders'),
-      s('next', 'Next leaders'),
+      s('previous', 'Previous team member'),
+      s('next', 'Next team member'),
       s('range', '{from} to {to} of {total}'),
-      s('slider', 'Leadership team, scroll sideways'),
+      s('slider', 'The Properties team, use the arrows or swipe to see everyone'),
+      s('readBio', 'Read bio', 'Opens a founder’s biography over the photo.'),
+      s('closeBio', 'Close bio'),
+      s('biography', 'Biography'),
     ]),
     group('forms', 'Forms', [
       s('submit', 'Submit'),
