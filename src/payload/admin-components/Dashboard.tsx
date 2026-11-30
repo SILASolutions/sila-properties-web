@@ -1,17 +1,18 @@
 import type { CollectionSlug, GlobalSlug, Payload, TypedUser, Where } from 'payload'
 
 import { canPublish, hasRole } from '../access/roles'
+import { switchedOff } from '../switched-off'
 import { leadsReport, type Tally } from '../collections/Leads/report'
 import { whenInIndia } from './when'
 
 /**
  * The admin dashboard's work queue (M4): reviews waiting, scheduled publishes, recent leads and
- * the last 30 days of leads by division and source (sales and super admins, M8).
+ * the last 30 days of leads by project (or division) and source (sales and super admins, M8).
  */
 type Props = { payload: Payload; user?: TypedUser | null }
 
 /** Collections with the review workflow, and the field that names a document. */
-const REVIEWED: { slug: CollectionSlug; title: string }[] = [
+const WITH_REVIEW: { slug: CollectionSlug; title: string }[] = [
   { slug: 'pages', title: 'title' },
   { slug: 'insights', title: 'title' },
   { slug: 'projects', title: 'name' },
@@ -23,6 +24,8 @@ const REVIEWED: { slug: CollectionSlug; title: string }[] = [
   { slug: 'sectors', title: 'name' },
   { slug: 'clients', title: 'name' },
 ]
+// A switched-off module has nothing to review (src/payload/switched-off.ts).
+const REVIEWED = WITH_REVIEW.filter((collection) => !switchedOff(collection.slug))
 
 /** Globals with the review workflow. */
 const REVIEWED_GLOBALS: GlobalSlug[] = [
@@ -203,7 +206,12 @@ export async function Dashboard({ payload, user }: Props) {
               Leads, last {report.days} days ({report.total})
             </h2>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--base)' }}>
-              <TallyList title="By division" rows={report.byDivision} />
+              {/* By project where the leads name one (this site's enquiries), else by division. */}
+              {report.byProject.some((row) => row.label !== 'No project') ? (
+                <TallyList title="By project" rows={report.byProject} />
+              ) : (
+                <TallyList title="By division" rows={report.byDivision} />
+              )}
               <TallyList title="By source" rows={report.bySource} />
             </div>
           </section>

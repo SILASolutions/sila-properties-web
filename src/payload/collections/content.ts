@@ -9,6 +9,7 @@ import { populatePublishedAt } from '../hooks/populate-published-at'
 import { INSIGHT_BODY_BLOCKS } from './insights/body'
 import { GLANCE_ICONS, PROJECT_CATEGORIES } from './project-options'
 import { withReview } from './with-review'
+import { switchedOff } from '../switched-off'
 
 /**
  * Projects, insights and downloads (BLUEPRINT §6.2). A project holds everything its card and its
@@ -266,7 +267,7 @@ export const Projects: CollectionConfig = withReview({
       type: 'group',
       admin: {
         position: 'sidebar',
-        description: 'Its place on a map (the engine’s projects map).',
+        description: 'Its point on the map, for search engines (ADR-0008).',
       },
       fields: [
         { name: 'lat', type: 'number', min: -90, max: 90 },
@@ -299,6 +300,7 @@ export const Insights: CollectionConfig = withReview(
     labels: { singular: 'Insight', plural: 'Insights' },
     access: contentAccess({ divisionField: 'divisions' }),
     admin: {
+      hidden: switchedOff('insights'),
       group: CONTENT,
       useAsTitle: 'title',
       defaultColumns: ['title', 'type', 'publishedAt', '_status'],
@@ -402,6 +404,11 @@ export const Downloads: CollectionConfig = withReview({
           'The form visitors fill in before they get the file. Each one becomes a lead, so sales sees who downloaded what.',
       },
     },
-    { name: 'division', type: 'relationship', relationTo: 'divisions' },
+    {
+      name: 'division',
+      type: 'relationship',
+      relationTo: 'divisions',
+      admin: { hidden: switchedOff('divisions') },
+    },
   ],
 })

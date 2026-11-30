@@ -1011,7 +1011,7 @@ export interface Project {
   city?: string | null;
   state?: string | null;
   /**
-   * Its place on a map (the engine’s projects map).
+   * Its point on the map, for search engines (ADR-0008).
    */
   geo?: {
     lat?: number | null;

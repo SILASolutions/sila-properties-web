@@ -1,4 +1,5 @@
 import type { Field, GroupField } from 'payload'
+import { switchedOff } from '../switched-off'
 
 /**
  * A link (BLUEPRINT §6.1): to a page, another document, an external URL, an anchor on the page,
@@ -100,6 +101,7 @@ export function linkField({
       admin: {
         description: 'Preselects this division in the enquiry form the link leads to.',
         condition: (_, s) => s?.type === 'internal' || s?.type === 'anchor',
+        hidden: switchedOff('divisions'),
       },
     },
   ]
