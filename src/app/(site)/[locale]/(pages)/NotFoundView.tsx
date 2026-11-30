@@ -2,21 +2,20 @@
 
 import { useParams } from 'next/navigation'
 
-import { ArrowLink } from '@/design/primitives/ArrowLink'
-import { Grid12 } from '@/design/primitives/Grid12'
+import { Button } from '@/design/primitives/Button'
 import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
 import { Section } from '@/design/primitives/Section'
 import { defaultLocale, isLocale, type Locale } from '@/i18n/config'
 import { localizePath } from '@/lib/links'
-import { Field } from '@/motion/Field'
 import type { UiString } from '@/payload-types'
 
 export type NotFoundStrings = UiString['notFound']
 
 /**
- * The 404 view: a dark hero with the pattern field, words from UI Strings in the visitor's
- * locale, read from the URL (not-found pages get no params).
+ * The 404 view (no design): the sent state's screen (reference/v7 d-sent-1, layout.css `.ty`):
+ * the copper square, the label, the title, a line and the way home, on Deep Burgundy. Words from
+ * UI Strings in the visitor's locale, read from the URL (not-found pages get no params).
  */
 export function NotFoundView({ strings }: { strings: Record<Locale, NotFoundStrings> }) {
   const params = useParams<{ locale?: string }>()
@@ -25,19 +24,22 @@ export function NotFoundView({ strings }: { strings: Record<Locale, NotFoundStri
 
   return (
     <main id="main">
-      <Section theme="burgundy" spacingTop="none" spacingBottom="none" label={words.label}>
-        <div className="relative h-600 min-h-[420px] overflow-hidden d:h-760">
-          <Field pattern={3} />
-          <Grid12 className="absolute inset-x-0 bottom-32 d:bottom-48">
-            <Label className="full">{words.label}</Label>
-            <h1 className="t104 full mt-24 d:col-span-9">
-              <HeadlineText text={words.title} />
-            </h1>
-            <p className="b24 m full mt-24 d:col-span-5">{words.body}</p>
-            <ArrowLink className="full mt-24" href={localizePath('/', locale)}>
-              {words.link}
-            </ArrowLink>
-          </Grid12>
+      <Section
+        theme="burgundy"
+        grid
+        spacingTop="none"
+        spacingBottom="none"
+        className="ty"
+        label={words.label}
+      >
+        <span className="ty-sq" aria-hidden="true" />
+        <Label className="ty-l">{words.label}</Label>
+        <h1 className="t128">
+          <HeadlineText text={words.title} />
+        </h1>
+        <p className="b24">{words.body}</p>
+        <div className="btns">
+          <Button href={localizePath('/', locale)}>{words.link}</Button>
         </div>
       </Section>
     </main>
