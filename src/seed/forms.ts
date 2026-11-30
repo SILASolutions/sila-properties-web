@@ -78,8 +78,9 @@ export const ENQUIRY_FORM: Form = {
   // The design's sent state is its own screen (reference/v7 d-sent-1): the thank-you page.
   confirmationType: 'redirect',
   redirect: { url: '/thank-you' },
-  // Sales adds the inboxes before launch; per-project routing comes in M6.
-  routing: { rules: [], to: [] },
+  // Routed by the project chosen (ADR-0006): sales adds a rule per project, and the default
+  // inboxes, before launch.
+  routing: { field: 'project', rules: [], to: [] },
   autoReply: {
     enabled: true,
     subject: 'We have received your enquiry',

@@ -9,6 +9,7 @@ import * as migration_20261130_135402_m4_portfolio_blocks from './20261130_13540
 import * as migration_20261130_135945_m4_careers_contact_blocks from './20261130_135945_m4_careers_contact_blocks';
 import * as migration_20261130_140425_m4_thank_you from './20261130_140425_m4_thank_you';
 import * as migration_20261130_141414_m5_gallery_strings from './20261130_141414_m5_gallery_strings';
+import * as migration_20261130_142050_m6_routing_field from './20261130_142050_m6_routing_field';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261130_141414_m5_gallery_strings.up,
     down: migration_20261130_141414_m5_gallery_strings.down,
-    name: '20261130_141414_m5_gallery_strings'
+    name: '20261130_141414_m5_gallery_strings',
+  },
+  {
+    up: migration_20261130_142050_m6_routing_field.up,
+    down: migration_20261130_142050_m6_routing_field.down,
+    name: '20261130_142050_m6_routing_field'
   },
 ];

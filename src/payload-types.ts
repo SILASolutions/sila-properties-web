@@ -1275,13 +1275,17 @@ export interface Form {
     url: string;
   };
   /**
-   * Each enquiry is emailed to the inboxes of the first rule that matches the option chosen in the form’s division field, or else to the default inboxes.
+   * Each enquiry is emailed to the inboxes of the first rule that matches the option chosen in the form’s routing field (division, unless set below), or else to the default inboxes.
    */
   routing?: {
+    /**
+     * The name of the form field whose choice picks the rule, e.g. "division" or "project".
+     */
+    field?: string | null;
     rules?:
       | {
           /**
-           * An option’s value in the division field, such as facilities.
+           * An option’s value in that field, such as facilities or inner-circle.
            */
           option: string;
           to: string[];
@@ -4261,6 +4265,7 @@ export interface FormsSelect<T extends boolean = true> {
   routing?:
     | T
     | {
+        field?: T;
         rules?:
           | T
           | {
