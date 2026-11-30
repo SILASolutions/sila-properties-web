@@ -262,7 +262,7 @@ export const GUIDES: Guide[] = [
         heading: 'The panel on the right',
         steps: [
           {
-            text: 'Click a section and the panel on the right shows it: its background (light, dark or navy), the space above and below it, whether it shows on phones, every word it holds and its photos.',
+            text: 'Click a section and the panel on the right shows it: its background (Limestone; Ivory Stone with the maze; or Deep Burgundy with the checker), the space above and below it, whether it shows on phones, every word it holds and its photos.',
             shot: {
               name: 've-side',
               as: 'editor',
@@ -590,7 +590,7 @@ export const GUIDES: Guide[] = [
             text: 'Add its sections (see “Add, move or remove a section”), then fill in the SEO tab (see “Help people find a page”).',
           },
           {
-            text: '“Advanced page settings”, on the right, holds “Scroll sideways on laptops and desktops”. Tick it for a page like the others; leave it off for a page of long text, such as a policy.',
+            text: '“Advanced page settings”, on the right, holds “Scroll sideways on laptops and desktops”. Leave it off: this site’s pages scroll down, as the design draws them.',
           },
         ],
       },
@@ -703,7 +703,7 @@ export const GUIDES: Guide[] = [
             text: 'A picture still used somewhere can’t be deleted: the message says where it’s used, such as “Pages (2)”. Replace it there first.',
           },
           {
-            text: 'Some photos have a phone version, such as a division’s card and row photos: phones show it instead. Leave it empty to use the same photo everywhere.',
+            text: 'Some photos have a phone version: phones show it instead. Leave it empty to use the same photo everywhere.',
           },
         ],
       },
@@ -735,40 +735,9 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
-    slug: 'insights',
-    title: 'Write an insight',
-    summary: 'Articles, case studies, press notes and reports for the Insights page.',
-    roles: CONTENT,
-    paths: ['/admin/collections/insights*'],
-    sections: [
-      {
-        heading: 'Write it',
-        steps: [
-          {
-            text: 'Open Insights and press “Create New”. Choose its type: article, case study, press or report.',
-            shot: {
-              name: 'insights-create',
-              as: 'editor',
-              path: '/admin/collections/insights/create',
-            },
-          },
-          {
-            text: 'Give it a title, a one-line excerpt for its card, and a cover photo. Build its body from text, quotes, pictures and figures with “Add”.',
-          },
-          {
-            text: 'Link a case study to its division and it also shows on that division’s page. Tick “Featured” to put it first on Insights.',
-          },
-          {
-            text: 'Preview it, then submit it for review as you would a page.',
-          },
-        ],
-      },
-    ],
-  },
-  {
     slug: 'projects',
     title: 'Add a project',
-    summary: 'A site on the projects map and in the directory.',
+    summary: 'A project in the Portfolio, with its own page.',
     roles: CONTENT,
     paths: ['/admin/collections/projects*'],
     sections: [
@@ -776,7 +745,7 @@ export const GUIDES: Guide[] = [
         heading: 'Add it',
         steps: [
           {
-            text: 'Open Projects and press “Create New”. Give it its name, city, sector and division, and a photo.',
+            text: 'Open Projects and press “Create New”. In “Card and hero”, give it its name, its category (the Portfolio tab it sits under), a one-line tagline for its card, and its hero photo.',
             shot: {
               name: 'projects-create',
               as: 'editor',
@@ -784,7 +753,23 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            text: 'Its city puts it on the map; its sector, city and division are the directory’s filters.',
+            text: '“At a glance” holds its key facts, each with its icon; “Overview” its title and words; “Gallery” its photos, each with its description.',
+            tip: 'Until it has photos, its card and gallery show “Render to follow”.',
+          },
+          {
+            text: '“RERA” holds its registration: the authority, each registration number, the website and the QR code. The law asks every project page to show it, so it shows at the foot of the hero, and in the page’s description for search engines.',
+            tip: 'Numbers come from the owner. A number in square brackets, such as “[to confirm]”, shows on the page for review but is never given to search engines.',
+          },
+          {
+            text: 'On the right, its city and state name its place, and its order sets where it sits in the Portfolio; the next project follows it.',
+          },
+        ],
+      },
+      {
+        heading: 'Put it live',
+        steps: [
+          {
+            text: 'Submit it for review as you would a page. Once published, it’s in the Portfolio under its tab, with its own page at /projects/ and its name.',
           },
         ],
       },
@@ -817,7 +802,7 @@ export const GUIDES: Guide[] = [
         heading: 'Every small word',
         steps: [
           {
-            text: 'UI Strings holds every button, label and message the site uses, such as “Submit” or “Read more”. Module Strings holds the words of the careers, insights and projects pages, and their emails.',
+            text: 'UI Strings holds every button, label and message the site uses, such as “Submit” or “Read more”. Module Strings holds the words of the careers pages, search and downloads, and their emails.',
           },
           {
             text: 'These are drafted, submitted and published like pages. The cookie banner’s words are in Cookie consent; counsel should approve changes there.',
@@ -831,17 +816,13 @@ export const GUIDES: Guide[] = [
     title: 'Help people find a page',
     summary: 'Search titles and descriptions, share images, and redirects from old addresses.',
     roles: CONTENT,
-    paths: [
-      '/admin/collections/pages/*',
-      '/admin/collections/insights/*',
-      '/admin/collections/redirects*',
-    ],
+    paths: ['/admin/collections/pages/*', '/admin/collections/redirects*'],
     sections: [
       {
         heading: 'The SEO tab',
         steps: [
           {
-            text: 'Every page, insight, project and job has an SEO tab: the title and description search engines show, and the picture shown when it’s shared.',
+            text: 'Every page, project and job has an SEO tab: the title and description search engines show, and the picture shown when it’s shared.',
             shot: {
               name: 'seo-tab',
               as: 'editor',
@@ -884,7 +865,7 @@ export const GUIDES: Guide[] = [
             },
           },
           {
-            text: 'Give it its title, division, city, type and closing date, then describe the role. It’s on the careers page as soon as it’s saved.',
+            text: 'Give it its title, team, city, type and closing date, then describe the role. It’s on the careers page, in the open roles, as soon as it’s saved.',
           },
           {
             text: 'On its closing date it leaves the site by itself. To take it down sooner, set the closing date to today.',
@@ -952,7 +933,7 @@ export const GUIDES: Guide[] = [
         heading: 'Where enquiries go',
         steps: [
           {
-            text: 'In Forms, open a form and its Routing: each division’s enquiries go to its team’s inbox. Replying to the email reaches the visitor directly.',
+            text: 'In Forms, open “Enquiry” and “Who receives these enquiries”: a rule per project (its slug, such as inner-circle, then its inboxes) sends that project’s enquiries to its sales team; the default inboxes take the rest. Replying to the email reaches the visitor directly.',
           },
         ],
       },
@@ -969,7 +950,7 @@ export const GUIDES: Guide[] = [
         heading: 'Accounts and roles',
         steps: [
           {
-            text: 'Open Users and press “Create New”: their name, email, a first password and their role. An editor can also be limited to some divisions.',
+            text: 'Open Users and press “Create New”: their name, email, a first password and their role.',
             shot: {
               name: 'users-list',
               as: 'superAdmin',
