@@ -166,8 +166,10 @@
     .split > h2 {
       margin-top: calc(34 * var(--k));
     }
-    .split > .hs {
-      margin-top: calc(20 * var(--k));
+    /* The sub-label 39.5 under the title's capitals, as every phone screen draws it. */
+    .split > .hs,
+    .shd > .hs {
+      margin-top: calc(28 * var(--k));
     }
     .split .r {
       grid-row: 4;
