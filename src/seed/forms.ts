@@ -74,9 +74,10 @@ export const ENQUIRY_FORM: Form = {
     },
   ],
   submitButtonLabel: 'Request a visit',
-  // Empty, so UI Strings' thank-you greets the visitor by name.
   confirmationMessage: null,
-  confirmationType: 'message',
+  // The design's sent state is its own screen (reference/v7 d-sent-1): the thank-you page.
+  confirmationType: 'redirect',
+  redirect: { url: '/thank-you' },
   // Sales adds the inboxes before launch; per-project routing comes in M6.
   routing: { rules: [], to: [] },
   autoReply: {

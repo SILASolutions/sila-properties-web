@@ -6,6 +6,7 @@ import { disclaimerPage, privacyPage, termsPage } from './legal'
 import type { PageSeed } from './parts'
 import { peoplePage } from './people'
 import { portfolioPage } from './portfolio'
+import { thankYouPage } from './thank-you'
 
 export type { PageSeed } from './parts'
 
@@ -18,6 +19,7 @@ export const PAGES: PageSeed[] = [
   careersPage,
   sendCvPage,
   contactPage,
+  thankYouPage,
   privacyPage,
   termsPage,
   disclaimerPage,

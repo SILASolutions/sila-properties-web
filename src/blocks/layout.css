@@ -576,3 +576,61 @@
     }
   }
 }
+
+/*
+ * ---------- the thank-you screen (ThankYou; reference/v7 d-sent-1) ----------
+ * A full screen of Burgundy, everything centred: the brand's copper square (80, the signature
+ * gradient), the title (168, measured), the line (lead24) and the two buttons.
+ */
+@layer components {
+  .ty {
+    min-height: calc(1080 * var(--k));
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    padding-top: calc(112 * var(--k));
+  }
+  .ty > * {
+    grid-column: 1 / -1;
+  }
+  .ty-sq {
+    display: block;
+    width: calc(80 * var(--k));
+    height: calc(80 * var(--k));
+    background: linear-gradient(135deg, var(--grad-3), var(--grad-2), var(--grad-1));
+  }
+  .ty > h1,
+  .ty > h2 {
+    margin-top: calc(64 * var(--k));
+    font-size: max(var(--min-text), calc(168 * var(--k)));
+    color: var(--white);
+  }
+  .ty > .b24 {
+    max-width: calc(820 * var(--k));
+    margin-top: calc(72 * var(--k));
+  }
+  .ty > .btns {
+    justify-content: center;
+    gap: calc(24 * var(--k));
+    margin-top: calc(72 * var(--k));
+  }
+
+  @media (max-width: 760px) {
+    .ty {
+      min-height: calc(760 * var(--k));
+    }
+    .ty > h1,
+    .ty > h2 {
+      font-size: max(var(--min-text), calc(64 * var(--k)));
+      margin-top: calc(40 * var(--k));
+    }
+    .ty > .b24,
+    .ty > .btns {
+      margin-top: calc(32 * var(--k));
+    }
+    .ty > .btns {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}

@@ -214,6 +214,7 @@ export interface Page {
         | PageHeroBlock
         | HomeHeroBlock
         | SplitBlock
+        | ThankYouBlock
         | OfficeMapBlock
         | PortfolioGridBlock
         | PartnersGridBlock
@@ -1478,6 +1479,27 @@ export interface BlockHeader {
    */
   body?: string | null;
   cta?: CtaField;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ThankYouBlock".
+ */
+export interface ThankYouBlock {
+  /**
+   * In capitals, e.g. "THANK YOU".
+   */
+  title: string;
+  body?: string | null;
+  ctas?:
+    | {
+        cta: CtaField;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'thankYou';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2787,6 +2809,7 @@ export interface PagesSelect<T extends boolean = true> {
         pageHero?: T | PageHeroBlockSelect<T>;
         homeHero?: T | HomeHeroBlockSelect<T>;
         split?: T | SplitBlockSelect<T>;
+        thankYou?: T | ThankYouBlockSelect<T>;
         officeMap?: T | OfficeMapBlockSelect<T>;
         portfolioGrid?: T | PortfolioGridBlockSelect<T>;
         partnersGrid?: T | PartnersGridBlockSelect<T>;
@@ -2982,6 +3005,23 @@ export interface BlockHeaderSelect<T extends boolean = true> {
   lede?: T;
   body?: T;
   cta?: T | CtaFieldSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ThankYouBlock_select".
+ */
+export interface ThankYouBlockSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  ctas?:
+    | T
+    | {
+        cta?: T | CtaFieldSelect<T>;
+        id?: T;
+      };
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

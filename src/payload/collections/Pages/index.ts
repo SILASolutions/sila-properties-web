@@ -16,6 +16,7 @@ import { CareersBandBlock } from '@/blocks/CareersBand/config'
 import { CTABandBlock } from '@/blocks/CTABand/config'
 import { FigureGridBlock } from '@/blocks/FigureGrid/config'
 import { HeroFieldBlock } from '@/blocks/HeroField/config'
+import { ThankYouBlock } from '@/blocks/ThankYou/config'
 import { OfficeMapBlock } from '@/blocks/OfficeMap/config'
 import { PortfolioGridBlock } from '@/blocks/PortfolioGrid/config'
 import { PartnersGridBlock } from '@/blocks/PartnersGrid/config'
@@ -156,6 +157,7 @@ export const Pages: CollectionConfig<'pages'> = withReview(
                   HomeHeroBlock,
                   // Content
                   SplitBlock,
+                  ThankYouBlock,
                   OfficeMapBlock,
                   PortfolioGridBlock,
                   PartnersGridBlock,
