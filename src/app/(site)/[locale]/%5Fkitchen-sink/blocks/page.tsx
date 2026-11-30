@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { BLOCK_SAMPLES } from '@/blocks/samples'
+import { DEFAULT_THEME } from '@/design/sections'
 import { isLocale } from '@/i18n/config'
 
 import { HydrationMarker } from '../HydrationMarker'
@@ -32,7 +33,12 @@ export default async function BlocksKitchenSink({
         <div key={name} data-block-sample={name} data-block-type={block.blockType}>
           <Heading title={name} />
           {THEMES.map((theme) => (
-            <div key={theme} data-theme-sample={theme}>
+            <div
+              key={theme}
+              data-theme-sample={theme}
+              // The block's own ground (its seed's), which the admin's thumbnail shows.
+              data-own-theme={theme === (block.section?.theme ?? DEFAULT_THEME) ? '' : undefined}
+            >
               <RenderBlocks
                 blocks={[
                   { ...block, id: `${name}-${theme}`, section: { ...block.section, theme } },
