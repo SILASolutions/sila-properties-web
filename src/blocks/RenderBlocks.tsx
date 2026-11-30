@@ -18,6 +18,8 @@ import { CareersBandBlock } from './CareersBand/Component'
 import { CTABandBlock } from './CTABand/Component'
 import { FigureGridBlock } from './FigureGrid/Component'
 import { HeroFieldBlock } from './HeroField/Component'
+import { StatementsBlock } from './Statements/Component'
+import { PageHeroBlock } from './PageHero/Component'
 import { ProjectsShowcaseBlock } from './ProjectsShowcase/Component'
 import { QuoteBandBlock } from './QuoteBand/Component'
 import { StatementBlock } from './Statement/Component'
@@ -42,6 +44,8 @@ const blockComponents: {
 } = {
   heroField: HeroFieldBlock,
   split: SplitBlock,
+  statements: StatementsBlock,
+  pageHero: PageHeroBlock,
   projectsShowcase: ProjectsShowcaseBlock,
   quoteBand: QuoteBandBlock,
   statement: StatementBlock,

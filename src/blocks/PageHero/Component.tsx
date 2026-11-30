@@ -1,0 +1,72 @@
+import { Label } from '@/design/primitives/Label'
+import { Media } from '@/design/primitives/Media'
+import { Section } from '@/design/primitives/Section'
+import { SmartLink } from '@/design/primitives/SmartLink'
+import { getGlobal } from '@/lib/cms'
+import { cssVars } from '@/lib/css-vars'
+import { localizePath } from '@/lib/links'
+import type { PageHeroBlock as PageHeroData } from '@/payload-types'
+
+import { Body } from '../BlockHeader'
+import { blockText } from '../block-text'
+import { BlockTitle } from '../BlockTitle'
+import { lines, mediaImage } from '../content'
+import { Cta } from '../Cta'
+import { TitleLines } from '../HeroField/Component'
+import { type BlockContext, sectionProps } from '../section-props'
+
+/** An inner page's opening (heroes.css `.pgh`). */
+export async function PageHeroBlock({
+  crumb,
+  label,
+  title,
+  sub,
+  body,
+  ctas,
+  image,
+  imageHeight,
+  section,
+  locale,
+  isFirst,
+}: PageHeroData & BlockContext) {
+  const [text, strings] = await Promise.all([blockText(locale), getGlobal('ui-strings', locale)])
+  const photo = mediaImage(image)
+  const copy = text(body)
+
+  return (
+    <Section {...sectionProps(section)} grid className="pgh">
+      {crumb ? (
+        <nav className="lbl bc" aria-label={strings.general.breadcrumb}>
+          <SmartLink href={localizePath('/', locale)}>{strings.project.home}</SmartLink>
+          <span aria-current="page">{text(crumb)}</span>
+        </nav>
+      ) : null}
+      {label ? <Label className="pgh-l">{text(label)}</Label> : null}
+      <BlockTitle isFirst={isFirst} className="t128">
+        <TitleLines lines={lines(text(title))} />
+      </BlockTitle>
+      {sub ? <p className="sub hs">{text(sub)}</p> : null}
+      {copy || ctas?.length ? (
+        <div className="r">
+          {copy ? <Body text={copy} /> : null}
+          {ctas?.length ? (
+            <div className="btns">
+              {ctas.map((item, i) => (
+                <Cta key={item.id ?? i} cta={item.cta} locale={locale} />
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {photo ? (
+        <Media
+          image={photo}
+          className="pw"
+          priority
+          sizes="(max-width: 760px) 100vw, 88vw"
+          style={cssVars({ '--ph-h': imageHeight ?? 636 })}
+        />
+      ) : null}
+    </Section>
+  )
+}

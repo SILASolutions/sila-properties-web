@@ -410,3 +410,141 @@
     }
   }
 }
+
+/*
+ * ---------- an inner page's opening (PageHero; docs/DESIGN_INVENTORY.md, About 1) ----------
+ * Under the fixed nav: the breadcrumb (cap top 204), the label 115 lower, the title (d128) 59
+ * under it, the sub-label; the copy and buttons at x 1180, their foot level with the sub-label's;
+ * then the wide photo 96 under the buttons.
+ */
+@layer components {
+  .pgh {
+    padding-top: calc(196 * var(--k));
+    row-gap: 0;
+    align-items: start;
+  }
+  .pgh > .bc {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .pgh > .pgh-l {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: calc(96 * var(--k));
+  }
+  .pgh > h1,
+  .pgh > h2 {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: calc(1040 * var(--k));
+    margin-top: calc(40 * var(--k));
+  }
+  .pgh > .hs {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: calc(48 * var(--k));
+  }
+  .pgh > .r {
+    grid-column: 1 / -1;
+    grid-row: 3 / span 2;
+    align-self: end;
+    margin-left: calc(1060 * var(--k));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(40 * var(--k));
+  }
+  .pgh > .r .btns {
+    align-items: center;
+    gap: calc(32 * var(--k));
+  }
+  .pgh > .pw {
+    grid-row: 5;
+    margin-top: calc(96 * var(--k));
+  }
+
+  /* The breadcrumb: HOME / ABOUT, the current page darker. */
+  .bc {
+    gap: 0;
+    color: var(--text-3);
+  }
+  .bc > * + *::before {
+    content: '/';
+    margin: 0 0.7em;
+    color: var(--text-3);
+  }
+  .bc [aria-current] {
+    color: var(--burgundy);
+  }
+  .dark .bc {
+    color: var(--on-dark-2);
+  }
+  .dark .bc [aria-current] {
+    color: var(--white);
+  }
+
+  @media (max-width: 760px) {
+    .pgh {
+      padding-top: calc(104 * var(--k));
+    }
+    .pgh > .pgh-l {
+      margin-top: calc(48 * var(--k));
+    }
+    .pgh > h1,
+    .pgh > h2 {
+      margin-top: calc(24 * var(--k));
+    }
+    .pgh > .hs {
+      margin-top: calc(20 * var(--k));
+    }
+    .pgh > .r {
+      grid-row: 5;
+      margin: calc(28 * var(--k)) 0 0;
+      gap: calc(24 * var(--k));
+    }
+    .pgh > .r .btns {
+      align-items: flex-start;
+    }
+    .pgh > .pw {
+      grid-row: 6;
+      margin-top: calc(40 * var(--k));
+    }
+  }
+}
+
+/* ---------- statements on cards (Statements; About 4, "Our philosophy") ---------- */
+@layer components {
+  .sts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--g);
+    margin-top: calc(96 * var(--k));
+  }
+  .sts > li {
+    min-height: calc(290 * var(--k));
+    padding: calc(64 * var(--k)) calc(64 * var(--k));
+    background: var(--ivory);
+    display: flex;
+    flex-direction: column;
+    gap: calc(28 * var(--k));
+  }
+  .sts .cap {
+    color: var(--terracotta);
+  }
+  .ivory .sts > li {
+    background: var(--limestone);
+  }
+
+  @media (max-width: 760px) {
+    .sts {
+      grid-template-columns: 1fr;
+      gap: calc(16 * var(--k));
+      margin-top: calc(40 * var(--k));
+    }
+    .sts > li {
+      min-height: 0;
+      padding: calc(32 * var(--k)) calc(24 * var(--k));
+      gap: calc(16 * var(--k));
+    }
+  }
+}

@@ -45,9 +45,10 @@
     grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr));
     column-gap: var(--g);
   }
+  /* The design's item: a rule, 32 under it the Clay number, the title (d32) and its text. */
   .it {
     border-top: 1px solid var(--rule);
-    padding-top: calc(18 * var(--k));
+    padding-top: calc(32 * var(--k));
     padding-right: calc(20 * var(--k));
   }
   .dark .it,
@@ -55,15 +56,16 @@
     border-top-color: var(--rule-dark);
   }
   .it p {
-    margin-top: calc(12 * var(--k));
+    margin-top: calc(20 * var(--k));
   }
   /* The item's number, as the reference numbers every item outside the values (`.it .n`). */
   .it .n {
     display: block;
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font-size: max(var(--min-text), calc(13 * var(--k)));
+    letter-spacing: 0.14em;
+    line-height: 1.4;
     color: var(--clay);
-    margin-bottom: calc(15 * var(--k));
+    margin-bottom: calc(24 * var(--k));
   }
   .ei .ph {
     aspect-ratio: 3 / 2;
@@ -163,6 +165,173 @@
     }
     .vals .it {
       padding-top: calc(14 * var(--k));
+    }
+  }
+}
+
+/*
+ * ---------- the journey (Timeline; docs/DESIGN_INVENTORY.md, About 3 and "Interactions") ----------
+ * The review page's geometry: the sticky column at x 120 (720 wide), 32 under the nav: the year
+ * (240, Fired Clay), 32 lower 16 squares (16, 6 apart), 32 lower the counter across their width.
+ * The milestones at x 980: a 13 square marker on the 1px track, the year (d44) and text (t22) 49
+ * to its right, the text 61 under the year's top, 56 between milestones; .32 ahead, .6 past, 1 now.
+ */
+@layer components {
+  .jy {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: calc(860 * var(--k)) minmax(0, 1fr);
+    margin-top: calc(96 * var(--k));
+  }
+  .jy-s {
+    grid-column: 1;
+    align-self: start;
+    position: sticky;
+    top: calc(112 * var(--k) + 32 * var(--k));
+    width: calc(720 * var(--k));
+  }
+  .jy-y {
+    font-family: var(--font-display);
+    font-size: calc(240 * var(--k));
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-variant-numeric: lining-nums;
+    color: var(--clay);
+    transition:
+      opacity 0.35s var(--ease),
+      transform 0.5s var(--ease);
+  }
+  .jy-y.flip {
+    opacity: 0;
+    transform: translateY(12%);
+  }
+  .jy-q {
+    display: flex;
+    gap: calc(6 * var(--k));
+    margin-top: calc(32 * var(--k));
+  }
+  .jy-q b {
+    width: calc(16 * var(--k));
+    height: calc(16 * var(--k));
+    background: color-mix(in srgb, var(--limestone) 14%, transparent);
+    transition: background-color 0.4s var(--ease);
+  }
+  .jy-q b.on {
+    background: var(--clay);
+  }
+  .jy-c {
+    display: flex;
+    justify-content: space-between;
+    width: calc(346 * var(--k));
+    margin-top: calc(32 * var(--k));
+    font-variant-numeric: tabular-nums;
+  }
+  .jy-l {
+    grid-column: 2;
+    position: relative;
+    list-style: none;
+    padding: 0;
+  }
+  /* The track, and its Clay progress to the current milestone's marker. */
+  .jy-l::before,
+  .jy-l::after {
+    content: '';
+    position: absolute;
+    left: calc(6 * var(--k));
+    top: calc(6 * var(--k));
+    width: 1px;
+  }
+  .jy-l::before {
+    bottom: 0;
+    background: var(--rule-dark);
+  }
+  .jy-l::after {
+    height: max(0px, calc(var(--p, 0px) - 6 * var(--k)));
+    background: var(--clay);
+    transition: height 0.6s var(--ease);
+  }
+  .jy-l li {
+    position: relative;
+    padding-left: calc(49 * var(--k));
+    padding-bottom: calc(56 * var(--k));
+    opacity: 0.32;
+    transition: opacity 0.5s var(--ease);
+  }
+  .jy-l li.past {
+    opacity: 0.6;
+  }
+  .jy-l li.on {
+    opacity: 1;
+  }
+  .jy-l li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    width: calc(13 * var(--k));
+    height: calc(13 * var(--k));
+    border: 1px solid var(--limestone);
+    background: var(--burgundy);
+    transition:
+      background-color 0.4s,
+      border-color 0.4s;
+  }
+  .jy-l li.past::before,
+  .jy-l li.on::before {
+    background: var(--clay);
+    border-color: var(--clay);
+  }
+  .jy-l h3 {
+    line-height: 1.12;
+  }
+  .jy-l p {
+    margin-top: calc(12 * var(--k));
+  }
+  .limestone .jy-q b,
+  .ivory .jy-q b {
+    background: var(--rule);
+  }
+  .limestone .jy-l::before,
+  .ivory .jy-l::before {
+    background: var(--rule);
+  }
+  .limestone .jy-l li::before,
+  .ivory .jy-l li::before {
+    border-color: var(--burgundy);
+    background: var(--limestone);
+  }
+
+  @media (max-width: 760px) {
+    .jy {
+      display: block;
+      margin-top: calc(48 * var(--k));
+    }
+    .jy-s {
+      width: auto;
+      top: calc(64 * var(--k));
+      z-index: 2;
+      padding-bottom: calc(16 * var(--k));
+      background: var(--burgundy);
+    }
+    .jy-y {
+      font-size: calc(108 * var(--k));
+    }
+    .jy-q {
+      gap: calc(6 * var(--k));
+      margin-top: calc(20 * var(--k));
+    }
+    .jy-c {
+      margin-top: calc(20 * var(--k));
+    }
+    .jy-l {
+      margin: calc(40 * var(--k)) 0 0;
+    }
+    .jy-l li {
+      padding-left: calc(36 * var(--k));
+    }
+    .jy-l h3 {
+      font-size: max(var(--min-text), calc(20 * var(--k)));
     }
   }
 }

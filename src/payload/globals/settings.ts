@@ -336,6 +336,7 @@ export const UIStrings: GlobalConfig = withGlobalReview({
     ]),
     group('general', 'General', [
       s('quote', '“{quote}”', 'How a quote is set: its marks round the words.'),
+      s('breadcrumb', 'Breadcrumb', 'Screen-reader name of the trail above a page title.'),
       s('readMore', 'Read more'),
       s('search', 'Search'),
       s('noResults', 'Nothing matches that yet.'),

@@ -7,7 +7,8 @@
   /*
    * The design's split heading (docs/DESIGN_INVENTORY.md, "Spacing"): the label, then 57 lower
    * the title (d88) with its sub-label 28 under it on the left; the copy starts at x 1180 (1060
-   * from the content edge), its top level with the title's. What follows takes the next rows.
+   * from the content edge), its foot level with the left column's. What follows takes the next
+   * rows.
    */
   .split {
     row-gap: 0;
@@ -30,10 +31,12 @@
     max-width: calc(1000 * var(--k));
     margin-top: calc(28 * var(--k));
   }
+  /* The copy's foot is level with the sub-label's, or the title's (measured on every split). */
   .split .r {
     grid-column: 1 / -1;
     grid-row: 2 / span 2;
-    margin: calc(40 * var(--k)) 0 0 calc(1060 * var(--k));
+    align-self: end;
+    margin: 0 0 0 calc(1060 * var(--k));
     display: flex;
     flex-direction: column;
     gap: calc(24 * var(--k));
@@ -41,6 +44,18 @@
   }
   .split .r .btn {
     margin-top: calc(16 * var(--k));
+  }
+  /* Without a label the heading moves up a row, so what follows can't take the empty one. */
+  .split:not(:has(> .lbl)) > h1,
+  .split:not(:has(> .lbl)) > h2 {
+    grid-row: 1;
+    margin-top: 0;
+  }
+  .split:not(:has(> .lbl)) > .hs {
+    grid-row: 2;
+  }
+  .split:not(:has(> .lbl)) > .r {
+    grid-row: 1 / span 2;
   }
   .paras p + p {
     margin-top: 1em;

@@ -211,8 +211,10 @@ export interface Page {
   layout?:
     | (
         | HeroFieldBlock
+        | PageHeroBlock
         | HomeHeroBlock
         | SplitBlock
+        | StatementsBlock
         | ProjectsShowcaseBlock
         | QuoteBandBlock
         | StatementBlock
@@ -353,45 +355,38 @@ export interface SectionSettings {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HomeHeroBlock".
+ * via the `definition` "PageHeroBlock".
  */
-export interface HomeHeroBlock {
+export interface PageHeroBlock {
   /**
-   * The small line above the title.
+   * The page’s name in the breadcrumb, after Home, e.g. "About".
    */
+  crumb?: string | null;
   label?: string | null;
   /**
    * In capitals. Each line here is a line of the title.
    */
   title: string;
   /**
-   * The small capitals in Fired Clay under the gradient line.
+   * The small capitals under the title.
    */
   sub?: string | null;
-  lede?: string | null;
+  body?: string | null;
   ctas?:
     | {
         cta: CtaField;
         id?: string | null;
       }[]
     | null;
-  image: number | Media;
+  image?: (number | null) | Media;
   /**
-   * A portrait crop for phones (optional).
+   * The photo’s height in frame px (the design: 636).
    */
-  mobileImage?: (number | null) | Media;
-  /**
-   * e.g. "30 Little Gibbs, Malabar Hill".
-   */
-  caption?: string | null;
-  /**
-   * e.g. "Artist’s impression".
-   */
-  captionNote?: string | null;
+  imageHeight?: number | null;
   section?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'homeHero';
+  blockType: 'pageHero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1361,6 +1356,48 @@ export interface Job {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeHeroBlock".
+ */
+export interface HomeHeroBlock {
+  /**
+   * The small line above the title.
+   */
+  label?: string | null;
+  /**
+   * In capitals. Each line here is a line of the title.
+   */
+  title: string;
+  /**
+   * The small capitals in Fired Clay under the gradient line.
+   */
+  sub?: string | null;
+  lede?: string | null;
+  ctas?:
+    | {
+        cta: CtaField;
+        id?: string | null;
+      }[]
+    | null;
+  image: number | Media;
+  /**
+   * A portrait crop for phones (optional).
+   */
+  mobileImage?: (number | null) | Media;
+  /**
+   * e.g. "30 Little Gibbs, Malabar Hill".
+   */
+  caption?: string | null;
+  /**
+   * e.g. "Artist’s impression".
+   */
+  captionNote?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "SplitBlock".
  */
 export interface SplitBlock {
@@ -1428,6 +1465,27 @@ export interface BlockHeader {
    */
   body?: string | null;
   cta?: CtaField;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementsBlock".
+ */
+export interface StatementsBlock {
+  header?: BlockHeader;
+  items?:
+    | {
+        /**
+         * e.g. "Our vision".
+         */
+        label?: string | null;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statements';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2619,8 +2677,10 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         heroField?: T | HeroFieldBlockSelect<T>;
+        pageHero?: T | PageHeroBlockSelect<T>;
         homeHero?: T | HomeHeroBlockSelect<T>;
         split?: T | SplitBlockSelect<T>;
+        statements?: T | StatementsBlockSelect<T>;
         projectsShowcase?: T | ProjectsShowcaseBlockSelect<T>;
         quoteBand?: T | QuoteBandBlockSelect<T>;
         statement?: T | StatementBlockSelect<T>;
@@ -2712,13 +2772,14 @@ export interface SectionSettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HomeHeroBlock_select".
+ * via the `definition` "PageHeroBlock_select".
  */
-export interface HomeHeroBlockSelect<T extends boolean = true> {
+export interface PageHeroBlockSelect<T extends boolean = true> {
+  crumb?: T;
   label?: T;
   title?: T;
   sub?: T;
-  lede?: T;
+  body?: T;
   ctas?:
     | T
     | {
@@ -2726,9 +2787,7 @@ export interface HomeHeroBlockSelect<T extends boolean = true> {
         id?: T;
       };
   image?: T;
-  mobileImage?: T;
-  caption?: T;
-  captionNote?: T;
+  imageHeight?: T;
   section?: T | SectionSettingsSelect<T>;
   id?: T;
   blockName?: T;
@@ -2750,6 +2809,29 @@ export interface CtaFieldSelect<T extends boolean = true> {
   file?: T;
   division?: T;
   style?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeHeroBlock_select".
+ */
+export interface HomeHeroBlockSelect<T extends boolean = true> {
+  label?: T;
+  title?: T;
+  sub?: T;
+  lede?: T;
+  ctas?:
+    | T
+    | {
+        cta?: T | CtaFieldSelect<T>;
+        id?: T;
+      };
+  image?: T;
+  mobileImage?: T;
+  caption?: T;
+  captionNote?: T;
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2786,6 +2868,23 @@ export interface BlockHeaderSelect<T extends boolean = true> {
   lede?: T;
   body?: T;
   cta?: T | CtaFieldSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementsBlock_select".
+ */
+export interface StatementsBlockSelect<T extends boolean = true> {
+  header?: T | BlockHeaderSelect<T>;
+  items?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+        id?: T;
+      };
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4561,6 +4660,10 @@ export interface UiString {
      * How a quote is set: its marks round the words.
      */
     quote: string;
+    /**
+     * Screen-reader name of the trail above a page title.
+     */
+    breadcrumb: string;
     readMore: string;
     search: string;
     noResults: string;
@@ -5088,6 +5191,7 @@ export interface UiStringsSelect<T extends boolean = true> {
     | T
     | {
         quote?: T;
+        breadcrumb?: T;
         readMore?: T;
         search?: T;
         noResults?: T;
