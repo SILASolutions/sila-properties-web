@@ -252,6 +252,7 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5â
 - 0005: The blocks and the pages: eleven new blocks, the kept ones restyled, project pages from the record (M4, M5).
 - 0006: Leads and enquiries: the answers onto the lead, routing by project, the thank-you page (M6).
 - 0007: Careers: the open roles as drawn, jobs with a team, a role's page and the application from the design's parts (M7).
+- 0008: SEO, analytics and consent: projects as places with their RERA, the share card from the skin, leads counted before a redirect (M8).
 
 ## Don'ts
 
