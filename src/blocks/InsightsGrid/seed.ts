@@ -1,6 +1,6 @@
 import type { InsightsGridBlock } from '@/payload-types'
 
-/** Insights page (M10). */
+/** Insights (an engine module this site keeps switched off; ADR-0001). */
 export const insightsGridSeed: InsightsGridBlock = {
   blockType: 'insightsGrid',
   header: { layout: 'stacked', label: 'Insights', title: 'LATEST INSIGHTS.' },

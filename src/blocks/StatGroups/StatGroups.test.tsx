@@ -14,15 +14,13 @@ describe('StatGroups block', () => {
     const { container } = render(
       await StatGroupsBlock({ ...statGroupsSeed, locale: 'en', isFirst: false }),
     )
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('SILA in numbers')
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('At a glance')
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
-      'Scale',
-      'People',
-      'Trust',
-      'Expertise',
+      'SILA Properties',
+      'SILA Group',
     ])
-    expect(container.querySelectorAll('.ng .ni')).toHaveLength(11)
-    expect(container.querySelector('.ni .nf')?.textContent).toBe('450M+')
+    expect(container.querySelectorAll('.ng .ni')).toHaveLength(7)
+    expect(container.querySelector('.ni .nf')?.textContent).toBe('₹3,000 Cr')
     expectOnlyFieldText(container, statGroupsSeed)
   })
 })

@@ -20,8 +20,9 @@ const GLOBALS: GlobalConfig[] = [
   CookieConsent,
 ]
 
-/** The reference's meta description (reference/design-reference.html). */
-const REFERENCE_DESCRIPTION = 'SILA Solutions plans, runs and improves real estate across India.'
+/** The site's default meta description: the brand's boilerplate (sila-properties-brand skill). */
+const REFERENCE_DESCRIPTION =
+  'SILA Properties creates thoughtful real estate shaped by a deep understanding of place, people and long-term value.'
 
 /** A field list's default values, shaped as the data Payload stores. */
 export function defaultsOf(fields: Field[]): Record<string, unknown> {

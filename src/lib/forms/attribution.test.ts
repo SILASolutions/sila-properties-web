@@ -6,11 +6,11 @@ const NOW = new Date('2026-11-06T10:00:00.000Z')
 
 describe('firstTouch', () => {
   it('keeps the UTM tags and the landing page', () => {
-    const url = new URL('https://site.test/services?utm_source=linkedin&utm_campaign=fm360&x=1')
+    const url = new URL('https://site.test/services?utm_source=linkedin&utm_campaign=launch&x=1')
     expect(firstTouch(url, null, NOW)).toEqual({
-      utm: { source: 'linkedin', campaign: 'fm360' },
+      utm: { source: 'linkedin', campaign: 'launch' },
       referrer: undefined,
-      landing: '/services?utm_source=linkedin&utm_campaign=fm360&x=1',
+      landing: '/services?utm_source=linkedin&utm_campaign=launch&x=1',
       at: NOW.toISOString(),
     })
   })

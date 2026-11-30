@@ -1,18 +1,18 @@
 import type { Milestone, Person } from '@/payload-types'
 
-import { refImage } from './images'
-
 /**
- * The reference's company content (its MILESTONES, LEADERS and CLIENTS data), for block seeds
- * and the full seed (M6).
+ * The company's content from the SILA Properties design (reference/v7): the journey on About and
+ * the people on People. Portraits come with the owner's photos (M5); until then their frames
+ * stay empty.
  */
-const stamp = { updatedAt: '2026-11-05T00:00:00.000Z', createdAt: '2026-11-05T00:00:00.000Z' }
+const stamp = { updatedAt: '2026-11-30T00:00:00.000Z', createdAt: '2026-11-30T00:00:00.000Z' }
 
+/** About, "Our journey": SILA Group's milestones since 2010. */
 export const MILESTONES: Milestone[] = [
-  ['2010', 'Founded in Mumbai as an Integrated Facility Management company.'],
+  ['2010', 'Founded in Mumbai as an integrated facility management company.'],
   [
     '2014',
-    'Formed a joint venture with Construction Management & Development (CM&D), USA, marking our entry into project management and real estate advisory.',
+    'Formed a joint venture with Construction Management & Development (CM&D), USA, entering project management and real estate advisory.',
   ],
   ['2015', 'Received investment from prominent family offices and INSEAD faculty.'],
   [
@@ -20,10 +20,11 @@ export const MILESTONES: Milestone[] = [
     'Acquired CM&D’s full stake in the joint venture and began building our proprietary technology platform.',
   ],
   ['2019', 'Secured private equity investment from Norwest Venture Partners, USA.'],
-  ['2022', 'Acquired 100% of FFS Food Services from the Shapoorji Pallonji Group.'],
+  ['2019', 'Launched SILA Properties, the Group’s development business.'],
+  ['2022', 'Acquired 100% of FFServices from the Shapoorji Pallonji Group.'],
   [
     '2024',
-    'Crossed an INR 1,000 Cr revenue run rate in the services business. MS Dhoni Family Office invested in SILA.',
+    'Crossed a ₹1,000 Cr revenue run rate in the services business, and welcomed investment from the MS Dhoni Family Office.',
   ],
   ['2025', 'Launched the Material Handling Equipment business.'],
   ['2026', 'Acquired 100% of SMS Integrated Facility Services from Samara Capital.'],
@@ -34,154 +35,41 @@ export const MILESTONES: Milestone[] = [
   ['2026', 'The family offices of Godrej, JSW, Lodha and Sattva invested in SILA.'],
 ].map(([year, text], i) => ({ id: i + 1, year: year!, text: text!, order: i + 1, ...stamp }))
 
-/** Leaders in Figma's order; those without a portrait show "Portrait to come". */
+/** People: the founders, then the Properties team, in the design's order. */
 export const LEADERS: Person[] = (
   [
-    ['Sahil Vora', 'Founder', 'sahil', 'Leadership'],
-    ['Rushabh Vora', 'Co-founder', 'rushabh', 'Leadership'],
-    ['Raghav Kapur', 'Executive Director', 'raghav', 'Leadership'],
-    ['Tarun Ramrakhiani', 'Executive Director', 'tarun', 'Facility Management'],
-    ['Rushang Sutaria', 'Senior Vice President', 'rushang', 'Real Estate Advisory'],
-    ['Jai Sancheti', 'Vice President', 'jai', 'Material Handling Equipment'],
-    ['Vinay Deshmukh', 'CEO & Executive Director', 'vinay', 'FFS Food Services'],
-    ['Ankit Maheswari', 'Senior Vice President', null, 'Real Estate Advisory'],
-    ['Rishikesh Dhodapkar', 'Vice President', null, 'FFS Food Services'],
-    ['Rajni Sharma', 'Vice President, Business Development', null, 'FFS Food Services'],
+    [
+      'Sahil Vora',
+      'Founder',
+      'Founders',
+      'Sahil co-founded SILA with his brother Rushabh in 2010, after working at George Weiss Associates in New York. An Economics graduate of Trinity College, he has grown SILA into a pan-India platform built on operational excellence, financial discipline and long-term value. A former India squash representative, he is the reigning Over-40 Masters National Squash Champion.',
+    ],
+    [
+      'Rushabh Vora',
+      'Co-founder and Managing Director',
+      'Founders',
+      'Rushabh began his career in global finance with Lazard, UBS and BGC Partners in Singapore and New York. He leads SILA’s services businesses and has helped build the Group through strong organic growth and well-judged acquisitions. He holds an MBA from INSEAD and studied at Trinity College.',
+    ],
+    ['Hari Kishan Movva', 'Finance & Business Development', 'Properties team', null],
+    ['Preetam Duseja', 'Engineering', 'Properties team', null],
+    ['Hiren Wala', 'Planning and Project Controls', 'Properties team', null],
+    ['Brijay Arya', 'Head of Sales', 'Properties team', null],
+    ['Aditi Shah', 'Head of Design', 'Properties team', null],
+    ['Dr Shantanu Paul', 'Technical Services', 'Properties team', null],
+    ['Rhea Silva', 'Strategy', 'Properties team', null],
+    ['Tanya Breja Dias', 'Marketing', 'Properties team', null],
+    ['Payal Sondhi', 'People', 'Properties team', null],
   ] as const
-).map(([name, title, portrait, group], i) => ({
+).map(([name, title, group, bio], i) => ({
   id: i + 1,
   name,
   title,
   group,
-  portrait: portrait ? refImage(`ld-${portrait}`, `Portrait of ${name}`) : null,
+  bio,
+  portrait: null,
   order: i + 1,
   ...stamp,
 }))
 
-/** Project groups by sector ("name, city"), then client names by sector. */
-export const PROJECT_GROUPS: [string, string[]][] = [
-  [
-    'Commercial',
-    [
-      'Godrej One & Godrej Two, Mumbai',
-      'Altimus, Mumbai',
-      'Piramal Agastya, Mumbai',
-      'Brigade Tech Gardens, Bengaluru',
-      'Cessna Business Park, Bengaluru',
-      'Knowledge Realty Trust, Bengaluru',
-      'DLF Techpark, Noida',
-    ],
-  ],
-  [
-    'Residential',
-    [
-      '25 South, Mumbai',
-      'Lodha Parkside, Mumbai',
-      'Oberoi Springs, Mumbai',
-      'Piramal Mahalaxmi, Mumbai',
-      'Raheja Atlantis, Mumbai',
-      'Prestige Lakeside Habitat, Bengaluru',
-      'Ahuja Towers, Mumbai',
-      'One Avighna Park, Mumbai',
-      'Phoenix Kessaku, Bengaluru',
-      'Maya',
-      '27 Summit',
-      'Pelican Grove',
-    ],
-  ],
-  [
-    'Hospitality & Clubs',
-    [
-      'Four Seasons, Mumbai',
-      'Taj, Kochi',
-      'Taj, Lakshadweep',
-      'Taj, Pilibhit House',
-      'Taj, Hari Ganga Niwas',
-      'Bombay Gymkhana',
-      'Khar Gymkhana',
-      'Royal Connaught Boat Club',
-    ],
-  ],
-  [
-    'Education',
-    [
-      'BITS School of Management, Mumbai',
-      'D.Y. Patil International School, Mumbai',
-      'GITAM University',
-      'Canadian International School, Bengaluru',
-      'B.D. Somani School, Mumbai',
-    ],
-  ],
-  ['Industrial & Retail', ['JSW Group', 'Decathlon']],
-  ['Advisory', ['Edelweiss', 'Piramal Finance & Piramal Realty', 'PR Jindal Group']],
-]
-
-export const CLIENT_NAME_GROUPS: [string, string[]][] = [
-  [
-    'Commercial Buildings & Tech Parks',
-    [
-      'Bagmane',
-      'Birla Estates',
-      'Blackstone',
-      'Brigade',
-      'Brookfield',
-      'DLF',
-      'Edelweiss',
-      'Godrej',
-      'L&T',
-    ],
-  ],
-  [
-    'Healthcare & Hospitals',
-    [
-      'Aditya Birla Health',
-      'Kokilaben Dhirubhai Ambani Hospital',
-      'Manipal Hospitals',
-      'Marengo Asia Hospitals',
-      'Sahyadri Hospitals',
-    ],
-  ],
-  [
-    'Malls & Retail',
-    ['Bose', 'Decathlon', 'H&M', 'Reliance Retail', 'Massimo Dutti', 'RBL Bank', 'Zara'],
-  ],
-  [
-    'Co-working & Managed Office Spaces',
-    [
-      '91Springboard',
-      'alt.f coworking',
-      'ANSR',
-      'Awfis',
-      'BFlex',
-      'Buzzworks',
-      'Dextrus',
-      'Hive',
-      'IndiQube',
-      'iSprout',
-      'Kalyani Aura',
-      'Lewis Workspace',
-      'Simpliwork',
-      'Table Space',
-      'Urbanwrk',
-    ],
-  ],
-  [
-    'Commercial Offices & Branches',
-    ['Accenture', 'Apple', 'BlackRock', 'Google', 'J.P. Morgan', 'NTT Data', '7-Eleven'],
-  ],
-  [
-    'Banking & BFSI',
-    [
-      'Aditya Birla Capital',
-      'HDFC Bank',
-      'ICICI Bank',
-      'IDFC First Bank',
-      'Kotak Mutual Fund',
-      'Paytm',
-    ],
-  ],
-  [
-    'Industrial & Warehousing',
-    ['Amazon', 'Dai-ichi', 'Honda', 'JSW', 'Mahindra', 'Schneider Electric', 'Vedanta'],
-  ],
-]
+/** Client names by sector: an engine feature the SILA Properties design doesn't use. */
+export const CLIENT_NAME_GROUPS: [string, string[]][] = []

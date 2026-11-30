@@ -1,9 +1,9 @@
 import type { Media } from '@/payload-types'
 
 /**
- * Reference images for block seeds. Each names the reference's asset (assets/img/<name>.jpg);
- * the full seed (M6) uploads those files to Media and swaps them in by name. Until then, the
- * kitchen sink and tests show one sample photo in their place (public/samples).
+ * Images for block seeds. Each names a photo in src/seed/photos (<name>.jpg); the seed uploads
+ * those files to Media and swaps them in by name. The kitchen sink and tests show one sample
+ * photo in their place (public/samples).
  */
 const sampleUrl = '/samples/sample.jpg'
 

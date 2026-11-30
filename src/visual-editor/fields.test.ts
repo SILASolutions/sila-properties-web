@@ -39,7 +39,7 @@ const FIELDS: Field[] = [
 
 const DATA = {
   header: { label: 'Who we are', title: 'INTEGRATED.' },
-  rows: [{ title: 'Audits', text: 'Final checks.' }, { title: 'FM360' }],
+  rows: [{ title: 'Audits', text: 'Final checks.' }, { title: 'Handover' }],
   image: 13,
 }
 
@@ -53,7 +53,7 @@ describe('the editor’s view of a section', () => {
       ['layout.1.header.title', 'Heading › Title', 'INTEGRATED.'],
       ['layout.1.rows.0.title', 'Rows 1 › Title', 'Audits'],
       ['layout.1.rows.0.text', 'Rows 1 › Text', 'Final checks.'],
-      ['layout.1.rows.1.title', 'Rows 2 › Title', 'FM360'],
+      ['layout.1.rows.1.title', 'Rows 2 › Title', 'Handover'],
       ['layout.1.rows.1.text', 'Rows 2 › Text', ''],
     ])
   })

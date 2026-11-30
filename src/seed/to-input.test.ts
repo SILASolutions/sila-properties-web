@@ -64,9 +64,9 @@ describe('toInput', () => {
     expect(
       toInput({ type: 'external', url: '/contact', label: 'Go', style: 'arrow' }, refs),
     ).toEqual({ type: 'internal', page: 501, label: 'Go', style: 'arrow' })
-    expect(toInput({ type: 'external', url: '/services/advisory#fm360' }, refs)).toEqual({
+    expect(toInput({ type: 'external', url: '/about#our-story' }, refs)).toEqual({
       type: 'external',
-      url: '/services/advisory#fm360',
+      url: '/about#our-story',
     })
   })
 

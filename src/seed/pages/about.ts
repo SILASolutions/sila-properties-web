@@ -1,26 +1,26 @@
+import { figureGridSeed } from '@/blocks/FigureGrid/seed'
 import { heroFieldSeed } from '@/blocks/HeroField/seed'
-import { leadersSliderSeed } from '@/blocks/LeadersSlider/seed'
+import { itemGridSeed } from '@/blocks/ItemGrid/seed'
+import { numberedListSeed } from '@/blocks/NumberedList/seed'
 import { splitSeed } from '@/blocks/Split/seed'
-import { statGroupsSeed } from '@/blocks/StatGroups/seed'
 import { timelineSeed } from '@/blocks/Timeline/seed'
-import { valuesSeed } from '@/blocks/Values/seed'
 
 import { beforeBand, enquiry, type PageSeed, spaced } from './parts'
 
-/** About: who SILA is, its figures, its values, its journey and its leadership. */
+/** About (reference/v7 d-about-*): the story, the journey, the values, the approach, the Group. */
 export const aboutPage: PageSeed = {
   slug: 'about',
   title: 'About',
   description:
-    'One partner for the life of every asset: who SILA is, the figures behind it, its values, its journey and the team that leads it.',
+    'Led by brothers Sahil and Rushabh Vora, SILA Properties develops on one principle: a building should belong to its place.',
+  sideways: false,
   layout: [
     heroFieldSeed,
     splitSeed,
-    statGroupsSeed,
-    // The journey band sits 72 frame px below (25 on phones).
-    spaced(valuesSeed, { bottom: [72, 25] }),
     timelineSeed,
-    beforeBand(leadersSliderSeed),
+    spaced(numberedListSeed, { bottom: [72, 25] }),
+    itemGridSeed,
+    beforeBand(figureGridSeed),
     enquiry(),
   ],
 }

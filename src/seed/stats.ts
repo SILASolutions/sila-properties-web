@@ -1,155 +1,63 @@
 import type { Stat } from '@/payload-types'
 
 /**
- * Every figure on the reference site (M6 seeds them into Stats). Keys are what copy uses in
- * `{{stat:key}}` tokens; the `-words` variants spell a figure out inside a sentence.
+ * Every figure the SILA Properties design shows (reference/v7: Home's "At a glance" and About's
+ * "SILA Group"). Keys are what copy uses in `{{stat:key}}` tokens. They're the design's figures:
+ * the owner confirms each before launch (ADR-0001 lists the ones the design itself disagrees on).
  */
 type StatSeed = Pick<Stat, 'key' | 'value' | 'label' | 'group' | 'countable' | 'sourceNote'>
 
 export const STATS: StatSeed[] = [
   {
-    key: 'sqft',
-    value: '450M+',
-    label: 'Sq. Ft. Under Management',
+    key: 'gdv',
+    value: '₹3,000 Cr',
+    label: 'Gross development value',
     group: 'Scale',
     countable: true,
   },
   {
-    key: 'sqft-words',
-    value: '450 million',
-    label: 'Sq. ft. under management (in a sentence)',
+    key: 'area',
+    value: '1.5m+ sq. ft.',
+    label: 'Area under development',
     group: 'Scale',
-    countable: false,
+    countable: true,
+    sourceNote: 'The design shows 1.5m+ on desktop and 1M+ on mobile: to confirm.',
   },
-  { key: 'cities', value: '650+', label: 'Cities', group: 'Scale', countable: true },
-  { key: 'sites', value: '9,217', label: 'Sites', group: 'Scale', countable: true },
   {
-    key: 'professionals',
+    key: 'projects',
+    value: '6',
+    label: 'Projects in Mumbai and Alibaug',
+    group: 'Scale',
+    countable: true,
+  },
+  {
+    key: 'group-sqft',
+    value: '450M+ sq. ft.',
+    label: 'Real estate under management',
+    group: 'Scale',
+    countable: true,
+  },
+  {
+    key: 'group-cities',
+    value: '650+',
+    label: 'Cities across India',
+    group: 'Scale',
+    countable: true,
+    sourceNote: 'Careers in the design says 125+ cities: to confirm.',
+  },
+  {
+    key: 'group-professionals',
     value: '60,000+',
-    label: 'Dedicated Professionals',
+    label: 'Skilled professionals',
     group: 'People',
     countable: true,
   },
   {
-    key: 'technical-staff',
-    value: '12,000+',
-    label: 'Skilled Technical Staff',
-    group: 'People',
-    countable: true,
-  },
-  {
-    key: 'mhe-operators',
-    value: '1,000+',
-    label: 'Trained MHE Operators',
-    group: 'People',
-    countable: true,
-  },
-  { key: 'clients', value: '1,100+', label: 'Clients', group: 'Trust', countable: true },
-  { key: 'retention', value: '95%', label: 'Contract Retention', group: 'Trust', countable: true },
-  { key: 'years', value: '16+', label: 'Years', group: 'Trust', countable: true },
-  {
-    key: 'deals-advised',
-    value: 'INR 25,000 Cr+',
-    label: 'Deals Advised',
+    key: 'group-deals',
+    value: '₹25,000 Cr',
+    label: 'Deals advised and monitored',
     group: 'Expertise',
     countable: true,
-  },
-  {
-    key: 'deals-advised-words',
-    value: '₹25,000 crore',
-    label: 'Deals advised (in a sentence)',
-    group: 'Expertise',
-    countable: false,
-  },
-  {
-    key: 'meals',
-    value: '4M+',
-    label: 'Meals Served Monthly',
-    group: 'Expertise',
-    countable: true,
-  },
-  { key: 'ffs-years', value: '19', label: 'Years of Experience', group: 'Other', countable: true },
-  { key: 'ffs-locations', value: '350+', label: 'Locations', group: 'Other', countable: true },
-  { key: 'ffs-states', value: '20+', label: 'States', group: 'Other', countable: true },
-  {
-    key: 'ffs-professionals',
-    value: '1,800+',
-    label: 'Professionals',
-    group: 'Other',
-    countable: true,
-  },
-  { key: 'ffs-clients', value: '60+', label: 'Clients Served', group: 'Other', countable: true },
-  {
-    key: 'ffs-sqft',
-    value: '80M+',
-    label: 'Sq. Ft Under Management',
-    group: 'Other',
-    countable: true,
-    sourceNote: 'verify',
-  },
-  {
-    key: 'mhe-cost-reduction',
-    value: '30 to 40%',
-    label: 'Reduction in Operating Costs',
-    group: 'Other',
-    countable: false,
-  },
-  {
-    key: 'mhe-productivity',
-    value: '25%',
-    label: 'Improved Productivity',
-    group: 'Other',
-    countable: true,
-  },
-  { key: 'mhe-uptime', value: '99%', label: 'Equipment Uptime', group: 'Other', countable: true },
-  {
-    key: 'foundation-children',
-    value: '1,200+',
-    label: 'Children supported',
-    group: 'Other',
-    countable: true,
-  },
-  {
-    key: 'foundation-children-words',
-    value: '1,200',
-    label: 'Children supported (in a sentence)',
-    group: 'Other',
-    countable: false,
-  },
-  {
-    key: 'foundation-students',
-    value: '45+',
-    label: 'Students at university',
-    group: 'Other',
-    countable: true,
-  },
-  {
-    key: 'foundation-students-words',
-    value: '45',
-    label: 'Students at university (in a sentence)',
-    group: 'Other',
-    countable: false,
-  },
-  {
-    key: 'meal-from',
-    value: 'INR 50',
-    label: 'Lowest meal price',
-    group: 'Other',
-    countable: false,
-  },
-  {
-    key: 'meal-to',
-    value: 'INR 1,000',
-    label: 'Highest meal price',
-    group: 'Other',
-    countable: false,
-  },
-  {
-    key: 'years-caps',
-    value: 'SIXTEEN',
-    label: 'Years of operation, spelled out in capitals (in a sentence)',
-    group: 'Trust',
-    countable: false,
   },
 ]
 
@@ -162,8 +70,8 @@ export function statDoc(key: string): Stat {
   return {
     id,
     ...seed,
-    updatedAt: '2026-11-05T00:00:00.000Z',
-    createdAt: '2026-11-05T00:00:00.000Z',
+    updatedAt: '2026-11-30T00:00:00.000Z',
+    createdAt: '2026-11-30T00:00:00.000Z',
   }
 }
 

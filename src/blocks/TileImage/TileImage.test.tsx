@@ -12,7 +12,7 @@ describe('TileImage block', () => {
     const { container } = render(<TileImageBlock {...tileImageSeed} locale="en" isFirst={false} />)
     const figure = container.querySelector('figure.tm.imgb')
     expect(figure).not.toBeNull()
-    expect(figure?.getAttribute('aria-label')).toBe('Housekeeping')
+    expect(figure?.getAttribute('aria-label')).toBe('A double-height lobby looking onto a garden')
     expect(container.querySelector('h1, h2')).toBeNull()
     expectOnlyFieldText(container, tileImageSeed)
   })

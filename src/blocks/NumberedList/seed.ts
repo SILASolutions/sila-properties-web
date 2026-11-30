@@ -1,41 +1,31 @@
 import type { NumberedListBlock } from '@/payload-types'
-import { SECTORS } from '@/seed/sectors'
 
-/** Home direction A, the sectors band (the full seed reads them from Sectors). */
+/** About, "Our values" (reference/v7 d-about-3). */
 export const numberedListSeed: NumberedListBlock = {
   blockType: 'numberedList',
   header: {
     layout: 'wide',
-    label: 'Sectors',
-    title: 'BUILT ON TRUST. DRIVEN BY RELATIONSHIPS.',
+    label: 'The conduct behind the craft',
+    title: 'OUR VALUES.',
     titleWidth: 668,
-    cta: { type: 'external', url: '/clients', label: 'View Our Clients', style: 'arrow' },
+    cta: { type: 'external', url: '/careers', label: 'Careers at SILA Properties', style: 'arrow' },
   },
   source: 'manual',
-  items: SECTORS.map((text) => ({ text })),
+  items: ['Proactiveness', 'Honesty', 'Relationships'].map((text) => ({ text })),
   columns: 2,
-  rows: 6,
+  rows: 2,
   size: 'b22',
   section: { theme: 'ink', spacingTop: '150', spacingBottom: '150' },
 }
 
-/** Equipment: the fleet, large type, under a label alone. */
+/** Portfolio (reference/v7 pf-d-all): the three kinds of address, large type, under a label. */
 export const numberedListLargeSeed: NumberedListBlock = {
   blockType: 'numberedList',
-  header: { layout: 'wide', label: 'Equipment' },
+  header: { layout: 'wide', label: 'Our portfolio' },
   source: 'manual',
-  items: [
-    'Battery Operated Pallet Trucks',
-    'Hand Operated Pallet Trucks',
-    'Forklifts',
-    'Stackers',
-    'Reach Trucks',
-    'Articulated Forklifts',
-    'VNA Trucks / Aisle Masters',
-    'Order Picker & Tow Truck',
-  ].map((text) => ({ text })),
+  items: ['City Residences', 'Second Homes', 'Grade A Workplaces'].map((text) => ({ text })),
   columns: 2,
-  rows: 4,
+  rows: 2,
   size: 't40',
   section: { spacingTop: '150', spacingBottom: 'none' },
 }

@@ -5,12 +5,15 @@ import type { Payload } from 'payload'
 
 import type { SeedImage } from './to-input'
 
-/** Where the reference's photos go once supplied: it names them assets/img/<name>.jpg. */
-export const REFERENCE_IMAGES = path.resolve('reference/assets/img')
+/**
+ * The seed's photos, src/seed/photos/<name>.jpg: until the owner's originals arrive, crops of the
+ * design's own photography (reference/v7), which stays untouched (ADR-0001).
+ */
+export const REFERENCE_IMAGES = path.resolve('src/seed/photos')
 
 /**
  * The media library entry for each image the seed uses. A supplied file
- * (reference/assets/img/<file>) is uploaded once, with the alt text and focal point the seed
+ * (src/seed/photos/<file>) is uploaded once, with the alt text and focal point the seed
  * gives it, and found again by its file name on the next run. Without the file the slot stays
  * empty and shows its placeholder frame, as the reference does (ADR-0008).
  */

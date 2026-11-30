@@ -33,7 +33,7 @@ describe('leadRow', () => {
       sourceForm: { id: 4, title: 'Enquiry' },
       status: 'new',
       source: 'linkedin',
-      utm: { source: 'linkedin', medium: 'social', campaign: 'fm360' },
+      utm: { source: 'linkedin', medium: 'social', campaign: 'launch' },
       locale: 'hi',
     } as unknown as Lead
     const row = leadRow(lead)
@@ -42,7 +42,7 @@ describe('leadRow', () => {
       division: 'Facilities',
       assignee: 'Sales One',
       form: 'Enquiry',
-      utmCampaign: 'fm360',
+      utmCampaign: 'launch',
       language: 'hi',
     })
   })

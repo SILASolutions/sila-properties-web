@@ -1,13 +1,13 @@
 import type { LeadersSliderBlock } from '@/payload-types'
 
-/** About, the leadership team (from People). */
+/** People, "The Properties team" (reference/v7 d-people-1), from People. */
 export const leadersSliderSeed: LeadersSliderBlock = {
   blockType: 'leadersSlider',
   header: {
     layout: 'split',
-    label: 'Leadership team',
-    title: 'THE MINDS BEHIND SILA.',
-    lede: 'SILA Solutions is led by a team that combines deep operational experience with a shared commitment to the people and clients we serve.',
+    label: 'The Properties team',
+    title: 'THE PEOPLE BEHIND EVERY ADDRESS.',
+    lede: 'Architects, engineers, strategists and sales leaders who bring each SILA address from first sketch to handover.',
   },
   section: { spacingTop: '150', spacingBottom: '150' },
 }

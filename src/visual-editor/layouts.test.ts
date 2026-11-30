@@ -11,8 +11,8 @@ describe('starting layouts for a new page', () => {
       for (const slug of layout.blocks) expect(sampled, `${layout.name}: ${slug}`).toContain(slug)
   })
 
-  it('scroll sideways, except the text page, as policies don’t (ADR-0021)', () => {
-    expect(STARTING_LAYOUTS.filter((l) => !l.sideways).map((l) => l.key)).toEqual(['text'])
+  it('scroll down the page, as the SILA Properties design does (ADR-0001)', () => {
+    expect(STARTING_LAYOUTS.filter((l) => l.sideways)).toEqual([])
   })
 
   it('give each section ids of its own', () => {

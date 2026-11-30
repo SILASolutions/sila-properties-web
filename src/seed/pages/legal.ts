@@ -5,8 +5,9 @@ import { paragraph, richText, text } from '../lexical'
 import { hero, type PageSeed } from './parts'
 
 /**
- * The footer's legal pages. The reference has none: these are placeholders until SILA's legal
- * team supplies the text, marked "legal review pending" (M6).
+ * The footer's legal pages. The design has none: the privacy policy and terms are placeholders
+ * until SILA Properties' legal team supplies the text, marked "legal review pending". The
+ * disclaimer is the design's own (reference/v7, the project pages' disclaimer band).
  */
 const pending = (subject: string): RichTextBlock => ({
   ...richTextSeed,
@@ -15,7 +16,7 @@ const pending = (subject: string): RichTextBlock => ({
   body: richText(
     paragraph(text('Legal review pending.', { bold: true })),
     paragraph(
-      `SILA’s ${subject} will appear here once its legal team has reviewed it. Until then, this page is a placeholder and none of its text applies.`,
+      `The ${subject} will appear here once the legal team has reviewed it. Until then, this page is a placeholder and none of its text applies.`,
     ),
   ) as RichTextBlock['body'],
 })
@@ -23,8 +24,7 @@ const pending = (subject: string): RichTextBlock => ({
 export const privacyPage: PageSeed = {
   slug: 'privacy',
   title: 'Privacy Policy',
-  description: 'How SILA handles personal data. Legal review pending.',
-  // Long text reads down the page (ADR-0021).
+  description: 'How SILA Properties handles personal data. Legal review pending.',
   sideways: false,
   layout: [
     hero({ label: 'Legal', sub: 'Legal review pending.', title: 'PRIVACY POLICY.', pattern: '1' }),
@@ -40,5 +40,25 @@ export const termsPage: PageSeed = {
   layout: [
     hero({ label: 'Legal', sub: 'Legal review pending.', title: 'TERMS OF USE.', pattern: '2' }),
     pending('terms of use'),
+  ],
+}
+
+export const disclaimerPage: PageSeed = {
+  slug: 'disclaimer',
+  title: 'Disclaimer',
+  description: 'All images are artist’s impressions and are for illustration only.',
+  sideways: false,
+  layout: [
+    hero({ label: 'Legal', sub: 'Disclaimer.', title: 'DISCLAIMER.', pattern: '3' }),
+    {
+      ...richTextSeed,
+      label: 'Disclaimer',
+      title: null,
+      body: richText(
+        paragraph(
+          'All images are artist’s impressions and are for illustration only. Specifications, plans and amenities may change during development. Please refer to the MahaRERA registration for each project at maharera.maharashtra.gov.in.',
+        ),
+      ) as RichTextBlock['body'],
+    },
   ],
 }

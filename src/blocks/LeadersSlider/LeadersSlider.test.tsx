@@ -32,20 +32,20 @@ vi.mock('@/lib/cms', async () => ({
 afterEach(cleanup)
 
 describe('LeadersSlider block', () => {
-  it('slides ten leaders, three with the portrait placeholder, labelled from UI Strings', async () => {
+  it('slides the eleven people, each with the portrait placeholder until photos come, labelled from UI Strings', async () => {
     const { container } = render(
       await LeadersSliderBlock({ ...leadersSliderSeed, locale: 'en', isFirst: false }),
     )
     expect(screen.getByRole('heading', { level: 2 })).toBeTruthy()
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(10)
-    expect(screen.getAllByText('Portrait to come')).toHaveLength(3)
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(11)
+    expect(screen.getAllByText('Portrait to come')).toHaveLength(11)
     expect(screen.getByRole('region', { name: PEOPLE_STRINGS.slider }).tabIndex).toBe(0)
     expect(screen.getByRole('button', { name: 'Previous leaders' })).toHaveProperty(
       'disabled',
       true,
     )
-    expect(container.querySelector('.ctl .cap')?.textContent).toBe('01 to 05 of 10')
+    expect(container.querySelector('.ctl .cap')?.textContent).toBe('01 to 05 of 11')
     expect(container.querySelector('.lsl')?.hasAttribute('data-snap-ignore')).toBe(true)
-    expectOnlyFieldText(container, [leadersSliderSeed, LEADERS, PEOPLE_STRINGS], ['01 to 05 of 10'])
+    expectOnlyFieldText(container, [leadersSliderSeed, LEADERS, PEOPLE_STRINGS], ['01 to 05 of 11'])
   })
 })

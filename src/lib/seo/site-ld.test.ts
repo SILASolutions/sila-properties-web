@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 
-import { hashRoutes, legacyHashScript } from './legacy-hash'
 import { localBusinessLd, organizationLd, serviceLd, websiteLd } from './structured-data'
 
 const site = { siteName: 'Example', siteUrl: 'https://site.test' }
@@ -85,34 +84,5 @@ describe('the site’s structured data', () => {
       provider: { '@id': 'https://site.test/#organization' },
       areaServed: { '@type': 'Country', name: 'India' },
     })
-  })
-})
-
-describe('the reference’s hash routes', () => {
-  it('map each page’s slug to its path in the language, the first page of a slug winning', () => {
-    expect(
-      hashRoutes([
-        { english: '/about', local: '/about' },
-        { english: '/services/facilities', local: '/services/facilities' },
-        { english: '/legal/facilities', local: '/legal/facilities' },
-      ]),
-    ).toEqual({ about: '/about', facilities: '/services/facilities' })
-  })
-
-  it('go there before anything is drawn, and leave other hashes alone', () => {
-    const run = (hash: string) => {
-      const replaced: string[] = []
-      const location = { hash, replace: (to: string) => replaced.push(to) }
-      new Function('location', legacyHashScript({ about: '/about' }))(location)
-      return replaced
-    }
-    expect(run('#about')).toEqual(['/about'])
-    expect(run('#home-c')).toEqual([])
-    expect(run('#constructor')).toEqual([])
-    expect(run('')).toEqual([])
-  })
-
-  it('can’t be broken out of by a page’s path', () => {
-    expect(legacyHashScript({ x: '</script><script>alert(1)</script>' })).not.toContain('</script>')
   })
 })

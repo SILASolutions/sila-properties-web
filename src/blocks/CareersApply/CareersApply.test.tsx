@@ -46,7 +46,7 @@ describe('CareersApply block', () => {
     )
     expect(container.querySelector('section')?.className).toContain('enq')
     expect(container.querySelector('section')?.id).toBe('apply')
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('DON’T SEE YOUR ROLE?')
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('SEND US YOUR CV.')
     const cv = container.querySelector('input[type="file"]')!
     expect(cv.getAttribute('accept')).toContain('.pdf')
     expect(cv.getAttribute('accept')).toContain('.docx')

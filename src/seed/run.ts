@@ -11,16 +11,17 @@ import { PROJECTS, slugOf } from './projects'
 import { HOME_CLIENTS, SECTORS } from './sectors'
 import { STATS } from './stats'
 import { imagesIn, type SeedRefs, toInput } from './to-input'
-import { seedBrandPhotos } from './brand-photos'
 
 /**
- * The whole reference site from CMS data (M6): stats, divisions, sectors, clients, people,
- * milestones, projects, the enquiry form, the globals and every page, in English (ADR-0017).
+ * The SILA Properties site from CMS data: stats, people, milestones, projects, the enquiry form,
+ * the globals and every page, in English, with the design's content (reference/v7). Divisions,
+ * sectors, clients and jobs are engine collections the design doesn't fill, so their lists are
+ * empty (ADR-0001).
  *
  * Every record is upserted by its natural key (a stat's key, a page's path …), so the seed can
- * run again: it brings seeded records back to the reference's content and leaves users and
- * anything else editors added alone. Reference photos are uploaded when supplied in
- * reference/assets/img; until then their frames stay empty, as in the reference (ADR-0008).
+ * run again: it brings seeded records back to the design's content and leaves users and anything
+ * else editors added alone. Photos are uploaded from src/seed/photos when supplied there; until
+ * then their frames stay empty.
  */
 
 type Id = number
@@ -150,9 +151,8 @@ async function seedForm(seed: Seed) {
   )
 }
 
-/** The reference's projects, keyed by the slug of their reference entry; the directory is M11. */
+/** The design's six projects, keyed by slug; their full pages come with M3's content model. */
 async function seedProjects(seed: Seed) {
-  const { lookups, refs } = seed
   for (const project of PROJECTS) {
     const id = await upsert(
       seed,
@@ -164,17 +164,13 @@ async function seedProjects(seed: Seed) {
         generateSlug: false,
         city: project.city,
         state: project.state,
-        geo: project.geo ?? { lat: null, lng: null },
-        sector: project.sector ? need(lookups.sectors, project.sector, 'sector') : null,
-        divisions: [refs.division(project.division)],
-        photo: project.photo ? refs.media(project.photo) : null,
       },
     )
-    lookups.projects.set(project.slug, id)
+    seed.lookups.projects.set(project.slug, id)
   }
 }
 
-/** The sample jobs (M9): HR replaces them before launch. */
+/** Open roles, when the seed has any (the design shows none). */
 async function seedJobs(seed: Seed) {
   for (const job of JOBS) {
     await upsert(
@@ -185,7 +181,7 @@ async function seedJobs(seed: Seed) {
         title: job.title,
         slug: job.slug,
         generateSlug: false,
-        division: seed.refs.division(job.division),
+        division: job.division ? seed.refs.division(job.division) : null,
         city: job.city,
         type: job.type,
         experience: job.experience,
@@ -231,7 +227,7 @@ async function fillPages({ payload, lookups, refs }: Seed) {
         generateSlug: false,
         parent: page.parent ? need(lookups.pages, `/${page.parent}`, 'parent page') : null,
         hideFooterOnDesktop: page.hideFooterOnDesktop ?? false,
-        sideways: page.sideways ?? true,
+        sideways: page.sideways ?? false,
         layout: toInput(page.layout, refs),
         meta: { title: page.metaTitle ?? page.title, description: page.description },
         _status: 'published',
@@ -266,14 +262,12 @@ export async function seedSite(
   }
   const seed: Seed = { payload, lookups, refs }
 
-  log('reference photos…')
-  const { ids, missing } = await resolveImages(payload, [
-    ...imagesIn([DIVISIONS, LEADERS, PAGES.map((page) => page.layout)]),
-    ...PROJECTS.flatMap((project) => (project.photo ? [project.photo] : [])),
-  ])
+  log('photos…')
+  const { ids, missing } = await resolveImages(
+    payload,
+    imagesIn([DIVISIONS, LEADERS, PAGES.map((page) => page.layout)]),
+  )
   ids.forEach((id, filename) => lookups.media.set(filename, id))
-  log('brand photos…')
-  await seedBrandPhotos(payload)
 
   log('stats, divisions, sectors, clients, people and milestones…')
   await seedCollections(seed)

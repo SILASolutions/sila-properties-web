@@ -1,10 +1,11 @@
 import type { JobsListBlock } from '@/payload-types'
 
-/** Careers page (M9). */
+/** Careers, "Open roles" (reference/v7 d-careers-1). */
 export const jobsListSeed: JobsListBlock = {
   blockType: 'jobsList',
-  header: { layout: 'stacked', label: 'Careers', title: 'OPEN ROLES.' },
+  header: { layout: 'stacked', label: 'Current opportunities', title: 'OPEN ROLES.' },
   limit: 10,
-  emptyText: 'No openings right now. Send us a note through the contact form and choose Careers.',
+  emptyText:
+    'There are no open roles right now. Send us your CV and we will be in touch when a suitable role opens.',
   section: { spacingTop: '150', spacingBottom: '150' },
 }

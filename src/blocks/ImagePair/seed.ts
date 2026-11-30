@@ -1,27 +1,39 @@
 import type { PicturesBlock } from '@/payload-types'
 import { refImage } from '@/seed/images'
 
-/** About, "Who we are": a portrait and the building at dusk. */
+/** About, "Our story": the lobby and the craft of building (reference/v7 d-about-1, d-about-3). */
 export const imagePairSeed: PicturesBlock = {
   blockType: 'pictures',
   pictures: 'pair',
   images: [
     {
-      image: refImage('fg-about-portrait', 'A floor polishing machine on a sunlit marble floor'),
+      image: refImage('about-craft', 'A welder at work on a steel frame'),
       columns: 4,
       pattern: '0',
     },
-    { image: refImage('13', 'Building at dusk'), columns: 8, pattern: '3' },
+    {
+      image: refImage('about-lobby', 'A double-height lobby looking onto a garden'),
+      columns: 8,
+      pattern: '3',
+    },
   ],
   section: { spacingTop: '150', spacingBottom: 'none' },
 }
 
-const STRIP = ['fm-01', 'fm-07', 'fm-10', 'fm-14', 'mhe-04', 'mhe-05', 'fc-05', '13']
+/** The six projects, a square each (reference/v7 pf-d-all). */
+const STRIP: [string, string][] = [
+  ['project-30-little-gibbs', '30 Little Gibbs, Malabar Hill'],
+  ['project-inner-circle', 'Inner Circle, Saral, Alibaug'],
+  ['project-shubham', 'Shubham'],
+  ['project-sila-tower', 'SILA Tower, Lower Parel'],
+  ['project-nine-kemps-corner', 'Nine Kemps Corner'],
+  ['project-the-collective', 'The Collective, Mhatroli'],
+]
 
-/** Home direction A, "Who we are": eight squares of SILA teams at work. */
+/** Home: a strip of the six projects. */
 export const photoStripSeed: PicturesBlock = {
   blockType: 'pictures',
   pictures: 'strip',
-  images: STRIP.map((name) => ({ image: refImage(name, 'SILA team at work') })),
+  images: STRIP.map(([name, alt]) => ({ image: refImage(name, alt) })),
   section: { spacingTop: '150', spacingBottom: 'none' },
 }

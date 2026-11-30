@@ -3,15 +3,16 @@ import { statDoc } from '@/seed/stats'
 
 const figures = (...keys: string[]) => keys.map((key) => ({ stat: statDoc(key) }))
 
-/** About, "SILA in numbers": the reference's four groups. */
+/** Home, "At a glance", and About, "SILA Group" (reference/v7), as two groups. */
 export const statGroupsSeed: StatGroupsBlock = {
   blockType: 'statGroups',
-  label: 'SILA in numbers',
+  label: 'At a glance',
   groups: [
-    { title: 'Scale', figures: figures('sqft', 'cities', 'sites') },
-    { title: 'People', figures: figures('professionals', 'technical-staff', 'mhe-operators') },
-    { title: 'Trust', figures: figures('clients', 'retention', 'years') },
-    { title: 'Expertise', figures: figures('deals-advised', 'meals') },
+    { title: 'SILA Properties', figures: figures('gdv', 'area', 'projects') },
+    {
+      title: 'SILA Group',
+      figures: figures('group-sqft', 'group-cities', 'group-professionals', 'group-deals'),
+    },
   ],
   section: { spacingTop: '150', spacingBottom: 'none' },
 }

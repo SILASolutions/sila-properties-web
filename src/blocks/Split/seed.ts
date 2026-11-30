@@ -2,19 +2,18 @@ import type { SplitBlock } from '@/payload-types'
 
 import { imagePairSeed, photoStripSeed } from '../ImagePair/seed'
 
-/** About, "Who we are": the lede, four paragraphs and the image pair. */
+/** About, "Our story" (reference/v7 d-about-1): the lede, the story and the image pair. */
 export const splitSeed: SplitBlock = {
   blockType: 'split',
   header: {
     layout: 'split',
-    label: 'Who we are',
-    title: 'INTEGRATED REAL ESTATE SERVICES.',
-    lede: 'SILA is a Business Services and Real Estate Development platform, founded by brothers Rushabh and Sahil Vora in 2010.',
+    label: 'Our story',
+    title: 'SIXTEEN YEARS IN THE MAKING.',
+    lede: 'Most real estate is judged at launch. Its true test comes later, in how well it serves its residents and occupiers every day.',
     body: [
-      'SILA Solutions provides Integrated Facility Management, Real Estate Advisory, Food Services and Material Handling Equipment solutions.',
-      'SILA Solutions brings together people, technology, data and operational expertise to help real estate assets deliver long-term, measurable value. Across its service lines, SILA supports every stage of an asset’s lifecycle, from design through to day-to-day operations.',
-      'With experience spanning over {{stat:sqft-words}} sq. ft. of real estate and millions of customer touchpoints, SILA combines deep operational expertise with data-driven insights to improve service delivery, enhance efficiency and inform better decision-making.',
-      'Built on a strong operational foundation since 2010, SILA Solutions is a mature, scalable platform with the infrastructure, industry experience and proven capabilities to serve complex requirements across sectors. From offices and industrial plants to warehouses, data centres, hospitals, campuses and residential communities, our trained, certified and empowered teams simplify complexity and drive operational excellence.',
+      'SILA has worked on that side of the equation since 2010, keeping offices, homes and campuses across India performing around the clock.',
+      'It shows us what most developers overlook: where layouts fail, which materials endure and what occupiers value once the show flat has closed.',
+      'In 2019 we launched SILA Properties to bring that view to the start of the process, before ground is broken.',
     ].join('\n\n'),
   },
   pictures: 'pair',
@@ -22,15 +21,15 @@ export const splitSeed: SplitBlock = {
   section: { spacingTop: '150', spacingBottom: 'none' },
 }
 
-/** Home direction A, "Who we are": lede, a link to About and the photo strip. */
+/** Home, "The SILA difference" (reference/v7 d-home-2): lede, a link and the photo strip. */
 export const splitStripSeed: SplitBlock = {
   blockType: 'split',
   header: {
     layout: 'split',
-    label: 'Who we are',
-    title: 'KEEPING YOU AHEAD.',
-    lede: 'SILA Solutions plans, runs and improves real estate across India. Through four divisions, Integrated Facility Management, Real Estate Advisory, Material Handling Equipment Solutions and Food Services, we cover an asset from its first plan to its daily operation.',
-    cta: { type: 'external', url: '/about', label: 'About SILA', style: 'arrow' },
+    label: 'The SILA difference',
+    title: 'DESIGNED BY THOSE WHO MANAGE BUILDINGS.',
+    lede: 'Our facility teams sit at the design table from the first drawing, so every SILA project works for decades after handover.',
+    cta: { type: 'external', url: '/about', label: 'See how we build', style: 'arrow' },
   },
   pictures: 'strip',
   images: photoStripSeed.images,

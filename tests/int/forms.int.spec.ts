@@ -21,7 +21,7 @@ const RUN = Date.now().toString(36)
 const TEAM = `int-fm-${RUN}@example.test`
 const DEFAULT = `int-default-${RUN}@example.test`
 const created: {
-  collection: 'forms' | 'leads' | 'users' | 'downloads' | 'download-files'
+  collection: 'forms' | 'leads' | 'users' | 'downloads' | 'download-files' | 'divisions'
   id: number
 }[] = []
 let form: Form
@@ -59,7 +59,7 @@ async function submit(
 const valid = (extra: Record<string, unknown> = {}) => ({
   form: form.id,
   token: 'token',
-  page: 'http://localhost:3000/services/facilities',
+  page: 'http://localhost:3000/contact',
   locale: 'en',
   data: {
     name: 'Asha Rao',
@@ -77,6 +77,28 @@ const leadsFor = async (email: string) =>
 
 beforeAll(async () => {
   payload = await getPayload({ config })
+  // The division a lead's select names (the engine routes and files leads by it). The site's
+  // seed has none, so the test brings its own.
+  const existing = await payload.find({
+    collection: 'divisions',
+    where: { slug: { equals: 'facilities' } },
+    limit: 1,
+    depth: 0,
+  })
+  if (!existing.docs[0]) {
+    const division = await payload.create({
+      collection: 'divisions',
+      data: {
+        name: 'Facilities',
+        shortName: 'Facilities',
+        slug: 'facilities',
+        cardLine: 'A division for the forms tests.',
+        cardLinkLabel: 'Facilities',
+        _status: 'published',
+      } as never,
+    })
+    created.push({ collection: 'divisions', id: division.id })
+  }
   const privacy = (await payload.find({ collection: 'pages', limit: 1, depth: 0 })).docs[0]
   form = await payload.create({
     collection: 'forms',
@@ -135,7 +157,7 @@ afterAll(async () => {
 describe('a lead', () => {
   it('is stored with its division, page, language, first touch and consent', async () => {
     const touch = encodeAttribution({
-      utm: { source: 'linkedin', medium: 'social', campaign: 'fm360' },
+      utm: { source: 'linkedin', medium: 'social', campaign: 'launch' },
       referrer: 'https://www.linkedin.com/',
       landing: '/?utm_source=linkedin',
     })
@@ -149,10 +171,10 @@ describe('a lead', () => {
       name: 'Asha Rao',
       company: 'Acme',
       message: 'Two towers in Pune.',
-      pageUrl: '/services/facilities',
+      pageUrl: '/contact',
       landingPage: '/?utm_source=linkedin',
       referrer: 'https://www.linkedin.com/',
-      utm: { source: 'linkedin', medium: 'social', campaign: 'fm360' },
+      utm: { source: 'linkedin', medium: 'social', campaign: 'launch' },
       source: 'linkedin',
       locale: 'en',
       status: 'new',

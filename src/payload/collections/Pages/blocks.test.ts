@@ -29,7 +29,8 @@ const blocks = layoutBlocks(Pages.fields)
 
 describe('the block picker (M5 admin UX)', () => {
   it('offers every block in the catalogue', () => {
-    expect(blocks.length).toBeGreaterThanOrEqual(38)
+    // The engine's 21 generic blocks (ADR-0001); the design's own blocks join them in M4–M5.
+    expect(blocks.length).toBeGreaterThanOrEqual(21)
   })
 
   it.each(blocks.map((block) => [block.slug, block] as const))(

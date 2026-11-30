@@ -22,7 +22,7 @@ export const SiteSettings: GlobalConfig = {
       type: 'text',
       required: true,
       localized: true,
-      defaultValue: 'SILA Solutions',
+      defaultValue: 'SILA Properties',
       admin: {
         description:
           'The company’s name wherever the site writes it: page titles, the footer, labels.',
@@ -167,7 +167,8 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'snap',
       type: 'checkbox',
-      defaultValue: true,
+      // The SILA Properties design scrolls normally (ADR-0001); the engine's snapping stays here.
+      defaultValue: false,
       label: 'Snap scrolling',
       admin: { description: 'One scroll of the wheel or swipe moves the page one section.' },
     },

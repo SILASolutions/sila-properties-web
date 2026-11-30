@@ -41,7 +41,7 @@ describe('teamEmail', () => {
         message: 'Two towers in Pune.',
         locale: 'hi',
         source: 'linkedin',
-        utm: { source: 'linkedin', campaign: 'fm360' },
+        utm: { source: 'linkedin', campaign: 'launch' },
         answers: { name: 'Asha Rao', sites: '2', consent: true },
       },
       { division: 'Facilities', form: 'Enquiry', adminUrl: 'https://site.test' },
@@ -49,7 +49,7 @@ describe('teamEmail', () => {
     expect(subject).toBe('New enquiry for Facilities: Acme (Asha Rao)')
     expect(text).toContain('Email: asha@example.com')
     expect(text).toContain('sites: 2')
-    expect(text).toContain('Source: linkedin (linkedin / fm360)')
+    expect(text).toContain('Source: linkedin (linkedin / launch)')
     expect(text).toContain('Open the lead: https://site.test/admin/collections/leads/7')
     expect(text).not.toContain('consent')
   })

@@ -130,7 +130,7 @@ test('words typed over on the page save to the draft, and the live page keeps it
   await signIn(page, editor)
   const frame = await openEditor(page)
   const title = frame.locator('[data-sila-section] >> nth=1').locator('[data-sila-edit]').filter({
-    hasText: 'INTEGRATED',
+    hasText: 'SIXTEEN',
   })
   await title.click()
   await page.keyboard.press('Control+a')
@@ -215,7 +215,7 @@ test('a section’s look and place change on the page at once, from the panel’
   await list.getByRole('button').nth(1).click()
   await page
     .getByRole('group', { name: 'Background' })
-    .getByRole('button', { name: 'Navy' })
+    .getByRole('button', { name: 'Terracotta' })
     .click()
   await expect(section).toHaveClass(/\bnavy\b/, { timeout: 500 })
   await saved(page)

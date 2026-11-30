@@ -1,41 +1,36 @@
 import { enquiryBandSeed } from '@/blocks/EnquiryBand/seed'
 import { heroFieldSeed } from '@/blocks/HeroField/seed'
-import { insightsGridSeed } from '@/blocks/InsightsGrid/seed'
 import { introSeed } from '@/blocks/Intro/seed'
 import type { LayoutBlock } from '@/blocks/RenderBlocks'
 import { tileImageSeed } from '@/blocks/TileImage/seed'
 import type {
   EnquiryBandBlock,
   HeroFieldBlock,
-  InsightsGridBlock,
   IntroBlock,
   SectionSettings,
   TileImageBlock,
 } from '@/payload-types'
 
-import { divisionBySlug } from '../divisions'
 import { refImage } from '../images'
 
 /**
- * A page of the reference site, rebuilt from blocks. Block seeds are reused where a section
- * matches one; the rest is the reference's copy, section by section.
+ * A page of the SILA Properties site, built from the engine's blocks with the design's copy
+ * (reference/v7). Block seeds are reused where a section matches one. M5 rebuilds every page from
+ * the design's own blocks.
  */
 export type PageSeed = {
   /** The page's slug ("home" for the home page). */
   slug: string
   title: string
-  /** The parent page's slug, for nested paths such as /services/facilities. */
+  /** The parent page's slug, for nested paths such as /about/our-story. */
   parent?: string
   /** The page's meta title, when it isn't the page title (the site name follows it). */
   metaTitle?: string
   /** The page's meta description. */
   description: string
-  /** The home page ends on its story's contact panel on desktop, as the reference does. */
+  /** Hides the footer on desktop (an engine option; no page of this design uses it). */
   hideFooterOnDesktop?: boolean
-  /**
-   * The sections run left to right on laptops and desktops (ADR-0021). Every page does but the
-   * home page, whose story already runs sideways, and the pages of long text.
-   */
+  /** The sections run left to right on desktops (an engine option; this design scrolls down). */
   sideways?: boolean
   layout: LayoutBlock[]
 }
@@ -71,14 +66,13 @@ export function spaced<T extends { section?: SectionSettings | null }>(
 export const beforeBand = <T extends { section?: SectionSettings | null }>(block: T): T =>
   spaced(block, { bottom: [150, 24] })
 
-/** An inner page's hero (the reference's `.hero`); its pattern is the reference's ROUTE_PAT. */
+/** An inner page's hero. */
 export const hero = (
   fields: Pick<HeroFieldBlock, 'label' | 'sub' | 'title' | 'pattern'> & Partial<HeroFieldBlock>,
 ): HeroFieldBlock => ({
   ...heroFieldSeed,
   smallOnPhones: false,
   wide: false,
-  division: null,
   ...fields,
 })
 
@@ -93,7 +87,7 @@ export const tile = (
   mobileImage: mobile ? refImage(mobile.name, mobile.alt) : null,
 })
 
-/** A division page's intro: a lead line and a paragraph. */
+/** An intro: a lead line and a paragraph. */
 export const intro = (lead: string, body: string): IntroBlock => ({
   ...introSeed,
   lead,
@@ -102,46 +96,18 @@ export const intro = (lead: string, body: string): IntroBlock => ({
   figures: [],
 })
 
-/** The proposal line the reference gives the home and approach pages' enquiry band. */
-export const PROPOSAL =
-  'Tell us about your site, asset or portfolio. We’ll come back with a proposal built around it.'
-
-/**
- * The enquiry band that ends every page but Contact (the reference's `enqHTML`). Division pages
- * take their closing line as its title, with the division preselected.
- */
+/** The enquiry band that ends every page but Contact ("Register your interest"). */
 export const enquiry = ({
-  title = 'READY TO MOVE FURTHER?',
-  body = 'Tell us about your requirement and the right team will be in touch.',
-  division = null,
-  buttonLabel = null,
+  title = enquiryBandSeed.title,
+  body = enquiryBandSeed.body ?? '',
   hideOn,
 }: {
   title?: string
   body?: string
-  division?: string | null
-  buttonLabel?: string | null
   hideOn?: 'desktop'
 } = {}): EnquiryBandBlock => ({
   ...enquiryBandSeed,
   title,
   body,
-  division,
-  buttonLabel,
   section: { ...enquiryBandSeed.section, hideOn: hideOn ?? 'none' },
 })
-
-/**
- * A division page's case studies (M10): the newest three about the division, before its enquiry
- * band. No line when there are none, so the section only shows once a case study exists.
- */
-export const caseStudies = (division: string): InsightsGridBlock =>
-  beforeBand({
-    ...insightsGridSeed,
-    header: { layout: 'stacked', label: 'Case studies', title: 'OUR WORK IN PRACTICE.' },
-    type: 'case-study',
-    division: divisionBySlug(division),
-    tabs: false,
-    limit: 3,
-    emptyText: '',
-  })

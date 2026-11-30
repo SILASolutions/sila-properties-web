@@ -1,14 +1,12 @@
 import type { TimelineBlock } from '@/payload-types'
 
-/** About, "Our journey": on navy (the milestones come from Milestones). */
+/** About, "Our journey" (reference/v7 d-about-2): the milestones come from Milestones. */
 export const timelineSeed: TimelineBlock = {
   blockType: 'timeline',
   header: {
     layout: 'split',
-    label: 'Our journey',
-    title: 'A RECORD OF PROGRESS.',
-    lede: '{{stat:years-caps}} YEARS, ONE STANDARD.',
-    body: 'Since 2010, SILA has grown from a Mumbai facility management company into a national services platform, backed by leading global and Indian investors.',
+    label: 'Milestones since 2010',
+    title: 'OUR JOURNEY.',
   },
   section: { theme: 'navy', spacingTop: '150', spacingBottom: '150' },
 }

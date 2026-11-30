@@ -39,7 +39,7 @@ const isStat = (value: Plain) =>
 const isMedia = (value: Plain) =>
   typeof value.mimeType === 'string' && typeof value.filename === 'string'
 const isDivision = (value: Plain) =>
-  isDoc(value) && typeof value.slug === 'string' && 'mark' in value
+  isDoc(value) && typeof value.slug === 'string' && 'cardLine' in value
 const isForm = (value: Plain) =>
   isDoc(value) && Array.isArray(value.fields) && typeof value.title === 'string'
 const isProject = (value: Plain) => isDoc(value) && typeof value.slug === 'string' && 'geo' in value

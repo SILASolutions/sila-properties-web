@@ -25,11 +25,11 @@ describe('ContactBlock block', () => {
     expect(container.querySelector('section')?.className).toContain('c-wrap')
     expect(container.querySelector('.c-l .t40')?.textContent).toContain('Worli, Mumbai')
     expect(container.querySelector('form.cf .intro')).not.toBeNull()
-    // The reference's six fields, then the consent box (M8), linked to the privacy notice.
-    expect(container.querySelectorAll('form.cf .f:not(.chk)')).toHaveLength(6)
+    // The design's seven fields, then the consent box, linked to the privacy notice.
+    expect(container.querySelectorAll('form.cf .f:not(.chk)')).toHaveLength(7)
     expect(container.querySelector('form.cf .f.chk a')?.getAttribute('href')).toBe('/privacy')
-    expect(container.querySelector('.sel-btn .ph-t')?.textContent).toBe('Choose a division')
-    expect(container.querySelector('.c-car .b14')?.textContent).toContain('Select Careers')
+    expect(container.querySelector('.sel-btn .ph-t')?.textContent).toBe('I am a')
+    expect(container.querySelector('.c-car .b14')?.textContent).toContain('careers page')
     expect(container.querySelector('h1, h2')).toBeNull()
     expectOnlyFieldText(container, contactBlockSeed)
   })

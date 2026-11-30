@@ -1,9 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { resolveStatTokens } from '@/lib/stat-tokens'
 import { MILESTONES } from '@/seed/company'
-import { STAT_VALUES } from '@/seed/stats'
 
 import { TimelineBlock } from './Component'
 import { timelineSeed } from './seed'
@@ -31,10 +29,7 @@ describe('Timeline block', () => {
       await TimelineBlock({ ...timelineSeed, locale: 'en', isFirst: false }),
     )
     expect(container.querySelector('section')?.className).toContain('navy')
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('A RECORD OF PROGRESS.')
-    expect(container.querySelector('.r .b24')?.textContent).toBe(
-      resolveStatTokens(timelineSeed.header!.lede!, STAT_VALUES),
-    )
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('OUR JOURNEY.')
     expect(container.querySelectorAll('.tll li')).toHaveLength(MILESTONES.length)
   })
 })

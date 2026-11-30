@@ -1,17 +1,17 @@
 import type { CareersBandBlock } from '@/payload-types'
 
-/** People: grow with SILA, the button opening the careers page (M9). */
+/** Careers (reference/v7 d-careers-1), "How we work": the button opening the values. */
 export const careersBandSeed: CareersBandBlock = {
   blockType: 'careersBand',
   header: {
     layout: 'split',
-    label: 'Careers',
-    title: 'GROW WITH SILA.',
-    lede: 'Join a team that is trained, valued and trusted to make places work better every day.',
+    label: 'Right conduct, in practice',
+    title: 'HOW WE WORK.',
+    lede: 'Our name comes from Śīla, meaning right conduct. Three values guide how we work with each other and with everyone we build for: proactiveness, honesty and relationships.',
     cta: {
       type: 'external',
-      url: '/careers',
-      label: 'Join Our Team',
+      url: '/about',
+      label: 'Read about our values',
       style: 'light',
     },
   },

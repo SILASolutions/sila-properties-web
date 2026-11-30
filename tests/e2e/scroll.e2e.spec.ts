@@ -168,8 +168,8 @@ test.describe('desktop 1440×900', () => {
     const live = page.locator('[aria-live="polite"][aria-atomic="true"]')
     await move(page, () => page.keyboard.press('PageDown'))
     await move(page, () => page.keyboard.press('PageDown'))
-    // The third story panel's heading.
-    await expect(live).toHaveText(/KEEPING\s+YOU AHEAD\./)
+    // The third story panel’s heading.
+    await expect(live).toHaveText(/WE ARE CREATING\s+THE PLACES\./)
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true)
   })
 

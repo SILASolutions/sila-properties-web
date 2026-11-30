@@ -6,7 +6,7 @@ import type { RichTextBlock as RichTextData } from '@/payload-types'
 import { RichTextBlock } from './Component'
 import { richTextSeed } from './seed'
 
-vi.mock('@/lib/cms', () => ({ getStatValues: async () => ({ sqft: '450M+' }) }))
+vi.mock('@/lib/cms', () => ({ getStatValues: async () => ({ area: '1.5m+ sq. ft.' }) }))
 
 afterEach(cleanup)
 
@@ -32,7 +32,7 @@ describe('RichText block', () => {
 
   it('swaps stat tokens for the live figure', async () => {
     const { container } = await renderBlock()
-    expect(container.textContent).toContain('450M+ sq. ft.')
+    expect(container.textContent).toContain('such as 1.5m+ sq. ft.')
     expect(container.textContent).not.toContain('{{stat:')
   })
 
@@ -49,7 +49,7 @@ describe('RichText block', () => {
     const { container } = await renderBlock()
     const fromFields = [richTextSeed.label, richTextSeed.title, ...textsOf(richTextSeed.body)]
       .join('')
-      .replace('{{stat:sqft}}', '450M+')
+      .replace('{{stat:area}}', '1.5m+ sq. ft.')
     expect(container.textContent).toBe(fromFields)
   })
 

@@ -18,7 +18,7 @@ vi.mock('@/lib/cms', () => ({
 afterEach(cleanup)
 
 describe('EnquiryBand block', () => {
-  it('sets the title and line beside the quick form, the division preselected', async () => {
+  it('sets the title and line beside the quick form, nothing preselected', async () => {
     const { container } = render(
       await EnquiryBandBlock({ ...enquiryBandSeed, locale: 'en', isFirst: false }),
     )
@@ -27,10 +27,9 @@ describe('EnquiryBand block', () => {
     expect(section.className).toContain('navy')
     expect(screen.getByRole('heading', { level: 2 }).className).toContain('t48')
     const form = container.querySelector('form.qf')!
-    expect(form.getAttribute('data-pre')).toBe('facilities')
-    expect(screen.getByLabelText('Email').getAttribute('placeholder')).toBe('name@company.com')
-    expect(container.querySelector('.sel-btn .sv')?.textContent).toBe('Facilities')
-    expect(screen.getByRole('button', { name: /Enquire Now/ }).className).toContain('light')
+    expect(form.getAttribute('data-pre')).toBeNull()
+    expect(screen.getByLabelText('Email address').getAttribute('type')).toBe('email')
+    expect(screen.getByRole('button', { name: /Request a visit/ }).className).toContain('light')
     expectOnlyFieldText(container, enquiryBandSeed)
   })
 })

@@ -1,39 +1,28 @@
 import { aboutPage } from './about'
 import { careersPage } from './careers'
-import { approachPage } from './approach'
-import { clientsPage } from './clients'
 import { contactPage } from './contact'
 import { homePage } from './home'
-import { insightsPage } from './insights'
-import { projectsPage } from './projects'
-import { privacyPage, termsPage } from './legal'
+import { disclaimerPage, privacyPage, termsPage } from './legal'
 import type { PageSeed } from './parts'
 import { peoplePage } from './people'
-import { advisoryPage, equipmentPage, facilitiesPage, foodPage, servicesPage } from './services'
+import { portfolioPage } from './portfolio'
 
 export type { PageSeed } from './parts'
 
-/** The reference site's pages, parents before their children (M6). */
+/** The SILA Properties pages, parents before their children. */
 export const PAGES: PageSeed[] = [
   homePage,
   aboutPage,
-  servicesPage,
-  facilitiesPage,
-  advisoryPage,
-  equipmentPage,
-  foodPage,
-  approachPage,
+  portfolioPage,
   peoplePage,
-  clientsPage,
   careersPage,
-  insightsPage,
-  projectsPage,
   contactPage,
   privacyPage,
   termsPage,
+  disclaimerPage,
 ]
 
-/** A seeded page's path ("/" for home, "/services/food" for a child). */
+/** A seeded page's path ("/" for home, "/about/our-story" for a child). */
 export function seedPath(page: PageSeed): string {
   if (page.slug === 'home') return '/'
   return page.parent ? `/${page.parent}/${page.slug}` : `/${page.slug}`

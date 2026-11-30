@@ -1,10 +1,10 @@
 import type { CareersApplyBlock } from '@/payload-types'
 
-/** Careers: the open application, for roles not listed. */
+/** Careers (reference/v7 d-careers-1): the open application, when no role is open. */
 export const careersApplySeed: CareersApplyBlock = {
   blockType: 'careersApply',
-  label: 'Open application',
-  title: 'DON’T SEE YOUR ROLE?',
-  body: 'Send us your CV all the same. We keep strong profiles in mind for the roles that open next.',
+  label: 'Current opportunities',
+  title: 'SEND US YOUR CV.',
+  body: 'There are no open roles right now. Send us your CV and we will be in touch when a suitable role opens.',
   section: { theme: 'navy', spacingTop: '150', spacingBottom: '150' },
 }

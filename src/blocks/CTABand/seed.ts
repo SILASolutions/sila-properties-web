@@ -1,9 +1,12 @@
 import type { CTABandBlock } from '@/payload-types'
 
-/** Integrated Facility Management: the closing band. */
+/** People, "Work with us" (reference/v7 d-people-2): the closing band. */
 export const ctaBandSeed: CTABandBlock = {
   blockType: 'ctaBand',
-  headline: 'Speak to our Integrated Facility Management team about your site.',
-  ctas: [{ cta: { type: 'external', url: '/contact', label: 'Enquire Now', style: 'light' } }],
+  headline:
+    'We welcome conversations with landowners, architects, consultants and investors who share our long view.',
+  ctas: [
+    { cta: { type: 'external', url: '/contact', label: 'Start a conversation', style: 'light' } },
+  ],
   section: { theme: 'navy', spacingTop: 'none', spacingBottom: 'none' },
 }

@@ -18,14 +18,14 @@ describe('ImagePair block', () => {
     expect(figures[0]?.style.gridColumn.replace(/\s/g, '')).toBe('1/5')
     expect(figures[1]?.style.gridColumn.replace(/\s/g, '')).toBe('5/13')
     expect([...container.querySelectorAll('img')].map((img) => img.alt)).toEqual([
-      'A floor polishing machine on a sunlit marble floor',
-      'Building at dusk',
+      'A welder at work on a steel frame',
+      'A double-height lobby looking onto a garden',
     ])
   })
 
-  it('draws the strip as eight squares', () => {
+  it('draws the strip as a square per photo', () => {
     const { container } = render(<ImagePairBlock {...photoStripSeed} {...props} />)
-    expect(container.querySelectorAll('.strip > figure')).toHaveLength(8)
+    expect(container.querySelectorAll('.strip > figure')).toHaveLength(6)
   })
 
   it('shows only text from its fields', () => {

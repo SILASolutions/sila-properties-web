@@ -5,9 +5,9 @@ import { resolveStatTokens } from '@/lib/stat-tokens'
 
 import { expectOnlyFieldText } from '../test-utils'
 import { IntroBlock } from './Component'
-import { introOptionsSeed, introSeed } from './seed'
+import { introSeed } from './seed'
 
-const STATS = { 'deals-advised-words': '₹25,000 crore' }
+const STATS = { area: '1.5m+ sq. ft.' }
 vi.mock('@/lib/cms', () => ({ getStatValues: async () => STATS }))
 
 afterEach(cleanup)
@@ -20,20 +20,14 @@ describe('Intro block', () => {
     const { container } = await renderIntro()
     expect(container.querySelector('section')?.classList.contains('intro')).toBe(true)
     expect(container.querySelector('.lead.t48.lead48')?.textContent).toBe(introSeed.lead)
-    expect(container.querySelector('.bd')?.textContent).toContain('over ₹25,000 crore')
+    expect(container.querySelector('.bd')?.textContent).toBe(introSeed.body)
   })
 
   it('shows years as plain figures that don’t count up', async () => {
     const { container } = await renderIntro()
     const values = [...container.querySelectorAll('.figs.w4 .f64')]
-    expect(values.map((v) => v.textContent)).toEqual(['2014', '2018'])
+    expect(values.map((v) => v.textContent)).toEqual(['2010', '2019'])
     expect(values.every((v) => !v.hasAttribute('data-cu'))).toBe(true)
-  })
-
-  it('draws the two lease options', async () => {
-    const { container } = await renderIntro(introOptionsSeed)
-    expect(container.querySelectorAll('.opt > div')).toHaveLength(2)
-    expect(container.querySelector('.opt .ic b.x')).not.toBeNull()
   })
 
   it('has no heading of its own and only text from its fields', async () => {

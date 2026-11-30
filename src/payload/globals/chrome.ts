@@ -5,10 +5,23 @@ import { linkField } from '../fields/link'
 import { globalContentAccess } from './access'
 
 /**
- * The header and footer (BLUEPRINT §6.3). Defaults are the reference's content, so the site has
- * its chrome before the full seed (M6) runs; editors change everything from here.
+ * The header and footer. Defaults are the SILA Properties design's content (reference/v7), so the
+ * site has its chrome before the full seed runs; editors change everything from here.
  */
 const SITE = 'Site'
+
+/** The office address the design shows in the footer and the mobile menu. */
+const OFFICE = 'A-301, Neelam Centre, Hind Cycle Marg, Worli, Mumbai 400030, India'
+
+/** The design's six projects, in its order (the footer's Portfolio column and the nav dropdown). */
+const PROJECT_LINKS: [string, string][] = [
+  ['30 Little Gibbs', '/projects/30-little-gibbs'],
+  ['Inner Circle', '/projects/inner-circle'],
+  ['Shubham', '/projects/shubham'],
+  ['SILA Tower', '/projects/sila-tower'],
+  ['Nine Kemps Corner', '/projects/nine-kemps-corner'],
+  ['The Collective', '/projects/the-collective'],
+]
 
 /**
  * Default links are site paths (as an external URL), so the chrome works before pages exist;
@@ -61,7 +74,7 @@ export const Header: GlobalConfig = withGlobalReview({
           localized: true,
           admin: {
             condition: (_, s) => s?.kind === 'dropdown',
-            description: 'The small heading inside the dropdown, e.g. "Our services".',
+            description: 'The small heading inside the dropdown, e.g. "Our portfolio".',
           },
         },
         {
@@ -74,12 +87,14 @@ export const Header: GlobalConfig = withGlobalReview({
               name: 'mobileLabel',
               type: 'text',
               localized: true,
-              admin: { description: 'A shorter name for the mobile menu, e.g. "Facilities".' },
+              admin: {
+                description: 'A shorter name for the mobile menu, if the full one is long.',
+              },
             },
             {
               name: 'sub',
               type: 'checkbox',
-              admin: { description: 'Indent under the item above (e.g. FM360 under Advisory).' },
+              admin: { description: 'Indent under the item above.' },
             },
             linkField({ name: 'link', withLabel: false, required: false }),
           ],
@@ -88,22 +103,17 @@ export const Header: GlobalConfig = withGlobalReview({
       defaultValue: [
         { label: 'About', kind: 'link', link: to('/about') },
         {
-          label: 'Services',
+          label: 'Portfolio',
           kind: 'dropdown',
-          caption: 'Our services',
-          link: to('/services'),
+          caption: 'Our portfolio',
+          link: to('/portfolio'),
           children: [
-            childLink('All services', '/services'),
-            childLink('Integrated Facility Management', '/services/facilities', 'Facilities'),
-            childLink('Real Estate Advisory', '/services/advisory', 'Advisory'),
-            { label: 'FM360', sub: true, link: to('/services/advisory#fm360') },
-            childLink('Material Handling Equipment Solutions', '/services/equipment', 'Equipment'),
-            childLink('FFS Food Services', '/services/food', 'Food'),
+            childLink('All projects', '/portfolio'),
+            ...PROJECT_LINKS.map(([label, url]) => childLink(label, url)),
           ],
         },
-        { label: 'Approach', kind: 'link', link: to('/approach') },
         { label: 'People', kind: 'link', link: to('/people') },
-        { label: 'Clients', kind: 'link', link: to('/clients') },
+        { label: 'Careers', kind: 'link', link: to('/careers') },
         { label: 'Contact', kind: 'link', link: to('/contact') },
       ],
     },
@@ -112,7 +122,7 @@ export const Header: GlobalConfig = withGlobalReview({
       type: 'group',
       // Payload applies defaults per field, not per group.
       fields: withDefaults(linkField({ name: 'cta', required: false }).fields, {
-        label: 'Get in Touch',
+        label: 'Enquire',
         type: 'external',
         url: '/contact',
       }),
@@ -121,7 +131,7 @@ export const Header: GlobalConfig = withGlobalReview({
       name: 'mobileAddress',
       type: 'textarea',
       localized: true,
-      defaultValue: 'A-301, Neelam Centre, Hind Cycle Marg, Worli, Mumbai 400030, India',
+      defaultValue: OFFICE,
       admin: { description: 'Shown at the foot of the mobile menu.' },
     },
   ],
@@ -138,7 +148,7 @@ export const Footer: GlobalConfig = withGlobalReview({
       type: 'text',
       required: true,
       localized: true,
-      defaultValue: 'Further Together.',
+      defaultValue: 'Further Together',
     },
     {
       name: 'columns',
@@ -153,18 +163,13 @@ export const Footer: GlobalConfig = withGlobalReview({
         },
       ],
       defaultValue: [
+        { links: PROJECT_LINKS.map(([label, url]) => ({ link: { label, ...to(url) } })) },
         {
           links: [
             ['Home', '/'],
             ['About', '/about'],
-            ['Services', '/services'],
-            ['Approach', '/approach'],
-          ].map(([label, url]) => ({ link: { label, ...to(url!) } })),
-        },
-        {
-          links: [
             ['People', '/people'],
-            ['Clients', '/clients'],
+            ['Careers', '/careers'],
             ['Contact', '/contact'],
           ].map(([label, url]) => ({ link: { label, ...to(url!) } })),
         },
@@ -174,13 +179,8 @@ export const Footer: GlobalConfig = withGlobalReview({
       name: 'office',
       type: 'group',
       fields: [
-        { name: 'label', type: 'text', localized: true, defaultValue: 'Corporate Office' },
-        {
-          name: 'address',
-          type: 'textarea',
-          localized: true,
-          defaultValue: 'A-301, Neelam Centre, Hind Cycle Marg, Worli, Mumbai 400030, India',
-        },
+        { name: 'label', type: 'text', localized: true, defaultValue: 'Office' },
+        { name: 'address', type: 'textarea', localized: true, defaultValue: OFFICE },
       ],
     },
     {
@@ -195,15 +195,8 @@ export const Footer: GlobalConfig = withGlobalReview({
             { name: 'label', type: 'text', required: true },
             { name: 'url', type: 'text', required: true },
           ],
-          defaultValue: [
-            { label: 'Instagram', url: 'https://www.instagram.com/thesilagroup/' },
-            {
-              label: 'LinkedIn',
-              url: 'https://www.linkedin.com/company/silabusinesssolutions/home/',
-            },
-            { label: 'YouTube', url: 'https://www.youtube.com/@thesilagroup' },
-            { label: 'Facebook', url: 'https://www.facebook.com/silagroup.co.in/' },
-          ],
+          // The design names LinkedIn and Instagram; their addresses come from the owner.
+          defaultValue: [],
         },
       ],
     },
@@ -214,13 +207,14 @@ export const Footer: GlobalConfig = withGlobalReview({
       defaultValue: [
         { link: { label: 'Privacy Policy', ...to('/privacy') } },
         { link: { label: 'Terms of Use', ...to('/terms') } },
+        { link: { label: 'Disclaimer', ...to('/disclaimer') } },
       ],
     },
     {
       name: 'copyright',
       type: 'text',
       localized: true,
-      defaultValue: '© {year} {site}. All rights reserved.',
+      defaultValue: '© {year} {site}',
       admin: {
         description: '{year} becomes the current year and {site} the name in Site Settings.',
       },
@@ -252,9 +246,9 @@ export const AnnouncementBar: GlobalConfig = withGlobalReview({
       type: 'select',
       defaultValue: 'ink',
       options: [
-        { label: 'Cotton', value: 'cotton' },
-        { label: 'Ink', value: 'ink' },
-        { label: 'Navy', value: 'navy' },
+        { label: 'Limestone', value: 'cotton' },
+        { label: 'Deep Burgundy', value: 'ink' },
+        { label: 'Terracotta', value: 'navy' },
       ],
     },
     {
