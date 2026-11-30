@@ -24,28 +24,6 @@ export const Divisions: CollectionConfig = withReview({
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },
     { name: 'shortName', type: 'text', required: true, localized: true },
-    {
-      name: 'mark',
-      type: 'select',
-      required: true,
-      options: [
-        { label: 'SILA FM', value: 'ifm' },
-        { label: 'SILA Advisory', value: 'adv' },
-        { label: 'SILA MHE', value: 'mhe' },
-        { label: 'SILA Tech', value: 'tech' },
-        { label: 'FFS Food Services', value: 'ffs' },
-      ],
-      admin: { description: 'The division’s logo, from the SILA Solutions brand.' },
-    },
-    {
-      name: 'markLabel',
-      type: 'text',
-      required: true,
-      localized: true,
-      admin: {
-        description: 'The logo’s name, read out to people who can’t see it, e.g. "SILA FM".',
-      },
-    },
     { name: 'cardLine', type: 'textarea', required: true, localized: true },
     { name: 'cardLinkLabel', type: 'text', required: true, localized: true },
     { name: 'rowLine', type: 'textarea', localized: true },

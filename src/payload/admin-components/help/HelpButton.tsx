@@ -16,8 +16,8 @@ export function HelpButton() {
       aria-controls="sila-help-panel"
       onClick={toggleHelp}
     >
-      {/* The brand's support icon: the square itself is never merged with a sign (ADR-0025). */}
-      <Icon name="24x7-support" />
+      {/* The brand's lightbulb: help with an idea. */}
+      <Icon name="concept" />
       Help
     </button>
   )

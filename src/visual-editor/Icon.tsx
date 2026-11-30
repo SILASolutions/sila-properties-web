@@ -3,9 +3,9 @@ import type { CSSProperties } from 'react'
 import type { IconName } from './icon-names'
 
 /**
- * One of the SILA Solutions brand icons (public/admin-icons), drawn in the text's colour: Deep
- * Blue on light grounds and white on dark, the colours the brand allows (ADR-0025). Nothing when
- * no icon fits: the brand allows no others. The public site has none (CLAUDE.md design rule 3).
+ * One of the SILA Properties brand icons (public/admin-icons, the supplied PNGs used as a mask),
+ * drawn in the text's colour: burgundy on light grounds and white on dark, the colours the brand
+ * allows. Nothing when no icon fits: the brand allows no others.
  */
 export function Icon({
   name,
@@ -20,7 +20,7 @@ export function Icon({
   const style = {
     width: size,
     height: size,
-    '--i': `url(/admin-icons/${name}.svg)`,
+    '--i': `url(/admin-icons/${name}.png)`,
   } as CSSProperties
   return (
     <span

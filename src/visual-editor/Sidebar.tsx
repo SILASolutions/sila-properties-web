@@ -47,8 +47,8 @@ type Props = {
 
 const BACKGROUNDS = [
   { value: 'cotton', label: 'Light', swatch: '#f7f6f2' },
-  { value: 'ink', label: 'Dark', swatch: '#071a26' },
-  { value: 'navy', label: 'Navy', swatch: '#10324a' },
+  { value: 'ink', label: 'Dark', swatch: '#2e0200' },
+  { value: 'navy', label: 'Terracotta', swatch: '#701f1e' },
 ] as const
 
 const SPACES = [

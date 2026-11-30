@@ -4,10 +4,10 @@ import type { Payload } from 'payload'
 import { Wordmark } from '@/design/primitives/Wordmark'
 
 /**
- * The admin's own marks, in place of Payload's: the SILA Solutions main lock-up (A, stacked) on
- * the sign-in screens, as the brand sets it in centred layouts (ADR-0025), Deep Blue in the light
- * theme and white in the dark, named from Site Settings (the company name never comes from code,
- * CLAUDE.md design rule 7); and the site icon, the brand's orange square, in the nav.
+ * The admin's own marks, in place of Payload's: the SILA Properties main lock-up (SILA over
+ * PROPERTIES) on the sign-in screens, Deep Burgundy in the light theme and white in the dark,
+ * named from Site Settings (the company name never comes from code, CLAUDE.md brand rule 7); and
+ * the site icon, the brand's copper square, in the nav.
  */
 export async function AdminLogo({ payload }: { payload?: Payload }) {
   const settings = payload

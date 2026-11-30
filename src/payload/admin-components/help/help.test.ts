@@ -98,7 +98,7 @@ describe('the dashboard', () => {
   })
 
   it('gives a card a brand icon only where one fits, and each icon to one part', () => {
-    expect(iconOf('/admin/collections/pages')).toBe('document')
+    expect(iconOf('/admin/collections/pages')).toBe('signage')
     expect(iconOf('/admin/collections/leads')).toBe('enquire')
     // No brand icon fits these: they're named in words alone.
     expect(iconOf('/admin/globals/site-settings')).toBeNull()

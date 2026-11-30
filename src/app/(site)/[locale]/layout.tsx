@@ -19,7 +19,7 @@ import { RevealObserver } from '@/motion/RevealObserver'
 import { SnapScroller } from '@/scroll/SnapScroller'
 
 /**
- * Geist as the SILA Solutions brand supplies it (ADR-0025, ADR-0026): its Light, Regular and
+ * Geist as the brand supplies it (sila-web ADR-0025, ADR-0026): its Light, Regular and
  * Medium files, version 1.401, the weights the design uses. The npm package's newer, redrawn
  * Geist (1.900) set the site's text thinner and softer than the brand's. Served from this site.
  */

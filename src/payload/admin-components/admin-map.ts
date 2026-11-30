@@ -30,23 +30,23 @@ export const ROLE_DESCRIPTION: Record<Role, string> = {
 export type QuickAction = { title: string; description: string; href: string }
 
 /**
- * The brand icon for each part of the admin that one fits (ADR-0025), by its slug. The brand
- * allows no other icons, so the parts without one are named in words alone.
+ * The brand icon for each part of the admin that one fits, by its slug. The brand allows no
+ * other icons, so the parts without one are named in words alone.
  */
 export const ICONS: Partial<Record<string, IconName>> = {
-  pages: 'document',
-  insights: 'insights',
-  projects: 'location',
-  downloads: 'presentation',
-  divisions: 'infrastructure',
-  stats: 'measure',
+  pages: 'signage',
+  insights: 'highlights',
+  projects: 'residences',
+  downloads: 'specifications',
+  divisions: 'commercial',
+  stats: 'area-space',
   people: 'customer-profile',
   milestones: 'milestones',
-  clients: 'vendors',
+  clients: 'business-centre',
   leads: 'enquire',
-  media: 'showreel',
-  'private-files': 'security',
-  'audit-logs': 'monitoring',
+  media: 'project-film',
+  'private-files': 'handover',
+  'audit-logs': 'project-timeline',
 }
 
 /** The brand icon for a link in the admin, when one fits its part. */
@@ -201,7 +201,7 @@ export const ADMIN_MAP: { group: string; entries: MapEntry[] }[] = [
         slug: 'divisions',
         kind: 'collection',
         title: 'Divisions',
-        description: 'The four divisions: their names, marks, photos and lines.',
+        description: 'The divisions: their names, photos and lines, and where their enquiries go.',
       },
       {
         slug: 'stats',

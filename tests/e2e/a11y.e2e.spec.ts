@@ -24,7 +24,7 @@ const DECORATIVE_NUMERALS = [
 ]
 
 /** The colour of a form field's top rule once it holds the focus (the reference's indicator). */
-const INK = 'rgb(7, 26, 38)'
+const INK = 'rgb(46, 2, 0)'
 const ROUTES = [
   '/',
   '/about',

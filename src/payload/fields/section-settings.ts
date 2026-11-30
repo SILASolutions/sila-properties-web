@@ -17,9 +17,9 @@ export const sectionSettings: GroupField = {
       label: 'Background',
       defaultValue: 'cotton',
       options: [
-        { label: 'Cotton (light)', value: 'cotton' },
-        { label: 'Ink (dark)', value: 'ink' },
-        { label: 'Navy', value: 'navy' },
+        { label: 'Limestone (light)', value: 'cotton' },
+        { label: 'Deep Burgundy (dark)', value: 'ink' },
+        { label: 'Terracotta (dark)', value: 'navy' },
       ],
     },
     {
@@ -121,7 +121,7 @@ export const sectionSettings: GroupField = {
       label: 'Link name',
       admin: {
         description:
-          'Optional. A name so a link can jump straight to this section, e.g. "fm360" for /services/advisory#fm360. Lowercase letters, digits and dashes.',
+          'Optional. A name so a link can jump straight to this section, e.g. "our-story" for /about#our-story. Lowercase letters, digits and dashes.',
       },
       validate: (value: string | null | undefined) =>
         !value || /^[a-z][a-z0-9-]*$/.test(value) || 'Use lowercase letters, digits and dashes.',

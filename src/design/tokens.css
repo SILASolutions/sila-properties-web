@@ -2,44 +2,49 @@
  * Design tokens. Every colour, the frame unit and the easing used anywhere on the site come from
  * here; components, motion and diagram code read these variables, never hex values.
  *
- * Core colours follow the SILA brand essentials sheet (ADR-0002). The tints below them are copied
- * from the design reference (ADR-0001). Sizes are Figma frame values times --k: the 1440 frame on
- * desktop, the 390 frame at 760px and below.
+ * The values are the SILA Properties palette (the sila-properties-brand skill), set on the
+ * engine's token names for now (ADR-0001): M1 renames them in one sweep (--ink → --burgundy,
+ * --cotton → --limestone, --orange → --clay …), adds the design's tints and moves the frame to
+ * the design's 1920 desktop width. Until then sizes are frame values times --k on the engine's
+ * 1440 frame on desktop, and the 390 frame at 760px and below.
  */
 :root {
   color-scheme: light;
 
-  /* Core colours (brand sheet, ADR-0002) */
-  --cotton: #f7f6f2; /* Cotton: light ground */
-  --ivory: #e0dcd4; /* Ivory Stone: image placeholder */
-  --ink: #071a26; /* Deep Blue: dark ground and text */
-  --navy: #10324a; /* System Navy: alternate band */
-  --navy-2: #163246; /* placeholder on dark */
-  --orange: #ff4b1f; /* Energetic Orange: accent only */
+  /* Core colours (the brand palette) */
+  --cotton: #f7f6f2; /* Limestone: light ground */
+  --ivory: #e0dcd4; /* Ivory Stone: light panels, image placeholder */
+  --ink: #2e0200; /* Deep Burgundy: dark ground and text */
+  --navy: #701f1e; /* Terracotta: secondary dark band */
+  --navy-2: #701f1e; /* Terracotta: placeholder on dark */
+  --orange: #d97843; /* Fired Clay: highlight only */
   --white: #ffffff;
-  --sage: #9ea3a0; /* Urban Sage: muted text on dark grounds (ADR-0025) */
-  --ink-2: rgba(7, 26, 38, 0.64); /* muted text on light (AA on ivory: ADR-0015) */
-  --rule: rgba(7, 26, 38, 0.18); /* hairlines on light */
+  --sage: #c8b7a5; /* Champagne: secondary text on dark grounds */
+  --ink-2: rgba(46, 2, 0, 0.64); /* muted text on light */
+  --rule: rgba(46, 2, 0, 0.18); /* hairlines on light */
   /*
-   * Muted text on dark: Urban Sage (ADR-0025), a hair short of opaque so Chrome draws it with
-   * the reference's soft greyscale smoothing, not ClearType (ADR-0026). AA on ink and navy.
+   * Secondary text on dark: Champagne, a hair short of opaque so Chrome draws it with soft
+   * greyscale smoothing, not ClearType (sila-web ADR-0026).
    */
   --c-2: color-mix(in srgb, var(--sage) 99%, transparent);
   --c-rule: rgba(255, 255, 255, 0.12); /* hairlines on dark */
 
-  /* Reference tints (ADR-0001) */
-  --navy-3: #0d2333; /* solid square in the people mosaic */
-  --navy-4: #102635; /* project photo placeholder on dark */
-  --c-grid: rgba(255, 255, 255, 0.0385); /* unlit square in the sites grid */
+  /* Engine tints, kept until M1 replaces them with the design's */
+  --navy-3: #701f1e; /* solid square in a mosaic */
+  --navy-4: #701f1e; /* photo placeholder on dark */
+  --c-grid: rgba(255, 255, 255, 0.0385); /* unlit square in a grid */
   --c-track: rgba(255, 255, 255, 0.1); /* meter track */
   --c-off: rgba(255, 255, 255, 0.14); /* timeline year square, off */
   --c-off-2: rgba(255, 255, 255, 0.18); /* scorecard square, off */
   --c-ph: rgba(255, 255, 255, 0.3); /* placeholder text on dark */
   --cotton-line: rgba(247, 246, 242, 0.6); /* ghost button line */
   --cotton-hover: rgba(247, 246, 242, 0.08); /* ghost button hover fill */
-  --drop-shadow: 0 18px 40px -18px rgba(7, 26, 38, 0.35); /* dropdown menus: the only shadow */
+  --drop-shadow: 0 18px 40px -18px rgba(46, 2, 0, 0.35); /* dropdown menus: the only shadow */
 
-  /* Type. Headlines use --font-display so the brand's Hypertext can replace Geist (ADR-0002). */
+  /*
+   * Type. Headlines use --font-display, so the licensed Partner Serif drops in with one change.
+   * M1 sets it to Marcellus, the stand-in the design is set in, until SILA holds a web licence.
+   */
   --sans: var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
   --font-display: var(--sans);
 

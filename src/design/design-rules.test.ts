@@ -36,13 +36,13 @@ describe('design tokens', () => {
     for (const name of names) expect(tokens).toMatch(new RegExp(`--${name}:`))
   })
 
-  it('uses the brand-sheet values for the core colours (ADR-0002)', () => {
-    expect(tokens).toMatch(/--ivory: #e0dcd4;/i)
-    expect(tokens).toMatch(/--ink: #071a26;/i)
-    expect(tokens).toMatch(/--navy: #10324a;/i)
-    expect(tokens).toMatch(/--orange: #ff4b1f;/i)
-    // Urban Sage, from the SILA Solutions palette (ADR-0025).
-    expect(tokens).toMatch(/--sage: #9ea3a0;/i)
+  it('uses the SILA Properties palette for the core colours', () => {
+    expect(tokens).toMatch(/--cotton: #f7f6f2;/i) // Limestone
+    expect(tokens).toMatch(/--ivory: #e0dcd4;/i) // Ivory Stone
+    expect(tokens).toMatch(/--ink: #2e0200;/i) // Deep Burgundy
+    expect(tokens).toMatch(/--navy: #701f1e;/i) // Terracotta
+    expect(tokens).toMatch(/--orange: #d97843;/i) // Fired Clay
+    expect(tokens).toMatch(/--sage: #c8b7a5;/i) // Champagne
   })
 })
 

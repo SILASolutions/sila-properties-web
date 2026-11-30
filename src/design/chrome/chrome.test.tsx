@@ -18,7 +18,7 @@ describe('isCurrent', () => {
   it('matches the page and its children, ignoring hashes and trailing slashes', () => {
     expect(isCurrent('/about', '/about')).toBe(true)
     expect(isCurrent('/services', '/services/food/')).toBe(true)
-    expect(isCurrent('/services/advisory#fm360', '/services/advisory')).toBe(true)
+    expect(isCurrent('/about#our-story', '/about')).toBe(true)
     expect(isCurrent('/', '/about')).toBe(false)
     expect(isCurrent('/', '/')).toBe(true)
     expect(isCurrent('/serv', '/services')).toBe(false)
@@ -37,8 +37,8 @@ describe('Nav', () => {
     expect(dropdownButton(container).getAttribute('aria-current')).toBeNull()
   })
 
-  it('marks the services button on a division page', () => {
-    const { container } = render(<Nav content={NAV} currentPath="/services/food" />)
+  it('marks the portfolio button on a project page', () => {
+    const { container } = render(<Nav content={NAV} currentPath="/projects/shubham" />)
     expect(dropdownButton(container).getAttribute('aria-current')).toBe('page')
   })
 
@@ -94,7 +94,7 @@ describe('Footer', () => {
     const { container } = render(<Footer content={FOOTER} />)
     expect(container.querySelectorAll('.fl > div')).toHaveLength(2)
     const social = [...container.querySelectorAll<HTMLAnchorElement>('.so a')]
-    expect(social).toHaveLength(4)
+    expect(social).toHaveLength(2)
     expect(social.every((a) => a.target === '_blank')).toBe(true)
     expect(container.querySelector('.bar')?.textContent).toContain(FOOTER.copyright)
     expect(container.querySelector('.big svg.wm')).not.toBeNull()

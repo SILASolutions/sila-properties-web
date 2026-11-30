@@ -807,7 +807,7 @@ export function VisualEditor(props: Props) {
             data-tour="ve-help"
             onClick={() => help.openHelp('visual-editor')}
           >
-            <Icon name="24x7-support" /> Help
+            <Icon name="concept" /> Help
           </button>
           {props.page.path ? (
             <a

@@ -584,7 +584,7 @@ export const GUIDES: Guide[] = [
             text: 'Type its title. Its web address is made from the title by itself; “Unlock” beside it lets you change it.',
           },
           {
-            text: '“Sits under”, on the right, puts it under another page: Facilities sits under Services, so its address is /services/facilities. Leave it empty for a main page.',
+            text: '“Sits under”, on the right, puts it under another page: a page named Our story under About has the address /about/our-story. Leave it empty for a main page.',
           },
           {
             text: 'Add its sections (see “Add, move or remove a section”), then fill in the SEO tab (see “Help people find a page”).',

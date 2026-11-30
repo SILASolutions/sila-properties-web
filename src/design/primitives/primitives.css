@@ -34,16 +34,6 @@
     fill: currentColor;
   }
 
-  /* Division marks: height in frame px (--d desktop, --mo mobile), width from the mark's ratio. */
-  .sbm {
-    display: block;
-    flex: none;
-    overflow: visible;
-    color: inherit;
-    height: calc(var(--d) * var(--k));
-    width: calc(var(--d) * var(--r) * var(--k));
-  }
-
   /* ---------- links and buttons ---------- */
   .u {
     position: relative;
@@ -344,11 +334,6 @@
     }
     .mtv {
       margin-top: calc(var(--mm, 40) * var(--k));
-    }
-
-    .sbm {
-      height: calc(var(--mo) * var(--k));
-      width: calc(var(--mo) * var(--r) * var(--k));
     }
 
     .btns {

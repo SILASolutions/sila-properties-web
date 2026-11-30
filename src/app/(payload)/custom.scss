@@ -1,6 +1,6 @@
-// ---------- the SILA Solutions brand (ADR-0025) ----------
+// ---------- the SILA Properties brand ----------
 
-// Geist as the brand supplies it (ADR-0025, ADR-0026): Light, Regular and Medium, version 1.401,
+// Geist as the brand supplies it: Light, Regular and Medium, version 1.401,
 // from public/fonts (OFL). The admin's bolder weights use Medium, the brand's label weight, rather
 // than a synthesised bold.
 @font-face {
@@ -27,31 +27,31 @@
   font-display: swap;
 }
 
-// Payload draws every grey from one scale; here it runs through the brand palette: Foundation
-// White (0), Cotton (50), Ivory Stone (150), Urban Sage (350), System Navy (850), Deep Blue (950).
-// The steps between keep the contrast of Payload's own greys.
+// Payload draws every grey from one scale; here it runs through the SILA Properties palette:
+// Foundation White (0), Limestone (50), Ivory Stone (150), Champagne (350), Terracotta (850) and
+// Deep Burgundy (950), with the steps between them interpolated.
 :root {
   --color-base-0: #ffffff;
   --color-base-50: #f7f6f2;
   --color-base-100: #ece9e3;
   --color-base-150: #e0dcd4;
-  --color-base-200: #d0cec7;
-  --color-base-250: #bfc0ba;
-  --color-base-300: #aeb1ad;
-  --color-base-350: #9ea3a0;
-  --color-base-400: #909897;
-  --color-base-450: #828c8f;
-  --color-base-500: #738186;
-  --color-base-550: #65767e;
-  --color-base-600: #576a75;
-  --color-base-650: #495f6c;
-  --color-base-700: #3b5464;
-  --color-base-750: #2c495b;
-  --color-base-800: #1e3d53;
-  --color-base-850: #10324a;
-  --color-base-900: #0c2638;
-  --color-base-950: #071a26;
-  --color-base-1000: #071a26;
+  --color-base-200: #dad3c8;
+  --color-base-250: #d4cabc;
+  --color-base-300: #cec0b1;
+  --color-base-350: #c8b7a5;
+  --color-base-400: #bfa898;
+  --color-base-450: #b6998a;
+  --color-base-500: #ae897c;
+  --color-base-550: #a57a6f;
+  --color-base-600: #9c6b62;
+  --color-base-650: #935c54;
+  --color-base-700: #8a4d46;
+  --color-base-750: #823d39;
+  --color-base-800: #792e2c;
+  --color-base-850: #701f1e;
+  --color-base-900: #4f100f;
+  --color-base-950: #2e0200;
+  --color-base-1000: #2e0200;
 
   --font-body: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   // The brand is square.
@@ -60,13 +60,13 @@
   --style-radius-l: 0px;
 }
 
-// Light: Cotton ground, Deep Blue text, white fields.
+// Light: Limestone ground, Deep Burgundy text, white fields.
 html:not([data-theme='dark']) {
   --theme-bg: var(--color-base-50);
   --theme-text: var(--color-base-950);
 }
 
-// Dark: Deep Blue ground, System Navy panels, white text.
+// Dark: Deep Burgundy ground, Terracotta panels, white text.
 html[data-theme='dark'] {
   --theme-bg: var(--color-base-950);
 }
@@ -150,8 +150,9 @@ html[data-theme='dark'] {
 // ---------- the dashboard, Help and the tours (ADR-0023) ----------
 
 :root {
-  // The brand's accent, --orange in src/design/tokens.css: the site's tokens aren't loaded here.
-  --sila-accent: #ff4b1f;
+  // The brand's accent, Fired Clay (--orange in src/design/tokens.css until M1 renames it): the
+  // site's tokens aren't loaded here.
+  --sila-accent: #d97843;
   --sila-panel: 400px;
 }
 
@@ -619,9 +620,9 @@ html[data-theme='dark'] {
   }
 }
 
-// ---------- icons: the SILA Solutions set (ADR-0025) ----------
+// ---------- icons: the SILA Properties set ----------
 
-// One of the brand's icons (public/admin-icons), in the text's colour: Deep Blue, or white on dark.
+// One of the brand's icons (public/admin-icons), in the text's colour: burgundy, or white on dark.
 .sila-icon {
   display: inline-block;
   flex: none;
@@ -729,7 +730,7 @@ $nav-icons: (
   align-items: center;
   gap: 16px;
   padding: 0 16px;
-  background: #071a26;
+  background: #2e0200;
   color: #f7f6f2;
 
   button,
@@ -768,7 +769,7 @@ $nav-icons: (
 
 .sila-ve-status {
   font-size: 12px;
-  color: #9ea3a0;
+  color: #c8b7a5;
 }
 
 .sila-ve-status--error {
@@ -789,8 +790,8 @@ $nav-icons: (
   margin-left: auto;
 }
 
-// The top bar's word buttons: undo and redo, and the screen sizes. The chosen size is Cotton on
-// Deep Blue, so Publish stays the bar's one orange (ADR-0025).
+// The top bar's word buttons: undo and redo, and the screen sizes. The chosen size is Limestone on
+// Deep Burgundy, so Publish stays the bar's one accent.
 .sila-ve-iconbtn {
   height: 36px;
   padding: 0 10px;
@@ -807,7 +808,7 @@ $nav-icons: (
 
   &[aria-pressed='true'] {
     background: #f7f6f2;
-    color: #071a26 !important;
+    color: #2e0200 !important;
   }
 
   &:disabled {
@@ -848,8 +849,8 @@ $nav-icons: (
 }
 
 .sila-ve-btn--danger {
-  border-color: #071a26;
-  background: #071a26;
+  border-color: #2e0200;
+  background: #2e0200;
   color: #fff;
 }
 
@@ -893,7 +894,7 @@ $nav-icons: (
   left: 50%;
   margin: 0;
   padding: 10px 16px;
-  background: #071a26;
+  background: #2e0200;
   color: #f7f6f2;
   font-size: 13px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
@@ -1111,7 +1112,7 @@ $nav-icons: (
       opacity: 0.4;
     }
 
-    // Where a dragged section would land: a Deep Blue rule.
+    // Where a dragged section would land: a Deep Burgundy rule.
     &[data-over='before']::before,
     &[data-over='after']::after {
       content: '';
@@ -1192,7 +1193,7 @@ $nav-icons: (
     margin-bottom: 10px;
   }
 
-  // Numbered, as the brand marks steps when no icon fits (ADR-0025).
+  // Numbered, as the brand marks steps when no icon fits (sila-web ADR-0025).
   ol {
     display: grid;
     gap: 10px;
@@ -1484,7 +1485,7 @@ $nav-icons: (
 
 .sila-ve-error {
   padding: 8px 0 0;
-  color: #c0341d;
+  color: #701f1e;
 }
 
 @media (max-width: 1100px) {
@@ -1509,7 +1510,7 @@ $nav-icons: (
   gap: 16px;
   max-width: calc(100% - 48px);
   padding: 8px 8px 8px 16px;
-  background: #071a26;
+  background: #2e0200;
   color: #f7f6f2;
   font-size: 13px;
   transform: translateX(-50%);
@@ -1992,7 +1993,7 @@ html[data-pages-view='pictures'] {
 }
 
 /* "Sign in with Google" under the sign-in form (ADR-0031): an "or" rule, then the button at the
-   form's full width. Square and quiet, as the rest of the admin (ADR-0025). */
+   form's full width. Square and quiet, as the rest of the admin (sila-web ADR-0025). */
 .sila-google-signin {
   display: flex;
   flex-direction: column;

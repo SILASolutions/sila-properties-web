@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { ArrowLink } from './ArrowLink'
 import { Button } from './Button'
-import { DivisionMark } from './DivisionMark'
 import { FigureItem } from './FigureItem'
 import { HeadlineText } from './HeadlineText'
 import { Label } from './Label'
@@ -51,14 +50,14 @@ describe('Section', () => {
 
   it('adds no padding class for "none" and hides per frame', () => {
     const { container } = render(
-      <Section spacingTop="none" spacingBottom="none" hideOn="mobile" anchor="fm360">
+      <Section spacingTop="none" spacingBottom="none" hideOn="mobile" anchor="our-story">
         {null}
       </Section>,
     )
     const section = container.querySelector('section')!
     expect(section.className).not.toMatch(/ptv|pbv/)
     expect(section.className).toContain('hide-m')
-    expect(section.id).toBe('fm360')
+    expect(section.id).toBe('our-story')
   })
 })
 
@@ -193,7 +192,7 @@ describe('brand marks', () => {
     const { container } = render(<Wordmark />)
     const svg = container.querySelector('svg.wm')!
     expect(svg.getAttribute('aria-hidden')).toBe('true')
-    expect(svg.getAttribute('viewBox')).toBe('0 0 2831.35 214.91')
+    expect(svg.getAttribute('viewBox')).toBe('0 0 3001.7 202.48')
     expect(svg.querySelector('use')?.getAttribute('href')).toBe('/brand/wordmark-line.svg#mark')
   })
 
@@ -202,23 +201,6 @@ describe('brand marks', () => {
     const svg = container.querySelector('svg.wm')!
     expect(svg.getAttribute('role')).toBe('img')
     expect(svg.getAttribute('aria-label')).toBe('Home')
-  })
-
-  it('sizes division marks from the reference heights and the mark ratio', () => {
-    const { container } = render(
-      <>
-        <DivisionMark kind="ifm" label="SILA FM" size="hero" />
-        <DivisionMark kind="ffs" label="FFS Food Services" size="card" />
-      </>,
-    )
-    const [ifm, ffs] = container.querySelectorAll<SVGSVGElement>('svg.sbm')
-    expect(ifm?.style.getPropertyValue('--r')).toBe('4.7220')
-    expect(ifm?.style.getPropertyValue('--d')).toBe('42')
-    expect(ifm?.style.getPropertyValue('--mo')).toBe('23')
-    expect(ifm?.getAttribute('aria-label')).toBe('SILA FM')
-    expect(ffs?.style.getPropertyValue('--r')).toBe('1.9349')
-    expect(ffs?.style.getPropertyValue('--d')).toBe('40')
-    expect(ffs?.style.getPropertyValue('--mo')).toBe('32')
   })
 })
 

@@ -42,8 +42,8 @@
     position: absolute;
   }
   /*
-   * The logo keeps the reference's letter height (160px of the 10.31:1 SILA SERVICES wordmark).
-   * The SILA Solutions lock-up B is 13.17:1, so it's wider (ADR-0025).
+   * The engine's logo width; the SILA Properties lock-up B is 14.82:1. M1 sizes it to the
+   * design's nav.
    */
   .nav .home {
     display: block;

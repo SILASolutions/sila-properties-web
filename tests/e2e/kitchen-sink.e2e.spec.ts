@@ -27,8 +27,9 @@ test.describe('kitchen sink at 1440', () => {
     await expect(page.locator('footer.foot')).toBeVisible()
     // Each mark's file loads (the <use> reference resolves to a drawn shape).
     const box = await nav(page).locator('.home svg').boundingBox()
-    expect(box?.width).toBe(160)
-    expect(Math.round(box?.height ?? 0)).toBe(16)
+    // The nav's wordmark, drawn at the lock-up's own proportions (public/brand, ADR-0001).
+    expect(box?.width).toBe(204)
+    expect((box?.width ?? 0) / (box?.height ?? 1)).toBeCloseTo(3001.7 / 202.48, 1)
     const brandFiles = await page.evaluate(() =>
       performance
         .getEntriesByType('resource')
@@ -36,19 +37,12 @@ test.describe('kitchen sink at 1440', () => {
         .filter((path) => path.startsWith('/brand/')),
     )
     expect(new Set(brandFiles)).toEqual(
-      new Set([
-        '/brand/wordmark-line.svg',
-        '/brand/wordmark-stacked.svg',
-        '/brand/mark-ifm.svg',
-        '/brand/mark-adv.svg',
-        '/brand/mark-mhe.svg',
-        '/brand/mark-ffs.svg',
-      ]),
+      new Set(['/brand/wordmark-line.svg', '/brand/wordmark-stacked.svg']),
     )
     expect(errors).toEqual([])
   })
 
-  test('opens the services dropdown on hover and closes it after the pointer leaves', async ({
+  test('opens the portfolio dropdown on hover and closes it after the pointer leaves', async ({
     page,
   }) => {
     await open(page)
@@ -60,7 +54,7 @@ test.describe('kitchen sink at 1440', () => {
     const [b, p] = await Promise.all([button.boundingBox(), panel.boundingBox()])
     expect(Math.round(p!.x)).toBe(Math.round(Math.max(16, b!.x - 24)))
     // Moving from the button into the panel keeps it open.
-    await panel.getByRole('link', { name: 'All services' }).hover()
+    await panel.getByRole('link', { name: 'All projects' }).hover()
     await expect(panel).toBeVisible()
     await page.mouse.move(200, 600)
     await expect(panel).toBeHidden()
@@ -76,11 +70,9 @@ test.describe('kitchen sink at 1440', () => {
     await expect(button).toHaveAttribute('aria-expanded', 'true')
     // The panel follows its button in the tab order.
     await page.keyboard.press('Tab')
-    await expect(nav(page).getByRole('link', { name: 'All services' })).toBeFocused()
+    await expect(nav(page).getByRole('link', { name: 'All projects' })).toBeFocused()
     await page.keyboard.press('Tab')
-    await expect(
-      nav(page).getByRole('link', { name: 'Integrated Facility Management' }),
-    ).toBeFocused()
+    await expect(nav(page).getByRole('link', { name: '30 Little Gibbs' })).toBeFocused()
     await page.keyboard.press('Escape')
     await expect(button).toHaveAttribute('aria-expanded', 'false')
     await expect(button).toBeFocused()

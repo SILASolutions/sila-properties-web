@@ -9,7 +9,7 @@ export type LinkItem = {
 }
 
 export type DropdownItem = LinkItem & {
-  /** Indented sub-link under the item above it (e.g. FM360 under Advisory). */
+  /** Indented sub-link under the item above it. */
   sub?: boolean
 }
 

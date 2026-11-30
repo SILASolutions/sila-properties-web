@@ -1,14 +1,14 @@
 /**
  * The share image's look (M10, BLUEPRINT §10): the ink ground, a field of halftone squares with
- * one orange square, the division's mark, the label in small capitals and the title in Geist Light
+ * one orange square, a brand mark when given, the label in small capitals and the title in Geist Light
  * capitals, the site's name in the corner. Satori draws plain colours, so these are the tokens' own values
  * (src/design/tokens.css; a test keeps them in step).
  */
 export const OG_COLOURS = {
-  ink: '#071a26',
+  ink: '#2e0200',
   cotton: '#f7f6f2',
-  orange: '#ff4b1f',
-  muted: '#9ea3a0',
+  orange: '#d97843',
+  muted: '#c8b7a5',
   rule: 'rgba(255, 255, 255, 0.12)',
 } as const
 
@@ -18,7 +18,7 @@ export const OG_SIZE = { width: 1200, height: 630 }
 export type OgMark = { src: string; ratio: number }
 
 /**
- * A division mark for the share image, from its file in public/brand: the file's symbol as an SVG
+ * A brand mark for the share image, from its file in public/brand: the file's symbol as an SVG
  * of its own, drawn cotton with its orange part orange. Satori follows no `<use>` and reads no CSS
  * variables, so the colours are written in; the shapes stay the file's own (design rule 7).
  */
@@ -86,7 +86,7 @@ function Halftone() {
   )
 }
 
-/** The image: the division's mark when there is one, the label, the title and the site's name. */
+/** The image: a brand mark when there is one, the label, the title and the site's name. */
 export function OgCard({
   title,
   label,
@@ -98,7 +98,7 @@ export function OgCard({
   site: string
   mark?: OgMark | null
 }) {
-  // The stacked FFS mark is drawn taller, as on the site (MARK_SIZES).
+  // A stacked mark (narrower than 3:1) is drawn taller.
   const markHeight = mark && mark.ratio < 3 ? 68 : 40
   return (
     <div

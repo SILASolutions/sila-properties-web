@@ -17,28 +17,28 @@ import { matchImages, matchTexts, rawText } from './text-match'
  */
 const STYLE = `
 [data-sila-edit] { cursor: text; outline-offset: 3px; }
-[data-sila-edit]:hover { outline: 1px dashed #ff4b1f; }
-[data-sila-edit][contenteditable] { outline: 2px solid #ff4b1f; cursor: text; }
+[data-sila-edit]:hover { outline: 1px dashed #d97843; }
+[data-sila-edit][contenteditable] { outline: 2px solid #d97843; cursor: text; }
 [data-sila-image] { cursor: pointer; }
-[data-sila-image]:hover { outline: 2px dashed #ff4b1f; outline-offset: -2px; }
+[data-sila-image]:hover { outline: 2px dashed #d97843; outline-offset: -2px; }
 .cb, .spy { display: none !important; }
-.sila-ve-frame { position: absolute; z-index: 2147483000; pointer-events: none; border: 2px solid #ff4b1f; box-sizing: border-box; }
+.sila-ve-frame { position: absolute; z-index: 2147483000; pointer-events: none; border: 2px solid #d97843; box-sizing: border-box; }
 .sila-ve-frame.is-hover { border-style: dashed; border-width: 1px; }
-.sila-ve-bar { position: absolute; z-index: 2147483001; display: flex; align-items: center; gap: 1px; padding: 3px; background: #071a26; outline: 1px solid rgb(247 246 242 / .2); }
-.sila-ve-bar span { color: #9ea3a0; padding: 0 8px; font: 400 12px/1 var(--sans, Arial), sans-serif; white-space: nowrap; }
+.sila-ve-bar { position: absolute; z-index: 2147483001; display: flex; align-items: center; gap: 1px; padding: 3px; background: #2e0200; outline: 1px solid rgb(247 246 242 / .2); }
+.sila-ve-bar span { color: #c8b7a5; padding: 0 8px; font: 400 12px/1 var(--sans, Arial), sans-serif; white-space: nowrap; }
 .sila-ve-bar button { height: 26px; padding: 0 9px; border: 0; background: transparent; color: #f7f6f2; font: 500 12px/1 var(--sans, Arial), sans-serif; cursor: pointer; }
-.sila-ve-bar button:hover { background: #f7f6f2; color: #071a26; }
-.sila-ve-add { position: absolute; z-index: 2147483001; height: 30px; padding: 0 14px; border: 0; background: #071a26; color: #f7f6f2; font: 500 12px/1 var(--sans, Arial), sans-serif; cursor: pointer; outline: 1px solid rgb(247 246 242 / .2); }
-.sila-ve-add:hover { background: #10324a; }
+.sila-ve-bar button:hover { background: #f7f6f2; color: #2e0200; }
+.sila-ve-add { position: absolute; z-index: 2147483001; height: 30px; padding: 0 14px; border: 0; background: #2e0200; color: #f7f6f2; font: 500 12px/1 var(--sans, Arial), sans-serif; cursor: pointer; outline: 1px solid rgb(247 246 242 / .2); }
+.sila-ve-add:hover { background: #701f1e; }
 [data-sila-gone] { display: none !important; }
 [data-sila-edit][contenteditable] .punct { color: inherit !important; }
-.sila-ve-notemark { position: absolute; z-index: 2147483001; height: 26px; padding: 0 10px; border: 0; background: #071a26; color: #f7f6f2; font: 500 12px/1 var(--sans, Arial), sans-serif; outline: 1px solid rgb(247 246 242 / .25); cursor: pointer; }
-.sila-ve-notemark::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; background: #ff4b1f; vertical-align: 0; }
-.sila-ve-fit { position: absolute; z-index: 2147483001; max-width: 360px; padding: 8px 12px; background: #071a26; color: #f7f6f2; font: 400 12px/1.45 var(--sans, Arial), sans-serif; outline: 1px solid rgb(247 246 242 / .2); pointer-events: none; }
-.sila-ve-fit::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; background: #ff4b1f; vertical-align: 1px; }
+.sila-ve-notemark { position: absolute; z-index: 2147483001; height: 26px; padding: 0 10px; border: 0; background: #2e0200; color: #f7f6f2; font: 500 12px/1 var(--sans, Arial), sans-serif; outline: 1px solid rgb(247 246 242 / .25); cursor: pointer; }
+.sila-ve-notemark::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; background: #d97843; vertical-align: 0; }
+.sila-ve-fit { position: absolute; z-index: 2147483001; max-width: 360px; padding: 8px 12px; background: #2e0200; color: #f7f6f2; font: 400 12px/1.45 var(--sans, Arial), sans-serif; outline: 1px solid rgb(247 246 242 / .2); pointer-events: none; }
+.sila-ve-fit::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; background: #d97843; vertical-align: 1px; }
 html[data-sila-readonly] [data-sila-edit], html[data-sila-readonly] [data-sila-image] { cursor: default; }
 html[data-sila-readonly] [data-sila-edit]:hover, html[data-sila-readonly] [data-sila-image]:hover { outline: none; }
-.sila-ve-new { display: grid; place-items: center; align-content: center; gap: 16px; min-height: 60vh; padding: 48px 24px; background: #ece9e3; color: #071a26; font: 500 13px/1.4 var(--sans, Arial), sans-serif; }
+.sila-ve-new { display: grid; place-items: center; align-content: center; gap: 16px; min-height: 60vh; padding: 48px 24px; background: #ece9e3; color: #2e0200; font: 500 13px/1.4 var(--sans, Arial), sans-serif; }
 .sila-ve-new img { width: min(480px, 80%); height: auto; outline: 1px solid rgb(7 26 38 / .15); }
 `
 

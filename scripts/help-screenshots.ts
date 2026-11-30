@@ -111,7 +111,7 @@ async function take(browser: Browser, shot: Shot) {
       await target.scrollIntoViewIfNeeded()
       await target.evaluate((el) => {
         const style = (el as HTMLElement).style
-        style.outline = '3px solid #ff4b1f'
+        style.outline = '3px solid #d97843'
         style.outlineOffset = '4px'
       })
     }
