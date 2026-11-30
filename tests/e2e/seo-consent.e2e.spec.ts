@@ -2,15 +2,17 @@ import { type APIRequestContext, expect, type Page, request, test } from '@playw
 import type { Payload } from 'payload'
 
 import type { SiteSetting, User } from '../../src/payload-types'
+import { freshIp } from '../fixtures/test-ip'
 import { localPayload } from './payload'
 import { fromTheSite } from './from-the-site'
 
 /**
- * M12 acceptance: no analytics request before consent; once the visitor accepts, GA4 and Clarity
- * load and the site's events reach GA4's queue; the footer's Cookie settings withdraws consent;
- * the reference's hash routes go to their pages; robots.txt, the sitemap, structured data and
- * the share cards are there. GA4's and Clarity's scripts are answered here, so no request leaves
- * for Google or Microsoft; DebugView itself is checked with the real property at launch.
+ * M8 acceptance (ADR-0008): no analytics request before consent; once the visitor accepts, GA4
+ * and Clarity load and the site's events reach GA4's queue, an enquiry's among them as it goes on
+ * to its thank-you page; the footer's Cookie settings withdraws consent; robots.txt, the sitemap,
+ * structured data (a project's place and trail), the share cards and the thank-you page's
+ * noindex are there. GA4's and Clarity's scripts are answered here, so no request leaves for
+ * Google or Microsoft; DebugView itself is checked with the real property at launch.
  */
 test.describe.configure({ mode: 'serial', timeout: 120_000 })
 
@@ -19,6 +21,7 @@ const PASSWORD = `E2e-${RUN}-pass!`
 const GA4 = 'G-E2ETEST01'
 const CLARITY = 'e2eclarity'
 const ANALYTICS = /googletagmanager\.com|google-analytics\.com|clarity\.ms/
+const ENQUIRER = `e2e-consent-${RUN}@example.test`
 
 let cms: Payload
 let admin: User
@@ -119,58 +122,81 @@ test.describe('consent and analytics', () => {
       .poll(() => outside.some((url) => url.includes(`clarity.ms/tag/${CLARITY}`)))
       .toBe(true)
 
-    // The home page, moving (sections are counted as the snap scroller settles on them).
-    await page.goto('/')
-    await page.waitForFunction(() => '__silaSnap' in window)
-    // Clicks are counted, but kept from leaving the page so its queue can be read.
+    // A call to action, a download and a brochure. Clicks are counted, but kept from leaving the
+    // page so its queue can be read.
     await page.evaluate(() =>
       window.addEventListener('click', (event) => event.preventDefault(), { capture: true }),
     )
-    // The preloader holds the page still for its first moments, so the key is pressed until a
-    // section settles.
-    const viewed = async () => (await events(page)).some((e) => e.name === 'scroll_section_view')
-    await expect
-      .poll(
-        async () => {
-          if (!(await viewed())) await page.keyboard.press('PageDown')
-          return viewed()
-        },
-        { timeout: 20_000, intervals: [1_000] },
-      )
-      .toBe(true)
     await page.locator('[data-cta]').first().dispatchEvent('click')
     await page.evaluate(() => {
-      const link = Object.assign(document.createElement('a'), {
-        href: '/api/download/1',
-        textContent: 'file',
-      })
-      document.body.append(link)
-      link.click()
+      const links: [string, string, string][] = [
+        ['/api/download/1', '', ''],
+        ['/api/download/2', 'brochure_download', 'inner-circle'],
+      ]
+      for (const [href, event, item] of links) {
+        const link = Object.assign(document.createElement('a'), { href, textContent: 'file' })
+        if (event) Object.assign(link.dataset, { event, eventItem: item })
+        document.body.append(link)
+        link.click()
+      }
     })
-    const names = (await events(page)).map((e) => e.name)
-    expect(names).toEqual(expect.arrayContaining(['scroll_section_view', 'cta_click', 'download']))
-
-    // An enquiry: lead_submit, with its division.
-    await page.goto('/contact?division=facilities&still')
-    const form = page.locator('form.cf')
-    await form.getByLabel('Name').fill('Asha E2E')
-    await form.getByLabel('Email').fill(`e2e-consent-${RUN}@example.test`)
-    await form.getByRole('checkbox').check()
-    await form.getByRole('button', { name: /Submit/ }).click()
-    await expect(form.getByRole('status')).toContainText('Asha', { timeout: 30_000 })
     expect(await events(page)).toEqual(
       expect.arrayContaining([
+        expect.objectContaining({ name: 'cta_click' }),
+        expect.objectContaining({ name: 'download' }),
         expect.objectContaining({
-          name: 'lead_submit',
-          params: expect.objectContaining({ division: 'facilities' }),
+          name: 'brochure_download',
+          params: expect.objectContaining({ item: 'inner-circle' }),
         }),
       ]),
     )
+
+    // An enquiry with a visit date, from a project's page: lead_submit with its project, and
+    // visit_request, both sent before the form goes on to the thank-you page. The queue is read
+    // as events arrive, since the page they were queued on is gone by then.
+    const sent: { name: string; params: Record<string, unknown> }[] = []
+    await page.exposeFunction('__e2eEvent', (name: string, params: string) => {
+      sent.push({ name, params: JSON.parse(params) as Record<string, unknown> })
+    })
+    await page.addInitScript(() => {
+      const layer: unknown[] = []
+      const push = layer.push.bind(layer)
+      layer.push = (...items: unknown[]) => {
+        for (const item of items) {
+          const entry = Array.from(item as ArrayLike<unknown>)
+          if (entry[0] === 'event') {
+            const tell = (window as { __e2eEvent?: (name: string, params: string) => void })
+              .__e2eEvent
+            tell?.(String(entry[1]), JSON.stringify(entry[2] ?? {}))
+          }
+        }
+        return push(...items)
+      }
+      ;(window as { dataLayer?: unknown[] }).dataLayer = layer
+    })
+    await page.context().setExtraHTTPHeaders({ 'x-forwarded-for': freshIp() })
+    await page.goto('/projects/inner-circle?still')
+    const form = page.locator('form.qf')
+    await form.getByLabel('Full name').fill('Asha E2E')
+    await form.getByLabel('Email address').fill(ENQUIRER)
+    await form.getByLabel('Phone number').fill('+91 98200 00000')
+    await form.getByRole('button', { name: /^I am a/ }).click()
+    await page.getByRole('option', { name: 'Investor' }).click()
+    await form.getByLabel('Preferred visit date').fill('05 / 01 / 2027')
+    await form.getByRole('checkbox').check()
+    await form.getByRole('button', { name: /Request a visit/i }).click()
+    await expect(page).toHaveURL(/\/thank-you$/, { timeout: 30_000 })
+    expect(sent).toEqual(
+      expect.arrayContaining([
+        {
+          name: 'lead_submit',
+          params: expect.objectContaining({ project: 'inner-circle' }),
+        },
+        { name: 'visit_request', params: expect.objectContaining({ project: 'inner-circle' }) },
+      ]),
+    )
     await cms
-      .delete({
-        collection: 'leads',
-        where: { email: { equals: `e2e-consent-${RUN}@example.test` } },
-      })
+      .delete({ collection: 'leads', where: { email: { equals: ENQUIRER } } })
       .catch(() => {})
   })
 
@@ -208,18 +234,6 @@ test.describe('consent and analytics', () => {
   })
 })
 
-test('the reference’s hash routes go to their pages', async ({ page }) => {
-  await page.goto('/#about')
-  await expect(page).toHaveURL(/\/about$/)
-  await page.goto('/#facilities')
-  await expect(page).toHaveURL(/\/services\/facilities$/)
-  await page.goto('/#contact')
-  await expect(page).toHaveURL(/\/contact$/)
-  // An unknown hash stays on the home page, as it did in the reference.
-  await page.goto('/#home-c')
-  await expect(page).toHaveURL(/\/#home-c$/)
-})
-
 test('robots.txt, the sitemap, structured data and share cards', async ({
   page,
   request: http,
@@ -229,9 +243,11 @@ test('robots.txt, the sitemap, structured data and share cards', async ({
   expect(robots).toContain('Allow: /api/og')
   expect(robots).toMatch(/Sitemap: .*\/sitemap\.xml/)
   const sitemap = await (await http.get('/sitemap.xml')).text()
-  for (const path of ['/about', '/projects/altimus-mumbai', '/careers/']) {
+  for (const path of ['/about', '/projects/inner-circle', '/careers<']) {
     expect(sitemap).toContain(path)
   }
+  // A step in the enquiry, kept out of search engines, is kept out of the sitemap too.
+  expect(sitemap).not.toContain('/thank-you')
 
   const types = async (path: string) => {
     await page.goto(path)
@@ -241,8 +257,8 @@ test('robots.txt, the sitemap, structured data and share cards', async ({
   }
   expect(await types('/?still')).toEqual(expect.arrayContaining(['Organization', 'WebSite']))
   expect(await types('/contact?still')).toContain('LocalBusiness')
-  expect(await types('/services/facilities?still')).toEqual(
-    expect.arrayContaining(['Service', 'BreadcrumbList']),
+  expect(await types('/projects/inner-circle?still')).toEqual(
+    expect.arrayContaining(['Residence', 'BreadcrumbList']),
   )
 
   await page.goto('/about?still')
@@ -256,4 +272,7 @@ test('robots.txt, the sitemap, structured data and share cards', async ({
     'summary_large_image',
   )
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0)
+
+  await page.goto('/thank-you?still')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow')
 })
