@@ -4834,6 +4834,10 @@ export interface UiString {
      * Beside the gallery’s title.
      */
     galleryCount: string;
+    /**
+     * The same, for a gallery of one.
+     */
+    galleryCountOne: string;
     galleryRegion: string;
     previousImage: string;
     nextImage: string;
@@ -5399,6 +5403,7 @@ export interface UiStringsSelect<T extends boolean = true> {
         closerLook?: T;
         gallery?: T;
         galleryCount?: T;
+        galleryCountOne?: T;
         galleryRegion?: T;
         previousImage?: T;
         nextImage?: T;

@@ -311,6 +311,7 @@ export const UIStrings: GlobalConfig = withGlobalReview({
       s('closerLook', 'A closer look'),
       s('gallery', 'GALLERY'),
       s('galleryCount', '{count} images · {note}', 'Beside the gallery’s title.'),
+      s('galleryCountOne', '1 image · {note}', 'The same, for a gallery of one.'),
       s('galleryRegion', 'Gallery, use the arrows to move between images'),
       s('previousImage', 'Previous image'),
       s('nextImage', 'Next image'),

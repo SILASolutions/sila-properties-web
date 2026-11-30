@@ -19,6 +19,9 @@ import { kickerOf, type ProjectWords } from '../project-words'
 
 type Base = { project: Project; words: ProjectWords; locale: Locale }
 
+/** A gallery's frames: the design's galleries hold six (reference/v7 gal-*). */
+const GALLERY_FRAMES = 6
+
 /** The hero (projects.css `.pjh`): the photo fading to Burgundy, the copy at the bottom left. */
 export function ProjectHero({
   project,
@@ -113,14 +116,22 @@ export function ProjectGallery({
 }: Omit<Base, 'locale'> & {
   images: { image: MediaImage; caption?: string | null; id?: string | null }[]
 }) {
-  if (!images.length) return null
+  // Until its renders come, a project's gallery still shows, its frames on the lattice with
+  // "Render to follow", as the design draws Nine Kemps Corner's and The Collective's.
+  if (!images.length && !project.galleryNote) return null
+  const placeholders = Math.max(0, GALLERY_FRAMES - images.length)
+  const note = project.galleryNote ?? ''
+  const count = !images.length
+    ? note
+    : fill(images.length === 1 ? words.galleryCountOne : words.galleryCount, {
+        count: images.length,
+        note,
+      })
   return (
     <Section theme="ivory" grid className="pjy">
       <Label className="full">{words.closerLook}</Label>
       <h2 className="t88">{words.gallery}</h2>
-      <p className="b15 pjy-n">
-        {fill(words.galleryCount, { count: images.length, note: project.galleryNote ?? '' })}
-      </p>
+      <p className="b15 pjy-n">{count}</p>
       <Slider
         className="full"
         kind="gallery"
@@ -131,15 +142,22 @@ export function ProjectGallery({
           counter: words.counter,
         }}
       >
-        {images.map((item) => (
-          <Media
-            key={item.id ?? item.image.url}
-            image={item.image}
-            caption={item.caption ?? undefined}
-            className="pjy-s"
-            sizes="(max-width: 760px) 80vw, 65vw"
-          />
-        ))}
+        {[
+          ...images.map((item) => (
+            <Media
+              key={item.id ?? item.image.url}
+              image={item.image}
+              caption={item.caption ?? undefined}
+              className="pjy-s"
+              sizes="(max-width: 760px) 80vw, 65vw"
+            />
+          )),
+          ...Array.from({ length: placeholders }, (_, i) => (
+            <div key={`tbc-${i}`} className="pjy-s pfg-tbc">
+              <span className="cap">{words.renderToFollow}</span>
+            </div>
+          )),
+        ]}
       </Slider>
     </Section>
   )

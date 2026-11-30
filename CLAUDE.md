@@ -249,6 +249,7 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5â
 - 0002: The design system: tokens, type, themes, buttons, nav and footer (M1).
 - 0003: Motion: the design's ease, the section entrance, the slider, the fixed nav, effects off by default (M2).
 - 0004: The content model: projects as the design shows them, leads, people, strings (M3).
+- 0005: The blocks and the pages: eleven new blocks, the kept ones restyled, project pages from the record (M4, M5).
 
 ## Don'ts
 

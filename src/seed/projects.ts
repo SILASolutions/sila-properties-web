@@ -227,7 +227,7 @@ export const PROJECTS: ProjectSeed[] = [
       body: 'The Collective is SILA’s most private offering: five villas on 3.5 acres at Mhatroli, each set on a plot of half an acre to a full acre. It gives a small number of families space, seclusion and a home planned around their own way of living, surrounded by calm, greenery and open skies.',
     },
     gallery: [],
-    galleryNote: null,
+    galleryNote: 'Renders to follow',
   }),
 ]
 
