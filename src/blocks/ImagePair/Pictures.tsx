@@ -1,4 +1,5 @@
 import { Media } from '@/design/primitives/Media'
+import { cssVars } from '@/lib/css-vars'
 import type { PatternId } from '@/motion/halftone/field'
 
 import { mediaImage } from '../content'
@@ -8,16 +9,29 @@ type Item = {
   image?: Parameters<typeof mediaImage>[0]
   columns?: number | null
   pattern?: string | null
+  height?: number | null
 }
 
 type Props = {
-  kind?: 'none' | 'pair' | 'strip' | null
+  kind?: 'none' | 'pair' | 'strip' | 'wide' | null
   images?: Item[] | null
 }
 
 /** An image pair on the 12 columns, or a strip of squares (see ./fields.ts). */
 export function Pictures({ kind, images }: Props) {
   if (!kind || kind === 'none' || !images?.length) return null
+
+  if (kind === 'wide') {
+    const [item] = images
+    return (
+      <Media
+        image={mediaImage(item?.image)}
+        className="pw"
+        sizes="(max-width: 760px) 100vw, 88vw"
+        style={cssVars({ '--ph-h': item?.height ?? 620 })}
+      />
+    )
+  }
 
   if (kind === 'strip') {
     return (

@@ -13,6 +13,10 @@ import { rowListSeed } from './RowList/seed'
 import { ctaBandSeed } from './CTABand/seed'
 import { figureGridSeed, figureMetersSeed } from './FigureGrid/seed'
 import { heroFieldSeed } from './HeroField/seed'
+import { projectsShowcaseSeed } from './ProjectsShowcase/seed'
+import { quoteBandSeed } from './QuoteBand/seed'
+import { statementSeed } from './Statement/seed'
+import { homeHeroSeed } from './HomeHero/seed'
 import { imagePairSeed, photoStripSeed } from './ImagePair/seed'
 import { introSeed } from './Intro/seed'
 import type { LayoutBlock } from './RenderBlocks'
@@ -30,6 +34,10 @@ export const BLOCK_SAMPLES: { name: string; block: LayoutBlock }[] = [
   { name: 'TileImage', block: tileImageSeed },
   { name: 'ImagePair', block: imagePairSeed },
   { name: 'PhotoStrip', block: photoStripSeed },
+  { name: 'HomeHero', block: homeHeroSeed },
+  { name: 'Statement', block: statementSeed },
+  { name: 'QuoteBand', block: quoteBandSeed },
+  { name: 'ProjectsShowcase', block: projectsShowcaseSeed },
   { name: 'RichText', block: richTextSeed },
   { name: 'StatGroups', block: statGroupsSeed },
   { name: 'FigureGrid', block: figureGridSeed },

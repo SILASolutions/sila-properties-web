@@ -18,6 +18,10 @@ import { CareersBandBlock } from './CareersBand/Component'
 import { CTABandBlock } from './CTABand/Component'
 import { FigureGridBlock } from './FigureGrid/Component'
 import { HeroFieldBlock } from './HeroField/Component'
+import { ProjectsShowcaseBlock } from './ProjectsShowcase/Component'
+import { QuoteBandBlock } from './QuoteBand/Component'
+import { StatementBlock } from './Statement/Component'
+import { HomeHeroBlock } from './HomeHero/Component'
 import { ImagePairBlock } from './ImagePair/Component'
 import { IntroBlock } from './Intro/Component'
 import { RichTextBlock } from './RichText/Component'
@@ -38,6 +42,10 @@ const blockComponents: {
 } = {
   heroField: HeroFieldBlock,
   split: SplitBlock,
+  projectsShowcase: ProjectsShowcaseBlock,
+  quoteBand: QuoteBandBlock,
+  statement: StatementBlock,
+  homeHero: HomeHeroBlock,
   intro: IntroBlock,
   tileImage: TileImageBlock,
   pictures: ImagePairBlock,

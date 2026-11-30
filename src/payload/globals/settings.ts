@@ -335,6 +335,7 @@ export const UIStrings: GlobalConfig = withGlobalReview({
       s('link', 'Back to the home page'),
     ]),
     group('general', 'General', [
+      s('quote', '“{quote}”', 'How a quote is set: its marks round the words.'),
       s('readMore', 'Read more'),
       s('search', 'Search'),
       s('noResults', 'Nothing matches that yet.'),

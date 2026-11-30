@@ -248,11 +248,14 @@ export function SelectControl({
   className,
   onChange,
   value: held,
+  required,
 }: {
   id: string
   name: string
   label: string
   placeholder: string
+  /** Marks the field with the design's asterisk (the choice itself is checked on sending). */
+  required?: boolean
   options: Option[]
   preselect?: string
   /** The address's query parameter that chooses an option. */
@@ -338,7 +341,12 @@ export function SelectControl({
   const chosen = options[index]
 
   return (
-    <div ref={root} className={cx('f sel', className)} data-open={open ? 'true' : 'false'}>
+    <div
+      ref={root}
+      className={cx('f sel', className)}
+      data-open={open ? 'true' : 'false'}
+      data-required={required ? '' : undefined}
+    >
       <span className="lab" id={`${id}-label`}>
         {label}
       </span>

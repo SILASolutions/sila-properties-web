@@ -312,3 +312,101 @@
     }
   }
 }
+
+/*
+ * ---------- the home hero (HomeHero; docs/DESIGN_INVENTORY.md, Home 1) ----------
+ * 1080 tall: the photo full-bleed, fading to Burgundy at its foot as drawn, the copy at the
+ * bottom left (the buttons end 97 above the foot) and the caption at the bottom right.
+ */
+@layer components {
+  .hh {
+    position: relative;
+    min-height: calc(1080 * var(--k));
+    align-content: end;
+    padding-bottom: calc(97 * var(--k));
+    color: var(--limestone);
+  }
+  .hh > .hh-ph {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--burgundy);
+  }
+  .hh > .hh-ph::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, var(--burgundy) 100%);
+  }
+  .hh-c {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hh .lbl {
+    color: var(--limestone);
+  }
+  .hh-c > h1,
+  .hh-c > h2 {
+    margin-top: calc(44 * var(--k));
+    color: var(--white);
+  }
+  .hh .gl {
+    margin-top: calc(44 * var(--k));
+  }
+  .hh .sub {
+    margin-top: calc(32 * var(--k));
+  }
+  .hh-l {
+    margin-top: calc(34 * var(--k));
+    max-width: calc(640 * var(--k));
+  }
+  .hh .btns {
+    margin-top: calc(32 * var(--k));
+    gap: calc(16 * var(--k));
+  }
+  .hh-cap {
+    position: absolute;
+    right: var(--m);
+    bottom: calc(101 * var(--k));
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(9 * var(--k));
+    text-align: right;
+  }
+
+  @media (max-width: 760px) {
+    .hh {
+      min-height: calc(844 * var(--k));
+      padding-bottom: calc(48 * var(--k));
+    }
+    .hh-c > h1,
+    .hh-c > h2 {
+      margin-top: calc(24 * var(--k));
+    }
+    .hh .gl {
+      margin-top: calc(28 * var(--k));
+    }
+    .hh .sub {
+      margin-top: calc(20 * var(--k));
+    }
+    .hh-l {
+      margin-top: calc(16 * var(--k));
+    }
+    .hh .btns {
+      margin-top: calc(24 * var(--k));
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hh-cap {
+      position: static;
+      grid-column: 1 / -1;
+      align-items: flex-start;
+      text-align: left;
+      margin-top: calc(24 * var(--k));
+    }
+  }
+}

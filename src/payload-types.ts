@@ -211,7 +211,11 @@ export interface Page {
   layout?:
     | (
         | HeroFieldBlock
+        | HomeHeroBlock
         | SplitBlock
+        | ProjectsShowcaseBlock
+        | QuoteBandBlock
+        | StatementBlock
         | IntroBlock
         | TileImageBlock
         | PicturesBlock
@@ -349,65 +353,45 @@ export interface SectionSettings {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SplitBlock".
+ * via the `definition` "HomeHeroBlock".
  */
-export interface SplitBlock {
-  header?: BlockHeader;
-  pictures?: ('none' | 'pair' | 'strip') | null;
+export interface HomeHeroBlock {
   /**
-   * Image pair: two images, narrow then wide (phones show the second only). Photo strip: up to eight.
-   */
-  images?:
-    | {
-        /**
-         * Until a photo is chosen, an empty placeholder frame shows here.
-         */
-        image?: (number | null) | Media;
-        /**
-         * Image pair: columns of 12 (default 4 then 8).
-         */
-        columns?: number | null;
-        /**
-         * The halftone pattern it reveals through.
-         */
-        pattern?: ('0' | '1' | '2' | '3') | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'split';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "BlockHeader".
- */
-export interface BlockHeader {
-  layout?: ('split' | 'stacked' | 'wide' | 'caption' | 'none') | null;
-  /**
-   * The small line with the square, e.g. "Who we are".
+   * The small line above the title.
    */
   label?: string | null;
   /**
-   * Shown in capitals. A line break here starts a new line.
+   * In capitals. Each line here is a line of the title.
    */
-  title?: string | null;
-  compactTitle?: boolean | null;
-  wideTitle?: boolean | null;
+  title: string;
   /**
-   * Wide layout only: how wide the title may run, in design pixels on a 1440-wide laptop design (900 if empty).
+   * The small capitals in Fired Clay under the gradient line.
    */
-  titleWidth?: number | null;
-  /**
-   * The larger first paragraph.
-   */
+  sub?: string | null;
   lede?: string | null;
+  ctas?:
+    | {
+        cta: CtaField;
+        id?: string | null;
+      }[]
+    | null;
+  image: number | Media;
   /**
-   * Smaller copy under the lede. Separate paragraphs with a blank line. Figures: {{stat:key}}.
+   * A portrait crop for phones (optional).
    */
-  body?: string | null;
-  cta?: CtaField;
+  mobileImage?: (number | null) | Media;
+  /**
+   * e.g. "30 Little Gibbs, Malabar Hill".
+   */
+  caption?: string | null;
+  /**
+   * e.g. "Artist’s impression".
+   */
+  captionNote?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeHero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1377,6 +1361,155 @@ export interface Job {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SplitBlock".
+ */
+export interface SplitBlock {
+  header?: BlockHeader;
+  pictures?: ('none' | 'pair' | 'strip' | 'wide') | null;
+  /**
+   * Image pair: two images, narrow then wide (phones show the second only). Photo strip: up to eight.
+   */
+  images?:
+    | {
+        /**
+         * Until a photo is chosen, an empty placeholder frame shows here.
+         */
+        image?: (number | null) | Media;
+        /**
+         * Image pair: columns of 12 (default 4 then 8).
+         */
+        columns?: number | null;
+        /**
+         * The halftone pattern it reveals through.
+         */
+        pattern?: ('0' | '1' | '2' | '3') | null;
+        /**
+         * One wide photo: its height in frame px (the design: 600 to 636).
+         */
+        height?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'split';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlockHeader".
+ */
+export interface BlockHeader {
+  layout?: ('split' | 'stacked' | 'wide' | 'caption' | 'none') | null;
+  /**
+   * The small line with the square, e.g. "Who we are".
+   */
+  label?: string | null;
+  /**
+   * Shown in capitals. A line break here starts a new line.
+   */
+  title?: string | null;
+  /**
+   * The small capitals under the title, e.g. "One principle, every project".
+   */
+  sub?: string | null;
+  compactTitle?: boolean | null;
+  wideTitle?: boolean | null;
+  /**
+   * Wide layout only: how wide the title may run, in design pixels on a 1440-wide laptop design (900 if empty).
+   */
+  titleWidth?: number | null;
+  /**
+   * The larger first paragraph.
+   */
+  lede?: string | null;
+  /**
+   * Smaller copy under the lede. Separate paragraphs with a blank line. Figures: {{stat:key}}.
+   */
+  body?: string | null;
+  cta?: CtaField;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectsShowcaseBlock".
+ */
+export interface ProjectsShowcaseBlock {
+  panels?:
+    | {
+        project: number | Project;
+        /**
+         * Leave empty to use the project’s hero photo.
+         */
+        image?: (number | null) | Media;
+        /**
+         * The small line over View project, e.g. "Phase 3 under way".
+         */
+        status?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'projectsShowcase';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteBandBlock".
+ */
+export interface QuoteBandBlock {
+  /**
+   * e.g. "Our founder".
+   */
+  label?: string | null;
+  /**
+   * The words only: the quotation marks are added.
+   */
+  quote: string;
+  /**
+   * e.g. "Sahil Vora, Founder".
+   */
+  attribution?: string | null;
+  cta: CtaField;
+  /**
+   * A strip of the maze pattern along the top, as on Home.
+   */
+  patternStrip?: boolean | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'quoteBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementBlock".
+ */
+export interface StatementBlock {
+  label?: string | null;
+  /**
+   * Each line of the title: the words before the photo, the photo (optional), and the words after it. In capitals.
+   */
+  lines?:
+    | {
+        before?: string | null;
+        after?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The small capitals under the title.
+   */
+  sub?: string | null;
+  lede?: string | null;
+  cta: CtaField;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statement';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "IntroBlock".
  */
 export interface IntroBlock {
@@ -1434,7 +1567,7 @@ export interface TileImageBlock {
  * via the `definition` "PicturesBlock".
  */
 export interface PicturesBlock {
-  pictures?: ('pair' | 'strip') | null;
+  pictures?: ('pair' | 'strip' | 'wide') | null;
   /**
    * Image pair: two images, narrow then wide (phones show the second only). Photo strip: up to eight.
    */
@@ -1452,6 +1585,10 @@ export interface PicturesBlock {
          * The halftone pattern it reveals through.
          */
         pattern?: ('0' | '1' | '2' | '3') | null;
+        /**
+         * One wide photo: its height in frame px (the design: 600 to 636).
+         */
+        height?: number | null;
         id?: string | null;
       }[]
     | null;
@@ -1547,7 +1684,11 @@ export interface FigureGridBlock {
         /**
          * Figures live in Stats, so one change updates every page.
          */
-        stat: number | Stat;
+        stat?: (number | null) | Stat;
+        /**
+         * Used when no figure is picked: years and dates only.
+         */
+        value?: string | null;
         /**
          * Empty: the figure’s own label.
          */
@@ -2478,7 +2619,11 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         heroField?: T | HeroFieldBlockSelect<T>;
+        homeHero?: T | HomeHeroBlockSelect<T>;
         split?: T | SplitBlockSelect<T>;
+        projectsShowcase?: T | ProjectsShowcaseBlockSelect<T>;
+        quoteBand?: T | QuoteBandBlockSelect<T>;
+        statement?: T | StatementBlockSelect<T>;
         intro?: T | IntroBlockSelect<T>;
         tileImage?: T | TileImageBlockSelect<T>;
         pictures?: T | PicturesBlockSelect<T>;
@@ -2567,37 +2712,26 @@ export interface SectionSettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SplitBlock_select".
+ * via the `definition` "HomeHeroBlock_select".
  */
-export interface SplitBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  pictures?: T;
-  images?:
+export interface HomeHeroBlockSelect<T extends boolean = true> {
+  label?: T;
+  title?: T;
+  sub?: T;
+  lede?: T;
+  ctas?:
     | T
     | {
-        image?: T;
-        columns?: T;
-        pattern?: T;
+        cta?: T | CtaFieldSelect<T>;
         id?: T;
       };
+  image?: T;
+  mobileImage?: T;
+  caption?: T;
+  captionNote?: T;
   section?: T | SectionSettingsSelect<T>;
   id?: T;
   blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "BlockHeader_select".
- */
-export interface BlockHeaderSelect<T extends boolean = true> {
-  layout?: T;
-  label?: T;
-  title?: T;
-  compactTitle?: T;
-  wideTitle?: T;
-  titleWidth?: T;
-  lede?: T;
-  body?: T;
-  cta?: T | CtaFieldSelect<T>;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2616,6 +2750,94 @@ export interface CtaFieldSelect<T extends boolean = true> {
   file?: T;
   division?: T;
   style?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SplitBlock_select".
+ */
+export interface SplitBlockSelect<T extends boolean = true> {
+  header?: T | BlockHeaderSelect<T>;
+  pictures?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        columns?: T;
+        pattern?: T;
+        height?: T;
+        id?: T;
+      };
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlockHeader_select".
+ */
+export interface BlockHeaderSelect<T extends boolean = true> {
+  layout?: T;
+  label?: T;
+  title?: T;
+  sub?: T;
+  compactTitle?: T;
+  wideTitle?: T;
+  titleWidth?: T;
+  lede?: T;
+  body?: T;
+  cta?: T | CtaFieldSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectsShowcaseBlock_select".
+ */
+export interface ProjectsShowcaseBlockSelect<T extends boolean = true> {
+  panels?:
+    | T
+    | {
+        project?: T;
+        image?: T;
+        status?: T;
+        id?: T;
+      };
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteBandBlock_select".
+ */
+export interface QuoteBandBlockSelect<T extends boolean = true> {
+  label?: T;
+  quote?: T;
+  attribution?: T;
+  cta?: T | CtaFieldSelect<T>;
+  patternStrip?: T;
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementBlock_select".
+ */
+export interface StatementBlockSelect<T extends boolean = true> {
+  label?: T;
+  lines?:
+    | T
+    | {
+        before?: T;
+        after?: T;
+        image?: T;
+        id?: T;
+      };
+  sub?: T;
+  lede?: T;
+  cta?: T | CtaFieldSelect<T>;
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2663,6 +2885,7 @@ export interface PicturesBlockSelect<T extends boolean = true> {
         image?: T;
         columns?: T;
         pattern?: T;
+        height?: T;
         id?: T;
       };
   section?: T | SectionSettingsSelect<T>;
@@ -2718,6 +2941,7 @@ export interface FigureGridBlockSelect<T extends boolean = true> {
     | T
     | {
         stat?: T;
+        value?: T;
         label?: T;
         compact?: T;
         meter?:
@@ -4333,6 +4557,10 @@ export interface UiString {
     link: string;
   };
   general: {
+    /**
+     * How a quote is set: its marks round the words.
+     */
+    quote: string;
     readMore: string;
     search: string;
     noResults: string;
@@ -4859,6 +5087,7 @@ export interface UiStringsSelect<T extends boolean = true> {
   general?:
     | T
     | {
+        quote?: T;
         readMore?: T;
         search?: T;
         noResults?: T;

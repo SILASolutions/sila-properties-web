@@ -63,7 +63,8 @@ describe('design rules', () => {
       // The one gradient the brand allows: the signature gradient (--grad-*), on the square and
       // the line only.
       for (const line of css.split('\n').filter((l) => l.includes('gradient(')))
-        expect(line, file).toMatch(/var\(--grad-[123]\)/)
+        // A photograph may fade to Burgundy at its foot, as the design draws its heroes.
+        expect(line, file).toMatch(/var\(--grad-[123]\)|transparent[^;]*var\(--burgundy\)/)
       const shadows = css.match(/box-shadow:[^;]+;/g) ?? []
       for (const shadow of shadows)
         expect(shadow, file).toMatch(/var\(--(drop|nav)-shadow\)|: none;/)

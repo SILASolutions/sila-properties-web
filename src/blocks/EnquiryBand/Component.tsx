@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+
 import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
 import { revealDelay } from '@/design/primitives/RowList'
@@ -11,7 +13,7 @@ import { doc, lines } from '../content'
 import { type BlockContext, sectionProps } from '../section-props'
 import { EnquiryForm, formContext } from './EnquiryForm'
 
-/** The reference's `.enq`: the title and line on five columns, the quick form on six. */
+/** The design's enquiry band (`.enq`): the heading centred over the form, 1200 wide. */
 export async function EnquiryBandBlock({
   label,
   title,
@@ -33,11 +35,16 @@ export async function EnquiryBandBlock({
     <Section {...settings} grid className="enq" label={text(label) || undefined}>
       <div className="el">
         {label ? <Label className="rv">{text(label)}</Label> : null}
-        <BlockTitle isFirst={isFirst} className="t48 lead48 rv" style={rd(1)}>
-          <HeadlineText text={lines(text(title)).join(' ')} />
+        <BlockTitle isFirst={isFirst} className="t88 rv" style={rd(1)}>
+          {lines(text(title)).map((line, i) => (
+            <Fragment key={i}>
+              {i ? <br /> : null}
+              <HeadlineText text={line} />
+            </Fragment>
+          ))}
         </BlockTitle>
         {body ? (
-          <p className="b14 m rv" style={rd(2)}>
+          <p className="b24 rv" style={rd(2)}>
             {text(body)}
           </p>
         ) : null}

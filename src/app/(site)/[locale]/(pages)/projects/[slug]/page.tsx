@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { cache } from 'react'
 
 import { doc, mediaImage } from '@/blocks/content'
+import { kickerOf } from '@/blocks/project-words'
 import { Button } from '@/design/primitives/Button'
 import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
@@ -17,7 +18,7 @@ import { fill, localizePath } from '@/lib/links'
 import { docMetadata } from '@/lib/seo/metadata'
 import { breadcrumbLd, ldJson } from '@/lib/seo/structured-data'
 import { decodeSegment, PayloadRedirects } from '@/lib/redirects/PayloadRedirects'
-import type { Download, Project, UiString } from '@/payload-types'
+import type { Download, Project } from '@/payload-types'
 import { StaffBar } from '@/visual-editor/StaffBar'
 
 type Args = { params: Promise<{ locale: string; slug: string }> }
@@ -40,18 +41,6 @@ async function nextProjectOf(project: Project, locale: Locale): Promise<Project 
   if (all.length < 2) return null
   const i = all.findIndex((p) => p.id === project.id)
   return all[(i + 1) % all.length] ?? null
-}
-
-type ProjectWords = UiString['project']
-
-/** The card's and the hero's kicker: the category's name, then the note ("Saral"). */
-export function kickerOf(project: Pick<Project, 'category' | 'kickerNote'>, words: ProjectWords) {
-  const category = {
-    'city-residences': words.cityResidences,
-    'second-homes': words.secondHomes,
-    workplaces: words.workplaces,
-  }[project.category]
-  return [category, project.kickerNote].filter(Boolean).join(' · ')
 }
 
 /**

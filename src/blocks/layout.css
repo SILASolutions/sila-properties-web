@@ -4,32 +4,43 @@
  * image pair and the photo strip. Themes come from the Section primitive, not these rules.
  */
 @layer components {
+  /*
+   * The design's split heading (docs/DESIGN_INVENTORY.md, "Spacing"): the label, then 57 lower
+   * the title (d88) with its sub-label 28 under it on the left; the copy starts at x 1180 (1060
+   * from the content edge), its top level with the title's. What follows takes the next rows.
+   */
   .split {
-    row-gap: calc(21 * var(--k));
+    row-gap: 0;
     align-items: start;
   }
   .split .lbl {
     grid-column: 1 / -1;
+    grid-row: 1;
   }
   .split > h1,
   .split > h2 {
-    grid-column: 1 / 7;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: calc(1000 * var(--k));
+    margin-top: calc(40 * var(--k));
+  }
+  .split > .hs {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    max-width: calc(1000 * var(--k));
+    margin-top: calc(28 * var(--k));
   }
   .split .r {
-    grid-column: 8 / 13;
+    grid-column: 1 / -1;
+    grid-row: 2 / span 2;
+    margin: calc(40 * var(--k)) 0 0 calc(1060 * var(--k));
     display: flex;
     flex-direction: column;
-    gap: calc(20 * var(--k));
+    gap: calc(24 * var(--k));
     align-items: flex-start;
   }
   .split .r .btn {
-    margin-top: calc(8 * var(--k));
-  }
-  .split .r > p.b24:first-child {
-    font-size: calc(28 * var(--k));
-    font-weight: 300;
-    line-height: 1.12;
-    letter-spacing: -0.025em;
+    margin-top: calc(16 * var(--k));
   }
   .paras p + p {
     margin-top: 1em;
@@ -113,35 +124,26 @@
     aspect-ratio: 1;
   }
 
-  @media (min-width: 761px) and (max-width: 1100px) {
-    .split > h1,
-    .split > h2 {
-      grid-column: 1 / 8;
-    }
-  }
-
   @media (max-width: 760px) {
     .split,
     .intro {
       row-gap: 0;
     }
-    .split > h1,
-    .split > h2,
-    .split .r,
     .intro .lead,
     .intro .bd {
       grid-column: 1 / -1;
     }
     .split > h1,
     .split > h2 {
-      margin-top: calc(14 * var(--k));
+      margin-top: calc(34 * var(--k));
+    }
+    .split > .hs {
+      margin-top: calc(20 * var(--k));
     }
     .split .r {
-      margin-top: calc(20 * var(--k));
+      grid-row: 4;
+      margin: calc(24 * var(--k)) 0 0;
       gap: calc(16 * var(--k));
-    }
-    .split .r > p.b24:first-child {
-      font-size: calc(20 * var(--k));
     }
     .shd {
       margin-bottom: calc(32 * var(--k));
@@ -189,6 +191,202 @@
     }
     .strip {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+/*
+ * The design's own sections (docs/DESIGN_INVENTORY.md, Home): the centred statement, the stacking
+ * project panels, the founder's quote and the one wide photo under a split heading.
+ */
+@layer components {
+  /* ---------- the statement (Statement; Home 3) ---------- */
+  .stm {
+    justify-items: center;
+    text-align: center;
+  }
+  .stm > * {
+    grid-column: 1 / -1;
+  }
+  .stm .lbl {
+    justify-content: center;
+  }
+  .stm > .gl {
+    margin-top: calc(54 * var(--k));
+  }
+  .stm > h1,
+  .stm > h2 {
+    margin-top: calc(34 * var(--k));
+    line-height: calc(100 * var(--k));
+  }
+  /* A window onto a photo, set into the line. */
+  .stm-w {
+    position: relative;
+    display: inline-block;
+    width: calc(150 * var(--k));
+    height: calc(90 * var(--k));
+    margin: 0 0.22em;
+    vertical-align: -0.08em;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+  .stm-w img {
+    object-fit: cover;
+  }
+  .stm > .sub {
+    margin-top: calc(70 * var(--k));
+  }
+  .stm-l {
+    margin-top: calc(28 * var(--k));
+    max-width: calc(620 * var(--k));
+  }
+  .stm > .btn {
+    margin-top: calc(44 * var(--k));
+  }
+
+  /* ---------- the project panels (ProjectsShowcase; Home 5): each sticky, 1080 tall ---------- */
+  .psc {
+    display: block;
+  }
+  .psc-p {
+    position: sticky;
+    top: 0;
+    isolation: isolate;
+    overflow: hidden;
+    height: calc(1080 * var(--k));
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    align-items: end;
+    padding: 0 var(--m) calc(90 * var(--k));
+    background: var(--burgundy);
+    color: var(--limestone);
+  }
+  .psc-ph {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .psc-ph::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, var(--burgundy) 140%);
+  }
+  .psc-c {
+    grid-column: 1 / 9;
+  }
+  .psc-n {
+    font-variant-numeric: tabular-nums;
+  }
+  .psc-k {
+    margin-top: calc(28 * var(--k));
+    color: var(--clay);
+  }
+  /* The name is typed as on its card; panels and heroes set it in capitals, as drawn. */
+  .psc-c > h1,
+  .psc-c > h2 {
+    margin-top: calc(24 * var(--k));
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .psc-c > .b24 {
+    margin-top: calc(24 * var(--k));
+  }
+  .psc-r {
+    grid-column: 9 / -1;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(22 * var(--k));
+    padding-bottom: calc(6 * var(--k));
+  }
+
+  /* ---------- the quote (QuoteBand; Home 7), under a strip of the maze ---------- */
+  .qb {
+    justify-items: center;
+    text-align: center;
+  }
+  .qb > * {
+    grid-column: 1 / -1;
+  }
+  .qb .lbl {
+    justify-content: center;
+  }
+  .qb-strip::before,
+  .qb-strip::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(70 * var(--k));
+    z-index: -1;
+    pointer-events: none;
+  }
+  .qb-strip::before {
+    background: var(--ivory);
+  }
+  .qb-strip::after {
+    background: url('/patterns/pattern-maze-ivory.jpg') 0 0 / calc(1085 * var(--k)) auto repeat;
+    opacity: 0.42;
+  }
+  .qb figure {
+    margin: calc(52 * var(--k)) 0 0;
+  }
+  .qb blockquote {
+    max-width: calc(1180 * var(--k));
+    margin: 0 auto;
+  }
+  .qb blockquote p {
+    line-height: 1.18;
+  }
+  .qb figcaption {
+    margin-top: calc(40 * var(--k));
+  }
+  .qb > .gl {
+    margin-top: calc(40 * var(--k));
+  }
+  .qb > .btn {
+    margin-top: calc(40 * var(--k));
+  }
+
+  /* ---------- one wide photo under a split heading (Pictures `wide`) ---------- */
+  .pw {
+    grid-column: 1 / -1;
+    height: calc(var(--ph-h, 620) * var(--k));
+    margin-top: calc(104 * var(--k));
+  }
+
+  @media (max-width: 760px) {
+    .stm > h1,
+    .stm > h2 {
+      line-height: 1.1;
+    }
+    .stm-w {
+      width: calc(64 * var(--k));
+      height: calc(38 * var(--k));
+    }
+    .stm > .sub {
+      margin-top: calc(32 * var(--k));
+    }
+    .psc-p {
+      height: calc(620 * var(--k));
+      padding-bottom: calc(40 * var(--k));
+      row-gap: calc(24 * var(--k));
+    }
+    .psc-c,
+    .psc-r {
+      grid-column: 1 / -1;
+    }
+    .psc-r {
+      justify-self: start;
+      align-items: flex-start;
+    }
+    .pw {
+      height: calc(260 * var(--k));
+      margin-top: calc(40 * var(--k));
     }
   }
 }

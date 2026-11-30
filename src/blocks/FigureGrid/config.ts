@@ -65,7 +65,8 @@ export const FigureGridBlock: Block = {
       minRows: 1,
       maxRows: 12,
       fields: [
-        ...figureFields(),
+        // Years stay plain text (CLAUDE.md content rule 2), as Home's "2019".
+        ...figureFields({ plainValue: true }),
         {
           name: 'compact',
           type: 'checkbox',
