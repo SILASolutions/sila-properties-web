@@ -10,9 +10,8 @@ import { getGlobal, payloadClient } from '@/lib/cms'
 import { getPagePaths, pageIdByPath, pagePaths } from '@/lib/page-paths'
 import { LivePreviewListener } from '@/lib/preview/LivePreviewListener'
 import { PayloadRedirects } from '@/lib/redirects/PayloadRedirects'
-import { legacyHashScript } from '@/lib/seo/legacy-hash'
 import { docMetadata } from '@/lib/seo/metadata'
-import { legacyRoutes, pageStructuredData } from '@/lib/seo/page-ld'
+import { pageStructuredData } from '@/lib/seo/page-ld'
 import { ldJson } from '@/lib/seo/structured-data'
 import { tags } from '@/payload/hooks/revalidate'
 import { SidewaysBlocks } from '@/scroll/SidewaysBlocks'
@@ -76,18 +75,11 @@ export default async function Page({ params }: Args) {
 
   // In draft mode each section carries its place in the layout, for the visual editor (ADR-0024).
   const layout = draft ? withEditIds(page.layout) : page.layout
-  const [structured, routes] = await Promise.all([
-    pageStructuredData(page, locale),
-    path === '/' ? legacyRoutes(locale) : Promise.resolve(null),
-  ])
+  const structured = await pageStructuredData(page, locale)
 
   return (
     // The footer is a sibling of <main>; chrome.css hides it on desktop when the page asks.
     <main id="main" data-footer={page.hideFooterOnDesktop ? 'hide-desktop' : undefined}>
-      {routes ? (
-        // The reference's hash routes (/#about) go to their pages before anything is drawn.
-        <script dangerouslySetInnerHTML={{ __html: legacyHashScript(routes) }} />
-      ) : null}
       {structured.length ? (
         <script
           type="application/ld+json"

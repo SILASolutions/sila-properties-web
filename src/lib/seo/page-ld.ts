@@ -1,11 +1,10 @@
-import { defaultLocale, type Locale } from '@/i18n/config'
+import type { Locale } from '@/i18n/config'
 import { getCollection, getGlobal } from '@/lib/cms'
 import { getServerSideURL } from '@/lib/get-url'
 import { localizePath } from '@/lib/links'
 import { getPagePaths } from '@/lib/page-paths'
 import type { Page } from '@/payload-types'
 
-import { hashRoutes } from './legacy-hash'
 import {
   breadcrumbLd,
   localBusinessLd,
@@ -91,17 +90,4 @@ export async function pageStructuredData(page: Page, locale: Locale): Promise<un
     )
   }
   return data
-}
-
-/** The home page's map from the reference's hash routes to the pages, in this language. */
-export async function legacyRoutes(locale: Locale) {
-  const pages = await getPagePaths()
-  return hashRoutes(
-    pages
-      .filter((page) => page.paths[defaultLocale] !== '/')
-      .map((page) => ({
-        english: page.paths[defaultLocale],
-        local: localizePath(page.paths[locale], locale),
-      })),
-  )
 }

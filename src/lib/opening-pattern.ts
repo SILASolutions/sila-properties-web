@@ -1,13 +1,7 @@
 import type { PatternId } from '@/motion/halftone/field'
 import type { Page } from '@/payload-types'
 
-type Blockish = { blockType?: string; pattern?: unknown; panels?: unknown }
-
-/**
- * Opening blocks with no pattern field of their own, which the reference still gives one: the
- * sites-grid home (its ROUTE_PAT["home-c"]).
- */
-const BLOCK_PATTERNS: Record<string, PatternId> = { heroSitesGrid: 2 }
+type Blockish = { blockType?: string; pattern?: unknown }
 
 const asPattern = (value: unknown): PatternId | null => {
   const n = Number(value)
@@ -16,16 +10,11 @@ const asPattern = (value: unknown): PatternId | null => {
     : null
 }
 
-/** The first halftone pattern a page opens with: its hero's, or its story intro's. */
+/** The first halftone pattern a page opens with: its first block's that has one. */
 export function openingPattern(layout: Page['layout'] | null | undefined): PatternId | null {
   for (const block of (layout ?? []) as Blockish[]) {
-    const own = asPattern(block.pattern) ?? BLOCK_PATTERNS[block.blockType ?? ''] ?? null
+    const own = asPattern(block.pattern)
     if (own !== null) return own
-    if (Array.isArray(block.panels))
-      for (const panel of block.panels as Blockish[]) {
-        const inner = asPattern(panel.pattern)
-        if (inner !== null) return inner
-      }
   }
   return null
 }

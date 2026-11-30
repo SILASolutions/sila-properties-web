@@ -3,7 +3,6 @@ import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
 import { Section } from '@/design/primitives/Section'
 import { cssVars } from '@/lib/css-vars'
-import { OptionCards } from '@/motion/diagrams/OptionCards'
 import type { IntroBlock as IntroData } from '@/payload-types'
 
 import { reveal } from '../BlockHeader'
@@ -18,7 +17,6 @@ export async function IntroBlock({
   body,
   extra,
   figures,
-  options,
   section,
   locale,
 }: IntroData & BlockContext) {
@@ -50,15 +48,6 @@ export async function IntroBlock({
             )
           })}
         </FigureGrid>
-      ) : null}
-      {extra === 'options' && options?.length ? (
-        <OptionCards
-          options={options.map((option) => ({
-            title: text(option.title),
-            text: text(option.text),
-            icon: option.icon ?? 'with',
-          }))}
-        />
       ) : null}
     </Section>
   )

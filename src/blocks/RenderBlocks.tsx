@@ -4,23 +4,10 @@ import type { Locale } from '@/i18n/config'
 import type { Page } from '@/payload-types'
 
 import { NumberedListBlock } from './NumberedList/Component'
-import { GroupedServicesBlock } from './GroupedServices/Component'
 import { RowListBlock } from './RowList/Component'
 import { ItemGridBlock } from './ItemGrid/Component'
-import { ValuesBlock } from './Values/Component'
-import { CycleBlock } from './Cycle/Component'
-import { OutputModelBlock } from './OutputModel/Component'
-import { StepPathBlock } from './StepPath/Component'
-import { Model4MBlock } from './Model4M/Component'
-import { OptionCardsBlock } from './OptionCards/Component'
-import { FeatureFM360Block } from './FeatureFM360/Component'
-import { CitiesStripBlock } from './CitiesStrip/Component'
-import { DivisionCardsBlock } from './DivisionCards/Component'
-import { ServiceRowsBlock } from './ServiceRows/Component'
 import { TimelineBlock } from './Timeline/Component'
 import { LeadersSliderBlock } from './LeadersSlider/Component'
-import { ClientGroupsBlock } from './ClientGroups/Component'
-import { ProjectDirectoryBlock } from './ProjectDirectory/Component'
 import { InsightsGridBlock } from './InsightsGrid/Component'
 import { JobsListBlock } from './JobsList/Component'
 import { DownloadsListBlock } from './DownloadsList/Component'
@@ -28,14 +15,9 @@ import { EnquiryBandBlock } from './EnquiryBand/Component'
 import { ContactBlockBlock } from './ContactBlock/Component'
 import { CareersApplyBlock } from './CareersApply/Component'
 import { CareersBandBlock } from './CareersBand/Component'
-import { CountedFiguresBlock } from './CountedFigures/Component'
 import { CTABandBlock } from './CTABand/Component'
 import { FigureGridBlock } from './FigureGrid/Component'
-import { FootprintBlock } from './Footprint/Component'
 import { HeroFieldBlock } from './HeroField/Component'
-import { HeroMosaicBlock } from './HeroMosaic/Component'
-import { HeroSitesGridBlock } from './HeroSitesGrid/Component'
-import { HorizontalStoryBlock } from './HorizontalStory/Component'
 import { ImagePairBlock } from './ImagePair/Component'
 import { IntroBlock } from './Intro/Component'
 import { RichTextBlock } from './RichText/Component'
@@ -55,37 +37,19 @@ const blockComponents: {
   [K in BlockType]: ComponentType<Extract<LayoutBlock, { blockType: K }> & BlockContext>
 } = {
   heroField: HeroFieldBlock,
-  heroSitesGrid: HeroSitesGridBlock,
-  heroMosaic: HeroMosaicBlock,
-  horizontalStory: HorizontalStoryBlock,
   split: SplitBlock,
   intro: IntroBlock,
   tileImage: TileImageBlock,
   pictures: ImagePairBlock,
   richText: RichTextBlock,
-  footprint: FootprintBlock,
   statGroups: StatGroupsBlock,
   figureGrid: FigureGridBlock,
-  countedFigures: CountedFiguresBlock,
   numberedList: NumberedListBlock,
-  groupedServices: GroupedServicesBlock,
   rowList: RowListBlock,
   itemGrid: ItemGridBlock,
-  values: ValuesBlock,
-  cycle: CycleBlock,
-  outputModel: OutputModelBlock,
-  stepPath: StepPathBlock,
-  model4m: Model4MBlock,
-  optionCards: OptionCardsBlock,
-  featureFM360: FeatureFM360Block,
-  citiesStrip: CitiesStripBlock,
-  divisionCards: DivisionCardsBlock,
-  serviceRows: ServiceRowsBlock,
   timeline: TimelineBlock,
   leadersSlider: LeadersSliderBlock,
-  clientGroups: ClientGroupsBlock,
   ctaBand: CTABandBlock,
-  projectDirectory: ProjectDirectoryBlock,
   insightsGrid: InsightsGridBlock,
   jobsList: JobsListBlock,
   downloadsList: DownloadsListBlock,

@@ -3,27 +3,15 @@ import { notFound } from 'next/navigation'
 
 import { Footer } from '@/design/chrome/Footer'
 import { ArrowLink } from '@/design/primitives/ArrowLink'
-import { Button, ButtonGroup } from '@/design/primitives/Button'
-import { DivisionMark } from '@/design/primitives/DivisionMark'
 import { FigureGrid, FigureItem } from '@/design/primitives/FigureItem'
 import { Label } from '@/design/primitives/Label'
-import { Media } from '@/design/primitives/Media'
-import { NumberedList } from '@/design/primitives/NumberedList'
 import { RowList } from '@/design/primitives/RowList'
-import { revealDelay } from '@/design/primitives/RowList'
-import { Section } from '@/design/primitives/Section'
-import { Wordmark } from '@/design/primitives/Wordmark'
-import { SmartLink } from '@/design/primitives/SmartLink'
-import { cssVars } from '@/lib/css-vars'
-import { Field } from '@/motion/Field'
-import { TileMosaic } from '@/motion/TileMosaic'
+import { Section, type SectionTheme } from '@/design/primitives/Section'
 import { HorizontalStory } from '@/scroll/HorizontalStory'
 import { SiteNav } from '@/scroll/SiteNav'
-import { StoryPanel } from '@/scroll/StoryPanel'
 
 import { FIGURES, FOOTER, NAV } from '../fixtures'
 import { HydrationMarker } from '../HydrationMarker'
-import sample from '../sample.jpg'
 import { SECTIONS, STORY } from './fixtures'
 
 export const metadata: Metadata = {
@@ -31,169 +19,37 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
+const PANEL_THEMES: SectionTheme[] = ['ink', 'cotton', 'navy']
+
 /**
- * M3 demo: snap per section with the horizontal story (home direction C, panels p1–p8), a tall
- * section, a short band that merges with the next, and the nav driven by the scroll system.
- * Development only, like the kitchen sink.
+ * The scroll engine's demo: snap per section with a sideways story (eight panels, one a screen,
+ * laid out as a sideways page lays out its sections), a tall section, a short band that merges
+ * with the next, and the nav driven by the scroll system. Development only, like the kitchen
+ * sink. Pages scroll natively unless Site Settings turns snapping on.
  */
 export default function ScrollDemo() {
   if (process.env.NODE_ENV === 'production' && process.env.KITCHEN_SINK !== '1') notFound()
-  const { intro, imagePair, statement, footprint, divisions, sectors, clients, contact } = STORY
 
   return (
     <>
       <SiteNav content={NAV} />
       <main>
-        <HorizontalStory label={STORY.label}>
-          <StoryPanel layout="intro" theme="ink">
-            <Field pattern={0} framing="intro" />
-            <div className="s">
-              <div>
-                <p className="s36">{intro.statement}</p>
-                <ButtonGroup>
-                  <Button href={intro.primary.href} variant="light">
-                    {intro.primary.label}
-                  </Button>
-                  <Button href={intro.secondary.href} variant="ghost">
-                    {intro.secondary.label}
-                  </Button>
-                </ButtonGroup>
-              </div>
-            </div>
-            <h1 className="t151">
-              {intro.title.map((line) => (
-                <span key={line} className="line">
-                  <span>{line}</span>
-                </span>
-              ))}
-            </h1>
-            <span className="scroll cap" aria-hidden="true">
-              {intro.scroll}
-              <i />
-            </span>
-          </StoryPanel>
-
-          <StoryPanel layout="imagePair" theme="navy">
-            <TileMosaic
-              src={sample.src}
-              edge="l"
-              cols={18}
-              label={imagePair.mosaic}
-              className="full"
-            />
-            <Media
-              className="inset"
-              image={{ url: sample.src, alt: imagePair.inset, focalX: 70 }}
-              sizes="340px"
-              reveal
-            />
-          </StoryPanel>
-
-          <StoryPanel layout="statement">
-            <Label>{statement.label}</Label>
-            <h2 className="t151">
-              {statement.title[0]}
-              <br />
-              {statement.title[1]}
-            </h2>
-            <div className="b">
-              <p className="b24">{statement.body}</p>
-              <ArrowLink href={statement.link.href}>{statement.link.label}</ArrowLink>
-            </div>
-          </StoryPanel>
-
-          <StoryPanel layout="footprint">
-            <Label>{footprint.label}</Label>
-            <h2 className="t78">{footprint.title}</h2>
-            <p className="bd b14 m">{footprint.body}</p>
-            <div className="figs4">
-              {footprint.figures.map(([value, label], i) => (
-                <div key={label} className="gs rv" style={cssVars({ '--rd': revealDelay(i) })}>
-                  <p className="f64" data-cu="">
-                    {value}
-                  </p>
-                  <p className="b14 m">{label}</p>
-                </div>
-              ))}
-            </div>
-          </StoryPanel>
-
-          <StoryPanel layout="divisions">
-            <Label>{divisions.label}</Label>
-            <h2 className="t56">{divisions.title}</h2>
-            <p className="bd b14 m">{divisions.body}</p>
-            <div className="cards">
-              {divisions.cards.map((card, i) => (
-                <SmartLink
-                  key={card.kind}
-                  href={card.href}
-                  className="card rv"
-                  style={cssVars({ '--rd': revealDelay(i) })}
-                >
-                  <Media
-                    image={{ url: sample.src, alt: card.caption }}
-                    sizes="400px"
-                    reveal
-                    pattern={(i % 4) as 0 | 1 | 2 | 3}
-                  />
-                  <span className="mk">
-                    <DivisionMark kind={card.kind} label={card.name} size="card" />
-                  </span>
-                  <p className="b14 m">{card.line}</p>
-                  <ArrowLink>{card.link}</ArrowLink>
-                </SmartLink>
-              ))}
-            </div>
-          </StoryPanel>
-
-          <StoryPanel layout="sectors" theme="navy">
-            <Label>{sectors.label}</Label>
-            <h2 className="t78">{sectors.title}</h2>
-            <NumberedList items={sectors.items} columns={2} rows={6} />
-            <ArrowLink href={sectors.link.href}>{sectors.link.label}</ArrowLink>
-          </StoryPanel>
-
-          <StoryPanel layout="clients">
-            <Label>{clients.label}</Label>
-            <h2 className="t78">{clients.title}</h2>
-            <ul>
-              {clients.names.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
-            </ul>
-          </StoryPanel>
-
-          <StoryPanel layout="contact" theme="ink">
-            <Label>{contact.label}</Label>
-            <h2 className="t78">
-              {contact.title[0]}
-              <br />
-              {contact.title[1]}
-            </h2>
-            <p className="bd b14 m">{contact.body}</p>
-            <Button href={contact.button.href} variant="light">
-              {contact.button.label}
-            </Button>
-            <div className="qfw" />
-            <nav className="so b14" aria-label={FOOTER.socialLabel}>
-              {FOOTER.social.links.map((link) => (
-                <SmartLink key={link.href} className="u" href={link.href} newTab>
-                  {link.label}
-                </SmartLink>
-              ))}
-            </nav>
-            <div className="wmw">
-              <Wordmark />
-            </div>
-            <p className="cp b12">{contact.copyright}</p>
-            <p className="lgp b12">
-              {FOOTER.legal.map((link) => (
-                <SmartLink key={link.href} href={link.href}>
-                  {link.label}
-                </SmartLink>
-              ))}
-            </p>
-          </StoryPanel>
+        <HorizontalStory label={STORY.label} className="sideways" pointer="fine">
+          {STORY.panels.map((panel, i) => {
+            const Heading = i === 0 ? 'h1' : 'h2'
+            return (
+              <Section key={i} theme={PANEL_THEMES[i % PANEL_THEMES.length]} grid>
+                <Label className="full">{panel.label}</Label>
+                <Heading className="t104 full mt-24">
+                  {panel.title.map((line) => (
+                    <span key={line} className="line">
+                      <span>{line}</span>
+                    </span>
+                  ))}
+                </Heading>
+              </Section>
+            )
+          })}
         </HorizontalStory>
 
         <Section theme="cotton" anchor="who" grid className="min-h-screen">

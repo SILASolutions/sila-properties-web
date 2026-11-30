@@ -6,44 +6,21 @@ import { FigureGrid, FigureItem } from '@/design/primitives/FigureItem'
 import { Grid12 } from '@/design/primitives/Grid12'
 import { Label } from '@/design/primitives/Label'
 import { Media } from '@/design/primitives/Media'
-import { RowList } from '@/design/primitives/RowList'
 import { Section } from '@/design/primitives/Section'
-import { CountedSquares } from '@/motion/CountedSquares'
-import { CompositionSquares } from '@/motion/diagrams/CompositionSquares'
-import { Cycle } from '@/motion/diagrams/Cycle'
 import { Meter } from '@/motion/diagrams/Meter'
-import { Model4M } from '@/motion/diagrams/Model4M'
-import { OptionCards } from '@/motion/diagrams/OptionCards'
-import { OutputModel } from '@/motion/diagrams/OutputModel'
-import { PriceScale } from '@/motion/diagrams/PriceScale'
-import { StepPath } from '@/motion/diagrams/StepPath'
 import { Timeline } from '@/motion/diagrams/Timeline'
 import { Field } from '@/motion/Field'
 import type { PatternId } from '@/motion/halftone/field'
 import { TileMosaic } from '@/motion/TileMosaic'
 
-import { FIGURES } from './fixtures'
-import {
-  COMPOSITION,
-  COUNTED,
-  CYCLE,
-  HERO,
-  IMAGE_ALT,
-  MILESTONES,
-  MODEL_4M,
-  OPTIONS,
-  OUTPUT_MODEL,
-  PATH,
-  PRICE_ROW,
-  RESULTS,
-} from './motion-fixtures'
+import { HERO, IMAGE_ALT, MILESTONES, RESULTS } from './motion-fixtures'
 import { Heading, mt, THEMES, ThemeBand } from './parts'
 import { ReplayPreloader } from './ReplayPreloader'
 import sample from './sample.jpg'
 
 const PATTERNS: PatternId[] = [0, 1, 2, 3]
 
-/** The M2 motion engine: every effect and diagram, in all three themes where they apply. */
+/** The motion engine: every effect, in all three themes where they apply. */
 export function MotionSection() {
   return (
     <>
@@ -70,7 +47,7 @@ export function MotionSection() {
         </div>
       </Section>
 
-      {/* Field: an inner-page hero, as on the reference's About page (pattern 0). */}
+      {/* Field: an inner-page hero (pattern 0). */}
       <div className="dark relative h-600 overflow-hidden d:h-760" data-ks="field-hero">
         <Field pattern={0} />
         <Label className="absolute top-96 left-[var(--m)] d:top-180">{HERO.label}</Label>
@@ -160,84 +137,6 @@ export function MotionSection() {
           className="col-span-12 mt-24 aspect-square d:col-span-4 d:mt-0"
         />
       </Section>
-
-      <Heading title="Counted squares and count-up" />
-      {THEMES.map((theme) => (
-        <ThemeBand key={theme} theme={theme}>
-          <FigureGrid className="full" columns={2}>
-            <FigureItem value={COUNTED.value} label={COUNTED.label} size="f120">
-              <CountedSquares
-                count={COUNTED.squares}
-                columns={24}
-                columnsMobile={20}
-                accent
-                className="mtv"
-                style={{ ['--mt' as string]: 28, ['--mm' as string]: 16 }}
-              />
-              <p className="cap m" style={{ marginTop: 10 }}>
-                {COUNTED.unit}
-              </p>
-            </FigureItem>
-            <FigureItem value={FIGURES[0]!.value} label={FIGURES[0]!.label} size="f120" />
-          </FigureGrid>
-        </ThemeBand>
-      ))}
-
-      <Heading title="Diagrams" />
-      {THEMES.map((theme) => (
-        <ThemeBand key={theme} theme={theme}>
-          <p className="cap m full" style={mt(48)}>
-            {'Cycle'}
-          </p>
-          <Cycle steps={CYCLE} />
-          <p className="cap m full" style={mt(96)}>
-            {'OutputModel'}
-          </p>
-          <OutputModel
-            steps={OUTPUT_MODEL.steps}
-            outcome={OUTPUT_MODEL.outcome}
-            label={OUTPUT_MODEL.label}
-          />
-          <p className="cap m full" style={mt(96)}>
-            {'StepPath'}
-          </p>
-          <StepPath
-            steps={PATH.steps}
-            highlight={PATH.highlight}
-            label={PATH.label}
-            className="mtv"
-            style={{ ['--mt' as string]: 24, ['--mm' as string]: 24 }}
-          />
-          <p className="cap m full" style={mt(96)}>
-            {'Model4M · CompositionSquares'}
-          </p>
-          <div className="col-span-12 mt-24 d:col-span-5">
-            <Model4M cells={MODEL_4M.cells} label={MODEL_4M.label} />
-          </div>
-          <div className="col-span-12 mt-24 d:col-span-5 d:col-start-8">
-            <CompositionSquares segments={COMPOSITION.segments}>
-              <p className="t32">{COMPOSITION.title}</p>
-            </CompositionSquares>
-          </div>
-          <p className="cap m full" style={mt(96)}>
-            {'OptionCards'}
-          </p>
-          <OptionCards options={OPTIONS} />
-          <p className="cap m full" style={mt(96)}>
-            {'PriceScale (in a row)'}
-          </p>
-          <RowList
-            style={mt(24)}
-            rows={[
-              {
-                title: PRICE_ROW.title,
-                text: PRICE_ROW.text,
-                attachment: <PriceScale from={PRICE_ROW.from} to={PRICE_ROW.to} />,
-              },
-            ]}
-          />
-        </ThemeBand>
-      ))}
 
       <Heading title="Timeline" />
       {(['navy', 'cotton'] as const).map((theme) => (

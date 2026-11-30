@@ -6,7 +6,6 @@ import { MobileMenu } from '@/design/chrome/MobileMenu'
 import { Nav } from '@/design/chrome/Nav'
 import { ArrowLink } from '@/design/primitives/ArrowLink'
 import { Button, ButtonGroup } from '@/design/primitives/Button'
-import { DivisionMark, type MarkSize } from '@/design/primitives/DivisionMark'
 import { FigureGrid, FigureItem } from '@/design/primitives/FigureItem'
 import { Grid12 } from '@/design/primitives/Grid12'
 import { Label } from '@/design/primitives/Label'
@@ -19,14 +18,13 @@ import { Wordmark } from '@/design/primitives/Wordmark'
 
 import {
   BUTTONS,
-  DIVISIONS,
   FIGURES,
   FOOTER,
   LABELS,
   MEDIA_CAPTIONS,
   NAV,
   ROWS,
-  SECTORS,
+  STAGES,
   TYPE_LADDER,
 } from './fixtures'
 import { HydrationMarker } from './HydrationMarker'
@@ -37,8 +35,6 @@ export const metadata: Metadata = {
   title: 'Kitchen sink',
   robots: { index: false, follow: false },
 }
-
-const MARK_SIZES: MarkSize[] = ['hero', 'card', 'row']
 
 /**
  * Every design primitive, type class and motion effect in the three section themes (M1, M2).
@@ -110,7 +106,7 @@ export default function KitchenSink() {
               )}
               <Button type="button">{BUTTONS.secondary}</Button>
             </ButtonGroup>
-            <ArrowLink href="/services/facilities">{BUTTONS.arrow}</ArrowLink>
+            <ArrowLink href="/portfolio">{BUTTONS.arrow}</ArrowLink>
           </div>
         </ThemeBand>
       ))}
@@ -130,8 +126,8 @@ export default function KitchenSink() {
       <Heading title="Numbered list, rows and figures" />
       {THEMES.map((theme) => (
         <ThemeBand key={theme} theme={theme} parity={theme === 'cotton' ? 'lists' : undefined}>
-          <NumberedList className="full" items={SECTORS} columns={2} />
-          <NumberedList className="full" style={mt(48)} items={SECTORS.slice(0, 2)} size="t40" />
+          <NumberedList className="full" items={STAGES} columns={2} />
+          <NumberedList className="full" style={mt(48)} items={STAGES.slice(0, 2)} size="t40" />
           <RowList style={mt(48)} rows={ROWS} />
           <RowList style={mt(48)} rows={ROWS.slice(0, 1)} />
           <FigureGrid className="full" style={mt(48)}>
@@ -142,7 +138,7 @@ export default function KitchenSink() {
         </ThemeBand>
       ))}
 
-      <Heading title="Wordmarks and division marks" />
+      <Heading title="Wordmarks" />
       {THEMES.map((theme) => (
         <ThemeBand key={theme} theme={theme}>
           <div className="full col-span-12 d:col-span-6">
@@ -151,19 +147,6 @@ export default function KitchenSink() {
           <div className="full mt-48 w-[320px]">
             <Wordmark variant="stacked" label={NAV.home.label} />
           </div>
-          {MARK_SIZES.map((size) => (
-            <div key={size} className="full mt-48 flex flex-wrap items-start gap-48">
-              <p className="cap m w-full">{`DivisionMark size="${size}"`}</p>
-              {DIVISIONS.map((division) => (
-                <DivisionMark
-                  key={division.kind}
-                  kind={division.kind}
-                  label={division.label}
-                  size={size}
-                />
-              ))}
-            </div>
-          ))}
         </ThemeBand>
       ))}
 
@@ -220,7 +203,7 @@ function NavFrame({
           tone={theme === 'cotton' ? 'light' : 'dark'}
           solid={solid}
           layout="inline"
-          currentPath="/services/facilities"
+          currentPath="/projects/30-little-gibbs"
         />
       </div>
     </Section>

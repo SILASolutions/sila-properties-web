@@ -13,14 +13,11 @@ import {
  * (ADR-0017), so every page path is rewritten to the English segment:
  *
  * - `/en/...` redirects to the unprefixed path, so each page has one address.
- * - The retired Hindi addresses (`/hi/...`) redirect to the English page at the same path.
  * - The first landing that tells where a visitor came from (UTM tags, or another site's
  *   referrer) is kept for 90 days, for the leads they send (M8, src/lib/forms/attribution.ts).
  * - Old websites' page addresses (`about-us.html`, `services.php` …) reach the pages too, so
  *   Admin → Redirects can send them on; any not redirected get the site's own 404.
  */
-const RETIRED = ['hi']
-
 /** Keeps the first touch, on whichever response the visit gets (a redirect included). */
 function withFirstTouch(request: NextRequest, response: NextResponse) {
   if (request.cookies.has(ATTRIBUTION_COOKIE)) return response
@@ -49,7 +46,7 @@ function route(request: NextRequest): NextResponse {
   if (VERIFICATION_FILE.test(pathname)) return NextResponse.next()
   const firstSegment = pathname.split('/')[1] ?? ''
 
-  if (firstSegment === defaultLocale || RETIRED.includes(firstSegment)) {
+  if (firstSegment === defaultLocale) {
     const url = request.nextUrl.clone()
     url.pathname = pathname.slice(firstSegment.length + 1) || '/'
     return NextResponse.redirect(url, 308)

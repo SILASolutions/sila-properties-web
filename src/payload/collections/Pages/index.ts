@@ -2,23 +2,10 @@ import { createBreadcrumbsField, createParentField } from '@payloadcms/plugin-ne
 import type { Block, CollectionConfig, Field } from 'payload'
 
 import { NumberedListBlock } from '@/blocks/NumberedList/config'
-import { GroupedServicesBlock } from '@/blocks/GroupedServices/config'
 import { RowListBlock } from '@/blocks/RowList/config'
 import { ItemGridBlock } from '@/blocks/ItemGrid/config'
-import { ValuesBlock } from '@/blocks/Values/config'
-import { CycleBlock } from '@/blocks/Cycle/config'
-import { OutputModelBlock } from '@/blocks/OutputModel/config'
-import { StepPathBlock } from '@/blocks/StepPath/config'
-import { Model4MBlock } from '@/blocks/Model4M/config'
-import { OptionCardsBlock } from '@/blocks/OptionCards/config'
-import { FeatureFM360Block } from '@/blocks/FeatureFM360/config'
-import { CitiesStripBlock } from '@/blocks/CitiesStrip/config'
-import { DivisionCardsBlock } from '@/blocks/DivisionCards/config'
-import { ServiceRowsBlock } from '@/blocks/ServiceRows/config'
 import { TimelineBlock } from '@/blocks/Timeline/config'
 import { LeadersSliderBlock } from '@/blocks/LeadersSlider/config'
-import { ClientGroupsBlock } from '@/blocks/ClientGroups/config'
-import { ProjectDirectoryBlock } from '@/blocks/ProjectDirectory/config'
 import { InsightsGridBlock } from '@/blocks/InsightsGrid/config'
 import { JobsListBlock } from '@/blocks/JobsList/config'
 import { DownloadsListBlock } from '@/blocks/DownloadsList/config'
@@ -26,14 +13,9 @@ import { EnquiryBandBlock } from '@/blocks/EnquiryBand/config'
 import { CareersApplyBlock } from '@/blocks/CareersApply/config'
 import { ContactBlockBlock } from '@/blocks/ContactBlock/config'
 import { CareersBandBlock } from '@/blocks/CareersBand/config'
-import { CountedFiguresBlock } from '@/blocks/CountedFigures/config'
 import { CTABandBlock } from '@/blocks/CTABand/config'
 import { FigureGridBlock } from '@/blocks/FigureGrid/config'
-import { FootprintBlock } from '@/blocks/Footprint/config'
 import { HeroFieldBlock } from '@/blocks/HeroField/config'
-import { HeroMosaicBlock } from '@/blocks/HeroMosaic/config'
-import { HeroSitesGridBlock } from '@/blocks/HeroSitesGrid/config'
-import { HorizontalStoryBlock } from '@/blocks/HorizontalStory/config'
 import { ImagePairBlock } from '@/blocks/ImagePair/config'
 import { IntroBlock } from '@/blocks/Intro/config'
 import { RichTextBlock } from '@/blocks/RichText/config'
@@ -160,9 +142,6 @@ export const Pages: CollectionConfig<'pages'> = withReview(
                 blocks: [
                   // Heroes
                   HeroFieldBlock,
-                  HeroSitesGridBlock,
-                  HeroMosaicBlock,
-                  HorizontalStoryBlock,
                   // Content
                   SplitBlock,
                   IntroBlock,
@@ -170,31 +149,15 @@ export const Pages: CollectionConfig<'pages'> = withReview(
                   ImagePairBlock,
                   RichTextBlock,
                   // Numbers
-                  FootprintBlock,
                   StatGroupsBlock,
                   FigureGridBlock,
-                  CountedFiguresBlock,
                   // Lists
                   NumberedListBlock,
-                  GroupedServicesBlock,
                   RowListBlock,
                   ItemGridBlock,
-                  ValuesBlock,
-                  // Diagrams
-                  CycleBlock,
-                  OutputModelBlock,
-                  StepPathBlock,
-                  Model4MBlock,
-                  OptionCardsBlock,
-                  FeatureFM360Block,
-                  CitiesStripBlock,
                   // Collections
-                  DivisionCardsBlock,
-                  ServiceRowsBlock,
                   TimelineBlock,
                   LeadersSliderBlock,
-                  ClientGroupsBlock,
-                  ProjectDirectoryBlock,
                   InsightsGridBlock,
                   JobsListBlock,
                   DownloadsListBlock,
@@ -229,7 +192,7 @@ export const Pages: CollectionConfig<'pages'> = withReview(
         admin: {
           position: 'sidebar',
           description:
-            'Leave empty for a main page. Pick a page to put this one under it, as Facilities sits under Services (its address becomes /services/facilities).',
+            'Leave empty for a main page. Pick a page to put this one under it: a page under About, named Our story, has the address /about/our-story.',
         },
       }),
       createBreadcrumbsField('pages', { admin: { hidden: true } }),

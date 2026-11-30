@@ -12,8 +12,8 @@ export const PATTERN_OPTIONS = [
 ]
 
 /**
- * The inner-page hero (BLUEPRINT §6.4, block 1): a label, an optional division mark, a short
- * line top right and the title in lines, over the animated halftone pattern.
+ * The inner-page hero: a label, a short line top right and the title in lines, over the animated
+ * pattern field.
  */
 export const HeroFieldBlock: Block = {
   slug: 'heroField',
@@ -28,7 +28,7 @@ export const HeroFieldBlock: Block = {
       name: 'label',
       type: 'text',
       localized: true,
-      admin: { description: 'e.g. "Services · Facilities".' },
+      admin: { description: 'e.g. "About us".' },
     },
     {
       name: 'sub',
@@ -42,15 +42,6 @@ export const HeroFieldBlock: Block = {
       localized: true,
       required: true,
       admin: { description: 'In capitals. Each line here is a line of the title.' },
-    },
-    {
-      name: 'division',
-      type: 'relationship',
-      relationTo: 'divisions',
-      admin: {
-        description:
-          'Shows this division’s logo as the headline. The title is then what search engines and screen readers read.',
-      },
     },
     {
       type: 'row',

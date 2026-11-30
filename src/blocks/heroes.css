@@ -56,15 +56,6 @@
   .hero h2.wide {
     max-width: calc(1240 * var(--k));
   }
-  /* A division's logo as the headline (ADR-0028): never wider than the headline's column. */
-  .hero .logo .line,
-  .hero .logo .line > span {
-    display: block;
-  }
-  .hero .logo .sbm {
-    max-width: 100%;
-    height: auto;
-  }
 
   .hc-hero {
     /* The first screen fits the screen: on screens wider than the 1440 × 900 frame the hero

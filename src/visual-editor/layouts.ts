@@ -10,34 +10,33 @@ export type StartingLayout = {
   name: string
   description: string
   blocks: string[]
-  /** Whether the page scrolls sideways on laptops: every page but home and the policies (ADR-0021). */
+  /** Whether the page scrolls sideways on laptops (an engine option; this design scrolls down). */
   sideways: boolean
 }
 
 export const STARTING_LAYOUTS: StartingLayout[] = [
   {
     key: 'service',
-    name: 'Service page',
+    name: 'Inner page',
     description:
-      'A headline over the pattern, an introduction, the services in numbered rows, and an enquiry form to finish.',
+      'A headline over the pattern, an introduction, a numbered list, rows of text, and an enquiry form to finish.',
     blocks: ['heroField', 'intro', 'numberedList', 'rowList', 'enquiryBand'],
-    sideways: true,
+    sideways: false,
   },
   {
     key: 'story',
     name: 'Story page',
-    description:
-      'A photo mosaic, words beside a photo, a timeline, the values, and a closing band.',
-    blocks: ['heroMosaic', 'split', 'timeline', 'values', 'ctaBand'],
-    sideways: true,
+    description: 'A headline, words beside a photo, a timeline, the values, and a closing band.',
+    blocks: ['heroField', 'split', 'timeline', 'numberedList', 'ctaBand'],
+    sideways: false,
   },
   {
     key: 'figures',
     name: 'Figures page',
     description:
-      'A headline, an introduction, figures in a grid and counted in squares, and a closing band.',
-    blocks: ['heroField', 'intro', 'figureGrid', 'countedFigures', 'ctaBand'],
-    sideways: true,
+      'A headline, an introduction, figures in a grid and in groups, and a closing band.',
+    blocks: ['heroField', 'intro', 'figureGrid', 'statGroups', 'ctaBand'],
+    sideways: false,
   },
   {
     key: 'text',
@@ -51,7 +50,7 @@ export const STARTING_LAYOUTS: StartingLayout[] = [
     name: 'Empty page',
     description: 'No sections yet: add your own in the editor.',
     blocks: [],
-    sideways: true,
+    sideways: false,
   },
 ]
 
