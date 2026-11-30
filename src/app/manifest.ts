@@ -16,8 +16,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     short_name: name,
     start_url: '/',
     display: 'browser',
-    background_color: OG_COLOURS.ink,
-    theme_color: OG_COLOURS.ink,
+    background_color: OG_COLOURS.ground,
+    theme_color: OG_COLOURS.ground,
     icons: [
       { src: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/brand/icon-512.png', sizes: '512x512', type: 'image/png' },

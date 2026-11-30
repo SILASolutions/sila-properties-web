@@ -6,7 +6,7 @@ import { ImageResponse } from 'next/og'
 import { insightType } from '@/blocks/InsightsGrid/insight-words'
 import { defaultLocale } from '@/i18n/config'
 import { getGlobal, payloadClient } from '@/lib/cms'
-import { OG_SIZE, OgCard } from '@/lib/seo/og'
+import { OG_FONTS, OG_MARK_FILE, OG_SIZE, OgCard, ogMark } from '@/lib/seo/og'
 import type { Insight, Job, Project } from '@/payload-types'
 
 /**
@@ -18,9 +18,23 @@ export const runtime = 'nodejs'
 const KINDS = ['pages', 'insights', 'jobs', 'projects'] as const
 type Kind = (typeof KINDS)[number]
 
-let geist: Promise<Buffer> | null = null
-const font = () =>
-  (geist ??= readFile(path.join(process.cwd(), 'src/design/fonts/Geist-Light.ttf')))
+/** The card's fonts and brand mark (the skin's: src/design/og-card.tsx), read once. */
+let fonts: Promise<{ name: string; data: Buffer; weight: 300 | 400; style: 'normal' }[]> | null =
+  null
+const loadFonts = () =>
+  (fonts ??= Promise.all(
+    OG_FONTS.map(async ({ name, file, weight }) => ({
+      name,
+      data: await readFile(path.join(process.cwd(), 'src/design/fonts', file)),
+      weight,
+      style: 'normal' as const,
+    })),
+  ))
+let markFile: Promise<string | null> | null = null
+const loadMark = () =>
+  (markFile ??= readFile(path.join(process.cwd(), 'public/brand', OG_MARK_FILE), 'utf8').catch(
+    () => null,
+  ))
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams
@@ -53,9 +67,14 @@ export async function GET(request: Request) {
       label = project.city || undefined
     }
   }
-  return new ImageResponse(<OgCard title={title} label={label} site={settings.siteName} />, {
-    ...OG_SIZE,
-    fonts: [{ name: 'Geist', data: await font(), weight: 300, style: 'normal' }],
-    headers: { 'cache-control': 'public, max-age=3600, s-maxage=86400' },
-  })
+  const file = await loadMark()
+  const mark = file ? ogMark(file) : null
+  return new ImageResponse(
+    <OgCard title={title} label={label} site={settings.siteName} mark={mark} />,
+    {
+      ...OG_SIZE,
+      fonts: await loadFonts(),
+      headers: { 'cache-control': 'public, max-age=3600, s-maxage=86400' },
+    },
+  )
 }
