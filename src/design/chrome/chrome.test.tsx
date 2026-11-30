@@ -83,9 +83,9 @@ describe('Nav', () => {
     expect(document.activeElement).toBe(menuButton)
   })
 
-  it('reflects the tone, solid and hidden states as the reference classes', () => {
+  it('reflects the tone and solid states, and stays in view when asked to hide', () => {
     const { container } = render(<Nav content={NAV} tone="dark" solid hidden />)
-    expect(container.querySelector('header')?.className).toBe('nav dark-nav solid hide')
+    expect(container.querySelector('header')?.className).toBe('nav dark-nav solid')
   })
 })
 

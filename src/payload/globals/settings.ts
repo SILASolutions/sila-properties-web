@@ -163,6 +163,8 @@ export const SiteSettings: GlobalConfig = {
           type: 'select',
           hasMany: true,
           label: 'Switch off these effects',
+          // The engine's effects the design doesn't show start off (owner, ADR-0003).
+          defaultValue: ['field', 'imageReveal', 'tiles', 'veil', 'preloader', 'countUp'],
           options: [
             { label: 'Pattern fields', value: 'field' },
             { label: 'Fade-up reveals', value: 'reveal' },
