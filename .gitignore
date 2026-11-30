@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Next.js and build output
+.next/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment: never commit secrets (see .env.example)
+.env
+.env*.local
+.env.sentry-build-plugin
+
+# Local uploads (staging and production use Supabase Storage)
+public/media/
+.uploads/
+
+# Vercel
+.vercel
+
+# Tests
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Review packs for SILA's teams (made from the CMS; shared by hand, not versioned)
+/review/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Earlier design rounds stay on this computer only (v7 is the source of truth; ADR-0001)
+/reference/v6/
+/reference/s/

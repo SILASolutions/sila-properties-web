@@ -1,0 +1,250 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SILA Properties Website Review (Copy)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Marcellus&display=swap">
+<style>
+/* Layout: the Figma pages rendered as exported images, real nav pinned on top, live overlays for the slider and founder bios, a review dock at the bottom. Single dark chrome by choice. */
+:root{
+  --bur:#260100; --clay:#D87742; --lime:#F6F6F2; --line:rgba(246,246,242,.18);
+  --ui:"Geist","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+html,body{background:var(--bur);margin:0}
+body{color:var(--lime);font-family:var(--ui)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bur)}
+.site{max-width:1920px;margin:0 auto;position:relative;background:var(--bur)}
+.site.mob{max-width:430px;box-shadow:0 0 0 1px var(--line)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;line-height:0}
+.nav img{width:100%;display:block;margin-bottom:-1.5625%;position:relative;z-index:0}
+.nav .hot{z-index:1}
+.mnav{aspect-ratio:390/64;overflow:visible;position:relative}
+.mnav img{position:absolute;width:100%;left:0;top:0}
+.hot{position:absolute;display:block;cursor:pointer;z-index:3}
+.hot:focus-visible,.sl-btn:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.sec{position:relative;overflow:hidden;overflow:clip;container-type:inline-size}
+.sec>.bg{position:absolute;left:0;width:100%;display:block}
+.sec.pre{opacity:0;transform:translateY(56px)}
+.sec.in{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.sec.in>.bg{animation:settle 1.6s var(--ease) both}
+@keyframes settle{from{transform:scale(1.035)}to{transform:scale(1)}}
+.stack .sec{position:sticky;top:0}
+.stack .sec.pre{transform:none}
+.ph{background:#3a0b07}
+.strip{display:block;width:100%;height:auto}
+/* gallery slider */
+.sl{position:absolute;overflow:hidden;z-index:2;touch-action:pan-y;cursor:grab}
+.sl-track{display:flex;gap:2.381%;height:100%;transition:transform .9s var(--ease)}
+.sl-slide{flex:0 0 73.81%;height:100%;background-repeat:no-repeat;background-size:200% 300%}
+.sl-count{position:absolute;z-index:2;font:400 calc(15/1920*100cqw)/1.5 var(--ui);color:#421B14;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl-bar{position:absolute;z-index:2;background:rgba(38,1,0,.15)}
+.sl-bar i{position:absolute;inset:0 auto 0 0;width:16.667%;background:var(--bur);transition:transform .9s var(--ease)}
+.sl-btn{position:absolute;z-index:3;background:transparent;border:0;cursor:pointer;padding:0}
+/* founder bio */
+.bio{position:absolute;z-index:2;opacity:0;pointer-events:none;background-repeat:no-repeat;transition:opacity .6s var(--ease)}
+.bio.on{opacity:1}
+/* journey timeline (live, mirrors the Figma Timeline frame) */
+.mwrap{position:relative;container-type:inline-size}
+.tl-col{position:absolute;z-index:2}
+.tl-stick{position:sticky;top:calc(var(--navh,64px) + 32px)}
+.mwrap .tl-col{z-index:4}
+.mwrap .tl-stick{top:var(--navh,64px);background:var(--bur);padding-bottom:calc(16/390*100cqw)}
+.tl-year{font:400 var(--fy)/1 "Marcellus",serif;letter-spacing:-.01em;color:var(--clay);display:block;transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.tl-year.flip{opacity:0;transform:translateY(12%)}
+.tl-sq{display:flex;gap:var(--sqg);margin-top:var(--sqt)}
+.tl-sq i{width:var(--sq);height:var(--sq);background:rgba(246,246,242,.14);transition:background .4s var(--ease)}
+.tl-sq i.on{background:var(--clay)}
+.tl-count{display:flex;justify-content:space-between;width:var(--cw);margin-top:var(--ct);font:400 var(--fc)/1.55 var(--ui);color:var(--lime);font-variant-numeric:tabular-nums}
+.tl-track,.tl-prog{position:absolute;z-index:2;width:1px}
+.tl-track{background:rgba(246,246,242,.18)}
+.tl-prog{background:var(--clay);transition:height .6s var(--ease)}
+.tl-m{position:absolute;z-index:2;opacity:.32;transition:opacity .5s var(--ease)}
+.tl-m.past{opacity:.6}.tl-m.on{opacity:1}
+.tl-m b{position:absolute;left:0;top:0;width:var(--mk);height:var(--mk);box-sizing:border-box;border:1px solid var(--lime);background:var(--bur);transition:background .4s,border-color .4s}
+.tl-m.past b,.tl-m.on b{background:var(--clay);border-color:var(--clay)}
+.tl-m h3{margin:0;position:absolute;left:var(--tx);top:var(--yt);font:400 var(--fh)/1.12 "Marcellus",serif;color:var(--lime)}
+.tl-m p{margin:0;position:absolute;left:var(--tx);top:var(--pt);right:0;font:300 var(--fp)/1.5 var(--ui);color:var(--lime)}
+/* dock */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;
+  display:flex;align-items:center;gap:8px;padding:8px;background:rgba(38,1,0,.92);backdrop-filter:blur(8px);border:1px solid var(--line);
+  max-width:calc(100% - 32px)}
+.dock button,.dock select{font:500 12px/1 var(--ui);color:var(--lime);background:transparent;border:1px solid var(--line);padding:9px 12px;cursor:pointer}
+.dock select{min-width:0;max-width:44vw;background:var(--bur);letter-spacing:0}
+.dock button:hover,.dock select:hover{border-color:var(--clay)}
+.dock button:focus-visible,.dock select:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.dock button[aria-pressed="true"]{border-color:var(--clay);color:var(--clay)}
+.dock .count{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums;padding:0 6px;white-space:nowrap}
+.dock .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);padding:0 6px;white-space:nowrap}
+.seg{display:flex}
+.seg button+button{border-left:0}
+@media (max-width:760px){.dock .tag,.dock .count{display:none}}
+@media (prefers-reduced-motion:reduce){.sec.pre{opacity:1;transform:none}.sec.in,.sec.in>.bg,.sl-track,.sl-bar i,.bio{transition:none;animation:none}}
+</style>
+
+<div class="site" id="site">
+  <div class="nav" id="nav"></div>
+  <main id="view"></main>
+</div>
+
+<div class="dock" role="navigation" aria-label="Review controls">
+  <span class="tag">Round 5</span>
+  <div class="seg" role="group" aria-label="Viewport">
+    <button id="vd" type="button" aria-pressed="true">Desktop</button>
+    <button id="vm" type="button" aria-pressed="false">Mobile</button>
+  </div>
+  <button id="prev" type="button" aria-label="Previous page">&larr;</button>
+  <select id="page" aria-label="Choose a page"></select>
+  <button id="next" type="button" aria-label="Next page">&rarr;</button>
+  <span class="count" id="count"></span>
+</div>
+
+<script>
+const DATA={"D":{"home":[["01 Hero · Further Together",1,0,1080],["02 Key figures",1,1080,500],["03 Introduction",1,1580,991],["04 Featured addresses",1,2571,512],["05.1 Project · 30 LITTLE GIBBS",2,0,1080],["05.2 Project · INNER CIRCLE",2,1080,1080],["05.3 Project · SHUBHAM",2,2160,1080],["05.4 Project · SILA TOWER",3,0,1080],["06 The SILA difference",3,1080,1360],["07 Founder quote",3,2440,709],["08 Enquiry form",4,0,1080],["Footer",4,1080,1200]],"about":[["01 Hero · Shaped by place",1,0,1523],["02 Our story",1,1523,632],["03 Our journey",2,0,2433],["04 Our philosophy",2,2433,987],["05 Our values",3,0,805],["06 Our approach",3,805,1627],["07 SILA Group",3,2432,825],["08 Enquiry form",4,0,1080],["Footer",4,1080,1200]],"portfolio":[["01 Hero · Our portfolio",1,0,720],["02 Six addresses",1,720,1910],["03 Enquiry form",1,2630,1080],["Footer",2,0,1200]],"lg":[["01 Hero · 30 Little Gibbs",1,0,1080],["02 At a glance",1,1080,453],["03 Overview",1,1533,830],["04 Gallery",1,2363,1368],["05 Disclaimer",1,3731,204],["06 Next project",2,0,720],["07 Enquiry form · Register you",2,720,1080],["Footer",2,1800,1200]],"ic":[["01 Hero · Inner Circle",1,0,1080],["02 At a glance",1,1080,413],["03 Overview",1,1493,794],["04 Gallery",1,2287,1368],["05 Disclaimer",1,3655,204],["06 Next project",2,0,720],["07 Enquiry form · Register you",2,720,1080],["Footer",2,1800,1200]],"sh":[["01 Hero · Shubham",1,0,1080],["02 At a glance",1,1080,453],["03 Overview",1,1533,830],["04 Gallery",1,2363,1368],["05 Disclaimer",1,3731,204],["06 Next project",2,0,720],["07 Enquiry form · Register you",2,720,1080],["Footer",2,1800,1200]],"tw":[["01 Hero · SILA Tower",1,0,1080],["02 At a glance",1,1080,493],["03 Overview",1,1573,866],["04 Gallery",1,2439,1368],["05 Disclaimer",2,0,204],["06 Next project",2,204,720],["07 Enquiry form · Register you",2,924,1080],["Footer",2,2004,1200]],"nk":[["01 Hero · Nine Kemps Corner",1,0,1080],["02 At a glance",1,1080,413],["03 Overview",1,1493,830],["04 Gallery",1,2323,1368],["05 Disclaimer",1,3691,204],["06 Next project",2,0,720],["07 Enquiry form · Register you",2,720,1080],["Footer",2,1800,1200]],"tc":[["01 Hero · The Collective",1,0,1080],["02 At a glance",1,1080,453],["03 Overview",1,1533,794],["04 Gallery",1,2327,1368],["05 Disclaimer",1,3695,204],["06 Next project",2,0,720],["07 Enquiry form · Register you",2,720,1080],["Footer",2,1800,1200]],"people":[["01 Hero · People",1,0,812],["02 Founders",1,812,1484],["03 Properties team",1,2296,1283],["04 Partners by discipline",2,0,1474],["05 Work with us",2,1474,472],["06 Enquiry form",2,1946,1080],["Footer",3,0,1200]],"careers":[["01 Hero · Build what lasts",1,0,1443],["02 Why SILA",1,1443,736],["03 How we work",1,2179,544],["04 Open roles",1,2723,1096],["05 Enquiry form",2,0,1080],["Footer",2,1080,1200]],"contact":[["01 Hero · Your story starts he",1,0,827],["02 Visit request form",1,827,1080],["03 Corporate office",1,1907,880],["Footer",1,2787,1200]],"sent":[["all",1,0,1080]]},"M":{"home":[3900,3900,1610],"about":[3900,3900,3900,990],"people":[3900,2853],"careers":[3900,1940],"contact":[3900,25],"sent":[844],"lg":[3900,1731],"ic":[3900,1730],"sh":[3900,1759],"tw":[3900,2104],"nk":[3900,1922],"tc":[3900,1672]},"PF":{"d":{"tabs":[[120,580,70,31],[246,580,194,31],[496,580,185,31],[737,580,228,31]],"all":{"h":2630,"cards":[["lg",120,760,533,807],["ic",693,760,533,807],["sh",1267,760,533,807],["tw",120,1663,533,807],["nk",693,1663,533,807],["tc",1267,1663,533,807]]},"city":{"h":1727,"cards":[["lg",120,760,533,807],["sh",693,760,533,807],["nk",1267,760,533,807]]},"second":{"h":1727,"cards":[["ic",120,760,533,807],["tc",693,760,533,807]]},"work":{"h":1727,"cards":[["tw",120,760,533,807]]}},"m":{"tabs":[[20,572,29,13],[72,572,81,13],[176,572,77,13],[277,572,95,13]],"all":{"h":4541,"cards":[["lg",20,686,350,546],["ic",20,1280,350,546],["sh",20,1874,350,567],["tw",20,2489,350,546],["nk",20,3083,350,546],["tc",20,3677,350,792]]},"city":{"h":2513,"cards":[["lg",20,686,350,546],["sh",20,1280,350,567],["nk",20,1895,350,546]]},"second":{"h":2144,"cards":[["ic",20,686,350,546],["tc",20,1280,350,792]]},"work":{"h":1304,"cards":[["tw",20,686,350,546]]},"rest":2267}},"G":{"gal":{"lg":{"n":6,"slide":[1240,760],"gap":40,"slider":[120,344,1680,760],"counter":[120,1169,50,23],"bar":[194,1179,480,2],"prev":[1680,1152,56,56],"next":[1744,1152,56,56]}},"fd":{"h":1484,"cards":[["Sahil Vora",80,324,860,1000],["Rushabh Vora",980,324,860,1000]]},"fm":{"sec":[0,506,390,1068],"cards":[["Sahil Vora",20,660,350,407],["Rushabh Vora",20,1095,350,407]]},"td":{"n":9,"slider":[120,488,1680,539],"card":360,"gap":40,"counter":[120,1084,50,23],"bar":[194,1094,480,2],"prev":[1680,1067,56,56],"next":[1744,1067,56,56]},"tm":{"n":9,"slider":[20,1972,350,393],"card":260,"gap":16,"counter":[20,2400,47,21],"bar":[91,2410,140,2],"prev":[274,2389,44,44],"next":[326,2389,44,44]},"tlD":{"col":[120,397,720,1876],"fy":240,"sqt":32,"sq":16,"sqg":6,"ct":32,"cw":346,"fc":15,"track":[986,397,1876],"mx":980,"mw":820,"mk":13,"tx":49,"yt":0,"pt":61,"fh":44,"fp":22,"end":2273,"ms":[397,547,730,880,1063,1213,1363,1513,1696,1846,1996,2179],"miles":[["2010","Founded in Mumbai as an integrated facility management company."],["2014","Formed a joint venture with Construction Management & Development (CM&D), USA, entering project management and real estate advisory."],["2015","Received investment from prominent family offices and INSEAD faculty."],["2018","Acquired CM&D’s full stake in the joint venture and began building our proprietary technology platform."],["2019","Secured private equity investment from Norwest Venture Partners, USA."],["2019","Launched SILA Properties, the Group’s development business."],["2022","Acquired 100% of FFServices from the Shapoorji Pallonji Group."],["2024","Crossed a INR 1,000 Cr revenue run rate in the services business, and welcomed investment from the MS Dhoni Family Office."],["2025","Launched the Material Handling Equipment business."],["2026","Acquired 100% of SMS Integrated Facility Services from Samara Capital."],["2026","Permira made its India entry with a USD 100 million investment in SILA’s business services platform."],["2026","The family offices of Godrej, JSW, Lodha and Sattva invested in SILA."]]},"tlM":{"col":[20,2133,350,2933],"fy":108,"sqt":32,"sq":16,"sqg":6,"ct":32,"cw":346,"fc":14,"track":[26,2362,2704],"mx":20,"mw":350,"mk":13,"tx":0,"yt":41,"pt":75,"fh":20,"fp":22,"end":5066,"ms":[2362,2592,2888,3118,3381,3611,3808,4005,4268,4465,4695,4925],"miles":[["2010","Founded in Mumbai as an integrated facility management company."],["2014","Formed a joint venture with Construction Management & Development (CM&D), USA, entering project management and real estate advisory."],["2015","Received investment from prominent family offices and INSEAD faculty."],["2018","Acquired CM&D’s full stake in the joint venture and began building our proprietary technology platform."],["2019","Secured private equity investment from Norwest Venture Partners, USA."],["2019","Launched SILA Properties, the Group’s development business."],["2022","Acquired 100% of FFServices from the Shapoorji Pallonji Group."],["2024","Crossed a ₹1,000 Cr revenue run rate in the services business, and welcomed investment from the MS Dhoni Family Office."],["2025","Launched the Material Handling Equipment business."],["2026","Acquired 100% of SMS Integrated Facility Services from Samara Capital."],["2026","Permira made its India entry with a USD 100 million investment in SILA’s business services platform."],["2026","The family offices of Godrej, JSW, Lodha and Sattva invested in SILA."]]}}};
+const NAMES=[["home","01 Home","home"],["about","02 About","about"],["portfolio","03 Portfolio","home"],["lg","03.1 30 Little Gibbs","home"],["ic","03.2 Inner Circle","home"],["sh","03.3 Shubham","home"],["tw","03.4 SILA Tower","home"],["nk","03.5 Nine Kemps Corner","home"],["tc","03.6 The Collective","home"],["people","04 People","people"],["careers","05 Careers","careers"],["contact","06 Contact","contact"],["sent","Enquiry sent",null]];
+const PROJ=["lg","ic","sh","tw","nk","tc"];
+const PANEL={"05.1":"lg","05.2":"ic","05.3":"sh","05.4":"tw"};
+const NAVHOT=[["home",80,24,387,64],["about",736,33,62,46],["portfolio",850,33,100,46],["people",1002,33,69,46],["careers",1123,33,77,46],["contact",1252,33,78,46],["contact",1666,24,174,64]];
+const $=s=>document.getElementById(s); const sel=$("page"), view=$("view"), nav=$("nav"), count=$("count"), site=$("site");
+NAMES.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=p[1];sel.appendChild(o);});
+const cache={};
+function load(name,ext){const k=name+"."+(ext||"jpg"); if(!cache[k]) cache[k]=fetch("v7/"+k).then(r=>{if(!r.ok) throw new Error(r.status); return r.blob();}).then(b=>URL.createObjectURL(b)).catch(e=>{delete cache[k]; throw e;}); return cache[k];}
+const idx=id=>NAMES.findIndex(p=>p[0]===id);
+const pct=(v,t)=>(v/t*100)+"%";
+function box(el,x,y,w,h,H){el.style.left=pct(x,1920); el.style.top=pct(y,H); el.style.width=pct(w,1920); el.style.height=pct(h,H);}
+function hot(parent,x,y,w,h,H,target,label){const a=document.createElement("a"); a.className="hot"; a.href="#"+target; a.setAttribute("aria-label",label); box(a,x,y,w,h,H);
+  a.addEventListener("click",e=>{e.preventDefault(); show(idx(target),true);}); parent.appendChild(a);}
+let io, token=0, cur=0, mode=(window.innerWidth<760?"m":"d");
+
+function gallery(d,k,H){
+  const G=DATA.G.gal[k]||DATA.G.gal.lg, n=G.n; let i=0;
+  const sl=document.createElement("div"); sl.className="sl"; box(sl,...G.slider,H); sl.setAttribute("role","region"); sl.setAttribute("aria-label","Gallery, use the arrows to move between images");
+  const tr=document.createElement("div"); tr.className="sl-track"; tr.style.gap=pct(G.gap,G.slider[2]); sl.appendChild(tr);
+  const rows=Math.ceil(n/2); const slides=[]; for(let s=0;s<n;s++){const e=document.createElement("div"); e.className="sl-slide"; e.style.flex="0 0 "+pct(G.slide[0],G.slider[2]); e.style.backgroundSize="200% "+(rows*100)+"%"; e.style.backgroundPosition=((s%2)*100)+"% "+(rows>1?Math.floor(s/2)/(rows-1)*100:0)+"%"; tr.appendChild(e); slides.push(e);}
+  load("gal-"+k).then(u=>slides.forEach(e=>e.style.backgroundImage="url("+u+")"));
+  const c=document.createElement("div"); c.className="sl-count"; box(c,G.counter[0],G.counter[1],G.counter[2]+20,G.counter[3],H); c.style.height="auto";
+  const bar=document.createElement("div"); bar.className="sl-bar"; box(bar,...G.bar,H); const ind=document.createElement("i"); ind.style.width=pct(1,n); bar.appendChild(ind);
+  const go=v=>{i=Math.max(0,Math.min(n-1,v)); tr.style.transform="translateX(-"+slides[i].offsetLeft+"px)"; c.textContent=String(i+1).padStart(2,"0")+" / "+String(n).padStart(2,"0"); ind.style.transform="translateX("+(i*100)+"%)";};
+  [["Previous image",G.prev,-1],["Next image",G.next,1]].forEach(([l,r,dir])=>{const b=document.createElement("button"); b.type="button"; b.className="sl-btn"; b.setAttribute("aria-label",l); box(b,...r,H); b.addEventListener("click",()=>go(i+dir)); d.appendChild(b);});
+  let sx=null; sl.addEventListener("pointerdown",e=>{sx=e.clientX;}); sl.addEventListener("pointerup",e=>{ if(sx===null) return; const dx=e.clientX-sx; if(Math.abs(dx)>40) go(i+(dx<0?1:-1)); sx=null;});
+  d.append(sl,c,bar); go(0);
+  if("ResizeObserver" in window) new ResizeObserver(()=>{tr.style.transition="none"; go(i); tr.offsetWidth; tr.style.transition="";}).observe(sl);
+}
+function bios(par,img,cards,W,H,sec){
+  // sec = [x,y,w,h] of the founders section inside par's coordinate space; cards are in the same space
+  load(img).then(u=>{
+    cards.forEach(([name,x,y,w,h])=>{
+      const b=document.createElement("div"); b.className="bio"; boxW(b,x,y,w,h,W,H);
+      b.style.backgroundImage="url("+u+")"; b.style.backgroundSize=pct(sec[2],w)+" "+pct(sec[3],h); b.style.backgroundPosition=pct(x-sec[0],sec[2]-w)+" "+pct(y-sec[1],sec[3]-h);
+      const a=document.createElement("button"); a.type="button"; a.className="hot sl-btn"; a.setAttribute("aria-label","Read bio, "+name); a.setAttribute("aria-expanded","false"); boxW(a,x,y,w,h,W,H);
+      a.addEventListener("click",()=>{const on=b.classList.toggle("on"); a.setAttribute("aria-expanded",on);}); par.append(b,a);
+    });
+  });
+}
+function founders(d,H){ bios(d,"founders-open",DATA.G.fd.cards,1920,H,[0,0,1920,H]); }
+const TL_D=Object.assign({W:1920},DATA.G.tlD), TL_M=Object.assign({W:390},DATA.G.tlM);
+let LIS=[];
+function boxW(el,x,y,w,h,W,H){el.style.left=pct(x,W); el.style.top=pct(y,H); el.style.width=pct(w,W); if(h!=null) el.style.height=pct(h,H);}
+function timeline(par,c,H){
+  const W=c.W, u=v=>(v/W*100)+"cqw";
+  [["--fy",c.fy],["--sqt",c.sqt],["--sq",c.sq],["--sqg",c.sqg],["--ct",c.ct],["--cw",c.cw],["--fc",c.fc],["--mk",c.mk],["--tx",c.tx],["--yt",c.yt],["--pt",c.pt],["--fh",c.fh],["--fp",c.fp]].forEach(([k,v])=>par.style.setProperty(k,u(v)));
+  const col=document.createElement("div"); col.className="tl-col"; boxW(col,c.col[0],c.col[1],c.col[2],c.col[3],W,H);
+  const st=document.createElement("div"); st.className="tl-stick"; col.appendChild(st);
+  const yr=document.createElement("span"); yr.className="tl-year"; yr.setAttribute("aria-live","polite"); st.appendChild(yr);
+  const sq=document.createElement("div"); sq.className="tl-sq"; const sqs=[]; for(let k=0;k<16;k++){const e=document.createElement("i"); sq.appendChild(e); sqs.push(e);} st.appendChild(sq);
+  const cn=document.createElement("div"); cn.className="tl-count"; cn.innerHTML="<span></span><span></span><span></span>"; cn.children[0].textContent=c.miles[0][0]; cn.children[2].textContent=c.miles[c.miles.length-1][0]; st.appendChild(cn);
+  const tr=document.createElement("div"); tr.className="tl-track"; boxW(tr,c.track[0],c.track[1],1,c.track[2],W,H); tr.style.width="1px";
+  const pg=document.createElement("div"); pg.className="tl-prog"; boxW(pg,c.track[0],c.track[1],1,0,W,H); pg.style.width="1px";
+  const MILES=c.miles; const ms=MILES.map(([y,txt],i)=>{const m=document.createElement("div"); m.className="tl-m"; const y0=c.ms[i], y1=c.ms[i+1]||c.end; boxW(m,c.mx,y0,c.mw,y1-y0,W,H);
+    m.innerHTML="<b></b><h3></h3><p></p>"; m.querySelector("h3").textContent=y; m.querySelector("p").textContent=txt; return m;});
+  par.append(col,tr,pg,...ms);
+  let last=-1;
+  const upd=()=>{ document.documentElement.style.setProperty("--navh",nav.offsetHeight+"px");
+    const mid=innerHeight*0.55; let a=0; ms.forEach((m,i)=>{ if(m.getBoundingClientRect().top<mid) a=i; });
+    if(a===last) return; last=a;
+    ms.forEach((m,i)=>{ m.classList.toggle("on",i===a); m.classList.toggle("past",i<a); });
+    const y=+MILES[a][0], y0=+MILES[0][0]; if(yr.textContent!==String(y)){ yr.classList.add("flip"); setTimeout(()=>{yr.textContent=y; yr.classList.remove("flip");},180); }
+    sqs.forEach((e,k)=>e.classList.toggle("on",y0+1+k<=y));
+    cn.children[1].textContent=String(a+1).padStart(2,"0")+" / "+String(MILES.length).padStart(2,"0");
+    pg.style.height=pct(c.ms[a]-c.track[1]+c.mk,H); };
+  yr.textContent=c.miles[0][0]; addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); LIS.push(upd); requestAnimationFrame(upd); setTimeout(upd,700);
+}
+const TEAM_D=Object.assign({W:1920,img:"team-d",vis:4,fc:15},DATA.G.td), TEAM_M=Object.assign({W:390,img:"team-m",vis:1,fc:14},DATA.G.tm);
+function team(par,c,H){
+  const n=c.n, W=c.W, max=Math.max(0,n-c.vis); let i=0; const rows=Math.ceil(n/3);
+  const sl=document.createElement("div"); sl.className="sl"; boxW(sl,...c.slider,W,H); sl.setAttribute("role","region"); sl.setAttribute("aria-label","Properties team, use the arrows or swipe to see everyone");
+  const tr=document.createElement("div"); tr.className="sl-track"; tr.style.gap=pct(c.gap,c.slider[2]); sl.appendChild(tr);
+  const cards=[]; for(let s=0;s<n;s++){const e=document.createElement("div"); e.className="sl-slide"; e.style.flex="0 0 "+pct(c.card,c.slider[2]); e.style.backgroundSize="300% "+(rows*100)+"%"; e.style.backgroundPosition=((s%3)*50)+"% "+(rows>1?Math.floor(s/3)/(rows-1)*100:0)+"%"; tr.appendChild(e); cards.push(e);}
+  load(c.img).then(u=>cards.forEach(e=>e.style.backgroundImage="url("+u+")"));
+  const cn=document.createElement("div"); cn.className="sl-count"; boxW(cn,c.counter[0],c.counter[1],c.counter[2]+20,c.counter[3],W,H); cn.style.height="auto"; cn.style.fontSize=(c.fc/W*100)+"cqw";
+  const bar=document.createElement("div"); bar.className="sl-bar"; boxW(bar,...c.bar,W,H); const ind=document.createElement("i"); ind.style.width=pct(c.vis,n); bar.appendChild(ind);
+  const go=v=>{i=Math.max(0,Math.min(max,v)); tr.style.transform="translateX(-"+cards[i].offsetLeft+"px)"; cn.textContent=String(i+1).padStart(2,"0")+" / "+String(n).padStart(2,"0"); ind.style.transform="translateX("+(i/c.vis*100)+"%)";};
+  [["Previous team member",c.prev,-1],["Next team member",c.next,1]].forEach(([l,r,dir])=>{const b=document.createElement("button"); b.type="button"; b.className="sl-btn"; b.setAttribute("aria-label",l); boxW(b,...r,W,H); b.addEventListener("click",()=>go(i+dir)); par.appendChild(b);});
+  let sx=null; sl.addEventListener("pointerdown",e=>{sx=e.clientX;}); sl.addEventListener("pointerup",e=>{ if(sx===null) return; const dx=e.clientX-sx; if(Math.abs(dx)>40) go(i+(dx<0?1:-1)); sx=null;});
+  par.append(sl,cn,bar); go(0);
+  if("ResizeObserver" in window) new ResizeObserver(()=>{tr.style.transition="none"; go(i); tr.offsetWidth; tr.style.transition="";}).observe(sl);
+}
+const PF_STATES=[["all","All"],["city","City Residences"],["second","Second Homes"],["work","Grade A Workplaces"]];
+function pfBlock(parent,m,t){
+  const P=DATA.PF[m], W=m==="d"?1920:390;
+  const d=document.createElement("div"); d.className="pf"; d.style.position="relative"; d.style.lineHeight="0"; d.style.containerType="inline-size";
+  const img=new Image(); img.alt="Our portfolio"; img.className="strip"; img.style.background="#3a0b07"; d.appendChild(img);
+  const layer=document.createElement("div"); layer.style.cssText="position:absolute;inset:0"; d.appendChild(layer);
+  const render=st=>{ const S=P[st]; img.style.aspectRatio=W+"/"+S.h; load("pf-"+m+"-"+st).then(u=>{ if(t===token){ img.src=u; img.style.background="none"; } }); layer.innerHTML="";
+    P.tabs.forEach(([x,y,w,h],k)=>{ const [key,label]=PF_STATES[k]; const b=document.createElement("button"); b.type="button"; b.className="hot sl-btn"; b.setAttribute("aria-label","Show "+label); b.setAttribute("aria-pressed",key===st);
+      const pad=m==="d"?14:12; boxW(b,x-pad/2,y-pad,w+pad,h+pad*2,W,S.h); b.addEventListener("click",()=>render(key)); layer.appendChild(b); });
+    S.cards.forEach(([pid,x,y,w,h])=>{ const a=document.createElement("a"); a.className="hot"; a.href="#"+pid; a.setAttribute("aria-label","Open "+NAMES[idx(pid)][1].replace(/^03\.\d /,"")); boxW(a,x,y,w,h,W,S.h); a.addEventListener("click",e=>{e.preventDefault(); show(idx(pid),true);}); layer.appendChild(a); }); };
+  render("all"); parent.appendChild(d); return d;
+}
+function mfounders(par,H){ bios(par,"mfounders-open",DATA.G.fm.cards,390,H,DATA.G.fm.sec); }
+function section(id,s,parent,t){
+  const [name,strip,y,h]=s; const d=document.createElement("div"); d.className="sec ph"; d.style.aspectRatio="1920/"+h; parent.appendChild(d);
+  const isGal=/^04 Gallery/.test(name);
+  const img=new Image(); img.alt=""; img.decoding="async"; img.className="bg"; img.style.top="-"+pct(y,h); d.appendChild(img);
+  load("d-"+id+"-"+strip).then(u=>{ if(t!==token) return; img.onload=()=>d.classList.remove("ph"); img.src=u; })
+    .catch(()=>{d.classList.remove("ph"); d.style.aspectRatio="auto"; d.style.padding="48px 16px"; d.textContent="This section could not load. Reload to try again.";});
+  const pk=name.slice(0,4); if(PANEL[pk]) hot(d,0,0,1920,h,h,PANEL[pk],"Open "+name.split("· ")[1]);
+  if(/^06 Next project/.test(name)) { const nx=PROJ[(PROJ.indexOf(id)+1)%6]; hot(d,0,0,1920,h,h,nx,"Next project"); }
+  if(/^02 Six addresses/.test(name)) [[120,40],[693,40],[1267,40],[120,943],[693,943],[1267,943]].forEach(([x,yy],k)=>hot(d,x,yy,533,807,h,PROJ[k],"Open project"));
+  if(/^05 Work with us/.test(name)) hot(d,0,0,1920,h,h,"contact","Start a conversation");
+  if(id==="sent") hot(d,0,0,1920,h,h,"home","Back to home");
+  if(isGal) gallery(d,id,h);
+  if(/^02 Founders/.test(name)) founders(d,h);
+  if(/^03 Properties team/.test(name)) team(d,TEAM_D,h);
+  if(/^03 Our journey/.test(name)) timeline(d,TL_D,h);
+  return d;
+}
+function show(i,scroll){cur=(i+NAMES.length)%NAMES.length; const [id,,nv]=NAMES[cur]; const t=++token; sel.value=cur; count.textContent=(cur+1)+" / "+NAMES.length;
+  site.classList.toggle("mob",mode==="m"); $("vd").setAttribute("aria-pressed",mode==="d"); $("vm").setAttribute("aria-pressed",mode==="m");
+  nav.innerHTML=""; view.innerHTML=""; if(io) io.disconnect();
+  LIS.forEach(f=>{removeEventListener("scroll",f); removeEventListener("resize",f);}); LIS=[];
+  if(mode==="m"){
+    if(id!=="sent"){ const w=document.createElement("div"); w.className="mnav"; const ni=new Image(); ni.alt="SILA Properties navigation"; w.appendChild(ni); nav.appendChild(w); load("nav-mobile","png").then(u=>{if(t===token) ni.src=u;});
+      const a=document.createElement("a"); a.className="hot"; a.href="#home"; a.setAttribute("aria-label","Go to home"); a.style.cssText="left:0;top:0;width:60%;height:100%"; a.addEventListener("click",e=>{e.preventDefault();show(0,true);}); w.appendChild(a); }
+    if(id==="portfolio"){ pfBlock(view,"m",t); const ri=new Image(); ri.alt=""; ri.className="strip"; ri.style.aspectRatio="390/"+DATA.PF.m.rest; view.appendChild(ri); load("pf-m-rest").then(u=>{if(t===token) ri.src=u;}); if(scroll) window.scrollTo(0,0); return; }
+    const wrap=document.createElement("div"); wrap.className="mwrap"; view.appendChild(wrap); const MH=DATA.M[id].reduce((a,b)=>a+b,0);
+    DATA.M[id].forEach((h,k)=>{ const im=new Image(); im.alt=k?"":NAMES[cur][1]+", mobile"; im.className="strip"; im.style.aspectRatio="390/"+h; im.style.background="#3a0b07"; wrap.appendChild(im); load("m-"+id+"-"+(k+1)).then(u=>{if(t===token){im.src=u; im.style.background="none";}}); });
+    if(id==="about") timeline(wrap,TL_M,MH);
+    if(id==="people"){ mfounders(wrap,MH); team(wrap,TEAM_M,MH); }
+    if(scroll) window.scrollTo(0,0); return;
+  }
+  if(nv){const ni=new Image(); ni.alt="SILA Properties navigation"; nav.appendChild(ni); load("nav-"+nv,"png").then(u=>{if(t===token) ni.src=u;}); NAVHOT.forEach(([g,x,y,w,h])=>hot(nav,x,y,w,h,112,g,"Go to "+g));}
+  const secs=[]; let stack=null;
+  if(id==="portfolio") secs.push(pfBlock(view,"d",t));
+  for(const s of DATA.D[id]){ if(id==="portfolio" && /^0[12] /.test(s[0])) continue; if(/^05\.\d/.test(s[0])){ if(!stack){stack=document.createElement("div"); stack.className="stack"; view.appendChild(stack);} secs.push(section(id,s,stack,t)); } else { stack=null; secs.push(section(id,s,view,t)); } }
+  if(scroll) window.scrollTo(0,0);
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce && "IntersectionObserver" in window){ io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); e.target.classList.remove("pre"); io.unobserve(e.target);}});},{threshold:0.08,rootMargin:"0px 0px -6% 0px"});
+    secs.forEach((d,k)=>{ if(k===0) d.classList.add("in"); else { d.classList.add("pre"); io.observe(d);} }); }
+}
+sel.addEventListener("change",()=>show(+sel.value,true));
+$("prev").addEventListener("click",()=>show(cur-1,true));
+$("next").addEventListener("click",()=>show(cur+1,true));
+$("vd").addEventListener("click",()=>{mode="d"; show(cur,true);});
+$("vm").addEventListener("click",()=>{mode="m"; show(cur,true);});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return; if(e.key==="ArrowRight")show(cur+1,true); if(e.key==="ArrowLeft")show(cur-1,true);});
+const start=NAMES.findIndex(p=>"#"+p[0]===location.hash); show(start<0?0:start,false);
+</script>
+
+</body></html>
