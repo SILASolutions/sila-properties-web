@@ -5,6 +5,7 @@ import type { Form, User } from '../../src/payload-types'
 import { freshIp } from '../fixtures/test-ip'
 import { localPayload } from './payload'
 import { fromTheSite } from './from-the-site'
+import { MAILPIT_URL } from './mailpit'
 
 /**
  * M8 acceptance: a visitor's enquiry becomes a lead with its first-touch UTM tags; the division's
@@ -14,7 +15,7 @@ import { fromTheSite } from './from-the-site'
  */
 test.describe.configure({ mode: 'serial', timeout: 120_000 })
 
-const MAILPIT = 'http://localhost:8025'
+const MAILPIT = MAILPIT_URL
 const RUN = Date.now().toString(36)
 const PASSWORD = `E2e-${RUN}-pass!`
 const VISITOR = `e2e-lead-${RUN}@example.test`

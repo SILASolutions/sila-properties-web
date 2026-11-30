@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 import { CONSENT_COOKIE, CONSENT_VERSION } from './src/lib/consent'
+import { MAILPIT_SMTP_PORT } from './tests/e2e/mailpit'
 
 // Runs against PREVIEW_URL (a Vercel preview, once Vercel Pro is set up) or a local dev server.
 // The local server gets its own port, so tests never hit another app already running on :3000.
@@ -43,7 +44,7 @@ const consented = {
 /** Mailpit's SMTP (docker-compose.yml): it takes any username and password. */
 const MAILPIT_SMTP = {
   SMTP_HOST: 'localhost',
-  SMTP_PORT: '1025',
+  SMTP_PORT: MAILPIT_SMTP_PORT,
   SMTP_USER: 'e2e',
   SMTP_PASS: 'e2e',
   EMAIL_FROM: 'website@example.test',

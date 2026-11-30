@@ -6,6 +6,7 @@ import { minimalPdf } from '../fixtures/minimal-pdf'
 import { freshIp } from '../fixtures/test-ip'
 import { localPayload } from './payload'
 import { fromTheSite } from './from-the-site'
+import { MAILPIT_URL } from './mailpit'
 
 /**
  * M9 acceptance: the careers pages show the open roles (pnpm seed's three samples) and filter
@@ -15,7 +16,7 @@ import { fromTheSite } from './from-the-site'
  */
 test.describe.configure({ mode: 'serial', timeout: 120_000 })
 
-const MAILPIT = 'http://localhost:8025'
+const MAILPIT = MAILPIT_URL
 const RUN = Date.now().toString(36)
 const PASSWORD = `E2e-${RUN}-pass!`
 const APPLICANT = `e2e-applicant-${RUN}@example.test`
