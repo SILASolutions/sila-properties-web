@@ -40,7 +40,7 @@ describe('ItemGrid block', () => {
     const { container } = render(
       await ItemGridBlock({ ...itemGridPhotosSeed, locale: 'en', isFirst: false }),
     )
-    expect(screen.getByRole('heading', { level: 2 }).className).toContain('h30')
+    expect(screen.getByRole('heading', { level: 2 }).className).toContain('t64')
     expect(container.querySelectorAll('.items > .ei')).toHaveLength(3)
     expect(container.querySelector('.ei figure.ph img')?.getAttribute('alt')).toBe(
       'A rooftop terrace at dusk',

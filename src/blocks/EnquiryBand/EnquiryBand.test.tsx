@@ -25,7 +25,7 @@ describe('EnquiryBand block', () => {
     const section = container.querySelector('section')!
     expect(section.className).toContain('enq')
     expect(section.className).toContain('ivory')
-    expect(screen.getByRole('heading', { level: 2 }).className).toContain('t48')
+    expect(screen.getByRole('heading', { level: 2 }).className).toContain('t88')
     const form = container.querySelector('form.qf')!
     expect(form.getAttribute('data-pre')).toBeNull()
     expect(screen.getByLabelText('Email address').getAttribute('type')).toBe('email')
