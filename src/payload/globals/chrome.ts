@@ -1,5 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
+import { THEMES } from '@/design/sections'
+
 import { withGlobalReview } from '../collections/with-review'
 import { linkField } from '../fields/link'
 import { globalContentAccess } from './access'
@@ -10,8 +12,8 @@ import { globalContentAccess } from './access'
  */
 const SITE = 'Site'
 
-/** The office address the design shows in the footer and the mobile menu. */
-const OFFICE = 'A-301, Neelam Centre, Hind Cycle Marg, Worli, Mumbai 400030, India'
+/** The office address the design shows in the footer (on three lines) and the mobile menu. */
+const OFFICE = 'A-301, Neelam Centre,\nHind Cycle Marg, Worli,\nMumbai 400030'
 
 /** The design's six projects, in its order (the footer's Portfolio column and the nav dropdown). */
 const PROJECT_LINKS: [string, string][] = [
@@ -148,7 +150,21 @@ export const Footer: GlobalConfig = withGlobalReview({
       type: 'text',
       required: true,
       localized: true,
-      defaultValue: 'Further Together',
+      // Headlines are typed in capitals (the brand); the styles never change case.
+      defaultValue: 'FURTHER TOGETHER',
+    },
+    {
+      name: 'cta',
+      type: 'group',
+      admin: {
+        description: 'The button beside the tagline (the design’s Register your interest).',
+      },
+      // Payload applies defaults per field, not per group.
+      fields: withDefaults(linkField({ name: 'cta', required: false }).fields, {
+        label: 'Register your interest',
+        type: 'external',
+        url: '/contact',
+      }),
     },
     {
       name: 'columns',
@@ -157,14 +173,24 @@ export const Footer: GlobalConfig = withGlobalReview({
       admin: { initCollapsed: true },
       fields: [
         {
+          name: 'label',
+          type: 'text',
+          localized: true,
+          admin: { description: 'The small heading over the column, e.g. "Portfolio".' },
+        },
+        {
           name: 'links',
           type: 'array',
           fields: [linkField({ name: 'link' })],
         },
       ],
       defaultValue: [
-        { links: PROJECT_LINKS.map(([label, url]) => ({ link: { label, ...to(url) } })) },
         {
+          label: 'Portfolio',
+          links: PROJECT_LINKS.map(([label, url]) => ({ link: { label, ...to(url) } })),
+        },
+        {
+          label: 'SILA Properties',
           links: [
             ['Home', '/'],
             ['About', '/about'],
@@ -199,6 +225,13 @@ export const Footer: GlobalConfig = withGlobalReview({
           defaultValue: [],
         },
       ],
+    },
+    {
+      name: 'legalLabel',
+      type: 'text',
+      localized: true,
+      defaultValue: 'Legal',
+      admin: { description: 'The small heading over the legal links.' },
     },
     {
       name: 'legal',
@@ -244,12 +277,8 @@ export const AnnouncementBar: GlobalConfig = withGlobalReview({
     {
       name: 'theme',
       type: 'select',
-      defaultValue: 'ink',
-      options: [
-        { label: 'Limestone', value: 'cotton' },
-        { label: 'Deep Burgundy', value: 'ink' },
-        { label: 'Terracotta', value: 'navy' },
-      ],
+      defaultValue: 'burgundy',
+      options: THEMES.map((theme) => ({ label: theme.adminLabel, value: theme.value })),
     },
     {
       type: 'row',

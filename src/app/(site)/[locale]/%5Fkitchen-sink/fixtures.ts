@@ -1,7 +1,6 @@
 /**
  * Sample content for the dev-only kitchen sink, copied from the SILA Properties design
- * (reference/v7). On real pages this content comes from the CMS. The type classes are the
- * engine's until M1 ports the design's type scale.
+ * (reference/v7). On real pages this content comes from the CMS.
  */
 import type { FooterContent, NavContent } from '@/design/chrome/types'
 
@@ -14,7 +13,8 @@ const PROJECTS = [
   { label: 'The Collective', href: '/projects/the-collective' },
 ]
 
-const OFFICE = 'A-301, Neelam Centre, Hind Cycle Marg, Worli, Mumbai 400030, India'
+// The design sets the address on three lines (the footer's Office column).
+const OFFICE = 'A-301, Neelam Centre,\nHind Cycle Marg, Worli,\nMumbai 400030'
 
 export const NAV: NavContent = {
   home: { label: 'SILA Properties home', href: '/' },
@@ -52,16 +52,20 @@ export const NAV: NavContent = {
 }
 
 export const FOOTER: FooterContent = {
-  tagline: 'Further Together',
+  tagline: 'FURTHER TOGETHER',
+  cta: { label: 'Register your interest', href: '/contact' },
   columns: [
-    PROJECTS,
-    [
-      { label: 'Home', href: '/' },
-      { label: 'About', href: '/about' },
-      { label: 'People', href: '/people' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Contact', href: '/contact' },
-    ],
+    { label: 'Portfolio', links: PROJECTS },
+    {
+      label: 'SILA Properties',
+      links: [
+        { label: 'Home', href: '/' },
+        { label: 'About', href: '/about' },
+        { label: 'People', href: '/people' },
+        { label: 'Careers', href: '/careers' },
+        { label: 'Contact', href: '/contact' },
+      ],
+    },
   ],
   office: { label: 'Office', address: OFFICE },
   social: {
@@ -72,6 +76,7 @@ export const FOOTER: FooterContent = {
       { label: 'Instagram', href: 'https://www.instagram.com/' },
     ],
   },
+  legalLabel: 'Legal',
   legal: [
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Terms of Use', href: '/terms' },
@@ -79,37 +84,44 @@ export const FOOTER: FooterContent = {
   ],
   copyright: '© 2026 SILA Properties',
   signature: 'SILA Properties · Further Together',
+  disclaimer:
+    'All images are artist’s impressions and are for illustration only. Specifications, plans and amenities may change during development. Please refer to the MahaRERA registration for each project at maharera.maharashtra.gov.in.',
+  backToTop: 'Back to top',
   showWordmark: true,
   linksLabel: 'Footer',
   socialLabel: 'Social',
   consent: null,
 }
 
-/** One line each, so a comparison never depends on where a line wraps. */
+/** One line each, so a comparison never depends on where a line wraps. Text from reference/v7. */
 export const TYPE_LADDER: { cls: string; text: string }[] = [
-  { cls: 't151', text: 'FURTHER' },
-  { cls: 't104', text: 'SHAPED BY PLACE' },
-  { cls: 't78', text: 'OUR PORTFOLIO' },
-  { cls: 't64', text: 'SIX ADDRESSES, SIX STORIES.' },
-  { cls: 't56', text: 'BUILDING BEYOND TODAY' },
-  { cls: 't48', text: 'TELL US WHAT YOU’RE LOOKING FOR' },
-  { cls: 't44', text: 'OUR JOURNEY' },
-  { cls: 't40', text: 'Proactiveness' },
-  { cls: 't32', text: 'Site Selection' },
-  { cls: 'f120', text: '₹3,000 Cr' },
-  { cls: 'f104', text: '1.5m+ sq. ft.' },
-  { cls: 'f104 f92', text: '60,000+' },
-  { cls: 'f96', text: '650+' },
-  { cls: 'f64', text: '2019' },
-  { cls: 's36', text: 'One principle, every project.' },
-  { cls: 'lede', text: 'Value for generations.' },
-  { cls: 'b24', text: 'Design for Operation' },
-  { cls: 'b22', text: 'Grade A Workplaces' },
-  { cls: 'b20', text: 'Second Homes' },
-  { cls: 'b14', text: 'Tell us what you’re looking for.' },
-  { cls: 'b12', text: 'Render to follow' },
-  { cls: 'cap', text: 'Corporate office' },
+  { cls: 't240', text: '2019' },
+  { cls: 't128', text: 'SHAPED BY PLACE' },
+  { cls: 't88', text: 'SIX ADDRESSES, SIX STORIES' },
+  { cls: 't64', text: '₹3,000 Cr' },
+  { cls: 't56', text: 'PRIVACY AT THE HEART OF THE HILL' },
+  { cls: 't44', text: 'Our journey' },
+  { cls: 't40', text: '30 Little Gibbs' },
+  { cls: 't32', text: 'Proactiveness' },
+  { cls: 't28', text: 'One principle, every project.' },
+  { cls: 'b24', text: 'Value for generations.' },
+  { cls: 'b22', text: 'Grade A workplaces' },
+  { cls: 'b18', text: 'Tell us what you’re looking for.' },
+  { cls: 'b15', text: 'Artist’s impression' },
   { cls: 'lbl', text: 'Introduction' },
+  { cls: 'sub', text: 'One principle, every project' },
+  { cls: 'cap', text: 'City residences · In planning' },
+]
+
+/** The brand palette (src/design/tokens.css), in the brand's order. */
+export const PALETTE: [token: string, name: string, value: string][] = [
+  ['burgundy', 'Deep Burgundy', '#2E0200'],
+  ['terracotta', 'Terracotta', '#701F1E'],
+  ['clay', 'Fired Clay', '#D97843'],
+  ['champagne', 'Champagne', '#C8B7A5'],
+  ['ivory', 'Ivory Stone', '#E0DCD4'],
+  ['limestone', 'Limestone', '#F7F6F2'],
+  ['white', 'White', '#FFFFFF'],
 ]
 
 export const BUTTONS = {

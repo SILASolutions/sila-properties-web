@@ -16,7 +16,7 @@ export type NavTone = 'light' | 'dark'
 
 type NavProps = {
   content: NavContent
-  /** Text colour for the ground underneath: dark = cotton text on ink/navy bands. */
+  /** Text colour for the ground underneath (the design's nav is white on every page). */
   tone?: NavTone
   /** Filled bar with a bottom rule (shown when scrolling back up). */
   solid?: boolean
@@ -31,7 +31,10 @@ type NavProps = {
 /** How long the pointer may be away from the button and dropdown before it closes. */
 const HOVER_GRACE_MS = 200
 
-/** The site header (the reference's `.nav`), with the services dropdown and the mobile menu. */
+/**
+ * The site header (docs/DESIGN_INVENTORY.md, "Nav"): the lock-up over the gradient line, the links
+ * with the Portfolio dropdown, and Enquire; the mobile menu replaces the links on phones.
+ */
 export function Nav({
   content,
   tone = 'light',
@@ -96,10 +99,10 @@ export function Nav({
               />
             ),
           )}
-          <Button href={content.cta.href} className="cta">
-            {content.cta.label}
-          </Button>
         </nav>
+        <Button href={content.cta.href} variant="clay" className="cta">
+          {content.cta.label}
+        </Button>
         <button
           ref={menuButtonRef}
           type="button"
@@ -109,6 +112,7 @@ export function Nav({
           onClick={() => setMenuOpen(true)}
         >
           {content.menuLabel}
+          <i aria-hidden="true" />
         </button>
       </header>
       <div
@@ -149,10 +153,12 @@ function Dropdown({ item, path, open, onOpenChange }: DropdownProps) {
   const panelId = useId()
   const current = item.items.some((link) => isCurrent(link.href, path))
 
-  // The panel lines up 24px left of the button (and at least 16px from the window edge).
+  // The panel's links line up with the button's label (and the panel stays 16px from the edge).
   const place = useCallback(() => {
     const rect = buttonRef.current?.getBoundingClientRect()
-    if (rect) setLeft(Math.max(16, rect.left - 24))
+    const panel = panelRef.current
+    const inset = panel ? parseFloat(getComputedStyle(panel).paddingLeft) || 0 : 0
+    if (rect) setLeft(Math.max(16, rect.left - inset))
   }, [])
 
   // While open: follow the button on resize, and Escape closes (returning focus from the panel).
@@ -242,7 +248,7 @@ function Dropdown({ item, path, open, onOpenChange }: DropdownProps) {
           <SmartLink
             key={i}
             href={link.href}
-            className={link.sub ? 'sub' : undefined}
+            className={link.sub ? 'kid' : undefined}
             onClick={() => onOpenChange(false)}
           >
             {link.label}

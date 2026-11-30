@@ -29,6 +29,17 @@ export const SiteSettings: GlobalConfig = {
       },
     },
     {
+      name: 'disclaimer',
+      type: 'textarea',
+      localized: true,
+      defaultValue:
+        'All images are artist’s impressions and are for illustration only. Specifications, plans and amenities may change during development. Please refer to the MahaRERA registration for each project at maharera.maharashtra.gov.in.',
+      admin: {
+        description:
+          'The disclaimer at the foot of every page and on every project (a project can have its own).',
+      },
+    },
+    {
       name: 'contact',
       type: 'group',
       fields: [
@@ -224,7 +235,11 @@ export const UIStrings: GlobalConfig = withGlobalReview({
       s('mobile', 'Mobile', 'Screen-reader name of the mobile menu links.'),
       s('skipLink', 'Skip to content'),
     ]),
-    group('footer', 'Footer', [s('links', 'Footer'), s('social', 'Social')]),
+    group('footer', 'Footer', [
+      s('links', 'Footer'),
+      s('social', 'Social'),
+      s('backToTop', 'Back to top'),
+    ]),
     group('scroll', 'Scrolling', [
       s('nudge', 'Scroll'),
       s('sections', 'Sections', 'Screen-reader name of the section markers at the right edge.'),

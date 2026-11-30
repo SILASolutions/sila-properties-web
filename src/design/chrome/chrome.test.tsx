@@ -90,18 +90,33 @@ describe('Nav', () => {
 })
 
 describe('Footer', () => {
-  it('renders the link columns, social links in a new tab and the bottom bar', () => {
+  it('renders the labelled columns, the office, social links in a new tab and the legal column', () => {
     const { container } = render(<Footer content={FOOTER} />)
-    expect(container.querySelectorAll('.fl > div')).toHaveLength(2)
+    const labels = [...container.querySelectorAll('.fg .fl > .cap')].map((el) => el.textContent)
+    expect(labels).toEqual(['Portfolio', 'SILA Properties', 'Office', 'Follow', 'Legal'])
     const social = [...container.querySelectorAll<HTMLAnchorElement>('.so a')]
     expect(social).toHaveLength(2)
     expect(social.every((a) => a.target === '_blank')).toBe(true)
-    expect(container.querySelector('.bar')?.textContent).toContain(FOOTER.copyright)
+    expect(container.querySelector('address')?.textContent).toBe(FOOTER.office.address)
+    expect(container.querySelector('.lg')?.textContent).toContain(FOOTER.copyright)
+    expect(container.querySelector('.fb p')?.textContent).toBe(FOOTER.disclaimer)
+    expect(container.querySelector<HTMLAnchorElement>('.btt')?.getAttribute('href')).toBe('#top')
     expect(container.querySelector('.big svg.wm')).not.toBeNull()
   })
 
-  it('can leave out the giant wordmark', () => {
-    const { container } = render(<Footer content={{ ...FOOTER, showWordmark: false }} />)
+  it('shows Register your interest as the filled Clay button', () => {
+    const { container } = render(<Footer content={FOOTER} />)
+    const cta = container.querySelector<HTMLAnchorElement>('.fc a.btn.clay')
+    expect(cta?.textContent).toBe(FOOTER.cta?.label)
+    expect(cta?.getAttribute('href')).toBe(FOOTER.cta?.href)
+  })
+
+  it('leaves out the button, the disclaimer and the giant wordmark when they are unset', () => {
+    const { container } = render(
+      <Footer content={{ ...FOOTER, cta: null, disclaimer: '', showWordmark: false }} />,
+    )
+    expect(container.querySelector('.fc .btn')).toBeNull()
+    expect(container.querySelector('.fb p')).toBeNull()
     expect(container.querySelector('.big')).toBeNull()
   })
 })

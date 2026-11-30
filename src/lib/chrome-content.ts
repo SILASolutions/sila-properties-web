@@ -17,7 +17,7 @@ import { fill, hrefFor, localizePath } from './links'
  * Footer take (src/design/chrome/types.ts). Links that point nowhere yet are left out.
  */
 type Strings = UiString
-type Settings = Pick<SiteSetting, 'siteName'>
+type Settings = Pick<SiteSetting, 'siteName' | 'disclaimer'>
 
 const link = (label: string | null | undefined, href: string | null): LinkItem | null =>
   label && href ? { label, href } : null
@@ -91,23 +91,28 @@ export function footerContent(
   const values = { site: settings.siteName, year: new Date().getFullYear() }
   return {
     tagline: footer.tagline,
-    columns: (footer.columns ?? []).map((column) =>
-      (column.links ?? []).flatMap(({ link: l }) => {
+    cta: link(footer.cta?.label, hrefFor(footer.cta, locale)),
+    columns: (footer.columns ?? []).map((column) => ({
+      label: column.label ?? '',
+      links: (column.links ?? []).flatMap(({ link: l }) => {
         const item = link(l?.label, hrefFor(l, locale))
         return item ? [item] : []
       }),
-    ),
+    })),
     office: { label: footer.office?.label ?? '', address: footer.office?.address ?? '' },
     social: {
       label: footer.social?.label ?? '',
       links: (footer.social?.links ?? []).map((s) => ({ label: s.label, href: s.url })),
     },
+    legalLabel: footer.legalLabel ?? '',
     legal: (footer.legal ?? []).flatMap(({ link: l }) => {
       const item = link(l?.label, hrefFor(l, locale))
       return item ? [item] : []
     }),
     copyright: fill(footer.copyright, values),
     signature: fill(footer.signature, values),
+    disclaimer: settings.disclaimer ?? '',
+    backToTop: strings.footer.backToTop,
     showWordmark: footer.showWordmark ?? true,
     linksLabel: strings.footer.links,
     socialLabel: strings.footer.social,

@@ -1,77 +1,109 @@
 /*
- * Nav, services dropdown, mobile menu and footer, ported from the reference (lines ~83–124 and
- * ~207–221, with the mobile rules at ~709 and ~719, ~758–763).
+ * The nav, the Portfolio dropdown, the mobile menu and the footer, from the design
+ * (docs/DESIGN_INVENTORY.md: "Nav", "Nav (mobile)", "Footer"; reference/v7 nav-*, d-*-last, m-*-last).
+ * Sizes are frame px times --k. The dropdown and the open mobile menu aren't drawn in the design:
+ * they're built from its parts, for the owner's approval (ADR-0002).
  */
 @layer components {
-  /* ---------- nav ---------- */
+  /* ---------- nav: white, 112 tall, margins 80 ---------- */
   .nav {
     position: fixed;
     z-index: 30;
     left: 0;
     right: 0;
     top: 0;
-    height: 72px;
+    height: calc(112 * var(--k) + env(safe-area-inset-top, 0px));
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: env(safe-area-inset-top, 0px) max(40px, env(safe-area-inset-right, 0px)) 0
-      max(40px, env(safe-area-inset-left, 0px));
-    color: var(--ink);
-    transition:
-      transform 0.55s var(--ease),
-      color 0.35s;
-    border-bottom: 1px solid transparent;
+    padding: env(safe-area-inset-top, 0px) max(var(--mc), env(safe-area-inset-right, 0px)) 0
+      max(var(--mc), env(safe-area-inset-left, 0px));
+    color: var(--burgundy);
+    transition: transform 0.55s var(--ease);
   }
   /*
-   * The bar's fill and bottom rule. In the reference they're on the bar itself and the dropdown
-   * is a later sibling stacked beneath it. Here the dropdown sits inside the nav (after its
-   * button, in tab order), so the fill moves to this layer and the dropdown goes under it.
+   * The bar's white fill and its soft shadow (on light grounds only). They're on this layer, under
+   * the bar's contents, so the dropdown (inside the nav, right after its button in tab order) can
+   * open beneath the bar.
    */
   .nav::before {
     content: '';
     position: absolute;
-    inset: 0 0 -1px;
+    inset: 0;
     z-index: -1;
-    border-bottom: 1px solid transparent;
-    transition:
-      background-color 0.35s,
-      border-color 0.35s;
+    background: var(--white);
+    box-shadow: var(--nav-shadow);
+  }
+  .nav.dark-nav::before {
+    box-shadow: none;
+  }
+  /* The gradient line along the bar's foot, under the lock-up: 480 × 3 from the left edge. */
+  .nav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: calc(480 * var(--k));
+    height: max(2px, calc(3 * var(--k)));
+    background: linear-gradient(90deg, var(--grad-1), var(--grad-2), var(--grad-3));
   }
   .nav.in-place {
     position: absolute;
   }
-  /*
-   * The engine's logo width; the SILA Properties lock-up B is 14.82:1. M1 sizes it to the
-   * design's nav.
-   */
+  .nav.hide {
+    transform: translateY(-100%);
+  }
+  /* The horizontal lock-up, 387 wide. */
   .nav .home {
     display: block;
-    width: 204px;
+    flex: none;
+    width: calc(387 * var(--k));
   }
-  /* Touch screens: the logo and the footer's links get taller targets, the layout unchanged. */
+  .nav .home .wm {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Touch screens: the logo gets a taller target, the layout unchanged. */
   @media (pointer: coarse) {
     .nav .home {
       padding-block: 12px;
       margin-block: -12px;
     }
-    .foot a.u {
-      padding-block: 4px;
-      margin-block: -4px;
-    }
   }
+  /*
+   * The links start 284 after the lock-up (About at x 751), 70 apart from ink to ink, in Geist 17
+   * (measured), and sit 3 above the bar's middle, as drawn.
+   */
   .nav .links {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: calc(67 * var(--k));
+    margin: 0 0 calc(6 * var(--k)) calc(284 * var(--k));
   }
   .nav .links > a,
   .nav .links .dd-btn {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    position: relative;
+    font-size: max(var(--min-text), calc(17 * var(--k)));
+    line-height: 1.4;
   }
-  /* Groups the services button with its panel for focus handling; adds no box of its own. */
+  /* The current page: a 6 px copper square 15 before its label (the underline is for hover). */
+  .nav .links [aria-current='page']::before {
+    content: '';
+    position: absolute;
+    left: calc(-15 * var(--k));
+    top: 50%;
+    width: max(4px, calc(6 * var(--k)));
+    height: max(4px, calc(6 * var(--k)));
+    margin-top: calc(-3 * var(--k));
+    background: var(--clay);
+  }
+  .nav .links [aria-current='page']:not(:hover)::after {
+    transform: scaleX(0);
+  }
+  .nav .cta {
+    margin-left: auto;
+  }
+  /* Groups the Portfolio button with its panel for focus handling; adds no box of its own. */
   .dd {
     display: contents;
   }
@@ -79,100 +111,111 @@
     background: none;
     border: 0;
     padding: 0;
+    color: inherit;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: calc(10 * var(--k));
   }
   .dd-btn .chev {
-    width: 6px;
-    height: 6px;
-    border-right: 1px solid currentColor;
-    border-bottom: 1px solid currentColor;
-    transform: translateY(-2px) rotate(45deg);
+    width: max(5px, calc(6 * var(--k)));
+    height: max(5px, calc(6 * var(--k)));
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
     transition: transform 0.35s var(--ease);
   }
   .dd-btn[aria-expanded='true'] .chev {
-    transform: translateY(1px) rotate(225deg);
-  }
-  .nav .cta {
-    height: 37px;
-    padding: 0 16px;
-  }
-  .nav.dark-nav {
-    color: var(--cotton);
-  }
-  .nav .cta {
-    background: var(--ink);
-    color: var(--cotton);
-  }
-  .nav.dark-nav .cta {
-    background: var(--cotton);
-    color: var(--ink);
-  }
-  .nav.hide {
-    transform: translateY(-100%);
-  }
-  .nav.solid::before {
-    background: var(--cotton);
-    border-bottom-color: var(--rule);
-  }
-  .nav.solid.dark-nav::before {
-    background: var(--ink);
-    border-bottom-color: var(--c-rule);
+    transform: translateY(25%) rotate(225deg);
   }
   .menu-btn {
     display: none;
+    align-items: center;
+    gap: calc(10 * var(--k));
+    margin-left: auto;
     background: none;
     border: 0;
     padding: 6px 0;
+    color: inherit;
     cursor: pointer;
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font: inherit;
+    font-size: max(var(--min-text), calc(12 * var(--k)));
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
     text-transform: uppercase;
   }
+  /* Three lines, 22 wide, in the text colour: two borders and a middle rule (no icon font). */
+  .menu-btn > i {
+    position: relative;
+    display: block;
+    width: calc(22 * var(--k));
+    height: calc(14 * var(--k));
+    border-top: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+  }
+  .menu-btn > i::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    background: currentColor;
+  }
 
-  /* ---------- services dropdown ---------- */
+  /* ---------- the Portfolio dropdown (not drawn: the nav's own parts) ---------- */
   .drop {
     position: fixed;
     z-index: -2;
-    top: 64px;
+    top: calc(112 * var(--k));
     left: 0;
-    width: 300px;
-    background: var(--navy);
-    color: var(--cotton);
-    border: 1px solid var(--c-rule);
-    padding: 20px 24px 24px;
+    min-width: calc(320 * var(--k));
+    background: var(--white);
+    color: var(--burgundy);
+    box-shadow: var(--drop-shadow);
+    padding: calc(28 * var(--k)) calc(40 * var(--k)) calc(32 * var(--k));
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    clip-path: inset(0 0 100% 0);
+    align-items: flex-start;
+    clip-path: inset(0 -40px -60px -40px);
     visibility: hidden;
+    transform: translateY(-100%);
     transition:
-      clip-path 0.45s var(--ease),
+      transform 0.45s var(--ease),
       visibility 0s linear 0.45s;
   }
   .drop[data-open='true'] {
-    clip-path: inset(0);
     visibility: visible;
+    transform: none;
     transition:
-      clip-path 0.45s var(--ease),
+      transform 0.45s var(--ease),
       visibility 0s;
   }
   .drop .cap {
-    color: var(--c-2);
+    color: var(--terracotta);
+    margin-bottom: calc(12 * var(--k));
   }
   .drop a {
-    font-size: 14px;
-    line-height: 1.5;
+    position: relative;
+    font-size: max(var(--min-text), calc(18 * var(--k)));
+    line-height: calc(34 * var(--k));
   }
-  .drop a:hover {
-    color: var(--white);
+  .drop a:hover::before,
+  .drop a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    left: calc(-15 * var(--k));
+    top: 50%;
+    width: max(4px, calc(6 * var(--k)));
+    height: max(4px, calc(6 * var(--k)));
+    margin-top: calc(-3 * var(--k));
+    background: var(--clay);
   }
-  .drop a.sub {
-    padding-left: 14px;
-    color: var(--c-2);
-    margin-top: -8px;
+  /* A child page (the reference's nested link); not .sub, which is the sub-label style. */
+  .drop a.kid {
+    padding-left: calc(16 * var(--k));
   }
   .scrim {
     position: fixed;
@@ -185,16 +228,15 @@
     pointer-events: auto;
   }
 
-  /* ---------- mobile menu ---------- */
+  /* ---------- the mobile menu (not drawn: the white bar, opened to the full screen) ---------- */
   .mmenu {
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: var(--ink);
-    color: var(--cotton);
+    background: var(--white);
+    color: var(--burgundy);
     overflow-y: auto;
-    padding: calc(25px + env(safe-area-inset-top, 0px)) 20px
-      calc(36px + env(safe-area-inset-bottom, 0px));
+    padding: env(safe-area-inset-top, 0px) var(--mc) calc(36px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
     clip-path: inset(0 0 100% 0);
@@ -214,155 +256,176 @@
     position: absolute;
   }
   .mmenu .top {
+    flex: none;
+    height: calc(64 * var(--k));
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
   .mmenu .top .home {
     display: block;
-    width: 166px;
+    width: calc(170 * var(--k));
   }
   .mmenu .close {
     background: none;
     border: 0;
     color: inherit;
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font: inherit;
+    font-size: max(var(--min-text), calc(12 * var(--k)));
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     cursor: pointer;
-    padding: 0;
+    padding: 6px 0;
   }
   .mmenu nav {
     display: flex;
     flex-direction: column;
-    margin-top: 70px;
+    margin-top: calc(32 * var(--k));
   }
+  /* Each page on a row under a hairline, its name in the display face. */
   .mmenu nav > a {
     font-family: var(--font-display);
-    font-size: 36px;
-    font-weight: 300;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    padding: 7px 0 8px;
+    font-size: max(var(--min-text), calc(28 * var(--k)));
+    line-height: 1.1;
+    text-transform: uppercase;
+    padding: calc(14 * var(--k)) 0 calc(12 * var(--k));
+    border-top: 1px solid var(--rule);
   }
-  .mmenu .sub {
+  .mmenu .kids {
     display: flex;
     flex-direction: column;
-    padding: 6px 0 10px 18px;
+    padding: 0 0 calc(12 * var(--k)) calc(16 * var(--k));
   }
-  .mmenu .sub a {
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--c-2);
-    padding: 1px 0;
+  .mmenu .kids a {
+    font-size: max(var(--min-text), calc(16 * var(--k)));
+    line-height: calc(31 * var(--k));
   }
   .mmenu .btn {
-    margin-top: 32px;
+    margin-top: calc(32 * var(--k));
     align-self: flex-start;
   }
   .mmenu .addr {
     margin-top: auto;
-    padding-top: 48px;
-    font-size: 12px;
-    color: var(--c-2);
-    max-width: 350px;
+    padding-top: calc(48 * var(--k));
+    font-size: max(var(--min-text), calc(14 * var(--k)));
+    line-height: 1.5;
+    white-space: pre-line;
+    color: var(--text-3);
   }
 
-  /* ---------- footer: 1440 × 640 ---------- */
+  /* ---------- footer: burgundy with the checker, 1920 × 1200 ---------- */
   .foot {
     position: relative;
-    height: calc(640 * var(--k));
-    min-height: 470px;
-    background: var(--ink);
-    color: var(--cotton);
-    padding: calc(120 * var(--k)) var(--m) 0;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--burgundy);
+    color: var(--limestone);
+    padding: calc(120 * var(--k)) var(--mc) calc(71 * var(--k));
   }
-  /* A page that ends on its own last panel on desktop (Pages: "Hide the footer on desktop"),
-     as the reference's home ends on its story's contact panel. */
+  /* A page that ends on its own last panel on desktop (Pages: "Hide the footer on desktop"). */
   @media (min-width: 761px) {
     main[data-footer='hide-desktop'] ~ .foot {
       display: none;
     }
   }
-  .foot .ft {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--g);
+  .foot a,
+  .foot button {
+    color: inherit;
   }
-  .foot .ft > p {
-    grid-column: 1 / 6;
+  /* Top row: FURTHER / TOGETHER at the left; the button, then the signature, at the right. */
+  .foot .ft {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-height: calc(400 * var(--k));
+  }
+  .foot .ftg {
+    max-width: calc(640 * var(--k));
+    color: var(--white);
+  }
+  /* The design sets the button 15 past the margin and the signature at x 1400. */
+  .foot .fc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: calc(455 * var(--k));
+    margin-right: calc(-15 * var(--k));
+    padding-top: calc(30 * var(--k));
+  }
+  /* This button's label is a size up from the nav's Enquire (measured). */
+  .foot .fc .btn.clay {
+    font-size: max(var(--min-text), calc(15 * var(--k)));
+  }
+  .foot .sig {
+    align-self: flex-start;
+    margin-top: calc(46 * var(--k));
+  }
+  /* Five columns of 288, 80 apart, under a hairline. */
+  .foot .fg {
+    display: grid;
+    grid-template-columns: repeat(5, calc(288 * var(--k)));
+    column-gap: calc(80 * var(--k));
+    row-gap: calc(40 * var(--k));
+    border-top: 1px solid var(--rule-dark);
+    padding-top: calc(48 * var(--k));
   }
   .foot .fl {
-    grid-column: 7 / 10;
-    display: grid;
-    grid-template-columns: calc(180 * var(--k)) 1fr;
-    padding-top: 6px;
-  }
-  .foot .fl div {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 3px;
+    line-height: calc(34 * var(--k));
   }
-  .foot .fo {
-    grid-column: 10 / 13;
-    padding-top: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+  .foot .fl .cap {
+    color: var(--clay);
+    margin-bottom: calc(17 * var(--k));
   }
-  .foot .fo .cap {
-    color: var(--c-2);
+  .foot address {
+    font-style: normal;
+    white-space: pre-line;
   }
-  .foot .fo .so-l {
-    margin-top: 14px;
-  }
-  .so {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-  }
-  .foot .big {
-    position: absolute;
-    left: var(--m);
-    right: var(--m);
-    bottom: calc(94 * var(--k));
-  }
-  .foot .bar {
-    position: absolute;
-    left: var(--m);
-    right: var(--m);
-    bottom: calc(37 * var(--k));
-    border-top: 1px solid var(--c-rule);
-    padding-top: 10px;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 12px;
-  }
-  /* The bar's own spans (the reference's span:first-child/last-child), not the switcher's. */
-  .foot .bar > span:first-child {
-    color: var(--c-2);
-  }
-  .foot .bar .lg {
-    display: flex;
-    gap: 24px;
-    margin-right: auto;
-    margin-left: 24px;
-  }
-  .foot .bar .lg a {
-    color: inherit;
-    text-decoration: none;
-  }
-  /* "Cookie settings": a button, dressed as the legal links beside it (M12). */
-  .foot .bar .lg button {
+  /* "Cookie settings": a button, dressed as the legal links above it. */
+  .foot .lg button {
     background: none;
     border: 0;
     padding: 0;
     font: inherit;
     letter-spacing: inherit;
-    color: inherit;
     cursor: pointer;
+  }
+  /* The disclaimer (muted) and Back to top at the right. */
+  .foot .fb {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: calc(80 * var(--k));
+    margin-top: calc(38 * var(--k));
+  }
+  .foot .fb p {
+    max-width: calc(1320 * var(--k));
+    color: var(--on-dark-3);
+  }
+  .foot .btt {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--k));
+    margin: calc(4 * var(--k)) calc(20 * var(--k)) 0 auto;
+    white-space: nowrap;
+  }
+  .foot .btt > i::after {
+    content: '↑';
+    font-style: normal;
+  }
+  /* The giant lock-up in Champagne, 1774 wide and centred (7 past each margin). */
+  .foot .big {
+    width: calc(1774 * var(--k));
+    margin: calc(117 * var(--k)) 0 0 calc(-7 * var(--k));
+    color: var(--champagne);
+  }
+  .foot .big .wm {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   /* ---------- the cookie banner (M12; no reference design, ADR-0001) ---------- */
@@ -379,9 +442,9 @@
     row-gap: calc(20 * var(--k));
     align-items: end;
     padding: calc(24 * var(--k)) var(--m);
-    background: var(--ink);
-    color: var(--cotton);
-    border-top: 1px solid var(--c-rule);
+    background: var(--burgundy);
+    color: var(--limestone);
+    border-top: 1px solid var(--rule-dark);
   }
   .cb:focus {
     outline: none;
@@ -394,10 +457,10 @@
   }
   .cb .cap,
   .cb .m {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .cb .u {
-    color: var(--cotton);
+    color: var(--limestone);
     margin-left: 0.3em;
   }
   /*
@@ -416,11 +479,11 @@
     background: none;
     border: 0;
     padding: 0;
-    color: var(--c-2);
+    color: var(--on-dark-2);
     cursor: pointer;
   }
   .cbm:hover {
-    color: var(--cotton);
+    color: var(--limestone);
   }
   .cbc {
     grid-column: 1 / -1;
@@ -438,7 +501,7 @@
     grid-template-columns: auto 1fr;
     column-gap: 12px;
     row-gap: 4px;
-    border-top: 1px solid var(--c-rule);
+    border-top: 1px solid var(--rule-dark);
     padding-top: 10px;
     cursor: pointer;
   }
@@ -448,7 +511,7 @@
     width: 16px;
     height: 16px;
     margin: 1px 0 0;
-    border: 1px solid var(--c-2);
+    border: 1px solid var(--on-dark-2);
     background: transparent;
     display: grid;
     place-content: center;
@@ -458,7 +521,7 @@
     content: '';
     width: 8px;
     height: 8px;
-    background: var(--orange);
+    background: var(--clay);
   }
   .cbo input:disabled {
     cursor: default;
@@ -471,26 +534,6 @@
     grid-row: 3;
   }
 
-  /*
-   * Over the horizontal story each part of the nav can take the tone of the band right under it
-   * (src/scroll/useNavState.ts, ADR-0016), so a light panel beside a dark one never leaves
-   * white on white.
-   */
-  .nav [data-tone='dark'] {
-    color: var(--cotton);
-  }
-  .nav [data-tone='light'] {
-    color: var(--ink);
-  }
-  .nav .cta[data-tone='dark'] {
-    background: var(--cotton);
-    color: var(--ink);
-  }
-  .nav .cta[data-tone='light'] {
-    background: var(--ink);
-    color: var(--cotton);
-  }
-
   /* ---------- tablets and phones: the menu replaces the links ---------- */
   @media (max-width: 1100px) {
     .cbt,
@@ -500,14 +543,16 @@
     .cbb {
       justify-content: flex-start;
     }
-    .nav .links {
+    .nav .links,
+    .nav .cta {
       display: none;
     }
     .menu-btn {
-      display: block;
+      display: inline-flex;
     }
   }
 
+  /* ---------- the 390 frame ---------- */
   @media (max-width: 760px) {
     .cbt,
     .cbb,
@@ -527,48 +572,82 @@
     .cbm {
       align-self: flex-start;
     }
+
+    /* The white bar, 64 tall: the lock-up (170 wide), then MENU and its three lines. */
     .nav {
-      height: 64px;
-      padding-left: 20px;
-      padding-right: 20px;
+      height: calc(64 * var(--k) + env(safe-area-inset-top, 0px));
+    }
+    .nav::after {
+      content: none;
     }
     .nav .home {
-      width: 166px;
+      width: calc(170 * var(--k));
     }
 
+    /* The footer: one column of copy, the button outlined, the columns two across. */
     .foot {
-      height: calc(560 * var(--k));
-      min-height: 520px;
-      padding: calc(64 * var(--k)) var(--m) 0;
+      padding: calc(73 * var(--k)) var(--m) calc(55 * var(--k));
     }
     .foot .ft {
       display: block;
+      min-height: 0;
     }
-    .foot .fl {
-      display: grid;
-      grid-template-columns: calc(170 * var(--k)) 1fr;
-      margin-top: calc(33 * var(--k));
+    .foot .ftg {
+      max-width: none;
+    }
+    .foot .fc {
+      width: auto;
+      margin: calc(39 * var(--k)) 0 0;
       padding: 0;
+      align-items: flex-start;
     }
-    .foot .fo {
-      margin-top: calc(26 * var(--k));
-      padding: 0;
-      gap: 6px;
-    }
-    .foot .big {
-      bottom: calc(60 * var(--k));
-    }
-    .foot .bar {
-      bottom: calc(23 * var(--k));
-      font-size: 10px;
-    }
-    .foot .bar > span:last-child {
+    .foot .sig,
+    .foot .btt {
       display: none;
     }
-    .foot .bar .lg {
-      margin-left: auto;
-      margin-right: 0;
-      gap: 16px;
+    .foot .fc .btn.clay {
+      height: calc(56 * var(--k));
+      padding: 0 calc(24 * var(--k));
+      gap: calc(16 * var(--k));
+      font-size: max(var(--min-text), calc(13 * var(--k)));
+      letter-spacing: 0.15em;
+      border-color: currentColor;
+      background: transparent;
+      color: var(--limestone);
+    }
+    .foot .btn.clay::before {
+      content: '';
+    }
+    .foot .btn.clay > i {
+      display: none;
+    }
+    .foot .fg {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--g);
+      row-gap: calc(28 * var(--k));
+      margin-top: calc(41 * var(--k));
+      padding-top: 0;
+      border-top: 0;
+    }
+    .foot .fg {
+      font-size: max(var(--min-text), calc(14 * var(--k)));
+    }
+    .foot .fl {
+      line-height: calc(31 * var(--k));
+    }
+    .foot .fl .cap {
+      margin-bottom: calc(4 * var(--k));
+    }
+    .foot .fb {
+      display: block;
+      margin-top: calc(35 * var(--k));
+    }
+    .foot .fb p {
+      line-height: 1.5;
+    }
+    .foot .big {
+      width: calc(293 * var(--k));
+      margin: calc(46 * var(--k)) 0 0 calc(2 * var(--k));
     }
   }
 }
