@@ -13,7 +13,7 @@ export const PartnersGridBlock: Block = {
   slug: 'partnersGrid',
   interfaceName: 'PartnersGridBlock',
   labels: { singular: 'Partners grid', plural: 'Partners grids' },
-  admin: { group: 'People' },
+  admin: { group: 'Lists' },
   fields: [
     blockIntro('The partners we build with: each one’s discipline, logo or name, and project.'),
     blockHeader('stacked'),
