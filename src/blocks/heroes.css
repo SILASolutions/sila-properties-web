@@ -452,7 +452,7 @@
     grid-column: 1 / -1;
     grid-row: 3 / span 2;
     align-self: end;
-    margin-left: calc(1060 * var(--k));
+    margin-left: calc(var(--cx, 1060) * var(--k));
     display: flex;
     flex-direction: column;
     align-items: flex-start;

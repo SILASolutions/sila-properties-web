@@ -23,6 +23,7 @@ export async function PageHeroBlock({
   sub,
   line,
   body,
+  copyAt,
   ctas,
   image,
   imageHeight,
@@ -49,7 +50,7 @@ export async function PageHeroBlock({
       {sub ? <p className="sub hs">{text(sub)}</p> : null}
       {line ? <span className="gl hs" aria-hidden="true" /> : null}
       {copy || ctas?.length ? (
-        <div className="r">
+        <div className="r" style={cssVars({ '--cx': (copyAt ?? 1180) - 120 })}>
           {copy ? <Body text={copy} /> : null}
           {ctas?.length ? (
             <div className="btns">

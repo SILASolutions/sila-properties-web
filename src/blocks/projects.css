@@ -266,3 +266,294 @@
     }
   }
 }
+
+/*
+ * ---------- the Portfolio and the project pages (docs/DESIGN_INVENTORY.md) ----------
+ * The Portfolio: a rule, the tabs (t18; the chosen one Burgundy over a 3px gradient line), then
+ * cards three across, 533 wide and 96 apart: the photo 533 × 667 (or the lattice with "Render
+ * to follow"), 23 lower the kicker in Terracotta, the name (d40), the tagline (t15).
+ * A project: the hero, at a glance, the overview, the gallery, the disclaimer and the next one.
+ */
+@layer components {
+  .pfg-t {
+    display: flex;
+    gap: calc(56 * var(--k));
+    padding-top: calc(28 * var(--k));
+    border-top: 1px solid var(--rule);
+  }
+  .pfg-t button {
+    position: relative;
+    background: none;
+    border: 0;
+    padding: 0 0 calc(14 * var(--k));
+    color: var(--text-3);
+    cursor: pointer;
+  }
+  .pfg-t button[aria-pressed='true'] {
+    color: var(--burgundy);
+  }
+  .pfg-t button[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: max(2px, calc(3 * var(--k)));
+    background: linear-gradient(90deg, var(--grad-1), var(--grad-2), var(--grad-3));
+  }
+  .pfg-g {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: calc(96 * var(--k));
+    margin-top: calc(136 * var(--k));
+  }
+  .pfg-g > li[hidden] {
+    display: none;
+  }
+  .pfg-c {
+    display: block;
+  }
+  .pfg-ph {
+    aspect-ratio: 533 / 667;
+  }
+  .pfg-tbc {
+    position: relative;
+    background: url('/patterns/pattern-lattice-champagne.jpg') 0 0 / calc(1085 * var(--k)) auto;
+  }
+  .pfg-tbc .cap {
+    position: absolute;
+    left: calc(24 * var(--k));
+    bottom: calc(20 * var(--k));
+  }
+  .pfg-k {
+    margin-top: calc(18 * var(--k));
+    color: var(--terracotta);
+  }
+  .pfg-c > h2 {
+    margin-top: calc(14 * var(--k));
+  }
+  .pfg-c > .b15 {
+    margin-top: calc(18 * var(--k));
+    color: var(--text-2);
+  }
+  .pfg-c:hover .pfg-ph img {
+    transform: scale(1.02);
+  }
+
+  /* The project hero: as the home hero, with the breadcrumb at the top. */
+  .pjh {
+    position: relative;
+    min-height: calc(1080 * var(--k));
+    align-content: end;
+    padding-bottom: calc(97 * var(--k));
+    color: var(--limestone);
+  }
+  .pjh > .pjh-ph {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .pjh > .pjh-ph::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, var(--burgundy) 100%);
+  }
+  .pjh-bc {
+    position: absolute;
+    left: var(--m);
+    top: calc(152 * var(--k));
+  }
+  .pjh-c {
+    grid-column: 1 / 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pjh-k {
+    color: var(--clay);
+  }
+  .pjh-c > h1 {
+    margin-top: calc(36 * var(--k));
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .pjh .gl {
+    margin-top: calc(44 * var(--k));
+  }
+  .pjh-c > .t56 {
+    margin-top: calc(28 * var(--k));
+    color: var(--white);
+  }
+  .pjh-l {
+    margin-top: calc(32 * var(--k));
+  }
+  .pjh .btns {
+    margin-top: calc(28 * var(--k));
+  }
+  .pjh-r {
+    position: absolute;
+    right: var(--m);
+    bottom: calc(101 * var(--k));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(9 * var(--k));
+    text-align: right;
+  }
+
+  /* At a glance: Burgundy, 453 tall; a rule over each fact, its icon 32 in Fired Clay. */
+  .pjg {
+    padding: calc(112 * var(--k)) var(--m) calc(120 * var(--k));
+  }
+  .pjg ul {
+    display: grid;
+    column-gap: var(--g);
+    margin-top: calc(32 * var(--k));
+  }
+  .pjg li {
+    border-top: 1px solid var(--rule-dark);
+    padding-top: calc(40 * var(--k));
+  }
+  .pjg svg {
+    display: block;
+    width: calc(34 * var(--k));
+    height: calc(34 * var(--k));
+    fill: var(--clay);
+  }
+  .pjg .t32 {
+    margin-top: calc(26 * var(--k));
+    color: var(--white);
+  }
+
+  /* The overview: the label, 63 lower the gradient line (200 × 6), the title (d88, to 840). */
+  .pjo .gl {
+    margin-top: calc(54 * var(--k));
+    height: max(3px, calc(6 * var(--k)));
+  }
+  .pjo > h2 {
+    max-width: calc(840 * var(--k));
+    margin-top: calc(40 * var(--k));
+    line-height: 1.18;
+  }
+  .pjo > .b24 {
+    max-width: calc(1225 * var(--k));
+    margin-top: calc(56 * var(--k));
+  }
+
+  /* The gallery: its title with the count at the right, the slider 126 under the title. */
+  .pjy > h2 {
+    grid-column: 1 / 9;
+    margin-top: calc(40 * var(--k));
+  }
+  .pjy-n {
+    grid-column: 9 / -1;
+    justify-self: end;
+    align-self: end;
+    color: var(--text-2);
+  }
+  .pjy .sl {
+    margin-top: calc(64 * var(--k));
+  }
+  .pjy-s {
+    aspect-ratio: 1240 / 760;
+  }
+
+  .pjd {
+    padding: calc(64 * var(--k)) var(--m);
+  }
+  .pjd > .b15 {
+    max-width: calc(1030 * var(--k));
+    margin-top: calc(18 * var(--k));
+    color: var(--text-2);
+  }
+
+  /* The next project: 720 tall; the copy centred beside the 640 × 440 photo at x 1160. */
+  .pjn {
+    padding-top: calc(140 * var(--k));
+    padding-bottom: calc(140 * var(--k));
+    align-items: center;
+  }
+  .pjn-c {
+    grid-column: 1 / 8;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pjn-k {
+    color: var(--clay);
+  }
+  .pjn-c > h2 {
+    margin-top: calc(20 * var(--k));
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .pjn-c > .b24 {
+    margin-top: calc(24 * var(--k));
+  }
+  .pjn-c > .btn {
+    margin-top: calc(40 * var(--k));
+  }
+  .pjn-ph {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-left: calc(1040 * var(--k));
+    height: calc(440 * var(--k));
+  }
+
+  @media (max-width: 760px) {
+    .pfg-t {
+      gap: calc(20 * var(--k));
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .pfg-g {
+      grid-template-columns: 1fr;
+      row-gap: calc(48 * var(--k));
+      margin-top: calc(40 * var(--k));
+    }
+    .pjh {
+      min-height: calc(760 * var(--k));
+      padding-bottom: calc(48 * var(--k));
+    }
+    .pjh-bc {
+      top: calc(84 * var(--k));
+    }
+    .pjh-c {
+      grid-column: 1 / -1;
+    }
+    .pjh-r {
+      position: static;
+      grid-column: 1 / -1;
+      align-items: flex-start;
+      text-align: left;
+      margin-top: calc(24 * var(--k));
+    }
+    .pjg {
+      padding: calc(64 * var(--k)) var(--m);
+    }
+    .pjg ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      row-gap: calc(32 * var(--k));
+    }
+    .pjy > h2,
+    .pjy-n {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+    .pjd {
+      padding: calc(48 * var(--k)) var(--m);
+    }
+    .pjn-c,
+    .pjn-ph {
+      grid-column: 1 / -1;
+    }
+    .pjn-ph {
+      grid-row: 2;
+      margin: calc(40 * var(--k)) 0 0;
+      height: calc(240 * var(--k));
+    }
+  }
+}

@@ -327,6 +327,16 @@ export const UIStrings: GlobalConfig = withGlobalReview({
       s('workplaces', 'Grade A Workplaces'),
       s('renderToFollow', 'Render to follow', 'On a card without a photo.'),
       s('filters', 'Filter the portfolio', 'Screen-reader name of the tabs.'),
+      s(
+        'enquiryLabel',
+        'Register your interest',
+        'Over the enquiry form that ends a project page.',
+      ),
+      s('enquiryTitle', 'TELL US WHAT\nYOU’RE LOOKING FOR'),
+      s(
+        'enquiryBody',
+        'Whether you are looking for a home, a retreat or a workplace, our team will gladly arrange a private walkthrough.',
+      ),
     ]),
     group('notFound', 'Page not found', [
       s('label', 'Error 404'),

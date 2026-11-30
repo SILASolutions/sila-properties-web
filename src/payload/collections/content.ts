@@ -7,6 +7,7 @@ import { metaGroup } from '../fields/seo'
 import { docSlugField } from '../fields/slug'
 import { populatePublishedAt } from '../hooks/populate-published-at'
 import { INSIGHT_BODY_BLOCKS } from './insights/body'
+import { GLANCE_ICONS, PROJECT_CATEGORIES } from './project-options'
 import { withReview } from './with-review'
 
 /**
@@ -16,32 +17,6 @@ import { withReview } from './with-review'
  * the disclaimer. The next project is the one after it in `order`.
  */
 const CONTENT = 'Content'
-
-/** The Portfolio's tabs. Their public names are UI Strings (Project pages and portfolio). */
-export const PROJECT_CATEGORIES = [
-  { label: 'City Residences', value: 'city-residences' },
-  { label: 'Second Homes', value: 'second-homes' },
-  { label: 'Grade A Workplaces', value: 'workplaces' },
-] as const
-
-/**
- * The at-a-glance icons the design draws: thin outline icons in Fired Clay (Material Symbols
- * Sharp, unfilled; an exception the owner approved, ADR-0002).
- */
-export const GLANCE_ICONS = [
-  { label: 'Building (storeys, floors)', value: 'building' },
-  { label: 'Home (homes, units, villas)', value: 'home' },
-  { label: 'Bed (BHK)', value: 'bed' },
-  { label: 'Calendar (completion)', value: 'calendar' },
-  { label: 'Tick (delivered, certificate received)', value: 'check' },
-  { label: 'Bars (phases)', value: 'phase' },
-  { label: 'Plan (acres, plots)', value: 'area' },
-  { label: 'Layers (floor plates)', value: 'layers' },
-  { label: 'Height (floor to floor)', value: 'height' },
-  { label: 'Leaf (certification)', value: 'leaf' },
-  { label: 'Pin (location, connectivity)', value: 'location' },
-  { label: 'Architect', value: 'architect' },
-] as const
 
 export const Projects: CollectionConfig = withReview({
   slug: 'projects',

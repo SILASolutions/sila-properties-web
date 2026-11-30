@@ -214,6 +214,7 @@ export interface Page {
         | PageHeroBlock
         | HomeHeroBlock
         | SplitBlock
+        | PortfolioGridBlock
         | PartnersGridBlock
         | FoundersBlock
         | StatementsBlock
@@ -375,6 +376,10 @@ export interface PageHeroBlock {
   sub?: string | null;
   line?: boolean | null;
   body?: string | null;
+  /**
+   * Where the copy starts, in frame px from the left (the design: 1180; Portfolio 1240).
+   */
+  copyAt?: number | null;
   ctas?:
     | {
         cta: CtaField;
@@ -1468,6 +1473,17 @@ export interface BlockHeader {
    */
   body?: string | null;
   cta?: CtaField;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PortfolioGridBlock".
+ */
+export interface PortfolioGridBlock {
+  tabs?: boolean | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'portfolioGrid';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2727,6 +2743,7 @@ export interface PagesSelect<T extends boolean = true> {
         pageHero?: T | PageHeroBlockSelect<T>;
         homeHero?: T | HomeHeroBlockSelect<T>;
         split?: T | SplitBlockSelect<T>;
+        portfolioGrid?: T | PortfolioGridBlockSelect<T>;
         partnersGrid?: T | PartnersGridBlockSelect<T>;
         founders?: T | FoundersBlockSelect<T>;
         statements?: T | StatementsBlockSelect<T>;
@@ -2830,6 +2847,7 @@ export interface PageHeroBlockSelect<T extends boolean = true> {
   sub?: T;
   line?: T;
   body?: T;
+  copyAt?: T;
   ctas?:
     | T
     | {
@@ -2918,6 +2936,16 @@ export interface BlockHeaderSelect<T extends boolean = true> {
   lede?: T;
   body?: T;
   cta?: T | CtaFieldSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PortfolioGridBlock_select".
+ */
+export interface PortfolioGridBlockSelect<T extends boolean = true> {
+  tabs?: T;
+  section?: T | SectionSettingsSelect<T>;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4734,6 +4762,12 @@ export interface UiString {
      * Screen-reader name of the tabs.
      */
     filters: string;
+    /**
+     * Over the enquiry form that ends a project page.
+     */
+    enquiryLabel: string;
+    enquiryTitle: string;
+    enquiryBody: string;
   };
   notFound: {
     label: string;
@@ -5267,6 +5301,9 @@ export interface UiStringsSelect<T extends boolean = true> {
         workplaces?: T;
         renderToFollow?: T;
         filters?: T;
+        enquiryLabel?: T;
+        enquiryTitle?: T;
+        enquiryBody?: T;
       };
   notFound?:
     | T

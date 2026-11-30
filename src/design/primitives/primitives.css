@@ -323,17 +323,13 @@
 
   /*
    * ---------- the gradient line (a brand device) ----------
-   * 200 × 4 under a label or a hero title: Terracotta to Fired Clay on light grounds, the full
-   * signature (from #270200) on dark grounds and photographs.
+   * 200 × 4 under a label or a hero title: the full signature, from #270200, on every ground (as
+   * the design draws it, light grounds included).
    */
   .gl {
     display: block;
     width: calc(200 * var(--k));
     height: max(2px, calc(4 * var(--k)));
-    background: linear-gradient(90deg, var(--grad-2), var(--grad-3));
-  }
-  .dark .gl,
-  .hh .gl {
     background: linear-gradient(90deg, var(--grad-1), var(--grad-2), var(--grad-3));
   }
 

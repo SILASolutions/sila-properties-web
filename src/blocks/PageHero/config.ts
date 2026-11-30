@@ -46,6 +46,16 @@ export const PageHeroBlock: Block = {
     },
     { name: 'body', type: 'textarea', localized: true },
     {
+      name: 'copyAt',
+      type: 'number',
+      min: 600,
+      max: 1500,
+      admin: {
+        description:
+          'Where the copy starts, in frame px from the left (the design: 1180; Portfolio 1240).',
+      },
+    },
+    {
       name: 'ctas',
       type: 'array',
       maxRows: 2,
