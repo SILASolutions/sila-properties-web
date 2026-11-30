@@ -7,7 +7,7 @@ export const figureGridSeed: FigureGridBlock = {
   header: {
     layout: 'stacked',
     label: 'SILA Group',
-    title: 'WHERE EVERY BUSINESS POWERS THE NEXT.',
+    title: 'WHERE EVERY BUSINESS\nPOWERS THE NEXT',
   },
   columns: 4,
   size: 'f96',

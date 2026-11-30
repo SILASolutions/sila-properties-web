@@ -6,7 +6,7 @@ export const careersBandSeed: CareersBandBlock = {
   header: {
     layout: 'split',
     label: 'Right conduct, in practice',
-    title: 'HOW WE WORK.',
+    title: 'HOW WE WORK',
     lede: 'Our name comes from Śīla, meaning right conduct. Three values guide how we work with each other and with everyone we build for: proactiveness, honesty and relationships.',
     cta: {
       type: 'external',

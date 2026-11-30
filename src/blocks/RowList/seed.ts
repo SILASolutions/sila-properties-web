@@ -6,7 +6,7 @@ export const rowListSeed: RowListBlock = {
   header: {
     layout: 'stacked',
     label: 'Right conduct, in practice',
-    title: 'OUR VALUES.',
+    title: 'OUR VALUES',
     wideTitle: true,
   },
   rows: [
