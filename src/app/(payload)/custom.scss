@@ -150,10 +150,14 @@ html[data-theme='dark'] {
 // ---------- the dashboard, Help and the tours (ADR-0023) ----------
 
 :root {
-  // The brand's accent, Fired Clay (--orange in src/design/tokens.css until M1 renames it): the
+  // The brand's accent, Fired Clay (--clay in src/design/tokens.css until M1 renames it): the
   // site's tokens aren't loaded here.
   --sila-accent: #d97843;
   --sila-panel: 400px;
+  // The section grounds, for the visual editor's swatches (src/design/sections.ts).
+  --limestone: #f7f6f2;
+  --ivory: #e0dcd4;
+  --burgundy: #2e0200;
 }
 
 .sila-section-title {

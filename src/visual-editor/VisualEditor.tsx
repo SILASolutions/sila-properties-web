@@ -22,6 +22,7 @@ import { SearchAndSharing } from './SearchAndSharing'
 import type { CatalogBlock, MediaInfo } from './server-shared'
 import { sectionIdOf } from './sections'
 import { Sidebar } from './Sidebar'
+import { DEFAULT_SPACING, DEFAULT_THEME } from '@/design/sections'
 
 /**
  * The visual editor (ADR-0024): the page as it looks on the site, in a frame, changed by
@@ -406,9 +407,9 @@ export function VisualEditor(props: Props) {
           id,
           name: [kind?.label ?? block.blockType, summary].filter(Boolean).join(' · '),
           look: {
-            theme: settings.theme ?? 'cotton',
-            spacingTop: settings.spacingTop ?? '150',
-            spacingBottom: settings.spacingBottom ?? '150',
+            theme: settings.theme ?? DEFAULT_THEME,
+            spacingTop: settings.spacingTop ?? DEFAULT_SPACING,
+            spacingBottom: settings.spacingBottom ?? DEFAULT_SPACING,
             hideOn: settings.hideOn ?? 'none',
           },
           copyOf: copies.get(id),

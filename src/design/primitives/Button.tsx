@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from 'react'
 
+import type { ButtonVariant } from '@/design/buttons'
 import { cx } from '@/lib/cx'
 
 import { SmartLink } from './SmartLink'
 
-/** ink on light grounds, light on dark grounds, ghost (outline) on dark grounds. */
-export type ButtonVariant = 'ink' | 'light' | 'ghost'
+export type { ButtonVariant } from '@/design/buttons'
 
 type CommonProps = {
   variant?: ButtonVariant
@@ -31,11 +31,15 @@ type ActionButtonProps = CommonProps & {
 export type ButtonProps = LinkButtonProps | ActionButtonProps
 
 const classes = (variant: ButtonVariant, className?: string) =>
-  cx('btn', variant !== 'ink' && variant, className)
+  cx('btn', variant === 'clay' && 'clay', className)
 
-/** The reference's `.btn`: caps label and a line that grows on hover. */
+/**
+ * The design's buttons (docs/DESIGN_INVENTORY.md): `outline` (the default) takes its ground's
+ * colours and leads with the copper square; `clay` is filled Fired Clay with an arrow in a
+ * burgundy box (the nav's Enquire, the footer's Register your interest).
+ */
 export function Button(props: ButtonProps) {
-  const { variant = 'ink', className, style, children } = props
+  const { variant = 'outline', className, style, children } = props
   const line = <i aria-hidden="true" />
 
   if (props.href !== undefined) {

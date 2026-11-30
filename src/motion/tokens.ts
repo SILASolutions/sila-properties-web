@@ -2,17 +2,17 @@
  * Canvas code needs colour strings; it reads them from the design tokens at runtime, so a token
  * change reaches every canvas (CLAUDE.md design rule 1).
  */
-export type ColourToken = 'cotton' | 'ink' | 'navy' | 'orange' | 'white'
+export type ColourToken = 'limestone' | 'ivory' | 'burgundy' | 'terracotta' | 'clay' | 'white'
 
 export function readToken(token: ColourToken): string {
   return getComputedStyle(document.documentElement).getPropertyValue(`--${token}`).trim()
 }
 
-/** The ground an element sits on: navy or ink inside those section themes, cotton otherwise. */
+/** The ground an element sits on: burgundy in a dark section, ivory or limestone otherwise. */
 export function groundOf(el: Element): ColourToken {
-  const host = el.closest('.dark, .navy')
-  if (!host) return 'cotton'
-  return host.classList.contains('navy') ? 'navy' : 'ink'
+  const host = el.closest('.dark, .ivory, .limestone')
+  if (host?.classList.contains('dark')) return 'burgundy'
+  return host?.classList.contains('ivory') ? 'ivory' : 'limestone'
 }
 
 /**

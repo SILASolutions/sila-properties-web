@@ -4,9 +4,9 @@ import { anchorOf, applyLook, createReconciler, GONE, topSections } from './inst
 import type { SectionInfo, SectionLook } from './protocol'
 
 const LOOK: SectionLook = {
-  theme: 'cotton',
-  spacingTop: '150',
-  spacingBottom: '150',
+  theme: 'limestone',
+  spacingTop: '160',
+  spacingBottom: '160',
   hideOn: 'none',
 }
 
@@ -27,23 +27,23 @@ const ids = () =>
 
 beforeEach(() => {
   document.body.innerHTML = `<main>
-    <section data-sila-section="a" data-theme="cotton" class="cotton ptv pbv" style="--pt:150;--pb:150"><h1>A</h1></section>
+    <section data-sila-section="a" data-theme="limestone" class="limestone ptv pbv" style="--pt:160;--pb:160"><h1>A</h1></section>
     <div class="hwrap"><div class="track">
-      <section data-sila-section="b" data-theme="ink" class="dark ptv pbv"><h2 id="who">B</h2></section>
-      <section data-sila-section="c" data-theme="cotton" class="cotton ptv pbv"><p>C</p></section>
+      <section data-sila-section="b" data-theme="burgundy" class="dark ptv pbv"><h2 id="who">B</h2></section>
+      <section data-sila-section="c" data-theme="limestone" class="limestone ptv pbv"><p>C</p></section>
     </div></div>
-    <section data-sila-section="d" data-theme="navy" class="navy pbv"><p>D</p></section>
+    <section data-sila-section="d" data-theme="burgundy" class="dark pbv"><p>D</p></section>
   </main>`
 })
 
 describe('a change of look, shown at once', () => {
   it('swaps the background and spacing the way the Section primitive writes them', () => {
     const el = document.querySelector<HTMLElement>('[data-sila-section="a"]')!
-    applyLook(el, LOOK, { ...LOOK, theme: 'ink', spacingTop: 'none', spacingBottom: '72' })
+    applyLook(el, LOOK, { ...LOOK, theme: 'burgundy', spacingTop: 'none', spacingBottom: '80' })
     expect(el.className).toBe('pbv dark')
-    expect(el.getAttribute('data-theme')).toBe('ink')
+    expect(el.getAttribute('data-theme')).toBe('burgundy')
     expect(el.style.getPropertyValue('--pt')).toBe('')
-    expect(el.style.getPropertyValue('--pb')).toBe('72')
+    expect(el.style.getPropertyValue('--pb')).toBe('80')
     applyLook(el, { ...LOOK, hideOn: 'none' }, { ...LOOK, hideOn: 'mobile' })
     expect(el.classList.contains('hide-m')).toBe(true)
   })
@@ -51,10 +51,10 @@ describe('a change of look, shown at once', () => {
   it('leaves custom spacing, and frames that aren’t Sections, as drawn', () => {
     const el = document.querySelector<HTMLElement>('[data-sila-section="d"]')!
     applyLook(el, LOOK, { ...LOOK, spacingTop: 'custom' })
-    expect(el.className).toBe('navy pbv')
+    expect(el.className).toBe('dark pbv')
     const frame = document.createElement('section')
     frame.setAttribute('data-sila-section', 'story')
-    applyLook(frame, LOOK, { ...LOOK, theme: 'ink' })
+    applyLook(frame, LOOK, { ...LOOK, theme: 'burgundy' })
     expect(frame.className).toBe('')
   })
 })
@@ -111,7 +111,7 @@ describe('sections moved, copied, added and removed, shown at once', () => {
     const reconcile = createReconciler(document)
     // "x" is on the list but outside its dates, so the page doesn't draw it.
     reconcile([...start, info('x')])
-    const darker = info('c', { look: { ...LOOK, theme: 'ink' } })
+    const darker = info('c', { look: { ...LOOK, theme: 'burgundy' } })
     expect(reconcile([info('a'), info('b'), darker, info('d'), info('x')])).toBe(false)
     expect(document.querySelector('[data-sila-section="c"]')!.className).toBe('ptv pbv dark')
     expect(document.querySelector('[data-sila-section="x"]')).toBeNull()

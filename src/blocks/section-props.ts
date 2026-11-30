@@ -1,4 +1,5 @@
 import type { SectionProps, SectionSpacing } from '@/design/primitives/Section'
+import { DEFAULT_THEME, isTheme, SPACINGS } from '@/design/sections'
 import type { Locale } from '@/i18n/config'
 import type { SectionSettings } from '@/payload-types'
 import { editIdOf } from '@/visual-editor/sections'
@@ -12,29 +13,25 @@ export type BlockContext = {
 
 type Spacing = SectionSettings['spacingTop']
 
+const LARGEST = SPACINGS[SPACINGS.length - 1]!
+
+/** A stored spacing step (src/design/sections.ts) as Section's spacing. */
 function spacing(
   value: Spacing | undefined,
   custom: { desktop?: number | null; mobile?: number | null },
 ): SectionSpacing {
-  switch (value) {
-    case 'none':
-      return 'none'
-    case '72':
-      return 72
-    case '96':
-      return 96
-    case 'custom':
-      return { desktop: custom.desktop ?? 150, mobile: custom.mobile ?? 72 }
-    default:
-      return 150
-  }
+  if (value === 'none') return 'none'
+  if (value === 'custom')
+    return { desktop: custom.desktop ?? LARGEST.desktop, mobile: custom.mobile ?? LARGEST.mobile }
+  const step = SPACINGS.find((s) => s.value === value) ?? LARGEST
+  return { desktop: step.desktop, mobile: step.mobile }
 }
 
 /** A block's section settings (src/payload/fields/section-settings.ts) as Section props. */
 export function sectionProps(settings: SectionSettings | null | undefined): SectionProps {
   const custom = settings?.customSpacing
   return {
-    theme: settings?.theme ?? 'cotton',
+    theme: isTheme(settings?.theme) ? settings.theme : DEFAULT_THEME,
     spacingTop: spacing(settings?.spacingTop, {
       desktop: custom?.topDesktop,
       mobile: custom?.topMobile,

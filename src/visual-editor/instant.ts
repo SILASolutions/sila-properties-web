@@ -1,3 +1,5 @@
+import { DEFAULT_THEME, isTheme, spacingOf, THEME_CLASS } from '@/design/sections'
+
 import type { SectionInfo, SectionLook } from './protocol'
 
 /**
@@ -11,10 +13,6 @@ import type { SectionInfo, SectionLook } from './protocol'
  * Only what changed since the page was drawn is touched, so a block that draws itself differently
  * from its settings is left as the server drew it.
  */
-
-const THEME_CLASS: Record<string, string> = { cotton: 'cotton', ink: 'dark', navy: 'navy' }
-/** The spacing presets in frame px, as src/blocks/section-props.ts reads them. */
-const SPACE: Record<string, number | null> = { none: null, '72': 72, '96': 96, '150': 150 }
 
 export const SECTION = '[data-sila-section]'
 export const GONE = 'data-sila-gone'
@@ -34,18 +32,23 @@ export function applyLook(el: HTMLElement, before: SectionLook, after: SectionLo
   if (!el.hasAttribute('data-theme')) return
   if (after.theme !== before.theme) {
     Object.values(THEME_CLASS).forEach((c) => el.classList.remove(c))
-    const theme = after.theme in THEME_CLASS ? after.theme : 'cotton'
-    el.classList.add(THEME_CLASS[theme]!)
+    const theme = isTheme(after.theme) ? after.theme : DEFAULT_THEME
+    el.classList.add(THEME_CLASS[theme])
     el.setAttribute('data-theme', theme)
   }
+  // The spacing steps in frame px, as src/blocks/section-props.ts reads them (src/design/sections.ts).
   const space = (value: string, className: string, desktop: string, mobile: string) => {
     // Custom spacing is set in the form; it's left as drawn.
-    if (!(value in SPACE)) return
-    const px = SPACE[value]
+    if (value === 'custom') return
+    const px = spacingOf(value)
     el.classList.toggle(className, px !== null)
-    el.style.removeProperty(mobile)
-    if (px === null || px === undefined) el.style.removeProperty(desktop)
-    else el.style.setProperty(desktop, String(px))
+    if (px === null) {
+      el.style.removeProperty(desktop)
+      el.style.removeProperty(mobile)
+    } else {
+      el.style.setProperty(desktop, String(px.desktop))
+      el.style.setProperty(mobile, String(px.mobile))
+    }
   }
   if (after.spacingTop !== before.spacingTop) space(after.spacingTop, 'ptv', '--pt', '--mp')
   if (after.spacingBottom !== before.spacingBottom)

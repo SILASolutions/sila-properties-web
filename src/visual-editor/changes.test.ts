@@ -66,10 +66,10 @@ describe('what changed, in words', () => {
       ...after.layout[1]!,
       header: { title: 'OUR STORY.' },
       image: 4,
-      section: { theme: 'ink' },
+      section: { theme: 'burgundy' },
     }
     expect(describeChanges(page, after, catalog).map((c) => c.text)).toEqual([
-      'Split · OUR STORY.: words: Heading › Title; photos: Photo; background Light → Dark',
+      'Split · OUR STORY.: words: Heading › Title; photos: Photo; background Limestone → Burgundy',
     ])
   })
 

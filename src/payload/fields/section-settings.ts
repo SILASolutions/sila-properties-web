@@ -1,5 +1,23 @@
 import type { Field, GroupField } from 'payload'
 
+import {
+  DEFAULT_SPACING,
+  DEFAULT_THEME,
+  SPACINGS,
+  type SpacingStep,
+  THEMES,
+} from '@/design/sections'
+import type { SectionTheme } from '@/design/sections'
+
+/** The spacing choices: the design's steps (src/design/sections.ts), then custom. */
+const spacingOptions = [
+  ...SPACINGS.map((step) => ({
+    label: step.desktop ? `${step.label} (${step.desktop})` : step.label,
+    value: step.value,
+  })),
+  { label: 'Custom', value: 'custom' },
+]
+
 /**
  * Settings every block carries (BLUEPRINT §6.1): theme, spacing, snapping, anchor, visibility
  * per screen size, a motion override and a visibility window. Rendered by the Section primitive.
@@ -15,12 +33,8 @@ export const sectionSettings: GroupField = {
       name: 'theme',
       type: 'select',
       label: 'Background',
-      defaultValue: 'cotton',
-      options: [
-        { label: 'Limestone (light)', value: 'cotton' },
-        { label: 'Deep Burgundy (dark)', value: 'ink' },
-        { label: 'Terracotta (dark)', value: 'navy' },
-      ],
+      defaultValue: DEFAULT_THEME,
+      options: THEMES.map((theme) => ({ label: theme.adminLabel, value: theme.value })),
     },
     {
       type: 'row',
@@ -29,28 +43,16 @@ export const sectionSettings: GroupField = {
           name: 'spacingTop',
           type: 'select',
           label: 'Space above',
-          defaultValue: '150',
-          options: [
-            { label: 'None', value: 'none' },
-            { label: 'Small (72)', value: '72' },
-            { label: 'Medium (96)', value: '96' },
-            { label: 'Large (150)', value: '150' },
-            { label: 'Custom', value: 'custom' },
-          ],
+          defaultValue: DEFAULT_SPACING,
+          options: spacingOptions,
           admin: { width: '50%' },
         },
         {
           name: 'spacingBottom',
           type: 'select',
           label: 'Space below',
-          defaultValue: '150',
-          options: [
-            { label: 'None', value: 'none' },
-            { label: 'Small (72)', value: '72' },
-            { label: 'Medium (96)', value: '96' },
-            { label: 'Large (150)', value: '150' },
-            { label: 'Custom', value: 'custom' },
-          ],
+          defaultValue: DEFAULT_SPACING,
+          options: spacingOptions,
           admin: { width: '50%' },
         },
       ],
@@ -172,9 +174,9 @@ export const sectionSettings: GroupField = {
 }
 
 type SectionDefaults = Partial<{
-  theme: 'cotton' | 'ink' | 'navy'
-  spacingTop: 'none' | '72' | '96' | '150' | 'custom'
-  spacingBottom: 'none' | '72' | '96' | '150' | 'custom'
+  theme: SectionTheme
+  spacingTop: SpacingStep | 'custom'
+  spacingBottom: SpacingStep | 'custom'
   snap: 'auto' | 'start' | 'off'
 }>
 
