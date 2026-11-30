@@ -1,6 +1,10 @@
 # ADR-0002: The design system (tokens, type, themes, buttons, nav and footer)
 
-- **Status:** Proposed. Waiting for the owner's approval of the screenshots in `docs/approvals/m1/`.
+- **Status:** Accepted. The owner approved the screenshots in `docs/approvals/m1/` (quiz, 2026-11-30):
+  - M1: "Approve, go to M2 (Recommended)";
+  - the dropdown and the open mobile menu: "Both OK (Recommended)";
+  - the mobile footer: "Keep the real logo (Recommended)";
+  - the social links: "I'll add them in the admin later (Recommended)".
 - **Date:** 2026-11-30
 - **Decided by:** the owner, by quiz on 2026-11-30:
   - where the design and the brand skill disagree: "The design (Recommended)";
@@ -142,7 +146,7 @@ The footer's button sits 15 past the right margin, with the signature at x 1400.
 ## Open items
 
 - **Partner Serif's web licence** (Sudtipos). Until then the display face is Marcellus, which has no visible emphasis.
-- **SILA Properties' LinkedIn and Instagram addresses**, for the Follow column.
+- **SILA Properties' LinkedIn and Instagram addresses**, for the Follow column. The owner adds them in the admin (Footer > Social); the column shows once they're there.
 - **The engine port to sila-web:**
   - the registries (§4);
   - the new Footer, Site Settings and UI Strings fields (§6). They change engine globals, and sila-web's footer can take them unused, so the two schemas stay alike. The owner decides when both sites are next upgraded together.
