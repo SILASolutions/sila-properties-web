@@ -1,5 +1,7 @@
 # Production runbook
 
+> **Template from sila-web, not yet rewritten for SILA Properties.** It's rewritten in M9, staging (BLUEPRINT §12). Until then, read it for the procedures only: its staging addresses, account names, ids and monitors are SILA Solutions’ and don’t apply here.
+
 How to deploy, roll back, restore and rotate secrets for the SILA website. It's written for whoever runs the site: SILA's developer or an agency.
 
 Until Vercel Pro and the production Supabase project are set up, every step here is the plan, not yet practised. Practise each one on staging before launch (`docs/LAUNCH_CHECKLIST.md`).

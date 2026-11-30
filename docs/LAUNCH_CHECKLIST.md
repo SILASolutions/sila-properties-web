@@ -1,5 +1,7 @@
 # Launch checklist
 
+> **Template from sila-web, not yet rewritten for SILA Properties.** It's rewritten in M12, launch (BLUEPRINT §12). Until then, read it for the procedures only: its ticks and dates record SILA Solutions’ launch, not this site’s.
+
 BLUEPRINT §14's checklist and M13's budgets, with where each stands. M13 is accepted when every line is done on production and the owner signs off below.
 
 **Status key:**

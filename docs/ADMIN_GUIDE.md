@@ -1,5 +1,7 @@
 # Admin guide
 
+> **Template from sila-web, not yet rewritten for SILA Properties.** It's rewritten in M10, admin polish (BLUEPRINT §12). Until then, read it for the procedures only: its examples (divisions, services, figures) are SILA Solutions’.
+
 How to look after the SILA website's content, for editors, publishers, HR and sales. No technical knowledge is needed. The admin is at **`/admin`** on the website's address (for example `https://<domain>/admin`).
 
 The screenshots linked here are the site's approval shots in `docs/approvals/`. They show the pages and the admin's SEO check as they were built.

@@ -9,7 +9,7 @@ The owner's standing instruction: **standardise; don't rework what's already sol
 - `docs/BLUEPRINT.md`: the full plan. Read its section before every milestone. §3 is the engine bootstrap; §14 the milestones; §16 the traps already found.
 - `reference/`: the visual source of truth (**read-only**).
   - Open `reference/index.html` in a browser.
-  - `reference/v6/` holds the latest screens: `d-*` desktop (1920 wide) and `m-*` mobile (390 wide).
+  - `reference/v7/` holds the latest screens (Round 5, the set `index.html` loads): `d-*` desktop (1920 wide) and `m-*` mobile (390 wide). `v6/` and `s/` are earlier rounds, kept on the owner's computer only (git-ignored; ADR-0001).
   - Pages: home, about, people (with `founders-open`), portfolio (`pf-*` filter states), the project pages `ic`, `lg`, `nk`, `sh`, `tc`, `tw` (with galleries `gal-*`), careers, contact, the enquiry form and its `sent` state, the disclaimer, the nav (`nav-*`, `nav-mobile`) and the footer.
 - `docs/DESIGN_INVENTORY.md` (written in M1): every page's sections, measurements and states.
 - `docs/adr/`: this project's decisions. ADR-0001 records the engine's source: sila-web at `eb4129e`.
@@ -42,7 +42,7 @@ pnpm lint && pnpm typecheck # typecheck = next typegen && tsc --noEmit
 pnpm test                   # vitest unit (jsdom)
 pnpm test:int               # vitest integration against Postgres (stop pnpm dev first)
 pnpm e2e                    # playwright e2e + motion (dev server on 3110 or PREVIEW_URL)
-pnpm e2e:visual             # screenshot parity vs reference/v6
+pnpm e2e:visual             # screenshot parity vs reference/v7
 pnpm payload generate:types # after ANY schema change
 pnpm payload migrate:create <name>  # after ANY schema change (commit types + migration)
 pnpm seed                   # the whole site from reference content (upserts; safe to rerun)
@@ -82,7 +82,7 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
    - **Everything else in Geist:** Light for leads, Regular for body, Medium for labels; sentence case.
    - Partner Serif and Geist have no ₹ glyph (Geist provides it in the stack) and no ■ glyph (draw a Fired Clay square element).
 4. **Partner Serif is never served as a web font** until SILA holds a **web** licence from Sudtipos (the standard licence covers desktop and documents only).
-   - Until then, `--font-display` is **Bellefair** (OFL, self-hosted with `next/font/local`; no Google Fonts request).
+   - Until then, `--font-display` is **Marcellus** (OFL, self-hosted with `next/font/local`; no Google Fonts request): the design's exports are set in it (owner's decision, ADR-0001).
    - Headlines are always set through `--font-display`, so the licensed font drops in with one change.
    - Geist is self-hosted from `src/design/fonts/`.
 5. **Shape:**
@@ -106,7 +106,7 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
 
 ## Non-negotiable design rules
 
-1. **Match the reference.** When unsure how something should look, match `reference/v6`. Compare screenshots at the desktop frame (1920 wide; confirm in M1) and at 390×844.
+1. **Match the reference.** When unsure how something should look, match `reference/v7`. Compare screenshots at the desktop frame (1920 wide, confirmed by the owner) and at 390×844.
 2. **Frame pixels:** sizes are design-frame values times `--k`. Tailwind spacing maps to `--k`, so `mt-150` means 150 frame px. Mobile-first: unprefixed classes are the 390 frame, `d:` the desktop frame. Copy numbers from the inventory; don't invent them.
 3. **Themes:** every block renders correctly in every section theme. The set is defined in M1 from the design's grounds: probably limestone, ivory, champagne, burgundy, terracotta.
 4. **Screens the reference doesn't cover** are built from existing blocks, primitives and tokens, and the owner approves screenshots before they ship.
@@ -144,7 +144,7 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
 - **Easing:** `var(--ease)` = `cubic-bezier(.2,.75,.1,1)`, unless the design's motion sets another in an ADR.
 - **Only build the motion the design shows.**
 
-## Scroll rules (if the design snaps; otherwise pages scroll natively and Site Settings `snap` is off)
+## Scroll rules (the design scrolls natively, so Site Settings `snap` is off; these apply if it's ever turned on)
 
 - Every top-level block renders inside `<Section>` with `data-snap`. Don't add custom scroll listeners; subscribe to `useSnap()`.
 - Elements that scroll or drag themselves (galleries, sliders, maps, focused inputs, menus) carry `data-snap-ignore`.
