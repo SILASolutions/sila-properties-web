@@ -5,10 +5,9 @@ import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
 import { richTextSeed } from '@/blocks/RichText/seed'
-import type { HeroFieldBlock, Page, RichTextBlock } from '@/payload-types'
+import type { Page, RichTextBlock } from '@/payload-types'
 
 import { sectionsOf } from './legal-markdown'
-import { hero } from './pages/parts'
 
 /**
  * `pnpm payload run src/seed/legal-drafts.ts`: loads the legal drafts for counsel
@@ -18,15 +17,23 @@ import { hero } from './pages/parts'
  */
 
 const DRAFTS = [
-  { file: 'privacy-policy.md', slug: 'privacy', heroTitle: 'PRIVACY POLICY.', pattern: '1' },
-  { file: 'terms-of-use.md', slug: 'terms', heroTitle: 'TERMS OF USE.', pattern: '2' },
-  { file: 'cookie-policy.md', slug: 'cookies', heroTitle: 'COOKIE POLICY.', pattern: '3' },
+  { file: 'privacy-policy.md', slug: 'privacy', heroTitle: 'PRIVACY\nPOLICY' },
+  { file: 'terms-of-use.md', slug: 'terms', heroTitle: 'TERMS\nOF USE' },
+  { file: 'cookie-policy.md', slug: 'cookies', heroTitle: 'COOKIE\nPOLICY' },
 ] as const
 
-function layoutOf(markdown: string, heroTitle: string, pattern: HeroFieldBlock['pattern']) {
+function layoutOf(markdown: string, heroTitle: string) {
   const { title, sections } = sectionsOf(markdown)
   const blocks: Page['layout'] = [
-    hero({ label: 'Legal', sub: 'Draft, under legal review.', title: heroTitle, pattern }),
+    // The design's page hero, as every inner page opens (M10).
+    {
+      blockType: 'pageHero',
+      crumb: title,
+      label: 'Legal',
+      title: heroTitle,
+      sub: 'Draft, under legal review',
+      section: { theme: 'limestone', spacingTop: 'none', spacingBottom: 'none' },
+    },
     // A block per section, 72 frame px apart, with the usual 150 above the first and below the last.
     ...sections.map((section, i): RichTextBlock => ({
       ...richTextSeed,
@@ -46,7 +53,7 @@ function layoutOf(markdown: string, heroTitle: string, pattern: HeroFieldBlock['
 async function loadDrafts(payload: Payload) {
   for (const draft of DRAFTS) {
     const markdown = readFileSync(path.resolve('docs/legal', draft.file), 'utf8')
-    const { title, blocks } = layoutOf(markdown, draft.heroTitle, draft.pattern)
+    const { title, blocks } = layoutOf(markdown, draft.heroTitle)
     const { docs } = await payload.find({
       collection: 'pages',
       where: { slug: { equals: draft.slug } },

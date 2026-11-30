@@ -1,15 +1,8 @@
 import { enquiryBandSeed } from '@/blocks/EnquiryBand/seed'
-import { heroFieldSeed } from '@/blocks/HeroField/seed'
 import { introSeed } from '@/blocks/Intro/seed'
 import type { LayoutBlock } from '@/blocks/RenderBlocks'
 import { tileImageSeed } from '@/blocks/TileImage/seed'
-import type {
-  EnquiryBandBlock,
-  HeroFieldBlock,
-  IntroBlock,
-  SectionSettings,
-  TileImageBlock,
-} from '@/payload-types'
+import type { EnquiryBandBlock, IntroBlock, SectionSettings, TileImageBlock } from '@/payload-types'
 
 import { refImage } from '../images'
 
@@ -67,16 +60,6 @@ export function spaced<T extends { section?: SectionSettings | null }>(
  */
 export const beforeBand = <T extends { section?: SectionSettings | null }>(block: T): T =>
   spaced(block, { bottom: [150, 24] })
-
-/** An inner page's hero. */
-export const hero = (
-  fields: Pick<HeroFieldBlock, 'label' | 'sub' | 'title' | 'pattern'> & Partial<HeroFieldBlock>,
-): HeroFieldBlock => ({
-  ...heroFieldSeed,
-  smallOnPhones: false,
-  wide: false,
-  ...fields,
-})
 
 /** The tile-mosaic photo under a hero (the reference's `figure.tm.imgb`). */
 export const tile = (
