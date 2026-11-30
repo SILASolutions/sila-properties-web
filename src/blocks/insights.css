@@ -93,19 +93,14 @@
     margin-top: calc(24 * var(--k));
   }
   .dark .icd,
-  .navy .icd,
-  .dark .itabs,
-  .navy .itabs {
+  .dark .itabs {
     border-color: var(--rule-dark);
   }
   .dark .itabs button,
-  .navy .itabs button,
-  .dark .icd .ict,
-  .navy .icd .ict {
+  .dark .icd .ict {
     color: var(--on-dark-2);
   }
-  .dark .itabs button.on,
-  .navy .itabs button.on {
+  .dark .itabs button.on {
     color: var(--limestone);
   }
 
@@ -242,13 +237,11 @@
     grid-column: 1 / 3;
     color: var(--text-3);
   }
-  /* On ink and navy, the dark-ground hairline and muted text (CLAUDE.md design rule 5). */
-  .dark .dr,
-  .navy .dr {
+  /* On a dark ground, the dark-ground hairline and muted text. */
+  .dark .dr {
     border-color: var(--rule-dark);
   }
-  .dark .dr .cap,
-  .navy .dr .cap {
+  .dark .dr .cap {
     color: var(--on-dark-2);
   }
   .dr .dt {

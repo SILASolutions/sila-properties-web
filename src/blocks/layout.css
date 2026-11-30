@@ -108,7 +108,7 @@
     margin-top: calc(19 * var(--k));
   }
 
-  /* The CTA band; its colours come from the section theme (navy by default). */
+  /* The CTA band; its colours come from the section theme (Burgundy by default). */
   .ctab {
     min-height: calc(420 * var(--k));
     padding-top: calc(120 * var(--k));

@@ -359,8 +359,7 @@
     background: var(--ivory);
     min-width: 0;
   }
-  .dark .ph,
-  .navy .ph {
+  .dark .ph {
     background: var(--dark-ph);
   }
   .ph > img,
@@ -396,9 +395,8 @@
     font-size: 11px;
     color: var(--text-3);
   }
-  /* The reference keeps --text-3 here, which is unreadable on the navy placeholder (ADR-0003). */
-  .dark .ph figcaption,
-  .navy .ph figcaption {
+  /* The reference keeps --text-3 here, which is unreadable on the dark placeholder. */
+  .dark .ph figcaption {
     color: var(--on-dark-2);
   }
   .ph.has-img figcaption {
@@ -425,8 +423,7 @@
   .row:last-child {
     border-bottom: 1px solid var(--rule);
   }
-  .dark .row,
-  .navy .row {
+  .dark .row {
     border-color: var(--rule-dark);
   }
   .row h3 {
@@ -460,8 +457,7 @@
     min-height: calc(76 * var(--k));
     padding: calc(13 * var(--k)) 0 calc(12 * var(--k));
   }
-  .dark .nl li,
-  .navy .nl li {
+  .dark .nl li {
     border-color: var(--rule-dark);
   }
   .nl .n {
@@ -473,8 +469,7 @@
     letter-spacing: 0.08em;
     color: var(--text-3);
   }
-  .dark .nl .n,
-  .navy .nl .n {
+  .dark .nl .n {
     color: var(--on-dark-2);
   }
   .nl .x {
@@ -497,8 +492,7 @@
     padding-top: calc(16 * var(--k));
     min-width: 0;
   }
-  .dark .fg,
-  .navy .fg {
+  .dark .fg {
     border-color: var(--rule-dark);
   }
   .fg .l {
@@ -582,8 +576,7 @@
     .nl li:last-child {
       border-bottom: 1px solid var(--rule);
     }
-    .dark .nl li:last-child,
-    .navy .nl li:last-child {
+    .dark .nl li:last-child {
       border-bottom-color: var(--rule-dark);
     }
     .nl .n {

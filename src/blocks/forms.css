@@ -231,51 +231,36 @@
   .ts:empty {
     display: none;
   }
-  .navy .f,
   .dark .f,
-  .navy .send,
   .dark .send,
-  .navy .sent,
   .dark .sent {
     border-color: var(--rule-dark);
   }
-  .navy form .f.chk input,
   .dark form .f.chk input {
     border-color: var(--on-dark-2);
   }
-  .navy .f.chk label,
   .dark .f.chk label {
     color: var(--on-dark-2);
   }
   /* Marked like any field the reference flags, on every ground. */
   form .f.chk.err input,
-  .navy form .f.chk.err input,
   .dark form .f.chk.err input {
     border-color: var(--clay);
   }
-  .navy .f label,
-  .navy .f .lab,
   .dark .f label,
   .dark .f .lab {
     color: var(--on-dark-2);
   }
-  .navy .f input,
-  .navy .f textarea,
-  .navy .sel-btn,
   .dark .f input,
   .dark .f textarea,
   .dark .sel-btn {
     color: var(--limestone);
   }
-  .navy .f input::placeholder,
-  .navy .f textarea::placeholder,
-  .navy .sel-btn .ph-t,
   .dark .f input::placeholder,
   .dark .f textarea::placeholder,
   .dark .sel-btn .ph-t {
     color: var(--on-dark-2);
   }
-  .navy .f:focus-within,
   .dark .f:focus-within {
     border-top-color: var(--limestone);
   }
@@ -348,8 +333,7 @@
     flex-direction: column;
     gap: calc(17 * var(--k));
   }
-  .dark .c-car,
-  .navy .c-car {
+  .dark .c-car {
     border-top-color: var(--rule-dark);
   }
   .c-car p {

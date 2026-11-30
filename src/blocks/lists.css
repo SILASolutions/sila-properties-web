@@ -12,8 +12,7 @@
     border-top: 1px solid var(--burgundy);
     padding: calc(20 * var(--k)) 0 calc(56 * var(--k));
   }
-  .dark .grp,
-  .navy .grp {
+  .dark .grp {
     border-color: var(--limestone);
   }
   .grp .gh {
@@ -26,8 +25,7 @@
   .grp .gh .cap {
     color: var(--text-3);
   }
-  .dark .grp .gh .cap,
-  .navy .grp .gh .cap {
+  .dark .grp .gh .cap {
     color: var(--on-dark-2);
   }
   .grp .nl {
@@ -51,8 +49,7 @@
     padding-top: calc(32 * var(--k));
     padding-right: calc(20 * var(--k));
   }
-  .dark .it,
-  .navy .it {
+  .dark .it {
     border-top-color: var(--rule-dark);
   }
   .it p {
@@ -141,8 +138,7 @@
     .items .it:last-child {
       border-bottom: 1px solid var(--rule);
     }
-    .dark .items .it:last-child,
-    .navy .items .it:last-child {
+    .dark .items .it:last-child {
       border-bottom-color: var(--rule-dark);
     }
     .items .b24 {
