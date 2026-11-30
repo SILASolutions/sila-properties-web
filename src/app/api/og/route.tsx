@@ -54,6 +54,9 @@ export async function GET(request: Request) {
       .catch(() => null)
     if (doc)
       title = (doc as { title?: string; name?: string }).title ?? (doc as Project).name ?? title
+    // The home page is the site itself: its card bears the site's name, not "Home".
+    if (doc && kind === 'pages' && (doc as { slug?: string }).slug === 'home')
+      title = settings.siteName
     if (doc && kind === 'insights') {
       const insight = doc as Insight
       label = insightType(insight.type, strings.insights) || undefined

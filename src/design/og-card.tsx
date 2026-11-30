@@ -1,7 +1,8 @@
 /**
  * The share image's look (M8, ADR-0008): SILA Properties' card, which the engine's /api/og draws
  * (src/lib/seo/og.tsx). On Deep Burgundy:
- * - the stacked wordmark at the top left, in white;
+ * - the stacked wordmark at the top left, in white (large, in the title's place, on the home
+ *   page's card);
  * - the label in Geist capitals, in Champagne;
  * - the title in the display face's capitals, in white;
  * - the gradient line under the title;
@@ -47,6 +48,11 @@ export function OgCard({
   mark?: { src: string; ratio: number } | null
 }) {
   const markHeight = 72
+  // When the title is the site's own name (the home page), the wordmark itself takes the title's
+  // place, large: the name is never retyped as a logo (brand rule 6).
+  const named = title.trim().toLowerCase() === site.trim().toLowerCase()
+  const shown = named ? null : mark
+  const logo = named ? mark : null
   return (
     <div
       style={{
@@ -62,13 +68,13 @@ export function OgCard({
       }}
     >
       <div style={{ display: 'flex', height: markHeight }}>
-        {mark ? (
+        {shown ? (
           // Satori draws the image; next/image has no part in it.
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={mark.src}
+            src={shown.src}
             alt=""
-            width={Math.round(markHeight * mark.ratio)}
+            width={Math.round(markHeight * shown.ratio)}
             height={markHeight}
           />
         ) : null}
@@ -88,34 +94,42 @@ export function OgCard({
             {label}
           </div>
         ) : null}
-        <div
-          style={{
-            display: 'flex',
-            maxWidth: 960,
-            fontFamily: 'Display',
-            fontSize: title.length > 40 ? 64 : 84,
-            lineHeight: 0.95,
-            textTransform: 'uppercase',
-          }}
-        >
-          {title}
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            width: 200,
-            height: 4,
-            marginTop: 36,
-            backgroundImage: `linear-gradient(90deg, ${g1}, ${g2}, ${g3})`,
-          }}
-        />
+        {logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logo.src} alt="" width={Math.round(150 * logo.ratio)} height={150} />
+        ) : (
+          <div
+            style={{
+              display: 'flex',
+              maxWidth: 960,
+              fontFamily: 'Display',
+              fontSize: title.length > 40 ? 64 : 84,
+              lineHeight: 0.95,
+              textTransform: 'uppercase',
+            }}
+          >
+            {title}
+          </div>
+        )}
+        {/* The logo keeps its clear space (1.5 L): no line under it, the rule well below. */}
+        {logo ? null : (
+          <div
+            style={{
+              display: 'flex',
+              width: 200,
+              height: 4,
+              marginTop: 36,
+              backgroundImage: `linear-gradient(90deg, ${g1}, ${g2}, ${g3})`,
+            }}
+          />
+        )}
         <div
           style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             borderTop: `1px solid ${OG_COLOURS.rule}`,
-            marginTop: 48,
+            marginTop: logo ? 140 : 48,
             paddingTop: 20,
             fontSize: 18,
             letterSpacing: 2.5,
