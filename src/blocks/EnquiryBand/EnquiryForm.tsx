@@ -49,12 +49,15 @@ function FormField({
   field,
   prefix,
   preselect,
+  routedBy,
   privacy,
   chooseLabel,
 }: {
   field: Field
   prefix: string
   preselect?: string
+  /** The answer the form routes on (its routing field; the division by default, ADR-0006). */
+  routedBy: string
   privacy?: string
   chooseLabel: string
 }) {
@@ -85,8 +88,10 @@ function FormField({
           label={label}
           placeholder={placeholder ?? chooseLabel}
           options={(field.options ?? []).map(({ label: text, value }) => ({ label: text, value }))}
-          preselect={preselect}
-          fromAddress={field.name === 'division' ? 'division' : undefined}
+          // The routed choice can come from the page (a project's own form) or the address
+          // (?project=, ?division=: what a CTA's link carries).
+          preselect={field.name === routedBy ? preselect : undefined}
+          fromAddress={field.name === routedBy ? routedBy : undefined}
           className={wide ? 'w' : undefined}
           required={Boolean(field.required)}
         />
@@ -224,6 +229,7 @@ export function EnquiryForm({
           field={field}
           prefix={prefix}
           preselect={preselect}
+          routedBy={form.routing?.field || 'division'}
           privacy={privacy}
           chooseLabel={chooseLabel}
         />

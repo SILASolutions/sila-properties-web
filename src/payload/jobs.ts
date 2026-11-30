@@ -97,10 +97,21 @@ export const notifyLeadTask: TaskConfig<{
             .findByID({ collection: 'divisions', id: divisionId, depth: 0, locale: defaultLocale })
             .catch(() => null)
         : null
+      // The form's fields name the answers; the routed choice's label names the enquiry.
+      const fields = (form?.fields ?? []).map((item) => ({
+        name: 'name' in item ? item.name : null,
+        label: 'label' in item ? item.label : null,
+        options: 'options' in item ? item.options : null,
+      }))
+      const about = fields
+        .find((item) => item.name === field)
+        ?.options?.find((item) => item.value === option)?.label
       const { subject, text } = teamEmail(lead, {
         division: division?.name ?? undefined,
+        about,
         form: form?.title,
         adminUrl: getServerSideURL(),
+        fields,
       })
       await payload.sendEmail({ to: to.join(', '), subject, text, replyTo: lead.email })
       return { output: {} }

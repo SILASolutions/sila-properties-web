@@ -53,4 +53,32 @@ describe('teamEmail', () => {
     expect(text).toContain('Open the lead: https://site.test/admin/collections/leads/7')
     expect(text).not.toContain('consent')
   })
+  it('names a project enquiry by its project, and each answer by its field and option', () => {
+    const { subject, text } = teamEmail(
+      {
+        id: 8,
+        name: 'Meera Shah',
+        email: 'meera@example.com',
+        answers: { project: 'inner-circle', iAm: 'investor', visitDate: '05 / 01 / 2027' },
+      },
+      {
+        about: 'Inner Circle',
+        form: 'Enquiry',
+        adminUrl: 'https://site.test',
+        fields: [
+          {
+            name: 'project',
+            label: 'Select your project',
+            options: [{ label: 'Inner Circle', value: 'inner-circle' }],
+          },
+          { name: 'iAm', label: 'I am a', options: [{ label: 'Investor', value: 'investor' }] },
+          { name: 'visitDate', label: 'Preferred visit date' },
+        ],
+      },
+    )
+    expect(subject).toBe('New enquiry for Inner Circle: Meera Shah')
+    expect(text).toContain('Select your project: Inner Circle')
+    expect(text).toContain('I am a: Investor')
+    expect(text).toContain('Preferred visit date: 05 / 01 / 2027')
+  })
 })

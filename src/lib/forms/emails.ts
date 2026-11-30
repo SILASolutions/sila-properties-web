@@ -34,15 +34,42 @@ export type LeadForEmail = {
   answers?: unknown
 }
 
-/** For the team: everything they need to reply, and a link to the lead in the admin. */
+/** A form field as the team's email names it: its label, and its options' labels. */
+export type FieldForEmail = {
+  name?: string | null
+  label?: string | null
+  options?: { label: string; value: string }[] | null
+}
+
+/**
+ * For the team: everything they need to reply, and a link to the lead in the admin. The other
+ * answers are named by their fields' labels and options ("I am a: Investor"), when the form's
+ * fields are given; `about` is the routed choice's label (a project), for the subject.
+ */
 export function teamEmail(
   lead: LeadForEmail,
-  { division, form, adminUrl }: { division?: string; form?: string; adminUrl: string },
+  {
+    division,
+    about,
+    form,
+    adminUrl,
+    fields = [],
+  }: {
+    division?: string
+    about?: string
+    form?: string
+    adminUrl: string
+    fields?: FieldForEmail[]
+  },
 ) {
   const known = new Set(['name', 'company', 'email', 'phone', 'message', 'division', 'consent'])
-  const extra = Object.entries((lead.answers ?? {}) as Record<string, unknown>).filter(
-    ([key, value]) => !known.has(key) && value !== '' && value !== false,
-  )
+  const extra = Object.entries((lead.answers ?? {}) as Record<string, unknown>)
+    .filter(([key, value]) => !known.has(key) && value !== '' && value !== false)
+    .map(([key, value]) => {
+      const field = fields.find((candidate) => candidate.name === key)
+      const option = field?.options?.find((candidate) => candidate.value === value)
+      return [field?.label || key, option?.label ?? String(value)] as const
+    })
   const utm = [lead.utm?.source, lead.utm?.medium, lead.utm?.campaign].filter(Boolean).join(' / ')
   const lines = [
     `Name: ${lead.name}`,
@@ -50,7 +77,7 @@ export function teamEmail(
     `Email: ${lead.email}`,
     lead.phone ? `Phone: ${lead.phone}` : null,
     division ? `Division: ${division}` : null,
-    ...extra.map(([key, value]) => `${key}: ${String(value)}`),
+    ...extra.map(([key, value]) => `${key}: ${value}`),
     '',
     lead.message ? `${lead.message}\n` : null,
     `Form: ${form ?? '—'}`,
@@ -62,7 +89,7 @@ export function teamEmail(
   ]
   const who = lead.company ? `${lead.company} (${lead.name})` : lead.name
   return {
-    subject: `New enquiry${division ? ` for ${division}` : ''}: ${who}`,
+    subject: `New enquiry${division || about ? ` for ${division || about}` : ''}: ${who}`,
     text: lines.filter((line) => line !== null).join('\n'),
   }
 }

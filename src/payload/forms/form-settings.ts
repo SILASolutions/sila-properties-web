@@ -19,8 +19,8 @@ export const routingField: Field = {
   name: 'routing',
   type: 'group',
   label: 'Who receives these enquiries',
-  // The inboxes are internal: forms are public (the site renders them), these fields aren't.
-  access: { read: salesField },
+  // The inboxes are internal: forms are public (the site renders them), the rules and inboxes
+  // aren't. The field it routes on is public: the site preselects it from the address.
   admin: {
     description:
       'Each enquiry is emailed to the inboxes of the first rule that matches the option chosen in the form’s routing field (division, unless set below), or else to the default inboxes.',
@@ -40,6 +40,7 @@ export const routingField: Field = {
       name: 'rules',
       type: 'array',
       labels: { singular: 'Rule', plural: 'Rules' },
+      access: { read: salesField },
       fields: [
         {
           type: 'row',
@@ -71,6 +72,7 @@ export const routingField: Field = {
       type: 'text',
       hasMany: true,
       label: 'Default inboxes',
+      access: { read: salesField },
       validate: emailList as never,
       admin: { description: 'For enquiries no rule matches.' },
     },
