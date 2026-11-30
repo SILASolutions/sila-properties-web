@@ -36,7 +36,7 @@ export default async function PagesLayout({ children, params }: Props) {
     <>
       <a
         href="#main"
-        className="cap sr-only focus:not-sr-only focus:fixed focus:top-16 focus:left-16 focus:z-[70] focus:bg-ink focus:p-16 focus:text-cotton"
+        className="cap sr-only focus:not-sr-only focus:fixed focus:top-16 focus:left-16 focus:z-[70] focus:bg-burgundy focus:p-16 focus:text-limestone"
       >
         {strings.nav.skipLink}
       </a>

@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 
 import '@/design/globals.css'
-import { OneAccent } from '@/design/OneAccent'
 import { isLocale, locales } from '@/i18n/config'
 import { getGlobal } from '@/lib/cms'
 import { getServerSideURL } from '@/lib/get-url'
@@ -33,11 +32,22 @@ const geist = localFont({
   display: 'swap',
 })
 
+/**
+ * Marcellus (OFL), the face the design is set in: it stands in for Partner Serif, which SILA
+ * can't serve on the web without a web licence (ADR-0001). Headlines read it through
+ * --font-display, so the licensed face drops in there. Served from this site.
+ */
+const marcellus = localFont({
+  src: [{ path: '../../../design/fonts/Marcellus-Regular.ttf', weight: '400', style: 'normal' }],
+  variable: '--font-marcellus',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
 }
 
-/** Phones tint their browser's bar with the ink of the site's dark grounds. */
+/** Phones tint their browser's bar with the burgundy of the site's dark grounds. */
 export const viewport: Viewport = { themeColor: OG_COLOURS.ink }
 
 export function generateStaticParams() {
@@ -69,7 +79,7 @@ export default async function SiteLayout({ children, params }: Props) {
     // root element's class differs from the server's on purpose.
     <html
       lang={locale}
-      className={geist.variable}
+      className={`${geist.variable} ${marcellus.variable}`}
       suppressHydrationWarning
       data-motion-setting={tier === 'auto' ? undefined : tier}
       data-preloader={disabled.includes('preloader') ? 'off' : undefined}
@@ -79,7 +89,6 @@ export default async function SiteLayout({ children, params }: Props) {
         <MotionProvider settings={{ tier, disabled }}>
           <SnapScroller enabled={settings.snap ?? true}>{children}</SnapScroller>
           <RevealObserver />
-          <OneAccent />
           <LoopTakeover />
           <PageVeil patterns={patterns} />
           <Preloader />

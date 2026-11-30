@@ -39,7 +39,7 @@ test.beforeAll(async () => {
           label: 'Preview',
           title: `PREVIEW ${RUN}`,
           pattern: '0',
-          section: { theme: 'ink', spacingTop: 'none', spacingBottom: 'none' },
+          section: { theme: 'burgundy', spacingTop: 'none', spacingBottom: 'none' },
         },
       ],
     },

@@ -13,10 +13,10 @@
     margin-top: calc(84 * var(--k));
   }
   .glgrid .gs {
-    border-top: 1px solid var(--c-rule);
+    border-top: 1px solid var(--rule-dark);
     padding-top: calc(18 * var(--k));
   }
-  .cotton .glgrid .gs {
+  .limestone .glgrid .gs {
     border-top-color: var(--rule);
   }
 
@@ -37,7 +37,7 @@
   }
   .dark .ni,
   .navy .ni {
-    border-top-color: var(--c-rule);
+    border-top-color: var(--rule-dark);
   }
   .ni .nf {
     font-size: calc(40 * var(--k));

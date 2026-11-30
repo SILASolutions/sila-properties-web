@@ -187,7 +187,7 @@ export function TileMosaic({
       if (!photo || ctx) return
       ctx = fitCanvas(canvas, 2, el.getBoundingClientRect()).ctx
       ctx.imageSmoothingQuality = 'high'
-      orange = readToken('orange')
+      orange = readToken('clay')
       const now = performance.now()
       for (let n = 0; n < tiles.length; n++) draw(n, now)
     }

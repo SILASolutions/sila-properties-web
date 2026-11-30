@@ -35,7 +35,7 @@ type FieldProps = {
 export function Field({
   pattern,
   framing = 'hero',
-  colour = 'cotton',
+  colour = 'limestone',
   pitch,
   seed,
   className,
@@ -58,7 +58,7 @@ export function Field({
         pitch: pitch ?? preset.pitch,
         pattern,
         colour: readToken(colour),
-        accent: readToken('orange'),
+        accent: readToken('clay'),
         frame: FRAMINGS[framing],
       },
       tier === 'lite' ? 1 : 2,

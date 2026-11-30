@@ -1,3 +1,4 @@
+import { isDarkTheme } from '@/design/sections'
 import { FigureGrid, FigureItem, type FigureSize } from '@/design/primitives/FigureItem'
 import { Section } from '@/design/primitives/Section'
 import { cx } from '@/lib/cx'
@@ -34,7 +35,7 @@ export async function FigureGridBlock({
         <Field
           pattern={Number(pattern) as PatternId}
           framing="results"
-          colour={settings.theme === 'cotton' ? 'ink' : 'cotton'}
+          colour={isDarkTheme(settings.theme) ? 'limestone' : 'burgundy'}
         />
       ) : null}
       <BlockHeader header={header} text={text} locale={locale} isFirst={isFirst} />

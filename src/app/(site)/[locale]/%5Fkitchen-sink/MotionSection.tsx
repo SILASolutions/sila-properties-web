@@ -25,7 +25,7 @@ export function MotionSection() {
   return (
     <>
       <Heading title="Motion" />
-      <Section theme="cotton" spacingTop={72} spacingBottom={72} grid>
+      <Section theme="limestone" spacingTop={80} spacingBottom={80} grid>
         <p className="b14 m full">
           {
             'Tiers: full animates everything; lite draws fields once, halves the tiles and fades the veil; off (?still or reduced motion) shows final states. The veil plays on links to other pages.'
@@ -64,12 +64,12 @@ export function MotionSection() {
       </div>
 
       {/* Field: the four patterns, intro framing. */}
-      <Section theme="ink" spacingTop={72} spacingBottom={72} grid>
+      <Section theme="burgundy" spacingTop={80} spacingBottom={80} grid>
         <p className="cap m full">{'Field patterns 0–3 (intro framing)'}</p>
         {PATTERNS.map((pattern) => (
           <div
             key={pattern}
-            className="relative col-span-12 mt-24 h-300 overflow-hidden border border-c-rule d:col-span-3"
+            className="relative col-span-12 mt-24 h-300 overflow-hidden border border-rule-dark d:col-span-3"
           >
             <Field pattern={pattern} framing="intro" />
             <p className="cap m absolute top-12 left-12">{`pattern ${pattern}`}</p>
@@ -118,10 +118,10 @@ export function MotionSection() {
       ))}
 
       <Heading title="Tile mosaic" />
-      <Section theme="cotton" spacingTop="none" spacingBottom={72}>
+      <Section theme="limestone" spacingTop="none" spacingBottom={80}>
         <TileMosaic src={sample.src} edge="r" label={IMAGE_ALT} className="imgb" />
       </Section>
-      <Section theme="cotton" spacingTop="none" spacingBottom={72} grid>
+      <Section theme="limestone" spacingTop="none" spacingBottom={80} grid>
         <TileMosaic
           src={sample.src}
           edge="l"
@@ -139,7 +139,7 @@ export function MotionSection() {
       </Section>
 
       <Heading title="Timeline" />
-      {(['navy', 'cotton'] as const).map((theme) => (
+      {(['burgundy', 'limestone'] as const).map((theme) => (
         <ThemeBand key={theme} theme={theme}>
           <Timeline milestones={MILESTONES} />
         </ThemeBand>

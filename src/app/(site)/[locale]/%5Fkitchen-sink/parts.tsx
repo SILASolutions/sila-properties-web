@@ -5,7 +5,7 @@ import { Section, type SectionTheme } from '@/design/primitives/Section'
 
 /** Layout helpers for the dev-only kitchen sink. */
 
-export const THEMES: SectionTheme[] = ['cotton', 'ink', 'navy']
+export const THEMES: SectionTheme[] = ['limestone', 'ivory', 'burgundy']
 
 export function Heading({ title }: { title: string }) {
   return (
@@ -37,7 +37,7 @@ export function ThemeBand({
 }) {
   return (
     <div data-parity={parity}>
-      <Section theme={theme} spacingTop={72} spacingBottom={72} grid>
+      <Section theme={theme} spacingTop={80} spacingBottom={80} grid>
         <p className="cap m full">{`theme="${theme}"`}</p>
         {children}
       </Section>

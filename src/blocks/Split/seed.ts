@@ -18,7 +18,7 @@ export const splitSeed: SplitBlock = {
   },
   pictures: 'pair',
   images: imagePairSeed.images,
-  section: { spacingTop: '150', spacingBottom: 'none' },
+  section: { spacingTop: '160', spacingBottom: 'none' },
 }
 
 /** Home, "The SILA difference" (reference/v7 d-home-2): lede, a link and the photo strip. */
@@ -29,9 +29,9 @@ export const splitStripSeed: SplitBlock = {
     label: 'The SILA difference',
     title: 'DESIGNED BY THOSE WHO MANAGE BUILDINGS.',
     lede: 'Our facility teams sit at the design table from the first drawing, so every SILA project works for decades after handover.',
-    cta: { type: 'external', url: '/about', label: 'See how we build', style: 'arrow' },
+    cta: { type: 'external', url: '/about', label: 'See how we build', style: 'link' },
   },
   pictures: 'strip',
   images: photoStripSeed.images,
-  section: { spacingTop: '150', spacingBottom: 'none' },
+  section: { spacingTop: '160', spacingBottom: 'none' },
 }

@@ -10,5 +10,5 @@ export const enquiryBandSeed: EnquiryBandBlock = {
   form: ENQUIRY_FORM,
   division: null,
   buttonLabel: 'Request a visit',
-  section: { theme: 'navy', spacingTop: '150', spacingBottom: '150' },
+  section: { theme: 'ivory', spacingTop: '160', spacingBottom: '160' },
 }

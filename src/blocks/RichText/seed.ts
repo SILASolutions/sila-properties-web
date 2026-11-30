@@ -22,5 +22,5 @@ export const richTextSeed: RichTextBlock = {
     list('bullet', ['A point in a list', 'Another point, a little longer than the first one']),
     list('number', ['A first step', 'A second step']),
   ) as RichTextBlock['body'],
-  section: { theme: 'cotton', spacingTop: '150', spacingBottom: '150' },
+  section: { theme: 'limestone', spacingTop: '160', spacingBottom: '160' },
 }

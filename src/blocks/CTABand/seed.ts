@@ -6,7 +6,7 @@ export const ctaBandSeed: CTABandBlock = {
   headline:
     'We welcome conversations with landowners, architects, consultants and investors who share our long view.',
   ctas: [
-    { cta: { type: 'external', url: '/contact', label: 'Start a conversation', style: 'light' } },
+    { cta: { type: 'external', url: '/contact', label: 'Start a conversation', style: 'outline' } },
   ],
-  section: { theme: 'navy', spacingTop: 'none', spacingBottom: 'none' },
+  section: { theme: 'burgundy', spacingTop: 'none', spacingBottom: 'none' },
 }

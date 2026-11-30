@@ -24,7 +24,7 @@ export const itemGridSeed: ItemGridBlock = {
       'We hand over buildings that are straightforward to maintain, with complete documentation and systems planned for long-term upkeep.',
     ],
   ].map(([title, text]) => ({ title, text })),
-  section: { spacingTop: '96', spacingBottom: '150' },
+  section: { spacingTop: '120', spacingBottom: '160' },
 }
 
 /** Careers, "Why SILA" (reference/v7 d-careers-1): three reasons with photos under a heading. */
@@ -56,5 +56,5 @@ export const itemGridPhotosSeed: ItemGridBlock = {
       image: refImage('careers-platform', 'SILA Tower rising over Lower Parel'),
     },
   ],
-  section: { spacingTop: '150', spacingBottom: 'none' },
+  section: { spacingTop: '160', spacingBottom: 'none' },
 }

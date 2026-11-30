@@ -6,5 +6,5 @@ export const careersApplySeed: CareersApplyBlock = {
   label: 'Current opportunities',
   title: 'SEND US YOUR CV.',
   body: 'There are no open roles right now. Send us your CV and we will be in touch when a suitable role opens.',
-  section: { theme: 'navy', spacingTop: '150', spacingBottom: '150' },
+  section: { theme: 'ivory', spacingTop: '160', spacingBottom: '160' },
 }

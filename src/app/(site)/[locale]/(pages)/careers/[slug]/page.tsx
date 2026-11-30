@@ -92,7 +92,7 @@ export default async function JobPage({ params }: Args) {
           ),
         }}
       />
-      <Section grid className="jh" spacingBottom={72}>
+      <Section grid className="jh" spacingBottom={80}>
         <p className="back">
           <ArrowLink href={localizePath('/careers', locale)}>{words.allRoles}</ArrowLink>
         </p>
@@ -115,7 +115,7 @@ export default async function JobPage({ params }: Args) {
       <Section grid className="jd" spacingTop="none">
         <Prose className="b20 full prose" data={job.description} stats={stats} locale={locale} />
       </Section>
-      <Section theme="navy" grid className="enq" anchor="apply" label={words.applyLabel}>
+      <Section theme="ivory" grid className="enq" anchor="apply" label={words.applyLabel}>
         <div className="el">
           <Label>{words.applyLabel}</Label>
           <h2 className="t48 lead48">

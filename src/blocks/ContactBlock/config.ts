@@ -38,6 +38,6 @@ export const ContactBlockBlock: Block = {
         { name: 'careersText', type: 'textarea', localized: true, admin: { width: '60%' } },
       ],
     },
-    sectionSettingsWith({ spacingTop: '150', spacingBottom: 'custom' }),
+    sectionSettingsWith({ spacingTop: '160', spacingBottom: 'custom' }),
   ],
 }

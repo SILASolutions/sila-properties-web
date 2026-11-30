@@ -87,7 +87,7 @@ export default async function SearchPage({ params, searchParams }: Args) {
 
   return (
     <main id="main">
-      <Section grid className="sh" spacingBottom={72}>
+      <Section grid className="sh" spacingBottom={80}>
         <Label className="lb">{words.label}</Label>
         <h1 className="t64 st">
           <HeadlineText text={words.title} />

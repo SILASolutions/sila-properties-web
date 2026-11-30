@@ -85,7 +85,7 @@ export const InsightCta: Block = {
   dbName: 'in_cta',
   interfaceName: 'InsightCtaBlock',
   labels: { singular: 'Call to action', plural: 'Calls to action' },
-  fields: [ctaField('cta', { required: true, defaultStyle: 'ink' })],
+  fields: [ctaField('cta', { required: true, defaultStyle: 'outline' })],
 }
 
 export const InsightGallery: Block = {

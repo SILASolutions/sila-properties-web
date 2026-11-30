@@ -2,56 +2,70 @@
  * Design tokens. Every colour, the frame unit and the easing used anywhere on the site come from
  * here; components, motion and diagram code read these variables, never hex values.
  *
- * The values are the SILA Properties palette (the sila-properties-brand skill), set on the
- * engine's token names for now (ADR-0001): M1 renames them in one sweep (--ink → --burgundy,
- * --cotton → --limestone, --orange → --clay …), adds the design's tints and moves the frame to
- * the design's 1920 desktop width. Until then sizes are frame values times --k on the engine's
- * 1440 frame on desktop, and the 390 frame at 760px and below.
+ * Colours are the SILA Properties palette (the sila-properties-brand skill); the tints after them
+ * are the design's (docs/DESIGN_INVENTORY.md, ADR-0002). Sizes are design-frame pixels times --k:
+ * the 1920 frame on desktop, the 390 frame at 760px and below.
  */
 :root {
   color-scheme: light;
 
-  /* Core colours (the brand palette) */
-  --cotton: #f7f6f2; /* Limestone: light ground */
-  --ivory: #e0dcd4; /* Ivory Stone: light panels, image placeholder */
-  --ink: #2e0200; /* Deep Burgundy: dark ground and text */
-  --navy: #701f1e; /* Terracotta: secondary dark band */
-  --navy-2: #701f1e; /* Terracotta: placeholder on dark */
-  --orange: #d97843; /* Fired Clay: highlight only */
-  --white: #ffffff;
-  --sage: #c8b7a5; /* Champagne: secondary text on dark grounds */
-  --ink-2: rgba(46, 2, 0, 0.64); /* muted text on light */
-  --rule: rgba(46, 2, 0, 0.18); /* hairlines on light */
+  /* The palette */
+  --burgundy: #2e0200; /* Deep Burgundy: the anchor; dark grounds, all text on light grounds */
+  --terracotta: #701f1e; /* Terracotta: sub-labels and kickers on light grounds */
+  --clay: #d97843; /* Fired Clay: highlight only (squares, rules, kickers on dark) */
+  --champagne: #c8b7a5; /* Champagne: labels on dark, placeholders, the footer's lock-up */
+  --ivory: #e0dcd4; /* Ivory Stone: patterned light grounds, panels */
+  --limestone: #f7f6f2; /* Limestone: the default light ground */
+  --white: #ffffff; /* the nav bar */
+
+  /* The signature gradient: only on the brand square and the gradient line */
+  --grad-1: #270200;
+  --grad-2: #701f1e;
+  --grad-3: #d97843;
+
+  /* Text tints (the design's body and muted copy: burgundy over light grounds, light over dark) */
+  --text-2: rgba(46, 2, 0, 0.88); /* body copy on light */
+  --text-3: rgba(46, 2, 0, 0.66); /* muted: captions, counters, disclaimers */
   /*
-   * Secondary text on dark: Champagne, a hair short of opaque so Chrome draws it with soft
-   * greyscale smoothing, not ClearType (sila-web ADR-0026).
+   * Body copy on dark: limestone, a hair short of opaque so Chrome draws it with soft greyscale
+   * smoothing, not ClearType (sila-web ADR-0026).
    */
-  --c-2: color-mix(in srgb, var(--sage) 99%, transparent);
-  --c-rule: rgba(255, 255, 255, 0.12); /* hairlines on dark */
+  --on-dark: color-mix(in srgb, var(--limestone) 99%, transparent);
+  --on-dark-2: color-mix(in srgb, var(--limestone) 86%, transparent); /* body copy on dark */
+  --on-dark-3: color-mix(in srgb, var(--champagne) 80%, transparent); /* the footer's disclaimer */
+  --rule: rgba(46, 2, 0, 0.16); /* hairlines on light */
+  --rule-dark: rgba(247, 246, 242, 0.18); /* hairlines on dark */
 
-  /* Engine tints, kept until M1 replaces them with the design's */
-  --navy-3: #701f1e; /* solid square in a mosaic */
-  --navy-4: #701f1e; /* photo placeholder on dark */
-  --c-grid: rgba(255, 255, 255, 0.0385); /* unlit square in a grid */
-  --c-track: rgba(255, 255, 255, 0.1); /* meter track */
-  --c-off: rgba(255, 255, 255, 0.14); /* timeline year square, off */
-  --c-off-2: rgba(255, 255, 255, 0.18); /* scorecard square, off */
-  --c-ph: rgba(255, 255, 255, 0.3); /* placeholder text on dark */
-  --cotton-line: rgba(247, 246, 242, 0.6); /* ghost button line */
-  --cotton-hover: rgba(247, 246, 242, 0.08); /* ghost button hover fill */
+  /* Engine tints, for the parts M2–M5 replace with the design's */
+  --dark-ph: #701f1e; /* placeholder on dark */
+  --dark-grid: rgba(255, 255, 255, 0.0385);
+  --dark-track: rgba(255, 255, 255, 0.1); /* a meter or progress track on dark */
+  --dark-off: rgba(255, 255, 255, 0.14); /* the timeline's squares, off */
+  --dark-off-2: rgba(255, 255, 255, 0.18);
+  --dark-ph-text: rgba(255, 255, 255, 0.3);
+  --limestone-line: rgba(247, 246, 242, 0.6);
+  --limestone-hover: rgba(247, 246, 242, 0.08);
   --drop-shadow: 0 18px 40px -18px rgba(46, 2, 0, 0.35); /* dropdown menus: the only shadow */
+  --nav-shadow: 0 8px 24px rgba(46, 2, 0, 0.08); /* under the white nav, on light grounds */
 
   /*
-   * Type. Headlines use --font-display, so the licensed Partner Serif drops in with one change.
-   * M1 sets it to Marcellus, the stand-in the design is set in, until SILA holds a web licence.
+   * Type. Headlines use --font-display: Marcellus stands in for Partner Serif until SILA holds a
+   * web licence (ADR-0001); the licensed face drops in here with one change. ₹ comes from Geist.
    */
   --sans: var(--font-geist-sans), 'Helvetica Neue', Arial, sans-serif;
-  --font-display: var(--sans);
+  --font-display: var(--font-marcellus), var(--font-geist-sans), Georgia, serif;
 
-  /* The frame-pixel unit, page margin and gutter */
-  --k: min(calc(100vw / 1440), 1.4px);
-  --m: calc(40 * var(--k));
-  --g: calc(24 * var(--k));
+  /*
+   * The frame-pixel unit: 1920 on desktop (owner, ADR-0001), up to 2560-wide screens. Margins: 120
+   * for content, 80 for the chrome (nav, footer, founders); a 40 gutter on the 12-column grid.
+   */
+  --k: min(calc(100vw / 1920), 1.334px);
+  --m: calc(120 * var(--k));
+  --mc: calc(80 * var(--k));
+  --g: calc(40 * var(--k));
+
+  /* Text never smaller than this on any screen (owner, ADR-0002). */
+  --min-text: 12px;
 
   --ease: cubic-bezier(0.2, 0.75, 0.1, 1);
 }
@@ -60,6 +74,7 @@
   :root {
     --k: min(calc(100vw / 390), 1.3px);
     --m: calc(20 * var(--k));
+    --mc: calc(20 * var(--k));
     --g: calc(16 * var(--k));
   }
 }

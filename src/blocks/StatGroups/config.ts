@@ -28,6 +28,6 @@ export const StatGroupsBlock: Block = {
         { name: 'figures', type: 'array', minRows: 1, maxRows: 6, fields: figureFields() },
       ],
     },
-    sectionSettingsWith({ spacingTop: '150', spacingBottom: 'none' }),
+    sectionSettingsWith({ spacingTop: '160', spacingBottom: 'none' }),
   ],
 }

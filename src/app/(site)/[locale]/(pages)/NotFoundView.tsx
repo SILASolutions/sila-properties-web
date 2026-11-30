@@ -25,7 +25,7 @@ export function NotFoundView({ strings }: { strings: Record<Locale, NotFoundStri
 
   return (
     <main id="main">
-      <Section theme="ink" spacingTop="none" spacingBottom="none" label={words.label}>
+      <Section theme="burgundy" spacingTop="none" spacingBottom="none" label={words.label}>
         <div className="relative h-600 min-h-[420px] overflow-hidden d:h-760">
           <Field pattern={3} />
           <Grid12 className="absolute inset-x-0 bottom-32 d:bottom-48">

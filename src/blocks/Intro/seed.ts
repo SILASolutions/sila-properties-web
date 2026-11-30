@@ -11,5 +11,5 @@ export const introSeed: IntroBlock = {
     { value: '2010', label: 'SILA founded in Mumbai' },
     { value: '2019', label: 'SILA Properties launched' },
   ],
-  section: { spacingTop: '150', spacingBottom: 'none' },
+  section: { spacingTop: '160', spacingBottom: 'none' },
 }

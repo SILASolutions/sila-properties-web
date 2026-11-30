@@ -1,5 +1,6 @@
 'use client'
 
+import type { ButtonVariant } from '@/design/buttons'
 import {
   type FormEvent,
   type KeyboardEvent,
@@ -46,7 +47,7 @@ export function FormShell({
   rules: InputField[]
   strings: FormStrings
   submitLabel: string
-  buttonVariant: 'ink' | 'light'
+  buttonVariant: ButtonVariant
   preselect?: string
   siteKey?: string
   /** The form's own thank-you, rendered on the server; else UI Strings' line. */

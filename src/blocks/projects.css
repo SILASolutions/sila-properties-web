@@ -24,11 +24,11 @@
     background: none;
     border: 0;
     padding: 0 0 14px;
-    color: var(--ink-2);
+    color: var(--text-3);
     cursor: pointer;
   }
   .pclr:hover {
-    color: var(--ink);
+    color: var(--burgundy);
   }
   .pclr[hidden] {
     display: block;
@@ -57,7 +57,7 @@
     background: var(--ivory);
   }
   .pgr b.l {
-    background: var(--ink);
+    background: var(--burgundy);
     opacity: 0.47;
     animation: tw 4.5s ease-in-out infinite;
     animation-delay: var(--d);
@@ -74,7 +74,7 @@
   }
   .pgr b.l.o,
   .pmap.pick .pgr b.l.o {
-    background: var(--orange);
+    background: var(--clay);
     opacity: 1;
   }
   .pgr.mob {
@@ -93,7 +93,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--ink-2);
+    color: var(--text-3);
     cursor: pointer;
   }
   .pmc.w {
@@ -102,7 +102,7 @@
   }
   .pmc:hover,
   .pmc.on {
-    color: var(--ink);
+    color: var(--burgundy);
   }
 
   .plist {
@@ -145,7 +145,7 @@
     margin-bottom: calc(6 * var(--k));
   }
   .pcd .pct {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .pcd .pcn a {
     color: inherit;
@@ -157,17 +157,17 @@
     inset: 0;
   }
   .pcd:hover .pcn a {
-    color: var(--orange);
+    color: var(--clay);
   }
 
   /* On ink and navy grounds. */
   .dark .pgr b,
   .navy .pgr b {
-    background: var(--c-grid);
+    background: var(--dark-grid);
   }
   .dark .pgr b.l,
   .navy .pgr b.l {
-    background: var(--cotton);
+    background: var(--limestone);
   }
   .dark .pmc,
   .navy .pmc,
@@ -175,17 +175,17 @@
   .navy .pclr,
   .dark .pcd .pct,
   .navy .pcd .pct {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .dark .pmc.on,
   .navy .pmc.on,
   .dark .pmc:hover,
   .navy .pmc:hover {
-    color: var(--cotton);
+    color: var(--limestone);
   }
   .dark .pcd,
   .navy .pcd {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
 
   /* ---------- a project's page ---------- */
@@ -205,7 +205,7 @@
     color: inherit;
   }
   .prh .jm a:hover {
-    color: var(--orange);
+    color: var(--clay);
   }
   .prb .prp {
     grid-column: 1 / -1;
@@ -218,7 +218,7 @@
   }
   .prc .ar {
     grid-column: 1 / -1;
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .prc .ig {
     margin-top: calc(24 * var(--k));

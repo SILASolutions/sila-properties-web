@@ -19,8 +19,8 @@ export const CTABandBlock: Block = {
       minRows: 1,
       maxRows: 2,
       labels: { singular: 'Button', plural: 'Buttons' },
-      fields: [ctaField('cta', { defaultStyle: 'light' })],
+      fields: [ctaField('cta', { defaultStyle: 'outline' })],
     },
-    sectionSettingsWith({ theme: 'navy', spacingTop: 'none', spacingBottom: 'none' }),
+    sectionSettingsWith({ theme: 'burgundy', spacingTop: 'none', spacingBottom: 'none' }),
   ],
 }

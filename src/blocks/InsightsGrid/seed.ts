@@ -7,5 +7,5 @@ export const insightsGridSeed: InsightsGridBlock = {
   type: 'all',
   limit: 6,
   emptyText: 'Insights will appear here as they are published.',
-  section: { spacingTop: '150', spacingBottom: '150' },
+  section: { spacingTop: '160', spacingBottom: '160' },
 }

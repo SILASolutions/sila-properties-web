@@ -38,6 +38,6 @@ export const EnquiryBandBlock: Block = {
         },
       ],
     },
-    sectionSettingsWith({ theme: 'navy', spacingTop: '150', spacingBottom: '150' }),
+    sectionSettingsWith({ theme: 'ivory', spacingTop: '160', spacingBottom: '160' }),
   ],
 }

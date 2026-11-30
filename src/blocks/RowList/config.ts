@@ -24,6 +24,6 @@ export const RowListBlock: Block = {
         { name: 'text', type: 'textarea', localized: true },
       ],
     },
-    sectionSettingsWith({ spacingTop: '150', spacingBottom: '150' }),
+    sectionSettingsWith({ spacingTop: '160', spacingBottom: '160' }),
   ],
 }

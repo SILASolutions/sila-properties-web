@@ -23,5 +23,5 @@ export const rowListSeed: RowListBlock = {
       'We build lasting partnerships. We listen to the communities around each project and bring the right expertise together, so each place earns the trust of the people who use it.',
     ],
   ].map(([title, text]) => ({ title, text })),
-  section: { spacingTop: '150', spacingBottom: '150' },
+  section: { spacingTop: '160', spacingBottom: '160' },
 }

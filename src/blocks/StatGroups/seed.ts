@@ -14,5 +14,5 @@ export const statGroupsSeed: StatGroupsBlock = {
       figures: figures('group-sqft', 'group-cities', 'group-professionals', 'group-deals'),
     },
   ],
-  section: { spacingTop: '150', spacingBottom: 'none' },
+  section: { spacingTop: '160', spacingBottom: 'none' },
 }

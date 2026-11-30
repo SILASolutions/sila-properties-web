@@ -97,7 +97,7 @@
     content: '';
     width: 12px;
     height: 12px;
-    background: var(--orange);
+    background: var(--clay);
     flex: none;
     margin-top: calc(14 * var(--h));
   }
@@ -121,7 +121,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .p1 .scroll i {
     display: block;
@@ -151,7 +151,7 @@
     width: calc(340 * var(--h));
     height: calc(453 * var(--h));
     z-index: 2;
-    outline: calc(12 * var(--h)) solid var(--cotton);
+    outline: calc(12 * var(--h)) solid var(--limestone);
   }
 
   /* p3: statement */
@@ -371,7 +371,7 @@
   .p8 .cp {
     left: calc(40 * var(--h));
     bottom: calc(11 * var(--h));
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .p8 .lgp {
     left: calc(309 * var(--h));
@@ -380,7 +380,7 @@
     gap: 24px;
   }
   .p8 .lgp a {
-    color: var(--cotton);
+    color: var(--limestone);
     text-decoration: none;
   }
 
@@ -508,7 +508,7 @@
       width: auto;
       margin-top: calc(20 * var(--k));
       font-size: calc(18 * var(--k));
-      color: var(--ink);
+      color: var(--burgundy);
       line-height: 1.2;
       letter-spacing: -0.015em;
     }
@@ -616,18 +616,18 @@
 
 /*
  * Section markers (src/scroll/ScrollSpy.tsx, ADR-0016): the design's squares and 1px rules in
- * the right margin, in place of the browser's scrollbar. --ink-2 / --c-2 keep each marker at 3:1
+ * the right margin, in place of the browser's scrollbar. --text-3 / --on-dark-2 keep each marker at 3:1
  * against its ground (WCAG 1.4.11); 24px targets (WCAG 2.5.8).
  */
 @layer components {
   .spy {
-    --mark: var(--ink-2);
+    --mark: var(--text-3);
     position: fixed;
     z-index: 29;
     right: 8px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--ink);
+    color: var(--burgundy);
     transition:
       color 0.35s var(--ease),
       opacity 0.6s var(--ease);
@@ -638,8 +638,8 @@
     opacity: 0;
   }
   .spy[data-tone='dark'] {
-    --mark: var(--c-2);
-    color: var(--cotton);
+    --mark: var(--on-dark-2);
+    color: var(--limestone);
   }
   .spy ol {
     list-style: none;
@@ -675,8 +675,8 @@
     outline-color: currentColor;
   }
   .spy button[aria-current]::before {
-    background: var(--orange);
-    outline-color: var(--orange);
+    background: var(--clay);
+    outline-color: var(--clay);
     transform: scale(1.34);
   }
   /* The section's name, beside its marker on hover and focus. */
@@ -693,8 +693,8 @@
     text-transform: uppercase;
     text-overflow: ellipsis;
     white-space: nowrap;
-    background: var(--cotton);
-    color: var(--ink);
+    background: var(--limestone);
+    color: var(--burgundy);
     opacity: 0;
     pointer-events: none;
     transform: translate(6px, -50%);
@@ -703,8 +703,8 @@
       transform 0.45s var(--ease);
   }
   .spy[data-tone='dark'] .spy-n {
-    background: var(--ink);
-    color: var(--cotton);
+    background: var(--burgundy);
+    color: var(--limestone);
   }
   .spy button:hover .spy-n,
   .spy button:focus-visible .spy-n {

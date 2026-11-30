@@ -1,5 +1,6 @@
 'use client'
 
+import type { ButtonVariant } from '@/design/buttons'
 import { type ChangeEvent, type FormEvent, useEffect, useId, useRef, useState } from 'react'
 
 import { track } from '@/analytics/track'
@@ -46,13 +47,13 @@ export function ApplyForm({
   context,
   locale,
   job,
-  buttonVariant = 'light',
+  buttonVariant = 'outline',
 }: {
   context: ApplyContext
   locale: string
   /** The role applied for; none for an open application. */
   job?: number
-  buttonVariant?: 'ink' | 'light'
+  buttonVariant?: ButtonVariant
 }) {
   const { careers, forms, privacy, siteKey } = context
   const id = useId()

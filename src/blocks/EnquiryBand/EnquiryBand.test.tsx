@@ -24,12 +24,12 @@ describe('EnquiryBand block', () => {
     )
     const section = container.querySelector('section')!
     expect(section.className).toContain('enq')
-    expect(section.className).toContain('navy')
+    expect(section.className).toContain('ivory')
     expect(screen.getByRole('heading', { level: 2 }).className).toContain('t48')
     const form = container.querySelector('form.qf')!
     expect(form.getAttribute('data-pre')).toBeNull()
     expect(screen.getByLabelText('Email address').getAttribute('type')).toBe('email')
-    expect(screen.getByRole('button', { name: /Request a visit/ }).className).toContain('light')
+    expect(screen.getByRole('button', { name: /Request a visit/ }).className).toBe('btn')
     expectOnlyFieldText(container, enquiryBandSeed)
   })
 })

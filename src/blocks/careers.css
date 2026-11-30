@@ -56,7 +56,7 @@
   }
   .dark .jr,
   .navy .jr {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
 
   /* ---------- a job's page ---------- */
@@ -86,7 +86,7 @@
     gap: 8px;
   }
   .jm dt {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .jm dd {
     margin: 0;
@@ -124,11 +124,11 @@
     white-space: nowrap;
   }
   .f.file .ph-t {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .navy .f.file .ph-t,
   .dark .f.file .ph-t {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .f.file .m {
     padding-bottom: 10px;

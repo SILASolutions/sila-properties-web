@@ -25,7 +25,7 @@
     background: none;
     border: 0;
     padding: 0;
-    color: var(--ink-2);
+    color: var(--text-3);
     cursor: pointer;
   }
   .itabs button::before {
@@ -35,11 +35,11 @@
     background: transparent;
   }
   .itabs button.on {
-    color: var(--ink);
+    color: var(--burgundy);
   }
   .itabs button.on::before,
   .itabs button:hover::before {
-    background: var(--orange);
+    background: var(--clay);
   }
   .ig {
     display: grid;
@@ -70,7 +70,7 @@
     aspect-ratio: 16 / 9;
   }
   .icd .ict {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .icd .icn {
     text-transform: uppercase;
@@ -86,7 +86,7 @@
     inset: 0;
   }
   .icd:hover .icn a {
-    color: var(--orange);
+    color: var(--clay);
   }
   .insights .nm,
   .downloads .nm {
@@ -96,17 +96,17 @@
   .navy .icd,
   .dark .itabs,
   .navy .itabs {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .dark .itabs button,
   .navy .itabs button,
   .dark .icd .ict,
   .navy .icd .ict {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .dark .itabs button.on,
   .navy .itabs button.on {
-    color: var(--cotton);
+    color: var(--limestone);
   }
 
   /* ---------- an insight's page ---------- */
@@ -174,7 +174,7 @@
     gap: 16px;
   }
   .ibq footer {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   /* The figure draws its own rule (.fg). */
   .ibs {
@@ -189,7 +189,7 @@
   }
   .arel .ar {
     grid-column: 1 / -1;
-    color: var(--ink-2);
+    color: var(--text-3);
   }
 
   /* ---------- search ---------- */
@@ -217,7 +217,7 @@
   }
   .sres .cap {
     grid-column: 1 / 3;
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .sres .jt {
     grid-column: 3 / 9;
@@ -240,16 +240,16 @@
   }
   .dr .cap {
     grid-column: 1 / 3;
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   /* On ink and navy, the dark-ground hairline and muted text (CLAUDE.md design rule 5). */
   .dark .dr,
   .navy .dr {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .dark .dr .cap,
   .navy .dr .cap {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .dr .dt {
     grid-column: 3 / 10;
