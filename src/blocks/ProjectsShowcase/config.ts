@@ -11,7 +11,7 @@ export const ProjectsShowcaseBlock: Block = {
   slug: 'projectsShowcase',
   interfaceName: 'ProjectsShowcaseBlock',
   labels: { singular: 'Projects showcase', plural: 'Projects showcases' },
-  admin: { group: 'Projects' },
+  admin: { group: 'Collections' },
   fields: [
     blockIntro(
       'Projects as full-screen photographs that slide over one another as the page scrolls.',
