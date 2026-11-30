@@ -83,6 +83,7 @@ export interface Config {
     media: Media;
     'private-files': PrivateFile;
     'download-files': DownloadFile;
+    users: User;
     'audit-logs': AuditLog;
     webhooks: Webhook;
     'review-notes': ReviewNote;
@@ -90,7 +91,6 @@ export interface Config {
     forms: Form;
     'form-submissions': FormSubmission;
     search: Search;
-    users: User;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-folders': FolderInterface;
@@ -120,6 +120,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
     'download-files': DownloadFilesSelect<false> | DownloadFilesSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     webhooks: WebhooksSelect<false> | WebhooksSelect<true>;
     'review-notes': ReviewNotesSelect<false> | ReviewNotesSelect<true>;
@@ -127,7 +128,6 @@ export interface Config {
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
-    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-folders': PayloadFoldersSelect<false> | PayloadFoldersSelect<true>;
@@ -211,36 +211,18 @@ export interface Page {
   layout?:
     | (
         | HeroFieldBlock
-        | HeroSitesGridBlock
-        | HeroMosaicBlock
-        | HorizontalStoryBlock
         | SplitBlock
         | IntroBlock
         | TileImageBlock
         | PicturesBlock
         | RichTextBlock
-        | FootprintBlock
         | StatGroupsBlock
         | FigureGridBlock
-        | CountedFiguresBlock
         | NumberedListBlock
-        | GroupedServicesBlock
         | RowListBlock
         | ItemGridBlock
-        | ValuesBlock
-        | CycleBlock
-        | OutputModelBlock
-        | StepPathBlock
-        | Model4MBlock
-        | OptionCardsBlock
-        | FeatureFM360Block
-        | CitiesStripBlock
-        | DivisionCardsBlock
-        | ServiceRowsBlock
         | TimelineBlock
         | LeadersSliderBlock
-        | ClientGroupsBlock
-        | ProjectDirectoryBlock
         | InsightsGridBlock
         | JobsListBlock
         | DownloadsListBlock
@@ -272,7 +254,7 @@ export interface Page {
    */
   slug: string;
   /**
-   * Leave empty for a main page. Pick a page to put this one under it, as Facilities sits under Services (its address becomes /services/facilities).
+   * Leave empty for a main page. Pick a page to put this one under it: a page under About, named Our story, has the address /about/our-story.
    */
   parent?: (number | null) | Page;
   breadcrumbs?:
@@ -313,7 +295,7 @@ export interface Page {
  */
 export interface HeroFieldBlock {
   /**
-   * e.g. "Services · Facilities".
+   * e.g. "About us".
    */
   label?: string | null;
   /**
@@ -324,10 +306,6 @@ export interface HeroFieldBlock {
    * In capitals. Each line here is a line of the title.
    */
   title: string;
-  /**
-   * Shows this division’s logo as the headline. The title is then what search engines and screen readers read.
-   */
-  division?: (number | null) | Division;
   pattern?: ('0' | '1' | '2' | '3') | null;
   wide?: boolean | null;
   smallOnPhones?: boolean | null;
@@ -338,20 +316,150 @@ export interface HeroFieldBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SectionSettings".
+ */
+export interface SectionSettings {
+  theme?: ('cotton' | 'ink' | 'navy') | null;
+  spacingTop?: ('none' | '72' | '96' | '150' | 'custom') | null;
+  spacingBottom?: ('none' | '72' | '96' | '150' | 'custom') | null;
+  /**
+   * In design pixels: on a 1440-wide laptop design, and on a 390-wide phone design.
+   */
+  customSpacing?: {
+    topDesktop?: number | null;
+    topMobile?: number | null;
+    bottomDesktop?: number | null;
+    bottomMobile?: number | null;
+  };
+  /**
+   * Where the page comes to rest as visitors scroll. Leave it on Auto: a short section shares its stop with the next.
+   */
+  snap?: ('auto' | 'start' | 'off') | null;
+  /**
+   * Optional. A name so a link can jump straight to this section, e.g. "our-story" for /about#our-story. Lowercase letters, digits and dashes.
+   */
+  anchor?: string | null;
+  hideOn?: ('none' | 'mobile' | 'desktop') | null;
+  motion?: ('inherit' | 'off') | null;
+  visibleFrom?: string | null;
+  /**
+   * Optional dates for a section that should appear or go on its own.
+   */
+  visibleUntil?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SplitBlock".
+ */
+export interface SplitBlock {
+  header?: BlockHeader;
+  pictures?: ('none' | 'pair' | 'strip') | null;
+  /**
+   * Image pair: two images, narrow then wide (phones show the second only). Photo strip: up to eight.
+   */
+  images?:
+    | {
+        /**
+         * Until a photo is chosen, an empty placeholder frame shows here.
+         */
+        image?: (number | null) | Media;
+        /**
+         * Image pair: columns of 12 (default 4 then 8).
+         */
+        columns?: number | null;
+        /**
+         * The halftone pattern it reveals through.
+         */
+        pattern?: ('0' | '1' | '2' | '3') | null;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'split';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BlockHeader".
+ */
+export interface BlockHeader {
+  layout?: ('split' | 'stacked' | 'wide' | 'caption' | 'none') | null;
+  /**
+   * The small line with the square, e.g. "Who we are".
+   */
+  label?: string | null;
+  /**
+   * Shown in capitals. A line break here starts a new line.
+   */
+  title?: string | null;
+  compactTitle?: boolean | null;
+  wideTitle?: boolean | null;
+  /**
+   * Wide layout only: how wide the title may run, in design pixels on a 1440-wide laptop design (900 if empty).
+   */
+  titleWidth?: number | null;
+  /**
+   * The larger first paragraph.
+   */
+  lede?: string | null;
+  /**
+   * Smaller copy under the lede. Separate paragraphs with a blank line. Figures: {{stat:key}}.
+   */
+  body?: string | null;
+  cta?: CtaField;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaField".
+ */
+export interface CtaField {
+  label: string;
+  type: 'internal' | 'document' | 'external' | 'anchor' | 'email' | 'tel' | 'file';
+  newTab?: boolean | null;
+  page?: (number | null) | Page;
+  document?:
+    | ({
+        relationTo: 'divisions';
+        value: number | Division;
+      } | null)
+    | ({
+        relationTo: 'insights';
+        value: number | Insight;
+      } | null)
+    | ({
+        relationTo: 'jobs';
+        value: number | Job;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: number | Project;
+      } | null);
+  url?: string | null;
+  /**
+   * A section's anchor id, without the #.
+   */
+  anchor?: string | null;
+  email?: string | null;
+  tel?: string | null;
+  file?: (number | null) | Media;
+  /**
+   * Preselects this division in the enquiry form the link leads to.
+   */
+  division?: (number | null) | Division;
+  /**
+   * The outline button is light, so use it only on dark (ink or navy) sections.
+   */
+  style?: ('ink' | 'light' | 'ghost' | 'arrow') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "divisions".
  */
 export interface Division {
   id: number;
   name: string;
   shortName: string;
-  /**
-   * The division’s logo, from the SILA Solutions brand.
-   */
-  mark: 'ifm' | 'adv' | 'mhe' | 'tech' | 'ffs';
-  /**
-   * The logo’s name, read out to people who can’t see it, e.g. "SILA FM".
-   */
-  markLabel: string;
   cardLine: string;
   cardLinkLabel: string;
   rowLine?: string | null;
@@ -506,132 +614,6 @@ export interface FolderInterface {
   folderType?: 'media'[] | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SectionSettings".
- */
-export interface SectionSettings {
-  theme?: ('cotton' | 'ink' | 'navy') | null;
-  spacingTop?: ('none' | '72' | '96' | '150' | 'custom') | null;
-  spacingBottom?: ('none' | '72' | '96' | '150' | 'custom') | null;
-  /**
-   * In design pixels: on a 1440-wide laptop design, and on a 390-wide phone design.
-   */
-  customSpacing?: {
-    topDesktop?: number | null;
-    topMobile?: number | null;
-    bottomDesktop?: number | null;
-    bottomMobile?: number | null;
-  };
-  /**
-   * Where the page comes to rest as visitors scroll. Leave it on Auto: a short section shares its stop with the next.
-   */
-  snap?: ('auto' | 'start' | 'off') | null;
-  /**
-   * Optional. A name so a link can jump straight to this section, e.g. "fm360" for /services/advisory#fm360. Lowercase letters, digits and dashes.
-   */
-  anchor?: string | null;
-  hideOn?: ('none' | 'mobile' | 'desktop') | null;
-  motion?: ('inherit' | 'off') | null;
-  visibleFrom?: string | null;
-  /**
-   * Optional dates for a section that should appear or go on its own.
-   */
-  visibleUntil?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroSitesGridBlock".
- */
-export interface HeroSitesGridBlock {
-  tagline: string;
-  ctas?:
-    | {
-        cta: CtaField;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * In capitals. Each line here is a line of the title.
-   */
-  title: string;
-  /**
-   * The caption bottom right, e.g. "650+ Cities · 450M+ Sq. Ft. …".
-   */
-  figures?:
-    | {
-        /**
-         * Figures live in Stats, so one change updates every page.
-         */
-        stat: number | Stat;
-        /**
-         * Empty: the figure’s own label.
-         */
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Where squares light up: position across (x) and down (y) the map from 0 to 1, and how many squares (weight).
-   */
-  cities?:
-    | {
-        name: string;
-        x: number;
-        y: number;
-        weight: number;
-        accent?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'heroSitesGrid';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CtaField".
- */
-export interface CtaField {
-  label: string;
-  type: 'internal' | 'document' | 'external' | 'anchor' | 'email' | 'tel' | 'file';
-  newTab?: boolean | null;
-  page?: (number | null) | Page;
-  document?:
-    | ({
-        relationTo: 'divisions';
-        value: number | Division;
-      } | null)
-    | ({
-        relationTo: 'insights';
-        value: number | Insight;
-      } | null)
-    | ({
-        relationTo: 'jobs';
-        value: number | Job;
-      } | null)
-    | ({
-        relationTo: 'projects';
-        value: number | Project;
-      } | null);
-  url?: string | null;
-  /**
-   * A section's anchor id, without the #.
-   */
-  anchor?: string | null;
-  email?: string | null;
-  tel?: string | null;
-  file?: (number | null) | Media;
-  /**
-   * Preselects this division in the enquiry form the link leads to.
-   */
-  division?: (number | null) | Division;
-  /**
-   * The outline button is light, so use it only on dark (ink or navy) sections.
-   */
-  style?: ('ink' | 'light' | 'ghost' | 'arrow') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1058,226 +1040,397 @@ export interface Job {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroMosaicBlock".
+ * via the `definition` "IntroBlock".
  */
-export interface HeroMosaicBlock {
-  tagline: string;
+export interface IntroBlock {
+  label?: string | null;
+  lead: string;
+  body?: string | null;
+  extra?: ('none' | 'figures') | null;
   /**
-   * In capitals. A line break starts a new line.
+   * A figure from Figures, or a plain value such as a year.
    */
-  title: string;
-  cta?: CtaField;
-  /**
-   * Fills the photo squares in order, repeating when there are fewer.
-   */
-  tiles?:
+  figures?:
     | {
         /**
-         * Until a photo is chosen, an empty placeholder frame shows here.
+         * Figures live in Stats, so one change updates every page.
          */
-        image?: (number | null) | Media;
+        stat?: (number | null) | Stat;
+        /**
+         * Used when no figure is picked. Years and dates stay plain text.
+         */
+        value?: string | null;
+        label: string;
         id?: string | null;
       }[]
     | null;
   section?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'heroMosaic';
+  blockType: 'intro';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HorizontalStoryBlock".
+ * via the `definition` "TileImageBlock".
  */
-export interface HorizontalStoryBlock {
+export interface TileImageBlock {
   /**
-   * Names the story for screen readers, e.g. "Home".
+   * Until a photo is chosen, an empty placeholder frame shows here.
    */
-  label?: string | null;
-  panels?:
-    | (
-        | {
-            pattern?: ('0' | '1' | '2' | '3') | null;
-            statement?: string | null;
-            ctas?:
-              | {
-                  cta: CtaField;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * In capitals. A line break starts a new line.
-             */
-            title: string;
-            theme?: ('cotton' | 'ink' | 'navy') | null;
-            /**
-             * Frame px on desktop. Empty: the design’s width.
-             */
-            width?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'storyIntro';
-          }
-        | {
-            /**
-             * Until a photo is chosen, an empty placeholder frame shows here.
-             */
-            mosaic?: (number | null) | Media;
-            columns?: number | null;
-            /**
-             * Until a photo is chosen, an empty placeholder frame shows here.
-             */
-            inset?: (number | null) | Media;
-            /**
-             * Optional crop for phones.
-             */
-            insetMobile?: (number | null) | Media;
-            theme?: ('cotton' | 'ink' | 'navy') | null;
-            /**
-             * Frame px on desktop. Empty: the design’s width.
-             */
-            width?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'storyImages';
-          }
-        | {
-            label?: string | null;
-            /**
-             * In capitals. A line break starts a new line.
-             */
-            title: string;
-            body?: string | null;
-            cta?: CtaField;
-            theme?: ('cotton' | 'ink' | 'navy') | null;
-            /**
-             * Frame px on desktop. Empty: the design’s width.
-             */
-            width?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'storyStatement';
-          }
-        | {
-            label?: string | null;
-            /**
-             * In capitals. A line break starts a new line.
-             */
-            title: string;
-            body?: string | null;
-            figures?:
-              | {
-                  /**
-                   * Figures live in Stats, so one change updates every page.
-                   */
-                  stat: number | Stat;
-                  /**
-                   * Empty: the figure’s own label.
-                   */
-                  label?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            theme?: ('cotton' | 'ink' | 'navy') | null;
-            /**
-             * Frame px on desktop. Empty: the design’s width.
-             */
-            width?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'storyFootprint';
-          }
-        | {
-            label?: string | null;
-            /**
-             * In capitals. A line break starts a new line.
-             */
-            title: string;
-            body?: string | null;
-            theme?: ('cotton' | 'ink' | 'navy') | null;
-            /**
-             * Frame px on desktop. Empty: the design’s width.
-             */
-            width?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'storyDivisions';
-          }
-        | {
-            label?: string | null;
-            /**
-             * In capitals. A line break starts a new line.
-             */
-            title: string;
-            source?: ('sectors' | 'manual') | null;
-            items?:
-              | {
-                  text: string;
-                  id?: string | null;
-                }[]
-              | null;
-            cta?: CtaField;
-            theme?: ('cotton' | 'ink' | 'navy') | null;
-            /**
-             * Frame px on desktop. Empty: the design’s width.
-             */
-            width?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'storySectors';
-          }
-        | {
-            label?: string | null;
-            /**
-             * In capitals. A line break starts a new line.
-             */
-            title: string;
-            source?: ('clients' | 'manual') | null;
-            items?:
-              | {
-                  text: string;
-                  id?: string | null;
-                }[]
-              | null;
-            theme?: ('cotton' | 'ink' | 'navy') | null;
-            /**
-             * Frame px on desktop. Empty: the design’s width.
-             */
-            width?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'storyClients';
-          }
-        | {
-            label?: string | null;
-            /**
-             * In capitals. A line break starts a new line.
-             */
-            title: string;
-            body?: string | null;
-            cta?: CtaField;
-            /**
-             * The quick enquiry form beside the title, on desktop.
-             */
-            form?: (number | null) | Form;
-            /**
-             * The form’s send button. Empty: the form’s own label.
-             */
-            buttonLabel?: string | null;
-            theme?: ('cotton' | 'ink' | 'navy') | null;
-            /**
-             * Frame px on desktop. Empty: the design’s width.
-             */
-            width?: number | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'storyContact';
-          }
-      )[]
+  image?: (number | null) | Media;
+  /**
+   * Optional: a different crop for phones.
+   */
+  mobileImage?: (number | null) | Media;
+  edge?: ('r' | 'l' | 'b') | null;
+  /**
+   * Tiles across. Empty: the design’s default.
+   */
+  columns?: number | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tileImage';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PicturesBlock".
+ */
+export interface PicturesBlock {
+  pictures?: ('pair' | 'strip') | null;
+  /**
+   * Image pair: two images, narrow then wide (phones show the second only). Photo strip: up to eight.
+   */
+  images?:
+    | {
+        /**
+         * Until a photo is chosen, an empty placeholder frame shows here.
+         */
+        image?: (number | null) | Media;
+        /**
+         * Image pair: columns of 12 (default 4 then 8).
+         */
+        columns?: number | null;
+        /**
+         * The halftone pattern it reveals through.
+         */
+        pattern?: ('0' | '1' | '2' | '3') | null;
+        id?: string | null;
+      }[]
     | null;
   section?: SectionSettings;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'horizontalStory';
+  blockType: 'pictures';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock".
+ */
+export interface RichTextBlock {
+  /**
+   * The small line above the title, with the square. Optional.
+   */
+  label?: string | null;
+  /**
+   * Optional. The first block on a page holds its main heading.
+   */
+  title?: string | null;
+  /**
+   * Type {{stat:key}} for a figure from Figures, e.g. {{stat:sqft}}.
+   */
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatGroupsBlock".
+ */
+export interface StatGroupsBlock {
+  /**
+   * e.g. "SILA in numbers".
+   */
+  label?: string | null;
+  groups?:
+    | {
+        title: string;
+        figures?:
+          | {
+              /**
+               * Figures live in Stats, so one change updates every page.
+               */
+              stat: number | Stat;
+              /**
+               * Empty: the figure’s own label.
+               */
+              label?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statGroups';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FigureGridBlock".
+ */
+export interface FigureGridBlock {
+  header?: BlockHeader;
+  columns?: number | null;
+  size?: ('f120' | 'f104' | 'f96' | 'f64') | null;
+  smallOnPhones?: boolean | null;
+  /**
+   * The halftone field behind the figures.
+   */
+  pattern?: ('none' | '0' | '1' | '2' | '3') | null;
+  items?:
+    | {
+        /**
+         * Figures live in Stats, so one change updates every page.
+         */
+        stat: number | Stat;
+        /**
+         * Empty: the figure’s own label.
+         */
+        label?: string | null;
+        compact?: boolean | null;
+        meter?: {
+          show?: boolean | null;
+          /**
+           * Fill, in %.
+           */
+          value?: number | null;
+          /**
+           * Orange extension, in % (for a range).
+           */
+          range?: number | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'figureGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NumberedListBlock".
+ */
+export interface NumberedListBlock {
+  header?: BlockHeader;
+  source?: ('manual' | 'sectors' | 'clients') | null;
+  items?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  columns?: number | null;
+  /**
+   * Per column. Empty: as many as fit.
+   */
+  rows?: number | null;
+  size?: ('b22' | 't40') | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'numberedList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RowListBlock".
+ */
+export interface RowListBlock {
+  header?: BlockHeader;
+  rows?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'rowList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ItemGridBlock".
+ */
+export interface ItemGridBlock {
+  header?: BlockHeader;
+  columns?: number | null;
+  /**
+   * An item without its photo yet shows an empty frame.
+   */
+  photos?: boolean | null;
+  items?:
+    | {
+        title: string;
+        text?: string | null;
+        image?: (number | null) | Media;
+        pattern?: ('0' | '1' | '2' | '3') | null;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'itemGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBlock".
+ */
+export interface TimelineBlock {
+  header?: BlockHeader;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'timeline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LeadersSliderBlock".
+ */
+export interface LeadersSliderBlock {
+  header?: BlockHeader;
+  /**
+   * Only people in this group, e.g. "Leadership". Empty: everyone.
+   */
+  group?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'leadersSlider';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "InsightsGridBlock".
+ */
+export interface InsightsGridBlock {
+  header?: BlockHeader;
+  type?: ('all' | 'article' | 'case-study' | 'press' | 'report') | null;
+  limit?: number | null;
+  /**
+   * Only insights about this division. Empty: all.
+   */
+  division?: (number | null) | Division;
+  /**
+   * All, Articles, Case studies, Press, Reports.
+   */
+  tabs?: boolean | null;
+  /**
+   * Shown when there is nothing to list. Empty: the block hides.
+   */
+  emptyText?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'insightsGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "JobsListBlock".
+ */
+export interface JobsListBlock {
+  header?: BlockHeader;
+  /**
+   * Only this division’s jobs. Empty: all.
+   */
+  division?: (number | null) | Division;
+  limit?: number | null;
+  /**
+   * Shown when there is nothing to list.
+   */
+  emptyText?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'jobsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DownloadsListBlock".
+ */
+export interface DownloadsListBlock {
+  header?: BlockHeader;
+  type?: ('all' | 'brochure' | 'report' | 'credential') | null;
+  /**
+   * Only this division’s files. Empty: all.
+   */
+  division?: (number | null) | Division;
+  /**
+   * Shown when there is nothing to list.
+   */
+  emptyText?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'downloadsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABandBlock".
+ */
+export interface CTABandBlock {
+  headline: string;
+  ctas?:
+    | {
+        cta: CtaField;
+        id?: string | null;
+      }[]
+    | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'ctaBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EnquiryBandBlock".
+ */
+export interface EnquiryBandBlock {
+  label?: string | null;
+  title: string;
+  body?: string | null;
+  form: number | Form;
+  /**
+   * Preselects this option of the division field, e.g. "facilities".
+   */
+  division?: string | null;
+  /**
+   * Empty: the form’s own submit label.
+   */
+  buttonLabel?: string | null;
+  section?: SectionSettings;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'enquiryBand';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1471,843 +1624,6 @@ export interface Form {
   turnstile?: boolean | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SplitBlock".
- */
-export interface SplitBlock {
-  header?: BlockHeader;
-  pictures?: ('none' | 'pair' | 'strip') | null;
-  /**
-   * Image pair: two images, narrow then wide (phones show the second only). Photo strip: up to eight.
-   */
-  images?:
-    | {
-        /**
-         * Until a photo is chosen, an empty placeholder frame shows here.
-         */
-        image?: (number | null) | Media;
-        /**
-         * Image pair: columns of 12 (default 4 then 8).
-         */
-        columns?: number | null;
-        /**
-         * The halftone pattern it reveals through.
-         */
-        pattern?: ('0' | '1' | '2' | '3') | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'split';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "BlockHeader".
- */
-export interface BlockHeader {
-  layout?: ('split' | 'stacked' | 'wide' | 'caption' | 'none') | null;
-  /**
-   * The small line with the square, e.g. "Who we are".
-   */
-  label?: string | null;
-  /**
-   * Shown in capitals. A line break here starts a new line.
-   */
-  title?: string | null;
-  compactTitle?: boolean | null;
-  wideTitle?: boolean | null;
-  /**
-   * Wide layout only: how wide the title may run, in design pixels on a 1440-wide laptop design (900 if empty).
-   */
-  titleWidth?: number | null;
-  /**
-   * The larger first paragraph.
-   */
-  lede?: string | null;
-  /**
-   * Smaller copy under the lede. Separate paragraphs with a blank line. Figures: {{stat:key}}.
-   */
-  body?: string | null;
-  cta?: CtaField;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "IntroBlock".
- */
-export interface IntroBlock {
-  label?: string | null;
-  lead: string;
-  body?: string | null;
-  extra?: ('none' | 'figures' | 'options') | null;
-  /**
-   * A figure from Figures, or a plain value such as a year.
-   */
-  figures?:
-    | {
-        /**
-         * Figures live in Stats, so one change updates every page.
-         */
-        stat?: (number | null) | Stat;
-        /**
-         * Used when no figure is picked. Years and dates stay plain text.
-         */
-        value?: string | null;
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
-  options?:
-    | {
-        title: string;
-        text?: string | null;
-        icon?: ('with' | 'without') | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'intro';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TileImageBlock".
- */
-export interface TileImageBlock {
-  /**
-   * Until a photo is chosen, an empty placeholder frame shows here.
-   */
-  image?: (number | null) | Media;
-  /**
-   * Optional: a different crop for phones.
-   */
-  mobileImage?: (number | null) | Media;
-  edge?: ('r' | 'l' | 'b') | null;
-  /**
-   * Tiles across. Empty: the design’s default.
-   */
-  columns?: number | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'tileImage';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "PicturesBlock".
- */
-export interface PicturesBlock {
-  pictures?: ('pair' | 'strip') | null;
-  /**
-   * Image pair: two images, narrow then wide (phones show the second only). Photo strip: up to eight.
-   */
-  images?:
-    | {
-        /**
-         * Until a photo is chosen, an empty placeholder frame shows here.
-         */
-        image?: (number | null) | Media;
-        /**
-         * Image pair: columns of 12 (default 4 then 8).
-         */
-        columns?: number | null;
-        /**
-         * The halftone pattern it reveals through.
-         */
-        pattern?: ('0' | '1' | '2' | '3') | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'pictures';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RichTextBlock".
- */
-export interface RichTextBlock {
-  /**
-   * The small line above the title, with the square. Optional.
-   */
-  label?: string | null;
-  /**
-   * Optional. The first block on a page holds its main heading.
-   */
-  title?: string | null;
-  /**
-   * Type {{stat:key}} for a figure from Figures, e.g. {{stat:sqft}}.
-   */
-  body: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'richText';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FootprintBlock".
- */
-export interface FootprintBlock {
-  header?: BlockHeader;
-  figures?:
-    | {
-        /**
-         * Figures live in Stats, so one change updates every page.
-         */
-        stat: number | Stat;
-        /**
-         * Empty: the figure’s own label.
-         */
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'footprint';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StatGroupsBlock".
- */
-export interface StatGroupsBlock {
-  /**
-   * e.g. "SILA in numbers".
-   */
-  label?: string | null;
-  groups?:
-    | {
-        title: string;
-        figures?:
-          | {
-              /**
-               * Figures live in Stats, so one change updates every page.
-               */
-              stat: number | Stat;
-              /**
-               * Empty: the figure’s own label.
-               */
-              label?: string | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'statGroups';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FigureGridBlock".
- */
-export interface FigureGridBlock {
-  header?: BlockHeader;
-  columns?: number | null;
-  size?: ('f120' | 'f104' | 'f96' | 'f64') | null;
-  smallOnPhones?: boolean | null;
-  /**
-   * The halftone field behind the figures.
-   */
-  pattern?: ('none' | '0' | '1' | '2' | '3') | null;
-  items?:
-    | {
-        /**
-         * Figures live in Stats, so one change updates every page.
-         */
-        stat: number | Stat;
-        /**
-         * Empty: the figure’s own label.
-         */
-        label?: string | null;
-        compact?: boolean | null;
-        meter?: {
-          show?: boolean | null;
-          /**
-           * Fill, in %.
-           */
-          value?: number | null;
-          /**
-           * Orange extension, in % (for a range).
-           */
-          range?: number | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'figureGrid';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CountedFiguresBlock".
- */
-export interface CountedFiguresBlock {
-  header?: BlockHeader;
-  /**
-   * Until a photo is chosen, an empty placeholder frame shows here.
-   */
-  image?: (number | null) | Media;
-  pattern?: ('0' | '1' | '2' | '3') | null;
-  figures?:
-    | {
-        /**
-         * Figures live in Stats, so one change updates every page.
-         */
-        stat: number | Stat;
-        /**
-         * Empty: the figure’s own label.
-         */
-        label?: string | null;
-        squares: number;
-        columns?: number | null;
-        columnsMobile?: number | null;
-        accent?: boolean | null;
-        /**
-         * e.g. "1 square = 10 children".
-         */
-        unit?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'countedFigures';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "NumberedListBlock".
- */
-export interface NumberedListBlock {
-  header?: BlockHeader;
-  source?: ('manual' | 'sectors' | 'clients') | null;
-  items?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  columns?: number | null;
-  /**
-   * Per column. Empty: as many as fit.
-   */
-  rows?: number | null;
-  size?: ('b22' | 't40') | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'numberedList';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "GroupedServicesBlock".
- */
-export interface GroupedServicesBlock {
-  header?: BlockHeader;
-  composition?: boolean | null;
-  /**
-   * Under the squares. {services}: all items; {groups} or {groupsInWords}: the groups.
-   */
-  summary?: string | null;
-  /**
-   * Under each group’s title; {count} is its number of items.
-   */
-  countLabel?: string | null;
-  groups?:
-    | {
-        title: string;
-        /**
-         * Under the squares, e.g. "Soft".
-         */
-        shortTitle?: string | null;
-        columns?: number | null;
-        items?:
-          | {
-              text: string;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'groupedServices';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RowListBlock".
- */
-export interface RowListBlock {
-  header?: BlockHeader;
-  /**
-   * Stacked heading only.
-   */
-  aside?: ('none' | 'model4m') | null;
-  model?: {
-    /**
-     * Names the diagram for screen readers, e.g. "The 4M Model".
-     */
-    label?: string | null;
-    cells?:
-      | {
-          /**
-           * Its first letter is drawn large.
-           */
-          word: string;
-          text?: string | null;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  rows?:
-    | {
-        title: string;
-        text?: string | null;
-        attachment?: ('none' | 'priceScale') | null;
-        /**
-         * e.g. {{stat:meal-from}}
-         */
-        from?: string | null;
-        /**
-         * e.g. {{stat:meal-to}}
-         */
-        to?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'rowList';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ItemGridBlock".
- */
-export interface ItemGridBlock {
-  header?: BlockHeader;
-  columns?: number | null;
-  /**
-   * An item without its photo yet shows an empty frame.
-   */
-  photos?: boolean | null;
-  items?:
-    | {
-        title: string;
-        text?: string | null;
-        image?: (number | null) | Media;
-        pattern?: ('0' | '1' | '2' | '3') | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'itemGrid';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ValuesBlock".
- */
-export interface ValuesBlock {
-  header?: BlockHeader;
-  items?:
-    | {
-        title: string;
-        diagram: 'Discovery' | 'Trust' | 'Collaboration' | 'Focus' | 'Management';
-        text?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'values';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CycleBlock".
- */
-export interface CycleBlock {
-  header?: BlockHeader;
-  /**
-   * Names the diagram for screen readers.
-   */
-  label?: string | null;
-  steps?:
-    | {
-        title: string;
-        text?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'cycle';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "OutputModelBlock".
- */
-export interface OutputModelBlock {
-  header?: BlockHeader;
-  /**
-   * Names the diagram for screen readers.
-   */
-  label?: string | null;
-  first: string;
-  second: string;
-  /**
-   * Shown with the scorecard squares.
-   */
-  outcome: string;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'outputModel';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StepPathBlock".
- */
-export interface StepPathBlock {
-  header?: BlockHeader;
-  /**
-   * Names the diagram for screen readers.
-   */
-  label?: string | null;
-  /**
-   * Above each step; {n} is its number (01, 02 …).
-   */
-  stepLabel?: string | null;
-  /**
-   * The step drawn in orange (1 for the first).
-   */
-  highlight?: number | null;
-  steps?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'stepPath';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Model4MBlock".
- */
-export interface Model4MBlock {
-  header?: BlockHeader;
-  /**
-   * Names the diagram for screen readers.
-   */
-  label?: string | null;
-  cells?:
-    | {
-        /**
-         * Its first letter is drawn large.
-         */
-        word: string;
-        text?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'model4m';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "OptionCardsBlock".
- */
-export interface OptionCardsBlock {
-  header?: BlockHeader;
-  options?:
-    | {
-        title: string;
-        text?: string | null;
-        icon?: ('with' | 'without') | null;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'optionCards';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FeatureFM360Block".
- */
-export interface FeatureFM360Block {
-  label?: string | null;
-  title: string;
-  caption?: string | null;
-  glyph?: ('Discovery' | 'Trust' | 'Collaboration' | 'Focus' | 'Management') | null;
-  text?: string | null;
-  cta?: CtaField;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'featureFM360';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CitiesStripBlock".
- */
-export interface CitiesStripBlock {
-  header?: BlockHeader;
-  /**
-   * Names the diagram for screen readers.
-   */
-  label?: string | null;
-  cities?:
-    | {
-        name: string;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'citiesStrip';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "DivisionCardsBlock".
- */
-export interface DivisionCardsBlock {
-  header?: BlockHeader;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'divisionCards';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceRowsBlock".
- */
-export interface ServiceRowsBlock {
-  header?: BlockHeader;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'serviceRows';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TimelineBlock".
- */
-export interface TimelineBlock {
-  header?: BlockHeader;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'timeline';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LeadersSliderBlock".
- */
-export interface LeadersSliderBlock {
-  header?: BlockHeader;
-  /**
-   * Only people in this group, e.g. "Leadership". Empty: everyone.
-   */
-  group?: string | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'leadersSlider';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ClientGroupsBlock".
- */
-export interface ClientGroupsBlock {
-  header?: BlockHeader;
-  projectGroups?:
-    | {
-        title: string;
-        /**
-         * In the order shown. Each shows its name and city.
-         */
-        projects: (number | Project)[];
-        id?: string | null;
-      }[]
-    | null;
-  nameGroups?:
-    | {
-        title: string;
-        /**
-         * In the order shown.
-         */
-        clients: (number | Client)[];
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'clientGroups';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ProjectDirectoryBlock".
- */
-export interface ProjectDirectoryBlock {
-  header?: BlockHeader;
-  filters?: {
-    sector?: boolean | null;
-    city?: boolean | null;
-    division?: boolean | null;
-  };
-  showMap?: boolean | null;
-  /**
-   * Shown when there is nothing to list.
-   */
-  emptyText?: string | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'projectDirectory';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "InsightsGridBlock".
- */
-export interface InsightsGridBlock {
-  header?: BlockHeader;
-  type?: ('all' | 'article' | 'case-study' | 'press' | 'report') | null;
-  limit?: number | null;
-  /**
-   * Only insights about this division. Empty: all.
-   */
-  division?: (number | null) | Division;
-  /**
-   * All, Articles, Case studies, Press, Reports.
-   */
-  tabs?: boolean | null;
-  /**
-   * Shown when there is nothing to list. Empty: the block hides.
-   */
-  emptyText?: string | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'insightsGrid';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "JobsListBlock".
- */
-export interface JobsListBlock {
-  header?: BlockHeader;
-  /**
-   * Only this division’s jobs. Empty: all.
-   */
-  division?: (number | null) | Division;
-  limit?: number | null;
-  /**
-   * Shown when there is nothing to list.
-   */
-  emptyText?: string | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'jobsList';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "DownloadsListBlock".
- */
-export interface DownloadsListBlock {
-  header?: BlockHeader;
-  type?: ('all' | 'brochure' | 'report' | 'credential') | null;
-  /**
-   * Only this division’s files. Empty: all.
-   */
-  division?: (number | null) | Division;
-  /**
-   * Shown when there is nothing to list.
-   */
-  emptyText?: string | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'downloadsList';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CTABandBlock".
- */
-export interface CTABandBlock {
-  headline: string;
-  ctas?:
-    | {
-        cta: CtaField;
-        id?: string | null;
-      }[]
-    | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'ctaBand';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "EnquiryBandBlock".
- */
-export interface EnquiryBandBlock {
-  label?: string | null;
-  title: string;
-  body?: string | null;
-  form: number | Form;
-  /**
-   * Preselects this option of the division field, e.g. "facilities".
-   */
-  division?: string | null;
-  /**
-   * Empty: the form’s own submit label.
-   */
-  buttonLabel?: string | null;
-  section?: SectionSettings;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'enquiryBand';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2958,6 +2274,10 @@ export interface PayloadLockedDocument {
         value: number | DownloadFile;
       } | null)
     | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null)
+    | ({
         relationTo: 'audit-logs';
         value: number | AuditLog;
       } | null)
@@ -2980,10 +2300,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'search';
         value: number | Search;
-      } | null)
-    | ({
-        relationTo: 'users';
-        value: number | User;
       } | null)
     | ({
         relationTo: 'payload-folders';
@@ -3041,36 +2357,18 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         heroField?: T | HeroFieldBlockSelect<T>;
-        heroSitesGrid?: T | HeroSitesGridBlockSelect<T>;
-        heroMosaic?: T | HeroMosaicBlockSelect<T>;
-        horizontalStory?: T | HorizontalStoryBlockSelect<T>;
         split?: T | SplitBlockSelect<T>;
         intro?: T | IntroBlockSelect<T>;
         tileImage?: T | TileImageBlockSelect<T>;
         pictures?: T | PicturesBlockSelect<T>;
         richText?: T | RichTextBlockSelect<T>;
-        footprint?: T | FootprintBlockSelect<T>;
         statGroups?: T | StatGroupsBlockSelect<T>;
         figureGrid?: T | FigureGridBlockSelect<T>;
-        countedFigures?: T | CountedFiguresBlockSelect<T>;
         numberedList?: T | NumberedListBlockSelect<T>;
-        groupedServices?: T | GroupedServicesBlockSelect<T>;
         rowList?: T | RowListBlockSelect<T>;
         itemGrid?: T | ItemGridBlockSelect<T>;
-        values?: T | ValuesBlockSelect<T>;
-        cycle?: T | CycleBlockSelect<T>;
-        outputModel?: T | OutputModelBlockSelect<T>;
-        stepPath?: T | StepPathBlockSelect<T>;
-        model4m?: T | Model4MBlockSelect<T>;
-        optionCards?: T | OptionCardsBlockSelect<T>;
-        featureFM360?: T | FeatureFM360BlockSelect<T>;
-        citiesStrip?: T | CitiesStripBlockSelect<T>;
-        divisionCards?: T | DivisionCardsBlockSelect<T>;
-        serviceRows?: T | ServiceRowsBlockSelect<T>;
         timeline?: T | TimelineBlockSelect<T>;
         leadersSlider?: T | LeadersSliderBlockSelect<T>;
-        clientGroups?: T | ClientGroupsBlockSelect<T>;
-        projectDirectory?: T | ProjectDirectoryBlockSelect<T>;
         insightsGrid?: T | InsightsGridBlockSelect<T>;
         jobsList?: T | JobsListBlockSelect<T>;
         downloadsList?: T | DownloadsListBlockSelect<T>;
@@ -3116,7 +2414,6 @@ export interface HeroFieldBlockSelect<T extends boolean = true> {
   label?: T;
   sub?: T;
   title?: T;
-  division?: T;
   pattern?: T;
   wide?: T;
   smallOnPhones?: T;
@@ -3146,209 +2443,6 @@ export interface SectionSettingsSelect<T extends boolean = true> {
   motion?: T;
   visibleFrom?: T;
   visibleUntil?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroSitesGridBlock_select".
- */
-export interface HeroSitesGridBlockSelect<T extends boolean = true> {
-  tagline?: T;
-  ctas?:
-    | T
-    | {
-        cta?: T | CtaFieldSelect<T>;
-        id?: T;
-      };
-  title?: T;
-  figures?:
-    | T
-    | {
-        stat?: T;
-        label?: T;
-        id?: T;
-      };
-  cities?:
-    | T
-    | {
-        name?: T;
-        x?: T;
-        y?: T;
-        weight?: T;
-        accent?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CtaField_select".
- */
-export interface CtaFieldSelect<T extends boolean = true> {
-  label?: T;
-  type?: T;
-  newTab?: T;
-  page?: T;
-  document?: T;
-  url?: T;
-  anchor?: T;
-  email?: T;
-  tel?: T;
-  file?: T;
-  division?: T;
-  style?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroMosaicBlock_select".
- */
-export interface HeroMosaicBlockSelect<T extends boolean = true> {
-  tagline?: T;
-  title?: T;
-  cta?: T | CtaFieldSelect<T>;
-  tiles?:
-    | T
-    | {
-        image?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HorizontalStoryBlock_select".
- */
-export interface HorizontalStoryBlockSelect<T extends boolean = true> {
-  label?: T;
-  panels?:
-    | T
-    | {
-        storyIntro?:
-          | T
-          | {
-              pattern?: T;
-              statement?: T;
-              ctas?:
-                | T
-                | {
-                    cta?: T | CtaFieldSelect<T>;
-                    id?: T;
-                  };
-              title?: T;
-              theme?: T;
-              width?: T;
-              id?: T;
-              blockName?: T;
-            };
-        storyImages?:
-          | T
-          | {
-              mosaic?: T;
-              columns?: T;
-              inset?: T;
-              insetMobile?: T;
-              theme?: T;
-              width?: T;
-              id?: T;
-              blockName?: T;
-            };
-        storyStatement?:
-          | T
-          | {
-              label?: T;
-              title?: T;
-              body?: T;
-              cta?: T | CtaFieldSelect<T>;
-              theme?: T;
-              width?: T;
-              id?: T;
-              blockName?: T;
-            };
-        storyFootprint?:
-          | T
-          | {
-              label?: T;
-              title?: T;
-              body?: T;
-              figures?:
-                | T
-                | {
-                    stat?: T;
-                    label?: T;
-                    id?: T;
-                  };
-              theme?: T;
-              width?: T;
-              id?: T;
-              blockName?: T;
-            };
-        storyDivisions?:
-          | T
-          | {
-              label?: T;
-              title?: T;
-              body?: T;
-              theme?: T;
-              width?: T;
-              id?: T;
-              blockName?: T;
-            };
-        storySectors?:
-          | T
-          | {
-              label?: T;
-              title?: T;
-              source?: T;
-              items?:
-                | T
-                | {
-                    text?: T;
-                    id?: T;
-                  };
-              cta?: T | CtaFieldSelect<T>;
-              theme?: T;
-              width?: T;
-              id?: T;
-              blockName?: T;
-            };
-        storyClients?:
-          | T
-          | {
-              label?: T;
-              title?: T;
-              source?: T;
-              items?:
-                | T
-                | {
-                    text?: T;
-                    id?: T;
-                  };
-              theme?: T;
-              width?: T;
-              id?: T;
-              blockName?: T;
-            };
-        storyContact?:
-          | T
-          | {
-              label?: T;
-              title?: T;
-              body?: T;
-              cta?: T | CtaFieldSelect<T>;
-              form?: T;
-              buttonLabel?: T;
-              theme?: T;
-              width?: T;
-              id?: T;
-              blockName?: T;
-            };
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3386,6 +2480,24 @@ export interface BlockHeaderSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaField_select".
+ */
+export interface CtaFieldSelect<T extends boolean = true> {
+  label?: T;
+  type?: T;
+  newTab?: T;
+  page?: T;
+  document?: T;
+  url?: T;
+  anchor?: T;
+  email?: T;
+  tel?: T;
+  file?: T;
+  division?: T;
+  style?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "IntroBlock_select".
  */
 export interface IntroBlockSelect<T extends boolean = true> {
@@ -3399,14 +2511,6 @@ export interface IntroBlockSelect<T extends boolean = true> {
         stat?: T;
         value?: T;
         label?: T;
-        id?: T;
-      };
-  options?:
-    | T
-    | {
-        title?: T;
-        text?: T;
-        icon?: T;
         id?: T;
       };
   section?: T | SectionSettingsSelect<T>;
@@ -3452,23 +2556,6 @@ export interface RichTextBlockSelect<T extends boolean = true> {
   label?: T;
   title?: T;
   body?: T;
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FootprintBlock_select".
- */
-export interface FootprintBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  figures?:
-    | T
-    | {
-        stat?: T;
-        label?: T;
-        id?: T;
-      };
   section?: T | SectionSettingsSelect<T>;
   id?: T;
   blockName?: T;
@@ -3527,30 +2614,6 @@ export interface FigureGridBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CountedFiguresBlock_select".
- */
-export interface CountedFiguresBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  image?: T;
-  pattern?: T;
-  figures?:
-    | T
-    | {
-        stat?: T;
-        label?: T;
-        squares?: T;
-        columns?: T;
-        columnsMobile?: T;
-        accent?: T;
-        unit?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "NumberedListBlock_select".
  */
 export interface NumberedListBlockSelect<T extends boolean = true> {
@@ -3571,58 +2634,15 @@ export interface NumberedListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "GroupedServicesBlock_select".
- */
-export interface GroupedServicesBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  composition?: T;
-  summary?: T;
-  countLabel?: T;
-  groups?:
-    | T
-    | {
-        title?: T;
-        shortTitle?: T;
-        columns?: T;
-        items?:
-          | T
-          | {
-              text?: T;
-              id?: T;
-            };
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "RowListBlock_select".
  */
 export interface RowListBlockSelect<T extends boolean = true> {
   header?: T | BlockHeaderSelect<T>;
-  aside?: T;
-  model?:
-    | T
-    | {
-        label?: T;
-        cells?:
-          | T
-          | {
-              word?: T;
-              text?: T;
-              id?: T;
-            };
-      };
   rows?:
     | T
     | {
         title?: T;
         text?: T;
-        attachment?: T;
-        from?: T;
-        to?: T;
         id?: T;
       };
   section?: T | SectionSettingsSelect<T>;
@@ -3652,163 +2672,6 @@ export interface ItemGridBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ValuesBlock_select".
- */
-export interface ValuesBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  items?:
-    | T
-    | {
-        title?: T;
-        diagram?: T;
-        text?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CycleBlock_select".
- */
-export interface CycleBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  label?: T;
-  steps?:
-    | T
-    | {
-        title?: T;
-        text?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "OutputModelBlock_select".
- */
-export interface OutputModelBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  label?: T;
-  first?: T;
-  second?: T;
-  outcome?: T;
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StepPathBlock_select".
- */
-export interface StepPathBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  label?: T;
-  stepLabel?: T;
-  highlight?: T;
-  steps?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Model4MBlock_select".
- */
-export interface Model4MBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  label?: T;
-  cells?:
-    | T
-    | {
-        word?: T;
-        text?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "OptionCardsBlock_select".
- */
-export interface OptionCardsBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  options?:
-    | T
-    | {
-        title?: T;
-        text?: T;
-        icon?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FeatureFM360Block_select".
- */
-export interface FeatureFM360BlockSelect<T extends boolean = true> {
-  label?: T;
-  title?: T;
-  caption?: T;
-  glyph?: T;
-  text?: T;
-  cta?: T | CtaFieldSelect<T>;
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CitiesStripBlock_select".
- */
-export interface CitiesStripBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  label?: T;
-  cities?:
-    | T
-    | {
-        name?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "DivisionCardsBlock_select".
- */
-export interface DivisionCardsBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServiceRowsBlock_select".
- */
-export interface ServiceRowsBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TimelineBlock_select".
  */
 export interface TimelineBlockSelect<T extends boolean = true> {
@@ -3824,49 +2687,6 @@ export interface TimelineBlockSelect<T extends boolean = true> {
 export interface LeadersSliderBlockSelect<T extends boolean = true> {
   header?: T | BlockHeaderSelect<T>;
   group?: T;
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ClientGroupsBlock_select".
- */
-export interface ClientGroupsBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  projectGroups?:
-    | T
-    | {
-        title?: T;
-        projects?: T;
-        id?: T;
-      };
-  nameGroups?:
-    | T
-    | {
-        title?: T;
-        clients?: T;
-        id?: T;
-      };
-  section?: T | SectionSettingsSelect<T>;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ProjectDirectoryBlock_select".
- */
-export interface ProjectDirectoryBlockSelect<T extends boolean = true> {
-  header?: T | BlockHeaderSelect<T>;
-  filters?:
-    | T
-    | {
-        sector?: T;
-        city?: T;
-        division?: T;
-      };
-  showMap?: T;
-  emptyText?: T;
   section?: T | SectionSettingsSelect<T>;
   id?: T;
   blockName?: T;
@@ -4159,8 +2979,6 @@ export interface DownloadsSelect<T extends boolean = true> {
 export interface DivisionsSelect<T extends boolean = true> {
   name?: T;
   shortName?: T;
-  mark?: T;
-  markLabel?: T;
   cardLine?: T;
   cardLinkLabel?: T;
   rowLine?: T;
@@ -4521,6 +3339,35 @@ export interface DownloadFilesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  roles?: T;
+  divisions?: T;
+  toursSeen?: T;
+  active?: T;
+  sub?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "audit-logs_select".
  */
 export interface AuditLogsSelect<T extends boolean = true> {
@@ -4764,35 +3611,6 @@ export interface SearchSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
- */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  roles?: T;
-  divisions?: T;
-  toursSeen?: T;
-  active?: T;
-  sub?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -4887,18 +3705,18 @@ export interface Header {
         kind?: ('link' | 'dropdown') | null;
         link?: LinkField;
         /**
-         * The small heading inside the dropdown, e.g. "Our services".
+         * The small heading inside the dropdown, e.g. "Our portfolio".
          */
         caption?: string | null;
         children?:
           | {
               label: string;
               /**
-               * A shorter name for the mobile menu, e.g. "Facilities".
+               * A shorter name for the mobile menu, if the full one is long.
                */
               mobileLabel?: string | null;
               /**
-               * Indent under the item above (e.g. FM360 under Advisory).
+               * Indent under the item above.
                */
               sub?: boolean | null;
               link?: LinkField;
