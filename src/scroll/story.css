@@ -1,0 +1,723 @@
+/*
+ * Scrolling: the off-tier fallback and the horizontal story's panels, ported from the reference
+ * (lines ~223–289, ~387–390, ~459–467, ~506–510, mobile ~804–851). Panel sizes are 1440 × 900
+ * frame values times --h, the smaller of the width and height scales, so a panel always fits.
+ * On screens wider than the 1440 × 900 frame, every panel also takes the spare width (--e), so
+ * each resting place frames the panels as the reference does at 1440 (ADR-0016): no cut-off
+ * headline and no extra sliver of the next panel. Widths round down to whole pixels (where
+ * round() is supported), so resting places line up exactly with panel edges.
+ */
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+  /* Where the snap scroller drives the page, the section markers replace the browser's
+     scrollbar (ADR-0016): its arrows and thumb moved the page part-way through a section. */
+  html.snap-on {
+    scrollbar-width: none;
+  }
+  html.snap-on::-webkit-scrollbar {
+    display: none;
+  }
+  /* Off tier (reduced motion, ?still), and phones and touch tablets (ADR-0017): native scrolling
+     with gentle CSS snapping. */
+  html.still:not(:has([data-snap-page='off'])),
+  html.snap-native:not(:has([data-snap-page='off'])) {
+    scroll-snap-type: y proximity;
+  }
+  .still [data-snap='auto'],
+  .still [data-snap='start'],
+  .snap-native [data-snap='auto'],
+  .snap-native [data-snap='start'] {
+    scroll-snap-align: start;
+  }
+}
+
+@layer components {
+  .hwrap {
+    position: relative;
+  }
+  .hsticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    /* Clipped, not a scroll container: focusing a field off to the side mustn't scroll it on its
+       own (Safari does); the snap scroller moves the track there instead. */
+    overflow: clip;
+  }
+  .track {
+    --h: min(calc(100vw / 1440), calc(100vh / 900));
+    /* The width the screen has beyond the frame's, given to every panel. */
+    --e: max(0px, calc(100vw - 1440 * var(--h)));
+    display: flex;
+    height: 100%;
+  }
+  /*
+   * A layer only while the track moves. A layer of its own, kept at rest, makes Chrome draw its
+   * text in plain greyscale instead of ClearType, thinner and softer than the reference's on
+   * Windows (ADR-0026). HorizontalStory sets this as the track moves and clears it at rest.
+   */
+  .track.is-moving {
+    will-change: transform;
+  }
+  .pn {
+    position: relative;
+    height: 100%;
+    flex: none;
+    overflow: hidden;
+  }
+  .pn > * {
+    position: absolute;
+  }
+  .pn canvas.field {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .pn .lbl {
+    left: calc(40 * var(--h));
+    top: calc(140 * var(--h));
+  }
+
+  /* p1: intro */
+  .p1 {
+    width: calc(1440 * var(--h) + var(--e));
+    width: round(down, calc(1440 * var(--h) + var(--e)), 1px);
+  }
+  .p1 .s {
+    left: calc(732 * var(--h));
+    top: calc(230 * var(--h));
+    width: calc(560 * var(--h));
+    display: flex;
+    gap: calc(18 * var(--h));
+    align-items: flex-start;
+  }
+  .p1 .s::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    background: var(--orange);
+    flex: none;
+    margin-top: calc(14 * var(--h));
+  }
+  .p1 .s > div {
+    display: flex;
+    flex-direction: column;
+    gap: calc(76 * var(--h));
+    align-items: flex-start;
+  }
+  .p1 .s p {
+    font-size: calc(36 * var(--h));
+  }
+  .p1 h1 {
+    left: calc(40 * var(--h));
+    bottom: calc(28 * var(--h));
+    font-size: calc(151 * var(--h));
+  }
+  .p1 .scroll {
+    right: calc(40 * var(--h));
+    bottom: calc(43 * var(--h));
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--c-2);
+  }
+  .p1 .scroll i {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    animation: nudge 2.4s var(--ease) infinite;
+  }
+
+  /* p2: image pair. The inset's frame is an outline (the reference uses a box-shadow; ADR-0001). */
+  /* The reference's p2 is 1123 wide, so p3's headline showed cut at its edge; it now fills the
+     screen like the others (ADR-0016). */
+  .p2 {
+    width: calc(1440 * var(--h) + var(--e));
+    width: round(down, calc(1440 * var(--h) + var(--e)), 1px);
+  }
+  .p2 .full,
+  .p2 .tm.full {
+    position: absolute;
+    inset: 0;
+  }
+  .p2 .inset {
+    left: calc(392 * var(--h));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(340 * var(--h));
+    height: calc(453 * var(--h));
+    z-index: 2;
+    outline: calc(12 * var(--h)) solid var(--cotton);
+  }
+
+  /* p3: statement */
+  .p3 {
+    width: calc(1699 * var(--h) + var(--e));
+    width: round(down, calc(1699 * var(--h) + var(--e)), 1px);
+  }
+  .p3 h2 {
+    left: calc(40 * var(--h));
+    top: calc(198 * var(--h));
+    font-size: calc(151 * var(--h));
+  }
+  .p3 .b {
+    left: calc(861 * var(--h));
+    top: calc(560 * var(--h));
+    width: calc(437 * var(--h));
+    display: flex;
+    flex-direction: column;
+    gap: calc(32 * var(--h));
+    align-items: flex-start;
+  }
+  .p3 .b p {
+    font-size: calc(24 * var(--h));
+  }
+
+  /* p4: footprint figures */
+  .p4 {
+    width: calc(2220 * var(--h) + var(--e));
+    width: round(down, calc(2220 * var(--h) + var(--e)), 1px);
+  }
+  .p4 h2 {
+    left: calc(40 * var(--h));
+    top: calc(190 * var(--h));
+    width: calc(760 * var(--h));
+    font-size: calc(78 * var(--h));
+  }
+  .p4 .bd {
+    position: absolute;
+    left: calc(40 * var(--h));
+    top: calc(540 * var(--h));
+    width: calc(380 * var(--h));
+  }
+  .p4 .figs4 {
+    position: absolute;
+    left: calc(860 * var(--h));
+    top: calc(250 * var(--h));
+    width: calc(1320 * var(--h));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: calc(24 * var(--h));
+    row-gap: calc(52 * var(--h));
+  }
+  .gs {
+    display: flex;
+    flex-direction: column;
+    gap: calc(12 * var(--k));
+  }
+  .gs .f64 {
+    margin-top: calc(4 * var(--k));
+  }
+  .p4 .figs4 .gs {
+    border-top: 1px solid var(--rule);
+    padding-top: calc(16 * var(--h));
+    gap: calc(10 * var(--h));
+  }
+  .p4 .figs4 .f64 {
+    font-size: calc(64 * var(--h));
+  }
+
+  /* p5: division cards */
+  .p5 {
+    width: calc(2212 * var(--h) + var(--e));
+    width: round(down, calc(2212 * var(--h) + var(--e)), 1px);
+  }
+  .p5 h2 {
+    left: calc(40 * var(--h));
+    top: calc(190 * var(--h));
+    width: calc(430 * var(--h));
+    font-size: calc(56 * var(--h));
+  }
+  .p5 .bd {
+    left: calc(40 * var(--h));
+    top: calc(560 * var(--h));
+    width: calc(380 * var(--h));
+  }
+  .p5 .cards {
+    left: calc(540 * var(--h));
+    top: calc(140 * var(--h));
+    display: flex;
+    gap: calc(24 * var(--h));
+  }
+  /* The logo, line and link sit on the same lines in every card. */
+  .card {
+    width: calc(400 * var(--h));
+    display: grid;
+    grid-template-rows: auto calc(64 * var(--h)) calc(96 * var(--h)) auto;
+  }
+  .card .ph {
+    height: calc(420 * var(--h));
+  }
+  .card .mk {
+    margin-top: calc(26 * var(--h));
+    display: flex;
+    align-items: flex-start;
+  }
+  .card p {
+    margin-top: calc(18 * var(--h));
+    width: calc(380 * var(--h));
+  }
+  .card .al {
+    margin-top: calc(24 * var(--h));
+    align-self: start;
+  }
+
+  /* p6: sectors */
+  .p6 {
+    width: calc(1440 * var(--h) + var(--e));
+    width: round(down, calc(1440 * var(--h) + var(--e)), 1px);
+  }
+  .p6 h2 {
+    left: calc(40 * var(--h));
+    top: calc(190 * var(--h));
+    width: calc(600 * var(--h));
+    font-size: calc(78 * var(--h));
+  }
+  .p6 .nl {
+    left: calc(732 * var(--h));
+    top: calc(190 * var(--h));
+    width: calc(668 * var(--h));
+    --c: 2;
+    --r: 6;
+    column-gap: calc(24 * var(--h));
+  }
+  .p6 .nl li {
+    min-height: calc(84 * var(--h));
+    padding-top: calc(12 * var(--h));
+  }
+  .p6 .nl .n {
+    width: calc(40 * var(--h));
+    padding-top: calc(4 * var(--h));
+  }
+  .p6 .nl .x {
+    font-size: calc(24 * var(--h));
+  }
+  .p6 .al {
+    left: calc(732 * var(--h));
+    top: calc(749 * var(--h));
+  }
+
+  /* p7: client names */
+  .p7 {
+    width: calc(1440 * var(--h) + var(--e));
+    width: round(down, calc(1440 * var(--h) + var(--e)), 1px);
+  }
+  .p7 h2 {
+    left: calc(40 * var(--h));
+    top: calc(190 * var(--h));
+    width: calc(1000 * var(--h));
+    font-size: calc(78 * var(--h));
+  }
+  .p7 ul {
+    left: calc(40 * var(--h));
+    top: calc(470 * var(--h));
+    width: calc(1360 * var(--h));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: calc(24 * var(--h));
+  }
+  .p7 li {
+    border-top: 1px solid var(--rule);
+    height: calc(130 * var(--h));
+    padding-top: calc(22 * var(--h));
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: calc(48 * var(--h));
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  /* p8: contact (the enquiry form joins in M8) */
+  .p8 {
+    width: calc(1440 * var(--h) + var(--e));
+    width: round(down, calc(1440 * var(--h) + var(--e)), 1px);
+  }
+  .p8 h2 {
+    left: calc(40 * var(--h));
+    top: calc(190 * var(--h));
+    font-size: calc(78 * var(--h));
+  }
+  .p8 .bd {
+    left: calc(40 * var(--h));
+    top: calc(390 * var(--h));
+    width: calc(380 * var(--h));
+  }
+  .p8 .btn {
+    left: calc(40 * var(--h));
+    top: calc(456 * var(--h));
+  }
+  .p8 .qfw {
+    left: calc(732 * var(--h));
+    top: calc(140 * var(--h));
+    width: calc(668 * var(--h));
+  }
+  /* The panel's quick form sizes by the panel's height unit, as the reference's does. */
+  .p8 .qfw form.qf {
+    --k: var(--h);
+  }
+  .p8 .so {
+    right: calc(40 * var(--h));
+    bottom: calc(11 * var(--h));
+  }
+  .p8 .wmw {
+    left: calc(40 * var(--h));
+    right: calc(40 * var(--h));
+    bottom: calc(70 * var(--h));
+  }
+  .p8 .cp {
+    left: calc(40 * var(--h));
+    bottom: calc(11 * var(--h));
+    color: var(--c-2);
+  }
+  .p8 .lgp {
+    left: calc(309 * var(--h));
+    bottom: calc(11 * var(--h));
+    display: flex;
+    gap: 24px;
+  }
+  .p8 .lgp a {
+    color: var(--cotton);
+    text-decoration: none;
+  }
+
+  /* ---------- 900px and below: the panels stack ---------- */
+  @media (max-width: 900px) {
+    .hwrap {
+      height: auto !important;
+    }
+    .hsticky {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+    .track {
+      display: block;
+      height: auto;
+      transform: none !important;
+    }
+  }
+  @media (min-width: 761px) and (max-width: 900px) {
+    .track {
+      --h: calc(100vw / 1440);
+    }
+    .pn {
+      height: calc(900 * var(--h));
+      width: 100% !important;
+    }
+  }
+
+  /* ---------- the 390 frame ---------- */
+  @media (max-width: 760px) {
+    .pn {
+      width: 100% !important;
+      height: auto;
+    }
+    .pn > * {
+      position: static;
+    }
+    .pn .lbl {
+      margin: 0;
+    }
+    .p1 {
+      height: calc(720 * var(--k));
+    }
+    .p1 > * {
+      position: absolute;
+    }
+    .p1 .s {
+      left: var(--m);
+      top: calc(110 * var(--k));
+      width: calc(350 * var(--k));
+      gap: 11px;
+    }
+    .p1 .s::before {
+      width: 9px;
+      height: 9px;
+      margin-top: calc(14 * var(--k));
+    }
+    .p1 .s > div {
+      gap: calc(62 * var(--k));
+    }
+    .p1 .s p {
+      font-size: calc(20 * var(--k));
+    }
+    .p1 h1 {
+      left: var(--m);
+      bottom: calc(32 * var(--k));
+      font-size: calc(64 * var(--k));
+    }
+    .p1 .scroll {
+      display: none;
+    }
+    .p2 {
+      height: calc(480 * var(--k));
+    }
+    .p2 > * {
+      position: absolute;
+    }
+    .p2 .inset {
+      left: calc(110 * var(--k));
+      width: calc(170 * var(--k));
+      height: calc(226 * var(--k));
+      outline-width: calc(8 * var(--k));
+    }
+    .p3,
+    .p4,
+    .p5,
+    .p7 {
+      padding: calc(72 * var(--k)) var(--m) 0;
+    }
+    .p4 {
+      padding-top: calc(91 * var(--k));
+    }
+    .p5 {
+      padding-top: calc(96 * var(--k));
+      padding-bottom: calc(35 * var(--k));
+    }
+    /* A long label wraps rather than pushing its card past the column (ADR-0017). */
+    .card .al {
+      white-space: normal;
+    }
+    .p3 h2,
+    .p4 h2,
+    .p5 h2,
+    .p6 h2,
+    .p7 h2 {
+      font-size: calc(34 * var(--k));
+      width: auto;
+      margin-top: calc(14 * var(--k));
+    }
+    .p3 .b {
+      width: auto;
+      margin-top: calc(20 * var(--k));
+      gap: calc(24 * var(--k));
+    }
+    .p3 .b p {
+      font-size: calc(18 * var(--k));
+    }
+    .p4 .bd {
+      position: static;
+      width: auto;
+      margin-top: calc(20 * var(--k));
+    }
+    .p5 .bd {
+      width: auto;
+      margin-top: calc(20 * var(--k));
+      font-size: calc(18 * var(--k));
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+    .p5 .cards {
+      flex-direction: column;
+      gap: calc(35 * var(--k));
+      margin-top: calc(40 * var(--k));
+    }
+    .card {
+      width: auto;
+      grid-template-rows: auto auto auto auto;
+    }
+    .card .ph {
+      height: calc(240 * var(--k));
+    }
+    .card .mk {
+      margin-top: calc(18 * var(--k));
+    }
+    .card p {
+      width: auto;
+      margin-top: calc(15 * var(--k));
+    }
+    .card .al {
+      margin-top: calc(14 * var(--k));
+    }
+    .p6 {
+      padding: calc(72 * var(--k)) var(--m);
+    }
+    .p6 .nl {
+      width: auto;
+      margin-top: calc(11 * var(--k));
+    }
+    .p6 .nl li {
+      min-height: calc(48 * var(--k));
+    }
+    .p6 .nl .x {
+      font-size: calc(17 * var(--k));
+    }
+    .p6 .nl .n {
+      width: calc(34 * var(--k));
+    }
+    .p6 .al {
+      margin-top: calc(25 * var(--k));
+    }
+    .p7 {
+      padding-bottom: calc(72 * var(--k));
+    }
+    .p3 h2 br {
+      display: none;
+    }
+    /* The lines run on as one sentence, so they keep the space between them (ADR-0017). */
+    .p3 h2 br + .tl::before {
+      content: ' ';
+    }
+    .p7 ul {
+      width: auto;
+      margin-top: calc(44 * var(--k));
+      grid-template-columns: 1fr 1fr;
+      column-gap: calc(16 * var(--k));
+    }
+    .p7 li {
+      height: calc(60 * var(--k));
+      padding-top: calc(14 * var(--k));
+      font-size: calc(24 * var(--k));
+    }
+    .p8 {
+      display: none;
+    }
+    .p4 .figs4 {
+      position: static;
+      width: auto;
+      margin-top: calc(40 * var(--k));
+      grid-template-columns: 1fr 1fr;
+      column-gap: calc(16 * var(--k));
+      row-gap: calc(28 * var(--k));
+    }
+    .p4 .figs4 .gs {
+      padding-top: calc(12 * var(--k));
+      gap: calc(8 * var(--k));
+    }
+    .p4 .figs4 .f64 {
+      font-size: calc(32 * var(--k));
+    }
+  }
+}
+
+@keyframes nudge {
+  0% {
+    transform: scaleX(0.3);
+  }
+  50% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.3);
+  }
+}
+
+/* A panel width set in the CMS (HorizontalStory block), on the sideways track only. */
+@media (min-width: 901px) {
+  .pn.pw {
+    width: calc(var(--pw) * var(--h));
+  }
+}
+
+/*
+ * Section markers (src/scroll/ScrollSpy.tsx, ADR-0016): the design's squares and 1px rules in
+ * the right margin, in place of the browser's scrollbar. --ink-2 / --c-2 keep each marker at 3:1
+ * against its ground (WCAG 1.4.11); 24px targets (WCAG 2.5.8).
+ */
+@layer components {
+  .spy {
+    --mark: var(--ink-2);
+    position: fixed;
+    z-index: 29;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink);
+    transition:
+      color 0.35s var(--ease),
+      opacity 0.6s var(--ease);
+  }
+  /* At rest the markers fade, like an overlay scrollbar (ScrollSpy). Pointing at them or
+     reaching one with the keyboard brings them back; a click's focus doesn't hold them. */
+  .spy[data-resting]:not(:hover, :has(:focus-visible)) {
+    opacity: 0;
+  }
+  .spy[data-tone='dark'] {
+    --mark: var(--c-2);
+    color: var(--cotton);
+  }
+  .spy ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .spy button {
+    position: relative;
+    display: block;
+    width: 24px;
+    height: min(24px, calc(80vh / var(--n, 1)));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .spy button::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    outline: 1px solid var(--mark);
+    outline-offset: -1px;
+    transition:
+      transform 0.45s var(--ease),
+      background-color 0.35s var(--ease),
+      outline-color 0.35s var(--ease);
+  }
+  .spy button:hover::before {
+    outline-color: currentColor;
+  }
+  .spy button[aria-current]::before {
+    background: var(--orange);
+    outline-color: var(--orange);
+    transform: scale(1.34);
+  }
+  /* The section's name, beside its marker on hover and focus. */
+  .spy .spy-n {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    max-width: 260px;
+    overflow: hidden;
+    padding: 5px 9px;
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: var(--cotton);
+    color: var(--ink);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(6px, -50%);
+    transition:
+      opacity 0.3s var(--ease),
+      transform 0.45s var(--ease);
+  }
+  .spy[data-tone='dark'] .spy-n {
+    background: var(--ink);
+    color: var(--cotton);
+  }
+  .spy button:hover .spy-n,
+  .spy button:focus-visible .spy-n {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+  .spy button:focus-visible {
+    outline-offset: -2px;
+  }
+  /* Phones swipe from section to section. */
+  @media (max-width: 760px) {
+    .spy {
+      display: none;
+    }
+  }
+}

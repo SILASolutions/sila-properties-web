@@ -1,0 +1,217 @@
+/*
+ * Motion styles, ported from the reference (lines ~375–386, ~496–502 and ~854–858).
+ *
+ * One change in structure: the reference hides things until JavaScript adds `.in`. Here the final
+ * state is the default and the hidden "before" states apply only under `.motion`, the root class
+ * the head script sets on the full and lite tiers (motion-init.ts). So reduced motion, `?still`
+ * and pages without JavaScript all show final states, as the reference's `.still` does.
+ */
+@layer components {
+  /* ---------- reveal: fade up, rules draw from the left, lists cascade ---------- */
+  .rv {
+    transition:
+      opacity 0.9s var(--ease) var(--rd, 0ms),
+      transform 1.1s var(--ease) var(--rd, 0ms);
+  }
+  .motion .rv:not(.in) {
+    opacity: 0;
+    transform: translateY(calc(26 * var(--k)));
+  }
+
+  /*
+   * Rule draw. The reference grows a one-colour gradient; a scaled pseudo-element over the
+   * element's own top rule looks identical (ADR-0001).
+   */
+  .rl {
+    --rl: var(--rule);
+  }
+  .dark .rl,
+  .navy .rl {
+    --rl: var(--c-rule);
+  }
+  .motion .rl {
+    position: relative;
+    border-top-color: transparent !important;
+  }
+  .motion .rl::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 1px;
+    background: var(--rl);
+    transform-origin: left;
+    transition: transform 1.3s var(--ease) var(--rd, 0ms);
+    pointer-events: none;
+  }
+  .motion .rl:not(.in)::before {
+    transform: scaleX(0);
+  }
+
+  /* Numbered lists cascade row by row across the columns (one column on the 390 frame). */
+  .nl > li.rv {
+    --rd: var(--rdd, 0ms);
+  }
+
+  /* ---------- live pattern field ---------- */
+  canvas.field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* ---------- halftone image reveal ---------- */
+  /* Until the mask is painted, the frame shows only the ground, as the covered mask would. */
+  .motion .ph[data-reveal=''] {
+    background: transparent;
+  }
+  .motion .ph[data-reveal=''] > :not(canvas) {
+    visibility: hidden;
+  }
+
+  /* ---------- tile mosaic: a photo assembled from square tiles ---------- */
+  .tm {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .tm i {
+    position: absolute;
+    background-repeat: no-repeat;
+    transform: scale(var(--s));
+    transition: transform 0.9s var(--ease) var(--d);
+  }
+  .motion .tm:not(.in) i {
+    transform: scale(0);
+  }
+  .tm i.acc {
+    background: var(--orange) !important;
+  }
+  /* In place, the tiles around a mouse cursor shrink apart (ADR-0018). While the cursor is over
+     the photo, TileMosaic draws them on one canvas over the tiles, which it hides (ADR-0029). */
+  .tm > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: none;
+  }
+  .tm[data-canvas] > canvas {
+    display: block;
+  }
+  .tm[data-canvas] > i {
+    visibility: hidden;
+  }
+
+  /* ---------- cursor lens: the field's lens alone, on plain grounds (ADR-0018) ---------- */
+  canvas.lens {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  @media (max-width: 760px) {
+    canvas.lens {
+      display: none;
+    }
+  }
+
+  /* ---------- counted squares: a figure drawn as the squares it stands for ---------- */
+  .gl {
+    --q: calc(8 * var(--k));
+    --qg: calc(2 * var(--k));
+    --cc: var(--c);
+    display: grid;
+    grid-template-columns: repeat(var(--cc), var(--q));
+    gap: var(--qg);
+    color: var(--ink);
+  }
+  .dark .gl,
+  .navy .gl {
+    color: var(--cotton);
+  }
+  .gl b {
+    display: block;
+    width: var(--q);
+    height: var(--q);
+    background: currentColor;
+    transition: transform 0.45s var(--ease);
+  }
+  .motion .gl:not(.in) b {
+    transform: scale(0);
+  }
+  .gl b.x {
+    opacity: 0.16;
+  }
+  .gl b.o {
+    background: var(--orange);
+  }
+
+  /* ---------- overlays: the page veil and the preloader ---------- */
+  #veil {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  #pre {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--ink);
+    display: none;
+    place-items: center;
+  }
+  /* Shown only on the first visit in a session (motion-init.ts). If the app never takes it
+     down, it hides itself after six seconds. */
+  .preload #pre {
+    display: grid;
+    animation: pre-failsafe 0s linear 6s forwards;
+  }
+  #pre canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #pre .cnt {
+    position: absolute;
+    left: max(var(--m), env(safe-area-inset-left, 0px));
+    bottom: calc(var(--m) + env(safe-area-inset-bottom, 0px));
+    color: var(--c-2);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 760px) {
+    .nl > li.rv {
+      --rd: var(--rdm, 0ms);
+    }
+    .gl {
+      --cc: var(--cm, var(--c));
+    }
+  }
+}
+
+@keyframes pre-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* A section with motion off (section settings): no transitions or animations inside it. */
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  transition: none !important;
+  animation: none !important;
+}

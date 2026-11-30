@@ -1,0 +1,2030 @@
+// ---------- the SILA Solutions brand (ADR-0025) ----------
+
+// Geist as the brand supplies it (ADR-0025, ADR-0026): Light, Regular and Medium, version 1.401,
+// from public/fonts (OFL). The admin's bolder weights use Medium, the brand's label weight, rather
+// than a synthesised bold.
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist/Geist-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist/Geist-Medium.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+// Payload draws every grey from one scale; here it runs through the brand palette: Foundation
+// White (0), Cotton (50), Ivory Stone (150), Urban Sage (350), System Navy (850), Deep Blue (950).
+// The steps between keep the contrast of Payload's own greys.
+:root {
+  --color-base-0: #ffffff;
+  --color-base-50: #f7f6f2;
+  --color-base-100: #ece9e3;
+  --color-base-150: #e0dcd4;
+  --color-base-200: #d0cec7;
+  --color-base-250: #bfc0ba;
+  --color-base-300: #aeb1ad;
+  --color-base-350: #9ea3a0;
+  --color-base-400: #909897;
+  --color-base-450: #828c8f;
+  --color-base-500: #738186;
+  --color-base-550: #65767e;
+  --color-base-600: #576a75;
+  --color-base-650: #495f6c;
+  --color-base-700: #3b5464;
+  --color-base-750: #2c495b;
+  --color-base-800: #1e3d53;
+  --color-base-850: #10324a;
+  --color-base-900: #0c2638;
+  --color-base-950: #071a26;
+  --color-base-1000: #071a26;
+
+  --font-body: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  // The brand is square.
+  --style-radius-s: 0px;
+  --style-radius-m: 0px;
+  --style-radius-l: 0px;
+}
+
+// Light: Cotton ground, Deep Blue text, white fields.
+html:not([data-theme='dark']) {
+  --theme-bg: var(--color-base-50);
+  --theme-text: var(--color-base-950);
+}
+
+// Dark: Deep Blue ground, System Navy panels, white text.
+html[data-theme='dark'] {
+  --theme-bg: var(--color-base-950);
+}
+
+// Square corners and no shadows anywhere, as the brand asks; menus that floated on a shadow get
+// a rule instead.
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.popup__content,
+.rs__menu,
+.drawer__content,
+.tooltip {
+  outline: 1px solid var(--theme-elevation-150);
+}
+
+// The admin's own marks (src/payload/admin-components/AdminBrand.tsx).
+.admin-logo {
+  width: 180px;
+  max-width: 100%;
+  color: var(--theme-text);
+}
+
+.admin-logo .wm {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+.admin-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+// ---------- a quieter admin (ADR-0023) ----------
+
+// English is the site's only language (ADR-0017): no language picker, and no "— English" after
+// every field's name. The fields stay per language, so both come back if a language is added.
+.app-header .localizer,
+.field-label .localized {
+  display: none;
+}
+
+// Folders aren't used on this site.
+.browse-by-folder-button {
+  display: none;
+}
+
+// A document's raw data: for developers, not editors.
+.doc-tab[href$='/api'] {
+  display: none;
+}
+
+// A page section's row: its number, its kind and what it says (BlockLabel).
+.sila-block-label {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.4);
+  min-width: 0;
+}
+
+.sila-block-label__summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--theme-elevation-800);
+}
+
+// Payload's own dashboard cards, replaced by Welcome and AdminMap (src/payload/payload.config.ts).
+.dashboard .modular-dashboard,
+.dashboard-breadcrumb-dropdown {
+  display: none;
+}
+
+// ---------- the dashboard, Help and the tours (ADR-0023) ----------
+
+:root {
+  // The brand's accent, --orange in src/design/tokens.css: the site's tokens aren't loaded here.
+  --sila-accent: #ff4b1f;
+  --sila-panel: 400px;
+}
+
+.sila-section-title {
+  margin: 0 0 calc(var(--base) * 0.6);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+// The welcome
+.sila-welcome {
+  margin-bottom: calc(var(--base) * 1.5);
+}
+
+.sila-welcome__title {
+  margin: 0 0 calc(var(--base) * 0.5);
+  font-size: 30px;
+}
+
+.sila-welcome__roles p,
+.sila-welcome__help {
+  max-width: 760px;
+  margin: 0 0 calc(var(--base) * 0.4);
+  color: var(--theme-elevation-800);
+}
+
+.sila-welcome__help {
+  margin-bottom: calc(var(--base) * 1.2);
+}
+
+// Cards: quick actions and the map of the admin
+.sila-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: calc(var(--base) * 0.6);
+  margin: 0 0 calc(var(--base) * 1.2);
+  padding: 0;
+  list-style: none;
+}
+
+.sila-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: calc(var(--base) * 0.75);
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  text-decoration: none;
+  transition: border-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--sila-accent);
+  }
+}
+
+.sila-card__title {
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 8px 1px 0;
+    background: var(--sila-accent);
+  }
+}
+
+.sila-card__text {
+  color: var(--theme-elevation-700);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sila-map__heading {
+  margin: 0 0 calc(var(--base) * 0.4);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-700);
+}
+
+// The Help button, at the top right of every screen
+.sila-help-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 6px;
+  border: 1px solid var(--theme-elevation-200);
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--sila-accent);
+  }
+}
+
+// The Help panel, beside the screen
+.sila-help-panel {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--sila-panel), 100vw);
+  border-left: 1px solid var(--theme-elevation-150);
+  background: var(--theme-bg);
+  box-shadow: -8px 0 24px rgb(0 0 0 / 0.08);
+}
+
+// On a wide screen the admin makes room for it, so the steps can be followed beside it.
+@media (min-width: 1100px) {
+  body.sila-help-open .template-default,
+  body.sila-help-open .template-minimal {
+    padding-right: var(--sila-panel);
+  }
+}
+
+.sila-help-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--theme-elevation-150);
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+}
+
+.sila-help-panel__close,
+.sila-help-panel__back {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--theme-elevation-800);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.sila-help-panel__back {
+  margin-bottom: 12px;
+}
+
+.sila-help-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+}
+
+.sila-help-panel__footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--theme-elevation-150);
+}
+
+.sila-help-panel__search {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--theme-elevation-800);
+
+  input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--theme-elevation-200);
+    background: var(--theme-input-bg, var(--theme-elevation-0));
+    color: var(--theme-text);
+    font: inherit;
+  }
+}
+
+.sila-help-panel__tour {
+  display: block;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--sila-accent);
+  background: none;
+  color: var(--theme-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sila-help-panel__list {
+  margin-bottom: 18px;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--theme-elevation-700);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    border-top: 1px solid var(--theme-elevation-100);
+    background: none;
+    color: var(--theme-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover .sila-help-panel__guide-title {
+      color: var(--sila-accent);
+    }
+  }
+}
+
+.sila-help-panel__guide-title {
+  font-weight: 600;
+}
+
+.sila-help-panel__guide-summary,
+.sila-help-panel__empty {
+  font-size: 13px;
+  color: var(--theme-elevation-700);
+}
+
+// A guide
+.sila-guide__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.sila-guide--page .sila-guide__title {
+  font-size: 28px;
+}
+
+.sila-guide__summary {
+  margin: 0 0 16px;
+  color: var(--theme-elevation-700);
+}
+
+.sila-guide__heading {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sila-guide__steps {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.sila-guide__step {
+  margin-bottom: 14px;
+  line-height: 1.5;
+
+  &::marker {
+    color: var(--theme-text);
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 6px;
+  }
+}
+
+.sila-guide__tip {
+  padding: 6px 10px;
+  border-left: 1px solid var(--theme-elevation-500);
+  background: var(--theme-elevation-50);
+  font-size: 13px;
+}
+
+.sila-guide__shot {
+  display: block;
+  margin-top: 8px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--theme-elevation-150);
+  }
+}
+
+.sila-guide--page .sila-guide__shot img {
+  max-width: 900px;
+}
+
+// The help centre
+.sila-help-centre__header {
+  margin: var(--base) 0 calc(var(--base) * 1.5);
+
+  h1 {
+    margin: 0 0 8px;
+  }
+
+  p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--theme-elevation-800);
+  }
+}
+
+.sila-help-centre__layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: calc(var(--base) * 2);
+  align-items: start;
+}
+
+.sila-help-centre__nav {
+  position: sticky;
+  top: calc(var(--base) * 4);
+
+  ul {
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 7px 10px;
+    border-left: 3px solid transparent;
+    color: var(--theme-text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--sila-accent);
+    }
+
+    &[aria-current='page'] {
+      border-left-color: var(--sila-accent);
+      background: var(--theme-elevation-50);
+      font-weight: 600;
+    }
+  }
+
+  a.sila-help-centre__tour {
+    border: 1px solid var(--sila-accent);
+  }
+}
+
+@media (max-width: 900px) {
+  .sila-help-centre__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sila-help-centre__nav {
+    position: static;
+  }
+}
+
+// A guided tour
+.sila-tour {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sila-tour__dim {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.5);
+  pointer-events: auto;
+}
+
+.sila-tour__spot {
+  position: fixed;
+  outline: 2px solid var(--sila-accent);
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+  transition:
+    top 0.3s,
+    left 0.3s,
+    width 0.3s,
+    height 0.3s;
+}
+
+.sila-tour__card {
+  position: fixed;
+  padding: 18px 20px 16px;
+  border-top: 4px solid var(--sila-accent);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+  pointer-events: auto;
+  outline: none;
+}
+
+.sila-tour__count {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--theme-elevation-700);
+}
+
+.sila-tour__title {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.sila-tour__text {
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.sila-tour__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  button {
+    padding: 7px 14px;
+    border: 1px solid var(--theme-elevation-250);
+    background: none;
+    color: var(--theme-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .sila-tour__skip {
+    padding-left: 0;
+    border: 0;
+    color: var(--theme-elevation-700);
+    text-decoration: underline;
+  }
+
+  .sila-tour__next {
+    border-color: var(--sila-accent);
+    background: var(--sila-accent);
+    color: #fff;
+  }
+}
+
+.sila-tour__nav {
+  display: flex;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sila-tour__spot {
+    transition: none;
+  }
+}
+
+// ---------- icons: the SILA Solutions set (ADR-0025) ----------
+
+// One of the brand's icons (public/admin-icons), in the text's colour: Deep Blue, or white on dark.
+.sila-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.2em;
+  background: currentColor;
+  -webkit-mask: var(--i) no-repeat center / contain;
+  mask: var(--i) no-repeat center / contain;
+}
+
+// The menu's links: a brand icon where one fits the part, the same space where none does, so
+// the names stay in line. The brand allows no other icons.
+.nav__link {
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+  }
+}
+
+$nav-icons: (
+  'collections/pages': document,
+  'collections/insights': insights,
+  'collections/projects': location,
+  'collections/downloads': presentation,
+  'collections/divisions': infrastructure,
+  'collections/stats': measure,
+  'collections/people': customer-profile,
+  'collections/milestones': milestones,
+  'collections/clients': vendors,
+  'collections/leads': enquire,
+  'collections/media': showreel,
+  'collections/private-files': security,
+  'collections/audit-logs': monitoring,
+  'help': 24x7-support,
+);
+
+@each $path, $icon in $nav-icons {
+  .nav__link[href='/admin/#{$path}']::before {
+    background: currentColor;
+    -webkit-mask: url(/admin-icons/#{$icon}.svg) no-repeat center / contain;
+    mask: url(/admin-icons/#{$icon}.svg) no-repeat center / contain;
+  }
+}
+
+// A card's icon, beside its title, when one fits.
+.sila-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &::before {
+    display: none;
+  }
+}
+
+// The Pages list's title: it opens the visual editor.
+.sila-title-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  a:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .sila-icon {
+    color: var(--sila-accent);
+  }
+}
+
+.sila-title-cell__form {
+  font-size: 12px;
+  color: var(--theme-elevation-600);
+}
+
+.sila-title-cell__untitled {
+  font-weight: 400;
+  color: var(--theme-elevation-600);
+}
+
+// ---------- the visual editor (ADR-0024) ----------
+
+.sila-ve {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: 56px minmax(0, 1fr);
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+}
+
+.sila-ve-top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: #071a26;
+  color: #f7f6f2;
+
+  button,
+  a {
+    color: inherit;
+  }
+}
+
+.sila-ve-top__back {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgb(247 246 242 / 0.25);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgb(247 246 242 / 0.1);
+  }
+}
+
+.sila-ve-top__title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    overflow: hidden;
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.sila-ve-status {
+  font-size: 12px;
+  color: #9ea3a0;
+}
+
+.sila-ve-status--error {
+  color: var(--sila-accent);
+}
+
+.sila-ve-top__group {
+  display: flex;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1px solid rgb(247 246 242 / 0.2);
+}
+
+.sila-ve-top__end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+// The top bar's word buttons: undo and redo, and the screen sizes. The chosen size is Cotton on
+// Deep Blue, so Publish stays the bar's one orange (ADR-0025).
+.sila-ve-iconbtn {
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: rgb(247 246 242 / 0.1);
+  }
+
+  &[aria-pressed='true'] {
+    background: #f7f6f2;
+    color: #071a26 !important;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.sila-ve-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.sila-ve-btn--quiet {
+  border-color: transparent;
+}
+
+.sila-ve-btn--primary {
+  border-color: var(--sila-accent);
+  background: var(--sila-accent);
+  color: #fff !important;
+}
+
+.sila-ve-btn--danger {
+  border-color: #071a26;
+  background: #071a26;
+  color: #fff;
+}
+
+.sila-ve-canvas {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px 24px;
+}
+
+.sila-ve-screen {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  outline: 1px solid var(--theme-elevation-150);
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+  }
+
+  // A page drawn afresh waits behind the one shown, covered by it, until it's ready (ADR-0027).
+  .is-shown {
+    z-index: 1;
+  }
+
+  .is-behind {
+    z-index: 0;
+    pointer-events: none;
+  }
+}
+
+.sila-ve-notice {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  margin: 0;
+  padding: 10px 16px;
+  background: #071a26;
+  color: #f7f6f2;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  transform: translateX(-50%);
+}
+
+// The sidebar
+.sila-ve-side {
+  overflow-y: auto;
+  padding: 18px 20px 32px;
+  border-left: 1px solid var(--theme-elevation-150);
+  background: var(--theme-bg);
+}
+
+.sila-ve-side__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+// The brand's square, a tiny marker before the panel's title: its one orange.
+.sila-ve-square {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--sila-accent);
+}
+
+.sila-ve-side__summary,
+.sila-ve-side__note {
+  margin: 0 0 14px;
+  color: var(--theme-elevation-700);
+  font-size: 13px;
+}
+
+.sila-ve-side__heading {
+  margin: 22px 0 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--theme-elevation-150);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-700);
+}
+
+.sila-ve-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--theme-elevation-700);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sila-ve-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--theme-elevation-200);
+    background: var(--theme-elevation-0);
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--sila-accent);
+    }
+  }
+}
+
+.sila-ve-choices {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--theme-elevation-800);
+  }
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--theme-elevation-200);
+    background: var(--theme-elevation-0);
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: var(--sila-accent);
+      box-shadow: inset 0 0 0 1px var(--sila-accent);
+    }
+  }
+
+  i {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--theme-elevation-300);
+  }
+}
+
+.sila-ve-field {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+  font-size: 13px;
+
+  span {
+    color: var(--theme-elevation-800);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--theme-elevation-200);
+    background: var(--theme-input-bg, var(--theme-elevation-0));
+    color: var(--theme-text);
+    font: inherit;
+    resize: vertical;
+
+    &:focus {
+      border-color: var(--sila-accent);
+      outline: none;
+    }
+  }
+}
+
+.sila-ve-photo {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+
+  img,
+  .sila-ve-photo__empty {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 54px;
+    background: var(--theme-elevation-100);
+    color: var(--theme-elevation-600);
+    font-size: 11px;
+  }
+}
+
+.sila-ve-photo__buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+
+  .sila-ve-btn {
+    height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+.sila-ve-lists {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.sila-ve-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--theme-elevation-800);
+  font-size: 13px;
+}
+
+// The page's sections: click to go, drag to move (ADR-0027).
+.sila-ve-sections {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+
+    &[data-dragging] {
+      opacity: 0.4;
+    }
+
+    // Where a dragged section would land: a Deep Blue rule.
+    &[data-over='before']::before,
+    &[data-over='after']::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--theme-text);
+    }
+
+    &[data-over='before']::before {
+      top: -2px;
+    }
+
+    &[data-over='after']::after {
+      bottom: -2px;
+    }
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: baseline;
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: grab;
+
+    &:hover {
+      border-color: var(--theme-elevation-200);
+      background: var(--theme-elevation-0);
+    }
+
+    &[aria-current='true'] {
+      border-color: var(--theme-text);
+    }
+  }
+}
+
+.sila-ve-sections__n {
+  color: var(--theme-elevation-500);
+  font-size: 12px;
+}
+
+.sila-ve-sections__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sila-ve-sections__notes {
+  padding: 1px 6px;
+  background: var(--theme-text);
+  color: var(--theme-bg);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sila-ve-howto {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--theme-elevation-150);
+  border-bottom: 1px solid var(--theme-elevation-150);
+
+  summary {
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &[open] summary {
+    margin-bottom: 10px;
+  }
+
+  // Numbered, as the brand marks steps when no icon fits (ADR-0025).
+  ol {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.45;
+    counter-increment: step;
+
+    &::before {
+      content: counter(step, decimal-leading-zero);
+      color: var(--theme-elevation-500);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--theme-elevation-700);
+  }
+}
+
+// The pickers and the confirm box
+.sila-ve-modal {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  // Flex, not grid: a grid's row would grow to the picker's whole content and push the box down.
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 0.5);
+}
+
+.sila-ve-modal__box {
+  display: flex;
+  flex-direction: column;
+  width: min(480px, 100%);
+  max-height: 100%;
+  padding: 20px 24px 24px;
+  background: var(--theme-bg);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.3);
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+}
+
+.sila-ve-modal__box--wide {
+  width: min(1100px, 100%);
+  height: min(820px, 100%);
+}
+
+.sila-ve-modal__box--history {
+  width: min(640px, 100%);
+  height: min(760px, 100%);
+}
+
+// History: each earlier version, when, what kind, and what changed since (ADR-0027).
+.sila-ve-history {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    padding: 12px 0;
+    border-top: 1px solid var(--theme-elevation-150);
+  }
+
+  details {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+
+  summary {
+    color: var(--theme-elevation-700);
+    cursor: pointer;
+  }
+
+  ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+}
+
+.sila-ve-history__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  > div {
+    display: grid;
+    gap: 2px;
+  }
+
+  span {
+    color: var(--theme-elevation-700);
+    font-size: 13px;
+  }
+
+  .sila-ve-btn {
+    height: 30px;
+    font-size: 12px;
+  }
+}
+
+.sila-ve-history__same {
+  white-space: nowrap;
+}
+
+// Before publishing: the changes, in words.
+.sila-ve-changes {
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sila-ve-add-section {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+  border-style: dashed;
+}
+
+.sila-ve-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sila-ve-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 12px;
+}
+
+.sila-ve-modal__buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sila-ve-search {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-elevation-200);
+  background: var(--theme-input-bg, var(--theme-elevation-0));
+  color: var(--theme-text);
+  font: inherit;
+}
+
+.sila-ve-group {
+  margin: 16px 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-700);
+}
+
+.sila-ve-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    padding: 0 0 12px;
+    border: 1px solid var(--theme-elevation-150);
+    background: var(--theme-elevation-0);
+    color: var(--theme-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--sila-accent);
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-bottom: 1px solid var(--theme-elevation-150);
+  }
+}
+
+.sila-ve-blocks__name {
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+.sila-ve-blocks__text {
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--theme-elevation-700);
+}
+
+.sila-ve-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 2px solid transparent;
+    background: var(--theme-elevation-100);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--sila-accent);
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+.sila-ve-upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+
+  .sila-ve-search {
+    flex: 1;
+    min-width: 260px;
+  }
+}
+
+.sila-ve-upload__file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px dashed var(--sila-accent);
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+}
+
+.sila-ve-empty,
+.sila-ve-error {
+  padding: 24px 0;
+  color: var(--theme-elevation-700);
+}
+
+.sila-ve-error {
+  padding: 8px 0 0;
+  color: #c0341d;
+}
+
+@media (max-width: 1100px) {
+  .sila-ve {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .sila-ve-top__group:first-of-type,
+  .sila-ve-top__end .sila-ve-btn--quiet {
+    display: none;
+  }
+}
+
+// The editing lock (ADR-0027): someone else has the page.
+.sila-ve-lockbar {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100% - 48px);
+  padding: 8px 8px 8px 16px;
+  background: #071a26;
+  color: #f7f6f2;
+  font-size: 13px;
+  transform: translateX(-50%);
+
+  .sila-ve-btn {
+    flex: none;
+    height: 30px;
+    border-color: rgb(247 246 242 / 0.4);
+  }
+}
+
+// A gentle note when words outgrow their space (ADR-0027).
+.sila-ve-fit-note {
+  color: var(--theme-elevation-800);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+// A new page from a starting layout (ADR-0027).
+.sila-ve--new {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sila-ve-newpage {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.sila-ve-newpage__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
+  align-items: start;
+
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--theme-elevation-200);
+    background: var(--theme-input-bg, var(--theme-elevation-0));
+    color: var(--theme-text);
+    font: inherit;
+  }
+}
+
+.sila-ve-newpage__address {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--theme-elevation-200);
+  background: var(--theme-input-bg, var(--theme-elevation-0));
+
+  code {
+    padding: 0 0 0 10px;
+    color: var(--theme-elevation-700);
+    font: inherit;
+    white-space: nowrap;
+  }
+
+  // The field's own border is the row's.
+  .sila-ve-field & input {
+    border: 0;
+  }
+}
+
+.sila-ve-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sila-ve-newpage__starts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--theme-elevation-700);
+  }
+}
+
+.sila-ve-newpage__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.sila-ve-start {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 0 0 14px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
+  font-size: 13px;
+  cursor: pointer;
+
+  // The radio stays for the keyboard; the card shows the choice.
+  > input[type='radio'] {
+    position: absolute;
+    opacity: 0;
+  }
+
+  &:has(input[type='radio']:checked) {
+    outline: 2px solid var(--theme-text);
+    outline-offset: -1px;
+  }
+
+  &:has(input[type='radio']:focus-visible) {
+    outline: 2px solid var(--sila-accent);
+  }
+
+  > strong,
+  > span:not(.sila-ve-start__pictures),
+  > small,
+  > select {
+    margin: 0 14px;
+  }
+
+  > small {
+    color: var(--theme-elevation-700);
+  }
+
+  > select {
+    padding: 6px 8px;
+    border: 1px solid var(--theme-elevation-200);
+    background: var(--theme-input-bg, var(--theme-elevation-0));
+    color: var(--theme-text);
+    font: inherit;
+  }
+}
+
+// A sketch of the page: its sections' pictures, top to bottom.
+.sila-ve-start__pictures {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  height: 190px;
+  overflow: hidden;
+  margin-bottom: 6px;
+  padding: 10px 28px;
+  background: var(--theme-elevation-100);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 40px;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+.sila-ve-start__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 168px;
+  border: 1px dashed var(--theme-elevation-300);
+  color: var(--theme-elevation-700);
+}
+
+.sila-ve-newpage__end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.sila-ve-newpage__error {
+  margin: 0;
+  color: var(--theme-text);
+  font-weight: 600;
+}
+
+// Search and sharing, in the page's panel (ADR-0027).
+.sila-ve-seo__label {
+  margin: 10px 0 6px;
+  color: var(--theme-elevation-700);
+  font-size: 12px;
+}
+
+.sila-ve-google {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
+}
+
+.sila-ve-google__site {
+  font-size: 13px;
+}
+
+.sila-ve-google__url {
+  overflow: hidden;
+  color: var(--theme-elevation-700);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sila-ve-google__title {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.sila-ve-google__text {
+  color: var(--theme-elevation-800);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sila-ve-share {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
+  font-size: 13px;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    margin-bottom: 6px;
+    object-fit: cover;
+    background: var(--theme-elevation-100);
+  }
+
+  > span,
+  > strong {
+    margin: 0 12px;
+  }
+}
+
+.sila-ve-share__host {
+  color: var(--theme-elevation-700);
+  font-size: 12px;
+}
+
+.sila-ve-count {
+  color: var(--theme-elevation-700);
+  font-size: 12px;
+}
+
+.sila-ve-gaps {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--theme-elevation-800);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+// Review notes (ADR-0027).
+.sila-ve-notes {
+  ul {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 10px 12px;
+    border-left: 3px solid var(--theme-text);
+    background: var(--theme-elevation-0);
+    font-size: 13px;
+
+    p {
+      margin: 0 0 8px;
+      white-space: pre-wrap;
+    }
+
+    div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--theme-elevation-700);
+      font-size: 12px;
+    }
+
+    .sila-ve-btn {
+      height: 26px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+}
+
+.sila-ve-notes__new {
+  display: grid;
+  justify-items: start;
+  margin-bottom: 8px;
+}
+
+// The Pages list as pictures (ADR-0027).
+.sila-pages-tools {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 20px;
+  color: var(--theme-elevation-700);
+  font-size: 13px;
+}
+
+.sila-pages-tools__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+html[data-pages-view='pictures'] {
+  .collection-list__tables,
+  .page-controls {
+    display: none;
+  }
+}
+
+.sila-pages-grid__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  [role='group'] {
+    display: flex;
+    border: 1px solid var(--theme-elevation-200);
+  }
+
+  [role='group'] button {
+    height: 34px;
+    padding: 0 14px;
+    border: 0;
+    background: none;
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: var(--theme-text);
+      color: var(--theme-bg);
+    }
+  }
+
+  .sila-ve-search {
+    max-width: 360px;
+  }
+}
+
+// Cards a fifth of the 1440 frame wide, so the page shrinks by exactly a fifth.
+.sila-pages-grid__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 290px);
+  gap: 18px;
+  margin: 16px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.sila-pages-grid__none {
+  color: var(--theme-elevation-700);
+}
+
+.sila-pages-card {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  font-size: 13px;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--theme-text);
+  }
+
+  > strong,
+  > span:not(.sila-pages-card__picture) {
+    margin: 0 12px;
+  }
+
+  > strong {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+}
+
+.sila-pages-card__picture {
+  position: relative;
+  display: block;
+  width: 288px;
+  height: 180px;
+  overflow: hidden;
+  background: var(--theme-elevation-100);
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1440px;
+    height: 900px;
+    border: 0;
+    transform: scale(0.2);
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+}
+
+.sila-pages-card__live {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sila-pages-card__sketch {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  height: 100%;
+  padding: 10px 36px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 26px;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+.sila-pages-card__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--theme-elevation-700);
+}
+
+.sila-pages-card__path,
+.sila-pages-card__when {
+  color: var(--theme-elevation-700);
+  font-size: 12px;
+}
+
+.sila-pages-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px !important;
+
+  span {
+    padding: 2px 7px;
+    border: 1px solid var(--theme-elevation-200);
+    font-size: 11px;
+  }
+
+  [data-tone='strong'] {
+    border-color: var(--theme-text);
+    background: var(--theme-text);
+    color: var(--theme-bg);
+  }
+}
+
+/* "Sign in with Google" under the sign-in form (ADR-0031): an "or" rule, then the button at the
+   form's full width. Square and quiet, as the rest of the admin (ADR-0025). */
+.sila-google-signin {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.75);
+  margin-top: calc(var(--base) * 1.5);
+
+  .btn {
+    width: 100%;
+  }
+}
+
+.sila-google-signin__or {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base) * 0.75);
+  margin: 0;
+  color: var(--theme-elevation-500);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--theme-elevation-150);
+  }
+}
+
+.sila-google-signin__error {
+  margin: 0;
+  padding: calc(var(--base) * 0.5) calc(var(--base) * 0.75);
+  border: 1px solid var(--theme-error-500);
+  color: var(--theme-error-500);
+}

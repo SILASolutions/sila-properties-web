@@ -1,0 +1,11 @@
+/* Every block's styles, after the design system's (src/design/globals.css). */
+@import './layout.css';
+@import './heroes.css';
+@import './numbers.css';
+@import './lists.css';
+@import './diagrams.css';
+@import './collections.css';
+@import './forms.css';
+@import './careers.css';
+@import './insights.css';
+@import './projects.css';

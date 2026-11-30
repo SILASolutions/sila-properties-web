@@ -1,0 +1,97 @@
+import type { CSSProperties, ReactNode } from 'react'
+
+import { cssVars } from '@/lib/css-vars'
+import { cx } from '@/lib/cx'
+
+export type SectionTheme = 'cotton' | 'ink' | 'navy'
+
+/**
+ * Space above or below the section in frame px: a desktop preset (the 390 frame then uses 72, as
+ * the reference's `.ptv`/`.pbv` do) or explicit values for both frames.
+ */
+export type SectionSpacing = 'none' | 72 | 96 | 150 | { desktop: number; mobile: number }
+
+export type SnapMode = 'auto' | 'start' | 'off'
+
+export type SectionProps = {
+  theme?: SectionTheme
+  spacingTop?: SectionSpacing
+  spacingBottom?: SectionSpacing
+  /** How the M3 SnapScroller treats this section. */
+  snap?: SnapMode
+  /** The section's id, for anchor links. */
+  anchor?: string
+  hideOn?: 'mobile' | 'desktop'
+  /** 'off' renders this section's motion in its final state, whatever the site's tier. */
+  motion?: 'off'
+  /** Lays the children out on the 12-column grid. */
+  grid?: boolean
+  /** Accessible name, for sections without a visible heading. */
+  label?: string
+  /** Its place in the page's layout, for the visual editor (draft mode only; ADR-0024). */
+  editId?: string
+  className?: string
+  style?: CSSProperties
+  children?: ReactNode
+}
+
+const THEME_CLASS: Record<SectionTheme, string> = { cotton: 'cotton', ink: 'dark', navy: 'navy' }
+
+type Resolved = { desktop: number; mobile?: number } | null
+
+const resolve = (spacing: SectionSpacing): Resolved => {
+  if (spacing === 'none') return null
+  if (typeof spacing === 'number') return { desktop: spacing }
+  return spacing
+}
+
+/** Every top-level block renders inside a Section (CLAUDE.md scroll rules). */
+export function Section({
+  theme = 'cotton',
+  spacingTop = 150,
+  spacingBottom = 150,
+  snap = 'auto',
+  anchor,
+  hideOn,
+  motion,
+  grid = false,
+  label,
+  editId,
+  className,
+  style,
+  children,
+}: SectionProps) {
+  const top = resolve(spacingTop)
+  const bottom = resolve(spacingBottom)
+
+  return (
+    <section
+      id={anchor}
+      aria-label={label}
+      data-snap={snap}
+      data-theme={theme}
+      data-motion={motion}
+      data-sila-section={editId}
+      className={cx(
+        THEME_CLASS[theme],
+        grid && 'g12',
+        top && 'ptv',
+        bottom && 'pbv',
+        hideOn === 'mobile' && 'hide-m',
+        hideOn === 'desktop' && 'show-m',
+        className,
+      )}
+      style={cssVars(
+        {
+          '--pt': top?.desktop,
+          '--mp': top?.mobile,
+          '--pb': bottom?.desktop,
+          '--mb': bottom?.mobile,
+        },
+        style,
+      )}
+    >
+      {children}
+    </section>
+  )
+}

@@ -182,13 +182,16 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
 - **Formatting:** Prettier (single quotes, no semicolons, trailing commas, width 100). ESLint must pass.
 - **Commits:** Conventional Commits, `type(scope): subject` in lower case, ≤100 characters (e.g. `feat(blocks): add project gallery`). The commit hook enforces it; never bypass it. End commit messages made with Claude with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 
-## Testing (before declaring anything done)
+## Testing: fast by default
 
-- `pnpm lint && pnpm typecheck && pnpm test` always.
-- `pnpm test:int` for anything touching Payload: access, hooks, workflow, forms, careers, the seed.
-- The relevant `pnpm e2e` specs and `pnpm e2e:visual` for anything visible.
-- An `axe` pass for new UI.
-- **On Windows:** run Vitest from a path with a capital drive letter (`C:\…`), or it finds no tests. Measure performance on mains power, with the CPU throttled four times.
+The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5–15 minutes each, so they're kept for where they matter.
+
+- **Every change:** `pnpm lint && pnpm typecheck`, plus the unit tests for what changed (`pnpm vitest run <paths>`). That takes seconds. Run the full `pnpm test` once, before opening a pull request.
+- **Integration tests** (`pnpm test:int`): only when a change touches Payload access, hooks, the publishing workflow, forms, careers or the seed.
+- **Browser tests** (Playwright): only for risky changes (sign-in and access, forms and leads, publishing, the visual editor), and only the one relevant spec file (`pnpm exec playwright test tests/e2e/<file>`). Never the whole suite locally.
+- **Screenshots, visual parity and performance measurements:** only when the look changed and the owner wants to see it, before a milestone approval, or when asked.
+- **CI** checks everything on every pull request (lint, types, unit, migrations, seed, integration, build). Don't duplicate it locally.
+- **On Windows:** run Vitest from a path with a capital drive letter (`C:\…`), or it finds no tests.
 - **Report results honestly:** failures with their output, skipped checks said plainly.
 
 ## Working together
@@ -205,7 +208,7 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
 1. Read the milestone in `docs/BLUEPRINT.md` §14 and the sections it points to, plus the matching sila-web code and ADRs for the engine parts.
 2. Propose a short plan (files and steps). **Ask the owner by multiple-choice quiz** (AskUserQuestion, recommended option first) whenever anything is ambiguous, and wait.
 3. Build in small commits on a branch.
-4. Run the tests above.
+4. Test fast by default ("Testing" above).
 5. Write the ADR (`docs/adr/NNNN-title.md`: status with the owner's words, decisions, checks, open items), and update this file's ADR list below.
 6. Take screenshots for the owner's approval (`docs/approvals/<milestone>/`).
 7. Open the pull request. Report each acceptance criterion with pass or fail, plus anything deferred.

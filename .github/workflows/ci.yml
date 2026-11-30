@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Typecheck, lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sila
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sila"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # CI=true (set by GitHub) turns off Payload's dev schema push: the schema comes only from
+      # the committed migrations, as in staging and production.
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/sila
+      PAYLOAD_SECRET: ci-only-not-a-real-secret
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      PREVIEW_SECRET: ci-only-not-a-real-secret
+      CRON_SECRET: ci-only-not-a-real-secret
+      NEXT_TELEMETRY_DISABLED: 1
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Uses the pnpm version pinned in package.json's packageManager field.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      # BLUEPRINT §11: no known high or critical advisory in what the site ships.
+      - run: pnpm audit --prod --audit-level high
+      - run: pnpm test
+
+      - name: Apply migrations
+        run: pnpm migrate
+
+      # The integration tests read the reference site's content (the projects directory, the
+      # enquiry form, published globals), which a fresh database lacks. Uploads stay on the
+      # runner's disk: there are no S3 settings here.
+      - name: Seed the reference site
+        run: pnpm seed
+
+      - run: pnpm test:int
+      - run: pnpm build

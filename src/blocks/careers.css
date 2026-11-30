@@ -1,0 +1,167 @@
+/*
+ * Careers (M9; no reference design, ADR-0001): the open roles with their filters, a job's page and
+ * the application's CV field. Built from the site's rules, type and tokens: rows parted by 1px
+ * rules as the service rows are, the forms' fields and select, display headlines in capitals.
+ */
+@layer components {
+  /* ---------- the open roles (JobsList) ---------- */
+  .jobs {
+    grid-column: 1 / -1;
+    margin-top: calc(72 * var(--k));
+  }
+  .jf {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--g);
+    margin-bottom: calc(48 * var(--k));
+  }
+  .jl {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .jr {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    align-items: baseline;
+    border-top: 1px solid var(--rule);
+    padding: calc(24 * var(--k)) 0 calc(36 * var(--k));
+  }
+  .jr[hidden] {
+    display: none;
+  }
+  .jr:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .jr .jt {
+    grid-column: 1 / 7;
+  }
+  .jr .jt a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .jr p {
+    grid-column: 7 / 11;
+  }
+  .jr .al {
+    grid-column: 11 / 13;
+    justify-self: end;
+  }
+  .jt {
+    text-transform: uppercase;
+  }
+  .jobs .nm {
+    margin-top: calc(24 * var(--k));
+  }
+  .dark .jr,
+  .navy .jr {
+    border-color: var(--c-rule);
+  }
+
+  /* ---------- a job's page ---------- */
+  .jh .back {
+    grid-column: 1 / -1;
+    margin-bottom: calc(72 * var(--k));
+  }
+  .jh .lb {
+    grid-column: 1 / -1;
+  }
+  .jh .jt {
+    grid-column: 1 / 11;
+    margin-top: calc(21 * var(--k));
+  }
+  .jm {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--g);
+    margin: calc(72 * var(--k)) 0 0;
+  }
+  .jm > div {
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .jm dt {
+    color: var(--ink-2);
+  }
+  .jm dd {
+    margin: 0;
+  }
+  .jh .jc {
+    grid-column: 1 / -1;
+    margin-top: calc(24 * var(--k));
+  }
+  .jd .prose {
+    grid-column: 1 / 9;
+  }
+
+  /* ---------- the CV field: an input's look over the file picker ---------- */
+  .f.file .fv {
+    position: relative;
+    display: block;
+  }
+  .f.file input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    padding: 0;
+  }
+  .f.file .fn {
+    display: block;
+    font-size: max(17px, calc(24 * var(--k)));
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    padding: calc(11 * var(--k)) 0 calc(12 * var(--k));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .f.file .ph-t {
+    color: var(--ink-2);
+  }
+  .navy .f.file .ph-t,
+  .dark .f.file .ph-t {
+    color: var(--c-2);
+  }
+  .f.file .m {
+    padding-bottom: 10px;
+  }
+
+  @media (max-width: 760px) {
+    .jf {
+      grid-template-columns: 1fr;
+      margin-bottom: calc(32 * var(--k));
+    }
+    .jr {
+      grid-template-columns: 1fr;
+      row-gap: calc(10 * var(--k));
+    }
+    .jr .jt,
+    .jr p,
+    .jr .al {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+    .jh .jt {
+      grid-column: 1 / -1;
+    }
+    .jm {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: calc(24 * var(--k));
+    }
+    .jd .prose {
+      grid-column: 1 / -1;
+    }
+    .f.file .fn {
+      font-size: calc(18 * var(--k));
+      padding: calc(8 * var(--k)) 0 calc(14 * var(--k));
+    }
+  }
+}

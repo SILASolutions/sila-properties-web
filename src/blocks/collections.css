@@ -1,0 +1,362 @@
+/*
+ * Collection-driven blocks, ported from the design reference: division cards (`.sqcards`),
+ * service rows (`.svc`, `.srow`), the leadership slider (`.lsl`, `.leaders`, `.ldr`) and the
+ * client groups (`.cl`, `.clr`). Rules take the light or dark hairline for the ground.
+ */
+@layer components {
+  .sqcards {
+    --h: var(--k);
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--g);
+    margin-top: calc(72 * var(--k));
+  }
+  .sqcards .card {
+    width: auto;
+    grid-template-rows: auto calc(64 * var(--k)) auto auto;
+  }
+  .sqcards .tm {
+    aspect-ratio: 1;
+    height: auto;
+  }
+  .sqcards .card p {
+    width: auto;
+  }
+  .sqcards .card .al {
+    margin-top: calc(24 * var(--k));
+  }
+
+  .svc {
+    grid-column: 1 / -1;
+    margin-top: calc(92 * var(--k));
+  }
+  .srow {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    border-top: 1px solid var(--rule);
+    padding: calc(24 * var(--k)) 0 calc(76 * var(--k));
+  }
+  .srow:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .dark .srow,
+  .navy .srow {
+    border-color: var(--c-rule);
+  }
+  .srow .l {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(30 * var(--k));
+  }
+  .srow .d {
+    grid-column: 5 / 8;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: calc(171 * var(--k));
+  }
+  .srow .ph {
+    grid-column: 8 / 13;
+    grid-row: 1;
+    height: calc(420 * var(--k));
+  }
+
+  .lsl {
+    grid-column: 1 / -1;
+    margin-top: calc(72 * var(--k));
+    min-width: 0;
+  }
+  .lsl .ctl {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: calc(24 * var(--k));
+  }
+  .lsl .ctl .cap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .lsl .arw {
+    display: flex;
+    gap: 8px;
+  }
+  .lsl .arw button {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      opacity 0.3s;
+  }
+  .lsl .arw button:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--cotton);
+    border-color: var(--ink);
+  }
+  .dark .lsl .arw button,
+  .navy .lsl .arw button {
+    border-color: var(--c-rule);
+  }
+  .dark .lsl .arw button:hover:not(:disabled),
+  .navy .lsl .arw button:hover:not(:disabled) {
+    background: var(--cotton);
+    color: var(--ink);
+    border-color: var(--cotton);
+  }
+  .lsl .arw button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .lsl .arw svg {
+    width: 16px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+  .leaders {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 4 * var(--g)) / 5);
+    column-gap: var(--g);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    cursor: grab;
+    overscroll-behavior-x: contain;
+  }
+  .leaders::-webkit-scrollbar {
+    display: none;
+  }
+  .leaders.drag {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+  .leaders.drag * {
+    pointer-events: none;
+  }
+  .ldr {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .pt {
+    aspect-ratio: 253 / 316;
+    margin: 0;
+    background: var(--ivory);
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+  }
+  .dark .pt,
+  .navy .pt {
+    background: var(--navy-2);
+  }
+  .ldr h3 {
+    margin-top: calc(16 * var(--k));
+  }
+  .ldr p {
+    margin-top: calc(6 * var(--k));
+  }
+  .ldr .dv {
+    margin-top: calc(8 * var(--k));
+    font-size: 11px;
+  }
+  .lsl .bar {
+    position: relative;
+    height: 1px;
+    background: var(--rule);
+    margin-top: calc(36 * var(--k));
+  }
+  .lsl .bar i {
+    position: absolute;
+    top: -1px;
+    height: 3px;
+    background: var(--ink);
+    left: var(--l, 0);
+    width: var(--w, 50%);
+    transition:
+      left 0.4s var(--ease),
+      width 0.4s var(--ease);
+  }
+  .dark .lsl .bar,
+  .navy .lsl .bar {
+    background: var(--c-rule);
+  }
+  .dark .lsl .bar i,
+  .navy .lsl .bar i {
+    background: var(--cotton);
+  }
+
+  .cl {
+    grid-column: 1 / -1;
+    margin-top: calc(82 * var(--k));
+  }
+  .clr {
+    border-top: 1px solid var(--c-rule);
+    padding: calc(20 * var(--k)) 0 calc(56 * var(--k));
+  }
+  .clr:last-child {
+    border-bottom: 1px solid var(--c-rule);
+  }
+  .clr h3,
+  .clr .ct .cap,
+  .pc .n,
+  .pc .c {
+    color: var(--c-2);
+  }
+  .clr .ct {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: calc(12 * var(--k));
+  }
+  .clr .ct .gl {
+    --q: calc(9 * var(--k));
+    --qg: calc(3 * var(--k));
+  }
+  .pj {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: calc(40 * var(--k));
+    margin-top: calc(20 * var(--k));
+  }
+  .pc {
+    border-top: 1px solid var(--c-rule);
+    padding-top: calc(16 * var(--k));
+  }
+  .pc .n,
+  .pc .c {
+    display: block;
+  }
+  .pc .nm {
+    display: block;
+    margin-top: calc(6 * var(--k));
+  }
+  .pc .c {
+    margin-top: calc(6 * var(--k));
+  }
+  .bn {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: calc(40 * var(--k));
+    row-gap: calc(14 * var(--k));
+    margin-top: calc(20 * var(--k));
+  }
+  /* The client list is drawn for a dark band; on cotton it takes the light rules. */
+  .cotton .clr,
+  .cotton .pc {
+    border-color: var(--rule);
+  }
+  .cotton .clr h3,
+  .cotton .clr .ct .cap,
+  .cotton .pc .n,
+  .cotton .pc .c {
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .leaders {
+      grid-auto-columns: calc((100% - 2 * var(--g)) / 3);
+    }
+    .srow .d {
+      grid-column: 5 / 9;
+    }
+    .srow .ph {
+      grid-column: 9 / 13;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .sqcards {
+      grid-template-columns: 1fr;
+      gap: calc(40 * var(--k));
+    }
+    .svc {
+      margin-top: calc(40 * var(--k));
+    }
+    .srow {
+      padding: calc(24 * var(--k)) 0 calc(40 * var(--k));
+    }
+    .srow .l,
+    .srow .d,
+    .srow .ph {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .srow .l {
+      gap: calc(19 * var(--k));
+    }
+    .srow .ph {
+      order: 2;
+      height: calc(220 * var(--k));
+      margin-top: calc(14 * var(--k));
+    }
+    .srow .d {
+      order: 3;
+      height: auto;
+      margin-top: calc(16 * var(--k));
+      gap: calc(14 * var(--k));
+    }
+    .lsl {
+      margin-top: calc(40 * var(--k));
+      margin-left: calc(-1 * var(--m));
+      margin-right: var(--m);
+    }
+    .lsl .arw button {
+      width: 40px;
+      height: 40px;
+    }
+    .leaders {
+      grid-auto-columns: calc(209 * var(--k));
+      margin-right: calc(-2 * var(--m));
+    }
+    .ldr h3 {
+      margin-top: calc(12 * var(--k));
+    }
+    .ldr p {
+      font-size: 11px;
+    }
+    .ldr .dv {
+      font-size: 10px;
+    }
+    .cl {
+      margin-top: calc(40 * var(--k));
+    }
+    .clr {
+      padding: calc(14 * var(--k)) 0 calc(36 * var(--k));
+    }
+    .clr .ct {
+      margin-top: calc(8 * var(--k));
+    }
+    .pj {
+      grid-template-columns: 1fr 1fr;
+      column-gap: calc(12 * var(--k));
+      row-gap: calc(20 * var(--k));
+      margin-top: calc(16 * var(--k));
+    }
+    .pc {
+      padding-top: calc(12 * var(--k));
+    }
+    .pc .nm,
+    .pc .c {
+      margin-top: calc(4 * var(--k));
+    }
+  }
+}
