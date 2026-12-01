@@ -20,7 +20,10 @@ type NavProps = {
   tone?: NavTone
   /** Filled bar with a bottom rule (shown when scrolling back up). */
   solid?: boolean
-  /** Slid up out of view (scrolling down). The tone, solid and hidden states are driven in M3. */
+  /**
+   * Slid up out of view (scrolling down), from the scroll system. The design keeps its nav in view
+   * on every page (owner, ADR-0003), so this bar ignores it.
+   */
   hidden?: boolean
   /** `inline` places the bar in its container instead of fixing it to the viewport (kitchen sink). */
   layout?: 'fixed' | 'inline'
@@ -39,7 +42,6 @@ export function Nav({
   content,
   tone = 'light',
   solid = false,
-  hidden = false,
   layout = 'fixed',
   currentPath,
 }: NavProps) {
@@ -70,7 +72,6 @@ export function Nav({
           'nav',
           tone === 'dark' && 'dark-nav',
           solid && 'solid',
-          hidden && !dropOpen && 'hide',
           layout === 'inline' && 'in-place',
         )}
         aria-label={content.siteLabel}

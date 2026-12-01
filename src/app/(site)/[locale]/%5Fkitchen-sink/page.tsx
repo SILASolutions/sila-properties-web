@@ -14,6 +14,7 @@ import { NumberedList } from '@/design/primitives/NumberedList'
 import { RowList } from '@/design/primitives/RowList'
 import { Rule } from '@/design/primitives/Rule'
 import { Section, type SectionTheme } from '@/design/primitives/Section'
+import { Slider } from '@/design/primitives/Slider'
 import { Wordmark } from '@/design/primitives/Wordmark'
 
 import {
@@ -24,6 +25,7 @@ import {
   MEDIA_CAPTIONS,
   NAV,
   ROWS,
+  SLIDER,
   STAGES,
   PALETTE,
   TYPE_LADDER,
@@ -112,6 +114,28 @@ export default function KitchenSink() {
             <ArrowLink href="/portfolio">{BUTTONS.arrow}</ArrowLink>
           </div>
         </ThemeBand>
+      ))}
+
+      <Heading title="Sliders" />
+      <Section theme="ivory" spacingTop={80} spacingBottom={80} grid>
+        <Slider className="full" kind="gallery" labels={SLIDER.gallery}>
+          {Array.from({ length: 6 }, (_, i) => (
+            <Media key={i} className="aspect-[1240/760]" caption={MEDIA_CAPTIONS.wide} />
+          ))}
+        </Slider>
+      </Section>
+      {(['limestone', 'burgundy'] as const).map((theme) => (
+        <Section key={theme} theme={theme} spacingTop={80} spacingBottom={80} grid>
+          <Slider className="full" kind="cards" labels={SLIDER.cards}>
+            {SLIDER.people.map((person) => (
+              <div key={person.name}>
+                <Media className="aspect-[360/443]" caption={MEDIA_CAPTIONS.portrait} />
+                <p className="t32 mt-24">{person.name}</p>
+                <p className="b15 m mt-8">{person.role}</p>
+              </div>
+            ))}
+          </Slider>
+        </Section>
       ))}
 
       <Heading title="Rules" />

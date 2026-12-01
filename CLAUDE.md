@@ -149,8 +149,12 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
   - effects over many elements are drawn on one canvas, not hundreds of animated elements;
   - set attributes only when they change.
 - **Text quality:** nothing that holds text keeps a GPU layer at rest (no permanent `will-change` or 3D transform). Promote while moving, then settle on whole pixels, or Windows draws text soft (sila-web ADR-0026).
-- **Easing:** `var(--ease)` = `cubic-bezier(.2,.75,.1,1)`, unless the design's motion sets another in an ADR.
+- **Easing:** `var(--ease)` = `cubic-bezier(.2,.8,.2,1)`, the design's one ease (ADR-0003).
 - **Only build the motion the design shows.**
+  - Sections reveal as one: `Section` adds `rv`. Its content fades in and rises 56, and its photos settle from 1.035; the first section shows at once. Sticky sections pass `reveal={false}`.
+  - The engine's other effects (preloader, page veil, pattern fields, halftone image reveals, tile mosaics, counting figures) are off by default in Site Settings.
+  - The nav stays in view.
+  - Sliders use `src/design/primitives/Slider.tsx` (`gallery` or `cards`) (ADR-0003).
 
 ## Scroll rules (the design scrolls natively, so Site Settings `snap` is off; these apply if it's ever turned on)
 
@@ -197,6 +201,8 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5â
 - **Every change:** `pnpm lint && pnpm typecheck`, plus the unit tests for what changed (`pnpm vitest run <paths>`). That takes seconds. Run the full `pnpm test` once, before opening a pull request.
 - **Integration tests** (`pnpm test:int`): only when a change touches Payload access, hooks, the publishing workflow, forms, careers or the seed.
 - **Browser tests** (Playwright): only for risky changes (sign-in and access, forms and leads, publishing, the visual editor), and only the one relevant spec file (`pnpm exec playwright test tests/e2e/<file>`). Never the whole suite locally.
+  - The `motion` project depends on `e2e`, so run a motion spec with `--project=motion --no-deps <file>`.
+  - `E2E_PORT=3010` reuses a running dev server.
 - **Screenshots, visual parity and performance measurements:** only when the look changed and the owner wants to see it, before a milestone approval, or when asked.
 - **CI** checks everything on every pull request (lint, types, unit, migrations, seed, integration, build). Don't duplicate it locally.
 - **On Windows:** run Vitest from a path with a capital drive letter (`C:\â€¦`), or it finds no tests.
@@ -241,6 +247,7 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5â
 
 - 0001: Engine adopted from sila-web at `eb4129e` (written in M0).
 - 0002: The design system: tokens, type, themes, buttons, nav and footer (M1).
+- 0003: Motion: the design's ease, the section entrance, the slider, the fixed nav, effects off by default (M2).
 
 ## Don'ts
 

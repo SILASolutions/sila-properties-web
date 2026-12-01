@@ -124,6 +124,26 @@ export const PALETTE: [token: string, name: string, value: string][] = [
   ['white', 'White', '#FFFFFF'],
 ]
 
+/** The sliders' labels (on real pages, UI Strings) and sample cards. */
+export const SLIDER = {
+  gallery: {
+    region: 'Gallery, use the arrows to move between images',
+    previous: 'Previous image',
+    next: 'Next image',
+    counter: '{current} / {total}',
+  },
+  cards: {
+    region: 'The Properties team, use the arrows or swipe to see everyone',
+    previous: 'Previous team member',
+    next: 'Next team member',
+    counter: '{current} / {total}',
+  },
+  people: Array.from({ length: 9 }, (_, i) => ({
+    name: `Team member ${String(i + 1).padStart(2, '0')}`,
+    role: 'Role to follow',
+  })),
+}
+
 export const BUTTONS = {
   primary: 'Enquire',
   secondary: 'Register your interest',

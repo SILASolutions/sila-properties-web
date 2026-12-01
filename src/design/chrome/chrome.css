@@ -49,9 +49,6 @@
   .nav.in-place {
     position: absolute;
   }
-  .nav.hide {
-    transform: translateY(-100%);
-  }
   /* The horizontal lock-up, 387 wide. */
   .nav .home {
     display: block;

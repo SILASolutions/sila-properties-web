@@ -3,7 +3,8 @@ import { expect, type Page, test } from '@playwright/test'
 import { summariseHeap } from './heap'
 
 /**
- * M2 acceptance: motion tiers, reveals, the preloader, the page veil, off-screen work and memory.
+ * M2 acceptance (ADR-0003): motion tiers, the section entrance, the slider, the fixed nav, the
+ * engine effects this design keeps off, off-screen work and memory.
  * The kitchen sink exposes the shared loop's stats as window.__silaMotion in development.
  */
 
@@ -36,7 +37,16 @@ const scrollTo = (page: Page, selector: string, offset = -100) =>
     [selector, offset] as const,
   )
 
-test.use({ viewport: { width: 1440, height: 900 } })
+test.use({ viewport: { width: 1920, height: 1080 } })
+
+/** The first child of the section holding `inner`: what the section entrance moves. */
+const sectionContent = (page: Page, inner: string) =>
+  page.locator(`section.rv:has(${inner}) > *`).first()
+const style = (page: Page, inner: string) =>
+  sectionContent(page, inner).evaluate((el) => {
+    const cs = getComputedStyle(el)
+    return { opacity: cs.opacity, transform: cs.transform }
+  })
 
 test('off tier (?still) shows final states with no animation', async ({ page }) => {
   const errors = await open(page, 'still')
@@ -47,78 +57,44 @@ test('off tier (?still) shows final states with no animation', async ({ page }) 
   // Content far below the fold is already in its final state.
   const lastRow = page.locator('.row.rv').last()
   expect(await lastRow.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
-  await scrollTo(page, '.tm.imgb')
-  await expect(page.locator('.tm.imgb')).toHaveClass(/\bin\b/)
-  // Fields are drawn once; nothing runs on the loop.
-  await scrollTo(page, '[data-ks="field-hero"]', 0)
+  expect(await style(page, '.sl.gallery')).toEqual({ opacity: '1', transform: 'none' })
+  // Nothing runs on the loop.
   await page.waitForTimeout(500)
   expect((await loop(page)).subscribers).toBe(0)
   expect(errors).toEqual([])
 })
 
-test('full tier reveals content as it scrolls into view', async ({ page }) => {
+test('full tier: each section fades in and rises 56 as it comes into view', async ({ page }) => {
   await open(page, 'motion=full')
   await expect(page.locator('html')).toHaveAttribute('data-tier', 'full')
+  // Below the fold, the section's content waits 56 frame px down (56px in the 1920 frame).
+  expect(await style(page, '.sl.gallery')).toEqual({
+    opacity: '0',
+    transform: 'matrix(1, 0, 0, 1, 0, 56)',
+  })
+  await page.locator('.sl.gallery').scrollIntoViewIfNeeded()
+  await expect(page.locator('section.rv:has(.sl.gallery)')).toHaveClass(/\bin\b/)
+  await expect.poll(() => style(page, '.sl.gallery')).toEqual({ opacity: '1', transform: 'none' })
+  // Element reveals inside it don't move a second time.
   const row = page.locator('.row.rv').last()
   expect(await row.evaluate((el) => getComputedStyle(el).opacity)).toBe('0')
   await row.scrollIntoViewIfNeeded()
-  await expect(row).toHaveClass(/\bin\b/)
   await expect.poll(() => row.evaluate((el) => getComputedStyle(el).opacity)).toBe('1')
 })
 
-test('full tier animates only the canvases on screen, and stops when none are', async ({
-  page,
-}) => {
-  await open(page, 'motion=full')
-  // Let the one-second frame-rate probe finish.
-  await page.waitForTimeout(2200)
-  await scrollTo(page, '[data-ks="field-hero"]', 0)
-  await expect.poll(async () => (await loop(page)).subscribers).toBeGreaterThan(0)
-  expect((await loop(page)).running).toBe(true)
-
-  // The labels-and-buttons bands hold no canvas: the loop must stop.
-  await scrollTo(page, '[data-parity="buttons"]', 0)
-  await expect.poll(async () => (await loop(page)).running).toBe(false)
-  const before = (await loop(page)).frames
-  await page.waitForTimeout(600)
-  expect((await loop(page)).frames).toBe(before)
-})
-
-test('lite tier draws fields once and halves the mosaic tiles', async ({ page }) => {
-  await open(page, 'motion=full')
-  await scrollTo(page, '.tm.imgb')
-  await expect(page.locator('.tm.imgb i').first()).toBeAttached()
-  const fullTiles = await page.locator('.tm.imgb i').count()
-
-  await open(page, 'motion=lite')
-  await expect(page.locator('html')).toHaveAttribute('data-tier', 'lite')
+test('the engine effects the design does not show stay off', async ({ page }) => {
+  // A first visit on the full tier: no preloader (Site Settings switches it off, ADR-0003).
+  const errors = await open(page, 'motion=full', { fresh: true })
   await expect(page.locator('html')).not.toHaveClass(/\bpreload\b/)
+  await expect(page.locator('#pre')).toBeHidden()
+  // No live pattern fields: nothing subscribes to the loop with one on screen (once the
+  // one-second frame-rate probe has finished).
+  await page.waitForTimeout(2200)
   await scrollTo(page, '[data-ks="field-hero"]', 0)
   await page.waitForTimeout(500)
   expect((await loop(page)).subscribers).toBe(0)
-  await scrollTo(page, '.tm.imgb')
-  await expect(page.locator('.tm.imgb i').first()).toBeAttached()
-  const liteTiles = await page.locator('.tm.imgb i').count()
-  expect(liteTiles / fullTiles).toBeGreaterThan(0.4)
-  expect(liteTiles / fullTiles).toBeLessThan(0.6)
-})
-
-test('the preloader runs once per session on the full tier', async ({ page }) => {
-  await open(page, 'motion=full', { fresh: true })
-  const root = page.locator('html')
-  await expect(page.locator('#pre')).toBeVisible()
-  await expect(root).not.toHaveClass(/\bpreload\b/, { timeout: 6000 })
-  await expect(page.locator('#pre')).toBeHidden()
-  expect(await page.evaluate(() => sessionStorage.getItem('sila-preloaded'))).toBe('1')
-  await page.reload()
-  await expect(root).toHaveAttribute('data-tier', 'full')
-  await expect(root).not.toHaveClass(/\bpreload\b/)
-})
-
-test('the page veil covers a navigation and lifts on the new page', async ({ page }) => {
-  await open(page, 'motion=full')
+  // No page veil: a navigation paints nothing.
   const veil = page.locator('#veil')
-  // The veil canvas is transparent at rest: no painted pixels.
   const painted = () =>
     veil.evaluate((c: HTMLCanvasElement) => {
       const data = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data
@@ -126,11 +102,39 @@ test('the page veil covers a navigation and lifts on the new page', async ({ pag
       for (let i = 3; i < data.length; i += 4 * 97) if (data[i]! > 0) n++
       return n
     })
-  expect(await painted()).toBe(0)
   await page.getByRole('link', { name: 'Veil: go to the home page' }).click()
-  await expect.poll(painted, { timeout: 3000 }).toBeGreaterThan(0)
+  await page.waitForTimeout(300)
+  expect(await painted()).toBe(0)
   await expect(page).toHaveURL(/\/$/)
-  await expect.poll(painted, { timeout: 5000 }).toBe(0)
+  expect(errors).toEqual([])
+})
+
+test('the slider moves one slide per arrow, and the nav stays in view', async ({ page }) => {
+  await open(page, 'motion=full')
+  const gallery = page.locator('.sl.gallery')
+  await gallery.scrollIntoViewIfNeeded()
+  await expect(gallery.locator('.sl-count')).toHaveText('01 / 06')
+  await gallery.getByRole('button', { name: 'Next image' }).click()
+  await expect(gallery.locator('.sl-count')).toHaveText('02 / 06')
+  // One step is a 1240 slide and its 40 gap, in whole pixels.
+  await expect(gallery.locator('.sl-track')).toHaveAttribute('style', /translateX\(-1280px\)/)
+  // The track holds no GPU layer at rest (sila-web ADR-0026).
+  await page.waitForTimeout(1000)
+  expect(await gallery.locator('.sl-track').evaluate((el) => getComputedStyle(el).willChange)).toBe(
+    'auto',
+  )
+})
+
+test('the nav stays in view while the page scrolls down', async ({ page }) => {
+  // A seeded page with the site's own fixed nav (the kitchen sink only shows samples of it).
+  await page.goto('/about?motion=full')
+  await page.waitForFunction(() => document.documentElement.hasAttribute('data-motion-ready'))
+  await page.mouse.wheel(0, 2400)
+  await page.waitForTimeout(800)
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000)
+  const nav = page.locator('header.nav')
+  await expect(nav).not.toHaveClass(/\bhide\b/)
+  expect(await nav.evaluate((el) => el.getBoundingClientRect().top)).toBe(0)
 })
 
 test('mounting and unmounting the kitchen sink 20 times keeps the heap stable', async ({
@@ -142,9 +146,9 @@ test('mounting and unmounting the kitchen sink 20 times keeps the heap stable', 
   // Each trip to the home page and back unmounts the kitchen sink and mounts it again.
   const cycle = async () => {
     await page.locator('[data-ks="to-home"]').click()
-    await expect(page.locator('[data-story]')).toBeAttached({ timeout: 30_000 })
+    await expect(page.locator('main#main > section').first()).toBeAttached({ timeout: 30_000 })
     await page.goBack()
-    await expect(page.locator('[data-ks="field-hero"] canvas')).toBeAttached({ timeout: 30_000 })
+    await expect(page.locator('.sl.gallery')).toBeAttached({ timeout: 30_000 })
     await page.waitForTimeout(150)
   }
   // Warm up the router cache and code before taking the baseline.

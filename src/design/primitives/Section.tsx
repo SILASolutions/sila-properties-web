@@ -25,6 +25,11 @@ export type SectionProps = {
   hideOn?: 'mobile' | 'desktop'
   /** 'off' renders this section's motion in its final state, whatever the site's tier. */
   motion?: 'off'
+  /**
+   * The design's entrance: the section's content fades in and rises as it comes into view, and its
+   * photos settle (primitives.css, ADR-0003). On by default; the first section shows at once.
+   */
+  reveal?: boolean
   /** Lays the children out on the 12-column grid. */
   grid?: boolean
   /** Accessible name, for sections without a visible heading. */
@@ -53,6 +58,7 @@ export function Section({
   anchor,
   hideOn,
   motion,
+  reveal = true,
   grid = false,
   label,
   editId,
@@ -74,6 +80,7 @@ export function Section({
       className={cx(
         THEME_CLASS[theme] ?? THEME_CLASS[DEFAULT_THEME],
         grid && 'g12',
+        reveal && 'rv',
         top && 'ptv',
         bottom && 'pbv',
         hideOn === 'mobile' && 'hide-m',
