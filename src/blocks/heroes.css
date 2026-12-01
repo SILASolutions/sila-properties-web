@@ -422,7 +422,7 @@
  */
 @layer components {
   .pgh {
-    padding-top: calc(196 * var(--k));
+    padding-top: calc(200 * var(--k));
     row-gap: 0;
     align-items: start;
   }
@@ -439,7 +439,7 @@
   .pgh > h2 {
     grid-column: 1 / -1;
     grid-row: 3;
-    margin-top: calc(40 * var(--k));
+    margin-top: calc(27 * var(--k));
   }
   /* Beside copy, the title keeps to the left of it. */
   .pgh:has(> .r) > h1,
@@ -449,7 +449,7 @@
   .pgh > .hs {
     grid-column: 1 / -1;
     grid-row: 4;
-    margin-top: calc(48 * var(--k));
+    margin-top: calc(28 * var(--k));
   }
   .pgh > .r {
     grid-column: 1 / -1;
@@ -459,7 +459,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: calc(40 * var(--k));
+    gap: calc(23 * var(--k));
   }
   .pgh > .r .btns {
     align-items: center;
@@ -483,7 +483,16 @@
   .bc [aria-current] {
     color: var(--burgundy);
   }
-  .dark .bc {
+  .dark .bc,
+  .dark .bc > * + *::before {
+    color: var(--on-dark-2);
+  }
+  /* On Deep Burgundy (Contact), the title is white and the copy --on-dark-2, as drawn. */
+  .dark.pgh > h1,
+  .dark.pgh > h2 {
+    color: var(--white);
+  }
+  .dark.pgh > .r {
     color: var(--on-dark-2);
   }
   .dark .bc [aria-current] {
