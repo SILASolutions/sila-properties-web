@@ -22,5 +22,7 @@ minimumReleaseAgeExclude:
 # Security fixes in what Payload pulls in (M13, ADR-0015): DOMPurify's sanitiser bypasses, and
 # happy-dom's SSRF (only Lexical's headless DOM entry uses it, and Payload doesn't load that).
 overrides:
+  # cross-env's cross-spawn below 7.1.0: command injection on Windows (GHSA-ghv9-86vm-4v8m).
+  cross-spawn: ^7.1.2
   dompurify: ^3.4.17
   happy-dom: ^21.0.4
