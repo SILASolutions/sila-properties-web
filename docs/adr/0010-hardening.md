@@ -58,11 +58,22 @@ The test led to these fixes at 1920 (phones unchanged):
 
 The split heading keeps its title at its copy's foot when the copy is taller, and its button sits 30 under the copy. Items start 85 under a split heading, with their titles 19 under the number.
 
-**Result: 13 of 13 pages pass.** 52 of 87 comparisons meet the default allowance. The others carry reasons:
-- **Photographs**, where the layout is within 2% but the pictures aren't the design's: the project heroes, the next project, the home hero and panels, the members still without a portrait.
-- **The gallery's export,** which leaves its slides empty.
-- **The open roles' template row.**
-- **Gaps still open**, measured below.
+**Result: 13 of 13 pages pass.** Every section is within 0.6% of the design's height.
+
+The gaps first left open were closed the same day ("fix the open parity gaps"):
+- **Splits:** the copy runs beside the whole heading. When it's the taller, the label, title and sub-label sit together at its foot.
+- **Figures:** each number 24 under its rule, each label 21 under its number, and Home's at a glance with the design's 140.
+- **The statement:** its lines are 100 apart (a photo window no longer pushes its line).
+- **The quote:** its lines are 63 apart.
+- **The wide photo:** 95 under its heading.
+- **The journey:** it ends at its last milestone.
+- **The founders:** cards 86 under the title, each 1000 tall.
+- **The partners' panel:** 93 under its title.
+- **The Portfolio:** a label-less hero's title sits in the label's place, with tabs at 20 and card names at 32.
+
+63 of 87 comparisons meet the default allowance. The others differ only by:
+- **photographs:** project renders where the design has its own photography, the gallery's empty export, and the members without a portrait;
+- **the open roles' template row.**
 
 ### 3. Performance (Lighthouse on a local production build)
 
@@ -122,11 +133,6 @@ The session's changes were reviewed against the API and privacy rules:
 
 ## Open items
 
-- **Parity gaps still to tighten,** measured, block by block:
-  - Home: figures (a 140 spacing the steps lack), statement +41, featured +12, photo strip +21, quote +16;
-  - About: story +18, journey +60, approach +17, SILA Group −97;
-  - People: founders +71, partners +95, Work with us +20;
-  - the Portfolio's hero and grid −56.
 - **Phones:** no section data, so parity there is by eye.
 - **The JS budget:** lazy analytics and enquiry islands (engine, with sila-web).
 - **Lighthouse performance** on People and the project pages; measure on staging first.
