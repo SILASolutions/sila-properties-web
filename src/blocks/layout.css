@@ -13,9 +13,10 @@
   .split {
     row-gap: 0;
     align-items: start;
-    /* The title's row takes what taller copy adds, so the title and its sub-label stay together
-       at the copy's foot, as drawn (Careers' "How we work"; M11 parity). */
-    grid-template-rows: auto 1fr auto;
+    /* The copy runs beside the whole heading; when it's the taller, the first row takes what it
+       adds, so the label, title and sub-label stay together at its foot, as drawn (About's story,
+       Careers' "How we work"; M11 parity). */
+    grid-template-rows: 1fr auto auto;
   }
   .split:not(:has(> .lbl)) {
     grid-template-rows: 1fr auto;
@@ -24,12 +25,16 @@
     grid-column: 1 / -1;
     grid-row: 1;
   }
+  .split > .lbl {
+    align-self: end;
+  }
   .split > h1,
   .split > h2 {
     grid-column: 1 / -1;
     grid-row: 2;
     max-width: calc(1000 * var(--k));
-    margin-top: calc(40 * var(--k));
+    /* Its capitals 57 under the label's (measured again in M11's parity: 40 drew them at 69). */
+    margin-top: calc(28 * var(--k));
     /* Beside taller copy, the title keeps to its sub-label at the foot, as drawn (Careers). */
     align-self: end;
   }
@@ -42,7 +47,7 @@
   /* The copy's foot is level with the sub-label's, or the title's (measured on every split). */
   .split .r {
     grid-column: 1 / -1;
-    grid-row: 2 / span 2;
+    grid-row: 1 / span 3;
     align-self: end;
     margin: 0 0 0 calc(1060 * var(--k));
     display: flex;
@@ -173,6 +178,8 @@
     .split > h1,
     .split > h2 {
       margin-top: calc(34 * var(--k));
+      /* The desktop grid's foot alignment means nothing in this column: keep it at the left. */
+      align-self: stretch;
     }
     /* The sub-label 39.5 under the title's capitals, as every phone screen draws it. */
     .split > .hs,
@@ -281,6 +288,33 @@
   }
   .stm > .btn {
     margin-top: calc(44 * var(--k));
+  }
+  /*
+   * Measured on reference/v7 d-home-1 in M11's parity: the line (6 tall) 63 under the label's
+   * capitals, the windows' lines at 283, 383 and 483 (a window would push its line 3 taller), the
+   * sub-label 44 under them, the copy 45 under it, the button 46 under the copy. Desktop.
+   */
+  @media (min-width: 761px) {
+    .stm > .gl {
+      margin-top: calc(48 * var(--k));
+      height: calc(6 * var(--k));
+    }
+    .stm > h1,
+    .stm > h2 {
+      margin-top: calc(49 * var(--k));
+    }
+    .stm-w {
+      margin-block: calc(-3 * var(--k));
+    }
+    .stm > .sub {
+      margin-top: calc(40 * var(--k));
+    }
+    .stm-l {
+      margin-top: calc(21 * var(--k));
+    }
+    .stm > .btn {
+      margin-top: calc(39 * var(--k));
+    }
   }
 
   /* ---------- the project panels (ProjectsShowcase; Home 5): each sticky, 1080 tall ---------- */
@@ -400,12 +434,26 @@
   .qb > .btn {
     margin-top: calc(40 * var(--k));
   }
+  /* Measured on reference/v7 d-home-3 in M11's parity: the quote 65 under the label's capitals,
+     its lines 63 apart, the line 6 tall. Desktop. */
+  @media (min-width: 761px) {
+    .qb figure {
+      margin-top: calc(40 * var(--k));
+    }
+    .qb blockquote p {
+      line-height: 1.125;
+    }
+    .qb > .gl {
+      height: calc(6 * var(--k));
+    }
+  }
 
   /* ---------- one wide photo under a split heading (Pictures `wide`) ---------- */
   .pw {
     grid-column: 1 / -1;
     height: calc(var(--ph-h, 620) * var(--k));
-    margin-top: calc(104 * var(--k));
+    /* 95: Home's "SILA difference" and About's approach draw it there (M11's parity; 104 was 9 low). */
+    margin-top: calc(95 * var(--k));
   }
 
   @media (max-width: 760px) {
@@ -517,6 +565,31 @@
   .fdr-t[data-open]::before {
     content: '−';
   }
+  /*
+   * Measured on reference/v7 d-people-1 and the review page's founders data (cards 860 × 1000 at
+   * 324) in M11's parity: the cards 86 under the title, the name 48 under the photo, the line 33
+   * under the role, Read bio 80 under the line, each card 1000 tall. Desktop.
+   */
+  @media (min-width: 761px) {
+    .fdr > .shd {
+      margin-bottom: 0;
+    }
+    .fdr-g {
+      margin-top: calc(70 * var(--k));
+    }
+    .fdr-c {
+      min-height: calc(1000 * var(--k));
+    }
+    .fdr-c > h3 {
+      margin-top: calc(40 * var(--k));
+    }
+    .fdr-c > .t28 {
+      margin-top: calc(21 * var(--k));
+    }
+    .fdr-t {
+      margin-top: calc(75 * var(--k));
+    }
+  }
 
   .tm-p {
     aspect-ratio: 360 / 443;
@@ -547,6 +620,20 @@
     margin-top: calc(96 * var(--k));
     border: 1px solid var(--rule);
     background: var(--rule);
+  }
+  /* Measured on reference/v7 d-people-2 in M11's parity: the title's capitals 57 under the
+     label's, the panel 93 under the title (its top at 471). Desktop. */
+  @media (min-width: 761px) {
+    .shd > .lbl + h1,
+    .shd > .lbl + h2 {
+      margin-top: calc(7 * var(--k));
+    }
+    .shd:has(+ .ptn) {
+      margin-bottom: 0;
+    }
+    .ptn {
+      margin-top: calc(78 * var(--k));
+    }
   }
   .ptn > li {
     min-height: calc(280 * var(--k));

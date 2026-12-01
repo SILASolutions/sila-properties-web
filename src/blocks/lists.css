@@ -253,6 +253,10 @@
     opacity: 0.32;
     transition: opacity 0.5s var(--ease);
   }
+  /* The track ends at the last milestone's words (the review page's data: end 2273). */
+  .jy-l li:last-child {
+    padding-bottom: 0;
+  }
   .jy-l li.past {
     opacity: 0.6;
   }

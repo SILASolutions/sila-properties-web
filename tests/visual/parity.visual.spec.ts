@@ -147,34 +147,13 @@ const DEVIATIONS: Record<string, { height?: number; diff?: number; reason: strin
     reason:
       'ADR-0007: the design draws a role row as a template and a note; with no role open, the panel shows alone.',
   },
-  // Open (ADR-0010): measured, to tighten block by block.
-  'home/1': {
-    height: 0.09,
-    reason: 'Open: the design gives the figures 140 above and below, a step the spacing lacks.',
-  },
-  'home/2': { height: 0.05, diff: 0.09, reason: 'Open: the statement runs 41 taller.' },
-  'home/3': { height: 0.03, reason: 'Open: the featured addresses run 12 taller.' },
-  'home/5': { diff: 0.2, reason: 'Open: the photo strip runs 21 taller; its photos differ.' },
-  'home/6': { height: 0.03, reason: 'Open: the founder’s quote runs 16 taller.' },
-  'about/1': { height: 0.03, diff: 0.09, reason: 'Open: our story runs 18 taller.' },
-  'about/2': { height: 0.03, reason: 'Open: the journey runs 60 taller.' },
-  'about/5': { diff: 0.11, reason: 'Open: the approach runs 17 taller; its photo differs.' },
-  'about/6': {
-    height: 0.13,
-    diff: 0.11,
-    reason: 'Open: SILA Group’s figures sit closer under the heading than drawn (97 shorter).',
-  },
-  'people/1': {
-    height: 0.05,
+  'home/5': {
     diff: 0.2,
-    reason: 'Open: the founders’ cards run 71 taller; the portraits are cut from the export.',
+    reason: 'The wide photo is the project’s render, not the design’s photograph.',
   },
-  'people/3': { height: 0.07, reason: 'Open: the partners’ grid runs 95 taller.' },
-  'people/4': { height: 0.05, reason: 'Open: “Work with us” runs 20 taller.' },
   'portfolio/0': {
-    height: 0.03,
-    diff: 0.15,
-    reason: 'Open: the hero and grid run 56 shorter; the cards show renders.',
+    diff: 0.12,
+    reason: 'The cards show the projects’ renders, not the design’s photographs.',
   },
 }
 

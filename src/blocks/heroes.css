@@ -446,6 +446,13 @@
   .pgh:has(> .r) > h2 {
     max-width: calc(1040 * var(--k));
   }
+  /* Without a label the title takes the label's place, 111 under the breadcrumb (Portfolio). */
+  @media (min-width: 761px) {
+    .pgh:not(:has(> .pgh-l)) > h1,
+    .pgh:not(:has(> .pgh-l)) > h2 {
+      margin-top: calc(78 * var(--k));
+    }
+  }
   .pgh > .hs {
     grid-column: 1 / -1;
     grid-row: 4;

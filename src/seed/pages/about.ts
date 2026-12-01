@@ -55,7 +55,7 @@ const approach: SplitBlock = {
     label: 'Our approach',
     title: 'BUILT FROM\nTHE INSIDE OUT',
     sub: 'An operator’s discipline, in four stages',
-    body: 'Operating real estate at scale shows us what makes a building succeed or fail over its working life. Our operating teams review layouts, systems and amenities before contracts are awarded, so each building is planned to keep long-term cost and risk down for the people who own and occupy it.',
+    lede: 'Operating real estate at scale shows us what makes a building succeed or fail over its working life. Our operating teams review layouts, systems and amenities before contracts are awarded, so each building is planned to keep long-term cost and risk down for the people who own and occupy it.',
   },
   pictures: 'wide',
   images: [{ image: refImage('about-craft', 'A welder at work on a steel frame'), height: 600 }],
