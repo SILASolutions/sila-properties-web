@@ -38,9 +38,16 @@ The design's enquiry form asks for a project, who the visitor is and a preferred
   - the full integration suite passed before this change (56 of 56).
 - Migration `m6_routing_field`, applied to the dev database.
 
+## Update (2026-11-30, after M8)
+
+The end-to-end spec showed that the site never knew which field a form routes on. The whole `routing` group was private, field name included. Fixed (engine, to port):
+- **Only the rules and inboxes are private.** The field it routes on is public, and an integration test checks that a public read shows the field but no inbox and no auto-reply.
+- **The address preselects that field.** The routed select takes its choice from the address by the field's name (`?project=inner-circle`; `?division=` by default). The page's own preselect (a project's form) goes to that field only.
+- **The team's email names the enquiry.** The subject names the routed choice ("New enquiry for Inner Circle: …"), and each other answer appears under its field's label and option ("I am a: Investor").
+- **The CSV export** lists the project, who they are and the visit date, and drops the division column this site never fills.
+- **`leads.e2e` is rewritten:** a visit request from `/contact?project=inner-circle`, its lead, the project inbox's email and the auto-reply in Mailpit, spam, and who sees leads. 3 of 3 pass.
+
 ## Open items
 
 - **The phone field's country picker** (the design's flag, +91 and menu). Until then "+91" is the field's hint.
-- **The routing inboxes:** sales adds them.
-- **The leads CSV export** (`Leads/export-csv.ts`, engine) doesn't yet list the project, profile and visit date.
-- **The Mailpit end-to-end spec** (`leads.e2e`) still drives the engine's old selects; it's rewritten with this form.
+- **The routing inboxes:** sales adds them (Admin → Forms → Enquiry: a rule per project slug, and the default inboxes).

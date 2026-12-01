@@ -313,6 +313,19 @@ describe('a gated download', () => {
   })
 })
 
+describe('a form as the public reads it', () => {
+  it('names the field it routes on, but never its inboxes or its auto-reply', async () => {
+    const seen = await payload.findByID({ collection: 'forms', id: form.id, overrideAccess: false })
+    expect(seen.routing?.field).toBe('division')
+    expect(JSON.stringify(seen)).not.toContain(TEAM)
+    expect(JSON.stringify(seen)).not.toContain(DEFAULT)
+    // A hidden array reads as empty; a hidden field isn't there.
+    expect(seen.routing?.rules ?? []).toEqual([])
+    expect(seen.routing).not.toHaveProperty('to')
+    expect(seen).not.toHaveProperty('autoReply')
+  })
+})
+
 describe('who sees leads', () => {
   const user = async (role: 'sales' | 'editor') => {
     const doc = (await payload.create({

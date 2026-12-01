@@ -244,7 +244,8 @@ const optionAt = (target: EventTarget) =>
 /**
  * The reference's select: a button over a list (`.sel`). It opens on click or the arrow keys;
  * the arrows, Home and End move through the options, Enter or Space chooses, Escape and Tab
- * close. A `?division=` in the address (CTA links carry it) chooses that option.
+ * close. The form's routed field takes its choice from the address (`?division=`, or the field
+ * the form routes on, such as `?project=`), as CTA links carry it.
  */
 export function SelectControl({
   id,

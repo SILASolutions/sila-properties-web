@@ -8,10 +8,11 @@ import { fromTheSite } from './from-the-site'
 import { MAILPIT_URL } from './mailpit'
 
 /**
- * M8 acceptance: a visitor's enquiry becomes a lead with its first-touch UTM tags; the division's
- * inbox and the visitor get their emails (read from Mailpit, the test mailbox in
- * docker-compose.yml); spam is refused; sales sees leads and an editor doesn't. The seeded
- * enquiry form routes Facilities to a test inbox for the run, and is put back after.
+ * M6 acceptance (ADR-0006): a visitor's visit request becomes a lead with its first-touch UTM
+ * tags, its project, who they are and their visit date; the project's inbox and the visitor get
+ * their emails (read from Mailpit, the test mailbox in docker-compose.yml); spam is refused;
+ * sales sees leads and an editor doesn't. The seeded enquiry form routes Inner Circle to a test
+ * inbox for the run, and is put back after.
  */
 test.describe.configure({ mode: 'serial', timeout: 120_000 })
 
@@ -19,7 +20,7 @@ const MAILPIT = MAILPIT_URL
 const RUN = Date.now().toString(36)
 const PASSWORD = `E2e-${RUN}-pass!`
 const VISITOR = `e2e-lead-${RUN}@example.test`
-const INBOX = `e2e-facilities-${RUN}@example.test`
+const INBOX = `e2e-inner-circle-${RUN}@example.test`
 
 let cms: Payload
 let form: Form
@@ -50,7 +51,7 @@ test.beforeAll(async () => {
   await cms.update({
     collection: 'forms',
     id: form.id,
-    data: { routing: { ...routing, rules: [{ option: 'facilities', to: [INBOX] }] } },
+    data: { routing: { ...routing, rules: [{ option: 'inner-circle', to: [INBOX] }] } },
   })
   for (const role of ['sales', 'editor'] as const) {
     users.push(
@@ -78,27 +79,34 @@ test.afterAll(async () => {
   for (const user of users) await cms.delete({ collection: 'users', id: user.id }).catch(() => {})
 })
 
-test('an enquiry becomes a lead with its first touch, and both emails arrive', async ({
+test('a visit request becomes a lead with its first touch, and both emails arrive', async ({
   browser,
 }) => {
   const context = await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': freshIp() } })
   const page = await context.newPage()
   // The first landing carries the campaign's tags; the proxy keeps them for 90 days.
-  await page.goto(`/?utm_source=e2e&utm_medium=test&utm_campaign=m8-${RUN}&still`)
-  // A CTA's link preselects the division.
-  await page.goto('/contact?division=facilities&still')
-  const form = page.locator('form.cf')
-  await expect(form.locator('.sel-btn .sv')).toHaveText('Facilities')
-  await form.getByLabel('Name').fill('Asha E2E')
-  await form.getByLabel('Company').fill('Acme Towers')
-  await form.getByLabel('Email').fill(VISITOR)
-  await form.getByLabel('Message').fill('Two towers in Pune.')
-  // The reference's checks run first: the consent box is required.
-  await form.getByRole('button', { name: /Submit/ }).click()
+  await page.goto(`/?utm_source=e2e&utm_medium=test&utm_campaign=m6-${RUN}&still`)
+  // A link with ?project= chooses the project, as CTA links carry it.
+  await page.goto('/contact?project=inner-circle&still')
+  const form = page.locator('form.qf')
+  await expect(form.getByRole('button', { name: /^Select your project/ })).toContainText(
+    'Inner Circle',
+  )
+  await form.getByLabel('Full name').fill('Asha E2E')
+  await form.getByLabel('Email address').fill(VISITOR)
+  await form.getByLabel('Phone number').fill('+91 98200 00000')
+  await form.getByRole('button', { name: /^I am a/ }).click()
+  await page.getByRole('option', { name: 'Investor' }).click()
+  await form.getByLabel('Preferred visit date').fill('05 / 01 / 2027')
+  await form.getByLabel('Message').fill('A weekend visit, please.')
+  // The design's checks run first: the consent box is required.
+  await form.getByRole('button', { name: /Request a visit/i }).click()
   await expect(form.locator('.err-t')).not.toBeEmpty()
   await form.getByRole('checkbox').check()
-  await form.getByRole('button', { name: /Submit/ }).click()
-  await expect(form.getByRole('status')).toContainText('Asha', { timeout: 30_000 })
+  await form.getByRole('button', { name: /Request a visit/i }).click()
+  // The sent state is its own page (d-sent-1).
+  await expect(page).toHaveURL(/\/thank-you$/, { timeout: 30_000 })
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('THANK YOU')
   await context.close()
 
   const [lead] = (
@@ -106,15 +114,17 @@ test('an enquiry becomes a lead with its first touch, and both emails arrive', a
   ).docs
   expect(lead).toMatchObject({
     name: 'Asha E2E',
-    company: 'Acme Towers',
-    utm: { source: 'e2e', medium: 'test', campaign: `m8-${RUN}` },
+    phone: '+91 98200 00000',
+    utm: { source: 'e2e', medium: 'test', campaign: `m6-${RUN}` },
     source: 'e2e',
     locale: 'en',
-    pageUrl: '/contact?division=facilities&still',
+    pageUrl: '/contact?project=inner-circle&still',
     consent: { given: true },
     status: 'new',
+    profile: 'investor',
   })
-  expect(lead!.division).toMatchObject({ slug: 'facilities' })
+  expect(lead!.project).toMatchObject({ slug: 'inner-circle' })
+  expect(lead!.visitDate?.slice(0, 10)).toBe('2027-01-05')
 
   // The jobs queue sends them within seconds (src/lib/local-cron.ts runs it here).
   await expect
@@ -124,11 +134,12 @@ test('an enquiry becomes a lead with its first touch, and both emails arrive', a
     .poll(async () => (await mailTo(VISITOR)).length, { timeout: 90_000, intervals: [2_000] })
     .toBe(1)
   const [team] = await mailTo(INBOX)
-  expect(team!.Subject).toBe(
-    'New enquiry for Integrated Facility Management: Acme Towers (Asha E2E)',
-  )
+  expect(team!.Subject).toBe('New enquiry for Inner Circle: Asha E2E')
   expect(team!.ReplyTo?.[0]?.Address).toBe(VISITOR)
-  expect(await textOf(team!.ID)).toContain(`/admin/collections/leads/${lead!.id}`)
+  const teamText = await textOf(team!.ID)
+  expect(teamText).toContain('I am a: Investor')
+  expect(teamText).toContain('Preferred visit date: 05 / 01 / 2027')
+  expect(teamText).toContain(`/admin/collections/leads/${lead!.id}`)
   const [reply] = await mailTo(VISITOR)
   expect(await textOf(reply!.ID)).toMatch(/^Dear Asha,/)
 })
