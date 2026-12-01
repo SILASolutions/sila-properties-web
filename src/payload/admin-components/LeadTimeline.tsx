@@ -25,10 +25,11 @@ export async function LeadTimeline({ payload, id }: Props) {
   if (!lead) return null
 
   const form = nameOf(lead.sourceForm, 'title')
-  const division = nameOf(lead.division, 'name')
+  // What it's about: its project (SILA Properties), else its division.
+  const about = nameOf(lead.project, 'name') || nameOf(lead.division, 'name')
   const arrived = [
     form ? `Received through “${form}”` : 'Received',
-    division ? `for ${division}` : null,
+    about ? `for ${about}` : null,
     lead.source ? `from ${lead.source}` : null,
   ]
     .filter(Boolean)

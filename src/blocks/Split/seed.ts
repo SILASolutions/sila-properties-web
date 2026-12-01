@@ -8,7 +8,7 @@ export const splitSeed: SplitBlock = {
   header: {
     layout: 'split',
     label: 'Our story',
-    title: 'SIXTEEN YEARS IN THE MAKING.',
+    title: 'SIXTEEN YEARS\nIN THE MAKING',
     lede: 'Most real estate is judged at launch. Its true test comes later, in how well it serves its residents and occupiers every day.',
     body: [
       'SILA has worked on that side of the equation since 2010, keeping offices, homes and campuses across India performing around the clock.',
@@ -27,7 +27,7 @@ export const splitStripSeed: SplitBlock = {
   header: {
     layout: 'split',
     label: 'The SILA difference',
-    title: 'DESIGNED BY THOSE WHO MANAGE BUILDINGS.',
+    title: 'DESIGNED BY THOSE\nWHO MANAGE\nBUILDINGS',
     lede: 'Our facility teams sit at the design table from the first drawing, so every SILA project works for decades after handover.',
     cta: { type: 'external', url: '/about', label: 'See how we build', style: 'link' },
   },

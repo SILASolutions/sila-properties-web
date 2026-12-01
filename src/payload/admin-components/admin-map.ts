@@ -24,7 +24,7 @@ export const ROLE_DESCRIPTION: Record<Role, string> = {
     'You can change the website’s words and pictures. Your changes are saved as drafts; when you’re done, press “Submit for review” and a publisher puts them live.',
   hr: 'You look after careers: the open jobs on the careers page, and the applications and CVs that come in.',
   sales:
-    'You look after enquiries from the website: the leads inbox, and which team each division’s enquiries go to.',
+    'You look after enquiries from the website: the leads inbox, and which sales inbox each project’s enquiries go to.',
 }
 
 export type QuickAction = { title: string; description: string; href: string }
@@ -35,14 +35,12 @@ export type QuickAction = { title: string; description: string; href: string }
  */
 export const ICONS: Partial<Record<string, IconName>> = {
   pages: 'signage',
-  insights: 'highlights',
   projects: 'residences',
   downloads: 'specifications',
-  divisions: 'commercial',
   stats: 'area-space',
   people: 'customer-profile',
   milestones: 'milestones',
-  clients: 'business-centre',
+  jobs: 'business-centre',
   leads: 'enquire',
   media: 'project-film',
   'private-files': 'handover',
@@ -67,18 +65,14 @@ const CONTENT: QuickAction[] = [
     href: '/admin/visual/new',
   },
   {
-    title: 'Write an insight',
-    description: 'An article, case study, press note or report for the Insights page.',
-    href: '/admin/collections/insights/create',
-  },
-  {
     title: 'Add a project',
-    description: 'A site on the projects map and in the directory.',
+    description:
+      'A project in the Portfolio, with its own page: hero, at a glance, gallery and RERA registration.',
     href: '/admin/collections/projects/create',
   },
   {
     title: 'Change a figure',
-    description: 'Numbers like “450M+ sq. ft.”: change one here and every page shows it.',
+    description: 'A number on the site: change it here and every page that shows it follows.',
     href: '/admin/collections/stats',
   },
   {
@@ -125,7 +119,7 @@ const SALES: QuickAction[] = [
   },
   {
     title: 'Where enquiries go',
-    description: 'Which team’s inbox each division’s enquiries are sent to.',
+    description: 'Which sales inbox each project’s enquiries are sent to (the Enquiry form).',
     href: '/admin/collections/forms',
   },
 ]
@@ -174,35 +168,23 @@ export const ADMIN_MAP: { group: string; entries: MapEntry[] }[] = [
         description: 'Every page of the website, built from sections of words and pictures.',
       },
       {
-        slug: 'insights',
-        kind: 'collection',
-        title: 'Insights',
-        description: 'Articles, case studies, press notes and reports.',
-      },
-      {
         slug: 'projects',
         kind: 'collection',
         title: 'Projects',
-        description: 'The sites on the projects map and in the directory.',
+        description:
+          'The projects in the Portfolio, each with its own page: hero, at a glance, overview, gallery and RERA registration.',
       },
       {
         slug: 'downloads',
         kind: 'collection',
         title: 'Downloads',
-        description:
-          'Brochures and reports visitors can download, some after leaving their details.',
+        description: 'Brochures and other files visitors can download.',
       },
     ],
   },
   {
     group: 'About the company',
     entries: [
-      {
-        slug: 'divisions',
-        kind: 'collection',
-        title: 'Divisions',
-        description: 'The divisions: their names, photos and lines, and where their enquiries go.',
-      },
       {
         slug: 'stats',
         kind: 'collection',
@@ -213,25 +195,13 @@ export const ADMIN_MAP: { group: string; entries: MapEntry[] }[] = [
         slug: 'people',
         kind: 'collection',
         title: 'People',
-        description: 'The leadership team and authors, with their photos and roles.',
+        description: 'The founders and the team, with their photos, roles and biographies.',
       },
       {
         slug: 'milestones',
         kind: 'collection',
         title: 'Milestones',
-        description: 'The years on the About page’s timeline.',
-      },
-      {
-        slug: 'sectors',
-        kind: 'collection',
-        title: 'Sectors',
-        description: 'The sectors SILA works in, used by projects and the Clients page.',
-      },
-      {
-        slug: 'clients',
-        kind: 'collection',
-        title: 'Clients',
-        description: 'The clients in the portfolio on the Clients page.',
+        description: 'The years on the About page’s journey.',
       },
     ],
   },
@@ -266,7 +236,7 @@ export const ADMIN_MAP: { group: string; entries: MapEntry[] }[] = [
         slug: 'forms',
         kind: 'collection',
         title: 'Forms',
-        description: 'The enquiry forms, and which team each division’s enquiries go to.',
+        description: 'The enquiry form, and which sales inbox each project’s enquiries go to.',
       },
       {
         slug: 'form-submissions',
@@ -330,7 +300,7 @@ export const ADMIN_MAP: { group: string; entries: MapEntry[] }[] = [
         slug: 'module-strings',
         kind: 'global',
         title: 'Module Strings',
-        description: 'The words of the careers, insights and projects pages, and their emails.',
+        description: 'The words of the careers pages, search and downloads, and their emails.',
       },
       {
         slug: 'cookie-consent',

@@ -33,7 +33,7 @@ export const itemGridPhotosSeed: ItemGridBlock = {
   header: {
     layout: 'split',
     label: 'Three reasons to join us',
-    title: 'WHY SILA.',
+    title: 'WHY SILA',
     compactTitle: true,
     lede: 'We measure our work by how well a building serves people long after it opens.',
   },

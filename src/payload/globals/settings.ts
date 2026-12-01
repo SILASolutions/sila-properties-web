@@ -341,7 +341,7 @@ export const UIStrings: GlobalConfig = withGlobalReview({
     ]),
     group('notFound', 'Page not found', [
       s('label', 'Error 404'),
-      s('title', 'THIS PAGE MOVED ON.'),
+      s('title', 'THIS PAGE MOVED ON'),
       s(
         'body',
         'The page you were looking for isn’t here. It may have moved, or the link may be out of date.',
@@ -444,7 +444,7 @@ export const ModuleStrings: GlobalConfig = withGlobalReview({
     ]),
     group('search', 'Search', [
       s('label', 'Search'),
-      s('title', 'SEARCH THE SITE.'),
+      s('title', 'SEARCH THE SITE'),
       s('field', 'Search for'),
       s('placeholder', 'What are you looking for?'),
       s('submit', 'Search'),

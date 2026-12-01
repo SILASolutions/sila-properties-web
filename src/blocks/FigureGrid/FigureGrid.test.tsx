@@ -17,7 +17,7 @@ describe('FigureGrid block', () => {
   it('sets the Group’s four figures in four columns, smaller on phones', async () => {
     const { container } = await renderGrid()
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
-      'WHERE EVERY BUSINESS POWERS THE NEXT.',
+      'WHERE EVERY BUSINESSPOWERS THE NEXT',
     )
     const grid = container.querySelector<HTMLElement>('.figs')!
     expect(grid.style.getPropertyValue('--c')).toBe('4')

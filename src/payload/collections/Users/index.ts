@@ -2,6 +2,7 @@ import { APIError, type CollectionConfig } from 'payload'
 
 import { isSuperAdmin, ROLES, superAdminField } from '../../access/roles'
 import { auditLogin, auditLogout } from '../../hooks/audit'
+import { switchedOff } from '../../switched-off'
 
 /**
  * People who use the admin (BLUEPRINT §7). Roles decide what they can do; editors can be limited
@@ -56,6 +57,7 @@ export const Users: CollectionConfig = {
       access: { create: superAdminField, update: superAdminField },
       admin: {
         description: 'Limits an editor to content tagged with these divisions. Empty: no limit.',
+        hidden: switchedOff('divisions'),
       },
       saveToJWT: true,
     },

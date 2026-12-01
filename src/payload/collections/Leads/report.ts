@@ -1,8 +1,8 @@
 import type { Payload, TypedUser } from 'payload'
 
 /**
- * The dashboard's 30-day view of leads (BLUEPRINT §8.1): how many arrived, by division and by
- * source. What the user can't read isn't counted.
+ * The dashboard's 30-day view of leads (BLUEPRINT §8.1): how many arrived, by project (SILA
+ * Properties, ADR-0009), by division and by source. What the user can't read isn't counted.
  */
 export type Tally = { label: string; count: number }[]
 
@@ -25,8 +25,8 @@ export async function leadsReport(payload: Payload, user: TypedUser, days = 30, 
     .find({
       collection: 'leads',
       where: { createdAt: { greater_than_equal: new Date(now - days * DAY).toISOString() } },
-      select: { division: true, source: true },
-      populate: { divisions: { name: true } },
+      select: { division: true, project: true, source: true },
+      populate: { divisions: { name: true }, projects: { name: true } },
       depth: 1,
       pagination: false,
       overrideAccess: false,
@@ -35,9 +35,12 @@ export async function leadsReport(payload: Payload, user: TypedUser, days = 30, 
     .catch(() => ({ docs: [] }))
   const division = (lead: (typeof docs)[number]) =>
     lead.division && typeof lead.division === 'object' ? lead.division.name : 'No division'
+  const project = (lead: (typeof docs)[number]) =>
+    lead.project && typeof lead.project === 'object' ? lead.project.name : 'No project'
   return {
     days,
     total: docs.length,
+    byProject: tallyBy(docs, project),
     byDivision: tallyBy(docs, division),
     bySource: tallyBy(docs, (lead) => lead.source || 'direct'),
   }

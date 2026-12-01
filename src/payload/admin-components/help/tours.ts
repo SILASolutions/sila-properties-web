@@ -32,10 +32,10 @@ function dashboardTour(roles: readonly Role[]): Tour {
       target: '[data-tour="quick-actions"]',
       title: 'Start here',
       text: content
-        ? 'The things you’ll do most: change a page, write an insight, change a figure. Click one to go straight there.'
+        ? 'The things you’ll do most: change a page, add a project, change a figure. Click one to go straight there.'
         : has(roles, 'hr')
           ? 'Post a job or see the applications that came in, straight from here.'
-          : 'See new enquiries, or change which team each division’s enquiries go to.',
+          : 'See new enquiries, or change which sales inbox each project’s enquiries go to.',
     },
   ]
   if (has(roles, 'publisher', 'superAdmin')) {
@@ -54,7 +54,7 @@ function dashboardTour(roles: readonly Role[]): Tour {
     steps.push({
       target: '[data-tour="work-queue"]',
       title: 'Your enquiries',
-      text: 'The latest enquiries, and how many came from each division and source.',
+      text: 'The latest enquiries, and how many came for each project and from each source.',
     })
   }
   steps.push(
@@ -85,7 +85,7 @@ function dashboardTour(roles: readonly Role[]): Tour {
   return { id: 'dashboard', steps }
 }
 
-/** The editing tour, the first time someone opens a page, insight or project. */
+/** The editing tour, the first time someone opens a page or a project (or an insight, if on). */
 function editingTour(roles: readonly Role[]): Tour {
   const publisher = has(roles, 'publisher', 'superAdmin')
   return {

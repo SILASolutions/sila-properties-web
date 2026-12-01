@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { contentAccess, signedInField } from '../access/roles'
 import { docSlugField } from '../fields/slug'
 import { withReview } from './with-review'
+import { switchedOff } from '../switched-off'
 
 /**
  * The company's own data, edited once and shown wherever it's referenced: divisions, figures,
@@ -16,6 +17,7 @@ export const Divisions: CollectionConfig = withReview({
   labels: { singular: 'Division', plural: 'Divisions' },
   access: contentAccess(),
   admin: {
+    hidden: switchedOff('divisions'),
     group: COMPANY,
     useAsTitle: 'name',
     defaultColumns: ['name', 'shortName', 'order', '_status'],
@@ -135,7 +137,12 @@ export const People: CollectionConfig = withReview({
       localized: true,
       admin: { description: 'e.g. Leadership, Facility Management.' },
     },
-    { name: 'division', type: 'relationship', relationTo: 'divisions' },
+    {
+      name: 'division',
+      type: 'relationship',
+      relationTo: 'divisions',
+      admin: { hidden: switchedOff('divisions') },
+    },
     {
       name: 'portrait',
       type: 'upload',
@@ -176,7 +183,12 @@ export const Sectors: CollectionConfig = withReview({
   slug: 'sectors',
   labels: { singular: 'Sector', plural: 'Sectors' },
   access: contentAccess(),
-  admin: { group: COMPANY, useAsTitle: 'name', defaultColumns: ['name', 'order'] },
+  admin: {
+    hidden: switchedOff('sectors'),
+    group: COMPANY,
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'order'],
+  },
   defaultSort: 'order',
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },
@@ -191,6 +203,7 @@ export const Clients: CollectionConfig = withReview({
   labels: { singular: 'Client', plural: 'Clients' },
   access: contentAccess(),
   admin: {
+    hidden: switchedOff('clients'),
     group: COMPANY,
     useAsTitle: 'name',
     defaultColumns: ['name', 'sector', 'showOnHome', 'order'],
@@ -199,7 +212,12 @@ export const Clients: CollectionConfig = withReview({
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },
     { name: 'logo', type: 'upload', relationTo: 'media' },
-    { name: 'sector', type: 'relationship', relationTo: 'sectors' },
+    {
+      name: 'sector',
+      type: 'relationship',
+      relationTo: 'sectors',
+      admin: { hidden: switchedOff('sectors') },
+    },
     { name: 'showOnHome', type: 'checkbox', defaultValue: false },
     { name: 'order', type: 'number', defaultValue: 0, admin: { position: 'sidebar' } },
   ],

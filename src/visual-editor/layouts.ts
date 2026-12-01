@@ -19,30 +19,30 @@ export const STARTING_LAYOUTS: StartingLayout[] = [
     key: 'service',
     name: 'Inner page',
     description:
-      'A headline over the pattern, an introduction, a numbered list, rows of text, and an enquiry form to finish.',
-    blocks: ['heroField', 'intro', 'numberedList', 'rowList', 'enquiryBand'],
+      'The page hero with its breadcrumb, words beside a photo, cards of items, and the enquiry form to finish.',
+    blocks: ['pageHero', 'split', 'itemGrid', 'enquiryBand'],
     sideways: false,
   },
   {
     key: 'story',
     name: 'Story page',
-    description: 'A headline, words beside a photo, a timeline, the values, and a closing band.',
-    blocks: ['heroField', 'split', 'timeline', 'numberedList', 'ctaBand'],
+    description:
+      'The page hero, words beside a photo, statements on cards, the journey, and the founder’s words.',
+    blocks: ['pageHero', 'split', 'statements', 'timeline', 'quoteBand'],
     sideways: false,
   },
   {
     key: 'figures',
     name: 'Figures page',
-    description:
-      'A headline, an introduction, figures in a grid and in groups, and a closing band.',
-    blocks: ['heroField', 'intro', 'figureGrid', 'statGroups', 'ctaBand'],
+    description: 'The page hero, words beside a photo, figures in a grid, and the enquiry form.',
+    blocks: ['pageHero', 'split', 'figureGrid', 'enquiryBand'],
     sideways: false,
   },
   {
     key: 'text',
     name: 'Text page',
-    description: 'An introduction and formatted text, scrolling down: for policies and notices.',
-    blocks: ['intro', 'richText'],
+    description: 'The page hero and formatted text: for policies and notices.',
+    blocks: ['pageHero', 'richText'],
     sideways: false,
   },
   {

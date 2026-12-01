@@ -20,7 +20,10 @@ describe('Split block', () => {
     const { container } = await renderSplit()
     const section = container.querySelector('section')!
     expect(section.classList.contains('split')).toBe(true)
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(splitSeed.header!.title)
+    // Its lines, each on its own (a <br> between).
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+      splitSeed.header!.title!.replaceAll('\n', ''),
+    )
     const copy = container.querySelectorAll('.r > *')
     expect(copy[0]?.className).toContain('b24')
     // Three paragraphs become the reference's `.paras`.
@@ -30,7 +33,9 @@ describe('Split block', () => {
 
   it('leads the page with an h1 when it comes first', async () => {
     await renderSplit(splitSeed, true)
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(splitSeed.header!.title)
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+      splitSeed.header!.title!.replaceAll('\n', ''),
+    )
   })
 
   it('swaps figures in sentences for live stats', async () => {

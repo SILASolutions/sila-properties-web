@@ -1,17 +1,28 @@
 import { richTextSeed } from '@/blocks/RichText/seed'
-import type { RichTextBlock } from '@/payload-types'
+import type { PageHeroBlock, RichTextBlock } from '@/payload-types'
 
 import { paragraph, richText, text } from '../lexical'
-import { hero, type PageSeed } from './parts'
+import type { PageSeed } from './parts'
 
 /**
  * The footer's legal pages. The design has none: the privacy policy and terms are placeholders
  * until SILA Properties' legal team supplies the text, marked "legal review pending". The
  * disclaimer is the design's own (reference/v7, the project pages' disclaimer band).
  */
+/** A legal page's opening: the design's page hero, as every inner page opens (M10). */
+const legalHero = (crumb: string, title: string, sub?: string): PageHeroBlock => ({
+  blockType: 'pageHero',
+  crumb,
+  label: 'Legal',
+  title,
+  sub: sub ?? null,
+  section: { theme: 'limestone', spacingTop: 'none', spacingBottom: 'none' },
+})
+
 const pending = (subject: string): RichTextBlock => ({
   ...richTextSeed,
-  label: 'Legal review pending',
+  // The hero says it already.
+  label: null,
   title: null,
   body: richText(
     paragraph(text('Legal review pending.', { bold: true })),
@@ -27,7 +38,7 @@ export const privacyPage: PageSeed = {
   description: 'How SILA Properties handles personal data. Legal review pending.',
   sideways: false,
   layout: [
-    hero({ label: 'Legal', sub: 'Legal review pending.', title: 'PRIVACY POLICY.', pattern: '1' }),
+    legalHero('Privacy Policy', 'PRIVACY\nPOLICY', 'Legal review pending'),
     pending('privacy policy'),
   ],
 }
@@ -38,7 +49,7 @@ export const termsPage: PageSeed = {
   description: 'The terms for using this website. Legal review pending.',
   sideways: false,
   layout: [
-    hero({ label: 'Legal', sub: 'Legal review pending.', title: 'TERMS OF USE.', pattern: '2' }),
+    legalHero('Terms of Use', 'TERMS\nOF USE', 'Legal review pending'),
     pending('terms of use'),
   ],
 }
@@ -49,10 +60,10 @@ export const disclaimerPage: PageSeed = {
   description: 'All images are artist’s impressions and are for illustration only.',
   sideways: false,
   layout: [
-    hero({ label: 'Legal', sub: 'Disclaimer.', title: 'DISCLAIMER.', pattern: '3' }),
+    legalHero('Disclaimer', 'DISCLAIMER'),
     {
       ...richTextSeed,
-      label: 'Disclaimer',
+      label: null,
       title: null,
       body: richText(
         paragraph(

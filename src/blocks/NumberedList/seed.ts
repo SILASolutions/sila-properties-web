@@ -6,7 +6,7 @@ export const numberedListSeed: NumberedListBlock = {
   header: {
     layout: 'wide',
     label: 'The conduct behind the craft',
-    title: 'OUR VALUES.',
+    title: 'OUR VALUES',
     titleWidth: 668,
     cta: { type: 'external', url: '/careers', label: 'Careers at SILA Properties', style: 'link' },
   },

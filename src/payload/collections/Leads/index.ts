@@ -5,6 +5,7 @@ import { notesField, stampNotes, utmField } from '../../fields/crm'
 import { exportLeadsCsv } from './export-csv'
 import { leadFromAnswers } from './from-answers'
 import { emitLeadEvents, setSource } from './hooks'
+import { switchedOff } from '../../switched-off'
 
 /**
  * The enquiry inbox (BLUEPRINT §8.1). Leads arrive from the site's forms through
@@ -162,7 +163,7 @@ export const Leads: CollectionConfig = {
       type: 'relationship',
       relationTo: 'divisions',
       index: true,
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', hidden: switchedOff('divisions') },
     },
     {
       name: 'source',
