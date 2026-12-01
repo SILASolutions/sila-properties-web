@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
+import { seedSuperAdmins } from './admins'
 import { seedSite } from './run'
 
 /**
@@ -37,6 +38,8 @@ if (missingPhotos.length) {
     `Seed: ${missingPhotos.length} photos aren't in src/seed/photos yet, so their frames stay empty: ${missingPhotos.join(', ')}`,
   )
 }
+const admins = await seedSuperAdmins(payload)
+if (admins) payload.logger.info(`Seed: ${admins} super admins (SEED_SUPER_ADMINS).`)
 await refreshSite(payload)
 payload.logger.info('Seed: done.')
 process.exit(0)
