@@ -851,6 +851,10 @@ export interface Person {
    * Leave empty to show the "portrait to come" placeholder.
    */
   portrait?: (number | null) | Media;
+  /**
+   * A founder’s line under the name (the People page).
+   */
+  oneLiner?: string | null;
   bio?: string | null;
   linkedin?: string | null;
   order?: number | null;
@@ -900,23 +904,134 @@ export interface Sector {
  */
 export interface Project {
   id: number;
+  /**
+   * As on the card, e.g. "30 Little Gibbs"; the hero sets it in capitals.
+   */
   name: string;
-  client?: (number | null) | Client;
-  sector?: (number | null) | Sector;
+  /**
+   * Its Portfolio tab and the start of its kicker.
+   */
+  category: 'city-residences' | 'second-homes' | 'workplaces';
+  /**
+   * After the category in the kicker, e.g. "Saral" or "In planning".
+   */
+  kickerNote?: string | null;
+  /**
+   * One line on its card, and when it is the next project.
+   */
+  tagline: string;
+  /**
+   * The line under the name in the hero, in capitals.
+   */
+  subtitle?: string | null;
+  /**
+   * The short line under the subtitle in the hero.
+   */
+  lead?: string | null;
+  /**
+   * Without one, the hero is Burgundy with the checker pattern.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * For its card and as the next project. Empty: the hero photo, or "Render to follow".
+   */
+  cardImage?: (number | null) | Media;
+  /**
+   * Under the RERA line, e.g. "Artist’s impression" or "The site today".
+   */
+  heroCaption?: string | null;
+  /**
+   * Download brochure. Leave empty to hide the button.
+   */
+  brochure?: (number | null) | Download;
+  /**
+   * The registration the law asks every project page to show. Numbers come from the owner.
+   */
+  rera?: {
+    /**
+     * The state authority, e.g. MahaRERA.
+     */
+    authority?: string | null;
+    registrations?:
+      | {
+          number: string;
+          /**
+           * e.g. "Phase 3", when there are several.
+           */
+          label?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    website?: string | null;
+    qr?: (number | null) | Media;
+  };
+  /**
+   * Four or five facts, each with its icon.
+   */
+  glance?:
+    | {
+        icon:
+          | 'building'
+          | 'home'
+          | 'bed'
+          | 'calendar'
+          | 'check'
+          | 'phase'
+          | 'area'
+          | 'layers'
+          | 'height'
+          | 'leaf'
+          | 'location'
+          | 'architect';
+        /**
+         * A figure can be {{stat:key}}.
+         */
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  overview?: {
+    /**
+     * In capitals; *one word* in Regular for emphasis.
+     */
+    title?: string | null;
+    body?: string | null;
+  };
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * After the count, e.g. "artist’s impressions".
+   */
+  galleryNote?: string | null;
+  /**
+   * Leave empty to use the one in Site Settings.
+   */
+  disclaimer?: string | null;
+  /**
+   * For search engines and the address.
+   */
   city?: string | null;
   state?: string | null;
   /**
-   * Where the project sits on the projects map.
+   * Its place on a map (the engine’s projects map).
    */
   geo?: {
     lat?: number | null;
     lng?: number | null;
   };
-  divisions?: (number | Division)[] | null;
-  photo?: (number | null) | Media;
+  /**
+   * Its place in the Portfolio; the next project follows it.
+   */
+  order?: number | null;
+  /**
+   * Shown among the home page’s featured projects.
+   */
   featured?: boolean | null;
-  summary?: string | null;
-  caseStudy?: (number | null) | Insight;
   /**
    * How it appears in search results and when shared. Empty: made from the page.
    */
@@ -954,15 +1069,25 @@ export interface Project {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "clients".
+ * via the `definition` "downloads".
  */
-export interface Client {
+export interface Download {
   id: number;
-  name: string;
-  logo?: (number | null) | Media;
-  sector?: (number | null) | Sector;
-  showOnHome?: boolean | null;
-  order?: number | null;
+  title: string;
+  /**
+   * Released for a few minutes at a time: straight away, or once the form is sent.
+   */
+  file: number | DownloadFile;
+  type?: ('brochure' | 'report' | 'credential') | null;
+  /**
+   * Ask for the visitor’s details before the download.
+   */
+  gated?: boolean | null;
+  /**
+   * The form visitors fill in before they get the file. Each one becomes a lead, so sales sees who downloaded what.
+   */
+  gateForm?: (number | null) | Form;
+  division?: (number | null) | Division;
   /**
    * Editors submit drafts for review; a publisher publishes or asks for changes.
    */
@@ -974,6 +1099,221 @@ export interface Client {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Files for Downloads. Visitors reach them only through a download.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "download-files".
+ */
+export interface DownloadFile {
+  id: number;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms".
+ */
+export interface Form {
+  id: number;
+  title: string;
+  fields?:
+    | (
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            defaultValue?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'checkbox';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'country';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            placeholder?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'email';
+          }
+        | {
+            message?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'message';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: number | null;
+            required?: boolean | null;
+            placeholder?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'number';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            placeholder?: string | null;
+            options?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'select';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'state';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            required?: boolean | null;
+            placeholder?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            required?: boolean | null;
+            placeholder?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textarea';
+          }
+        | {
+            name: string;
+            width?: number | null;
+            /**
+             * {privacy} becomes the link to the privacy notice. Always required.
+             */
+            label: string;
+            linkLabel: string;
+            /**
+             * The privacy notice.
+             */
+            page: number | Page;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'consent';
+          }
+      )[]
+    | null;
+  submitButtonLabel?: string | null;
+  confirmationType?: ('message' | 'redirect') | null;
+  /**
+   * Empty: the site’s thank-you from UI Strings, which greets the visitor by name.
+   */
+  confirmationMessage?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  redirect?: {
+    url: string;
+  };
+  /**
+   * Each enquiry is emailed to the inboxes of the first rule that matches the option chosen in the form’s division field, or else to the default inboxes.
+   */
+  routing?: {
+    rules?:
+      | {
+          /**
+           * An option’s value in the division field, such as facilities.
+           */
+          option: string;
+          to: string[];
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * For enquiries no rule matches.
+     */
+    to?: string[] | null;
+  };
+  /**
+   * Sent to the visitor. {name} becomes their first name and {site} the site’s name.
+   */
+  autoReply?: {
+    enabled?: boolean | null;
+    subject?: string | null;
+    body?: string | null;
+  };
+  /**
+   * Every public form should keep this on. The honeypot and rate limit always apply.
+   */
+  turnstile?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Open jobs show on /careers until their closing date; an hourly task closes them.
@@ -1431,199 +1771,6 @@ export interface EnquiryBandBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "forms".
- */
-export interface Form {
-  id: number;
-  title: string;
-  fields?:
-    | (
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            required?: boolean | null;
-            defaultValue?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'checkbox';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'country';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            required?: boolean | null;
-            placeholder?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'email';
-          }
-        | {
-            message?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'message';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            defaultValue?: number | null;
-            required?: boolean | null;
-            placeholder?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'number';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            defaultValue?: string | null;
-            placeholder?: string | null;
-            options?:
-              | {
-                  label: string;
-                  value: string;
-                  id?: string | null;
-                }[]
-              | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'select';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            required?: boolean | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'state';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            defaultValue?: string | null;
-            required?: boolean | null;
-            placeholder?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'text';
-          }
-        | {
-            name: string;
-            label?: string | null;
-            width?: number | null;
-            defaultValue?: string | null;
-            required?: boolean | null;
-            placeholder?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'textarea';
-          }
-        | {
-            name: string;
-            width?: number | null;
-            /**
-             * {privacy} becomes the link to the privacy notice. Always required.
-             */
-            label: string;
-            linkLabel: string;
-            /**
-             * The privacy notice.
-             */
-            page: number | Page;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'consent';
-          }
-      )[]
-    | null;
-  submitButtonLabel?: string | null;
-  confirmationType?: ('message' | 'redirect') | null;
-  /**
-   * Empty: the site’s thank-you from UI Strings, which greets the visitor by name.
-   */
-  confirmationMessage?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  redirect?: {
-    url: string;
-  };
-  /**
-   * Each enquiry is emailed to the inboxes of the first rule that matches the option chosen in the form’s division field, or else to the default inboxes.
-   */
-  routing?: {
-    rules?:
-      | {
-          /**
-           * An option’s value in the division field, such as facilities.
-           */
-          option: string;
-          to: string[];
-          id?: string | null;
-        }[]
-      | null;
-    /**
-     * For enquiries no rule matches.
-     */
-    to?: string[] | null;
-  };
-  /**
-   * Sent to the visitor. {name} becomes their first name and {site} the site’s name.
-   */
-  autoReply?: {
-    enabled?: boolean | null;
-    subject?: string | null;
-    body?: string | null;
-  };
-  /**
-   * Every public form should keep this on. The honeypot and rate limit always apply.
-   */
-  turnstile?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContactBlock".
  */
 export interface ContactBlock {
@@ -1668,25 +1815,16 @@ export interface CareersApplyBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "downloads".
+ * via the `definition` "milestones".
  */
-export interface Download {
+export interface Milestone {
   id: number;
-  title: string;
   /**
-   * Released for a few minutes at a time: straight away, or once the form is sent.
+   * Years stay plain text.
    */
-  file: number | DownloadFile;
-  type?: ('brochure' | 'report' | 'credential') | null;
-  /**
-   * Ask for the visitor’s details before the download.
-   */
-  gated?: boolean | null;
-  /**
-   * The form visitors fill in before they get the file. Each one becomes a lead, so sales sees who downloaded what.
-   */
-  gateForm?: (number | null) | Form;
-  division?: (number | null) | Division;
+  year: string;
+  text: string;
+  order?: number | null;
   /**
    * Editors submit drafts for review; a publisher publishes or asks for changes.
    */
@@ -1700,38 +1838,15 @@ export interface Download {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Files for Downloads. Visitors reach them only through a download.
- *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "download-files".
+ * via the `definition` "clients".
  */
-export interface DownloadFile {
+export interface Client {
   id: number;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "milestones".
- */
-export interface Milestone {
-  id: number;
-  /**
-   * Years stay plain text.
-   */
-  year: string;
-  text: string;
+  name: string;
+  logo?: (number | null) | Media;
+  sector?: (number | null) | Sector;
+  showOnHome?: boolean | null;
   order?: number | null;
   /**
    * Editors submit drafts for review; a publisher publishes or asks for changes.
@@ -1878,6 +1993,15 @@ export interface Lead {
   company?: string | null;
   email: string;
   phone?: string | null;
+  /**
+   * The project the enquiry is about.
+   */
+  project?: (number | null) | Project;
+  /**
+   * e.g. home buyer, investor.
+   */
+  profile?: string | null;
+  visitDate?: string | null;
   message?: string | null;
   /**
    * Internal notes, newest last. The timeline above shows them in order.
@@ -2921,8 +3045,51 @@ export interface InsightGalleryBlockSelect<T extends boolean = true> {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   name?: T;
-  client?: T;
-  sector?: T;
+  category?: T;
+  kickerNote?: T;
+  tagline?: T;
+  subtitle?: T;
+  lead?: T;
+  heroImage?: T;
+  cardImage?: T;
+  heroCaption?: T;
+  brochure?: T;
+  rera?:
+    | T
+    | {
+        authority?: T;
+        registrations?:
+          | T
+          | {
+              number?: T;
+              label?: T;
+              id?: T;
+            };
+        website?: T;
+        qr?: T;
+      };
+  glance?:
+    | T
+    | {
+        icon?: T;
+        text?: T;
+        id?: T;
+      };
+  overview?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  galleryNote?: T;
+  disclaimer?: T;
   city?: T;
   state?: T;
   geo?:
@@ -2931,11 +3098,8 @@ export interface ProjectsSelect<T extends boolean = true> {
         lat?: T;
         lng?: T;
       };
-  divisions?: T;
-  photo?: T;
+  order?: T;
   featured?: T;
-  summary?: T;
-  caseStudy?: T;
   meta?:
     | T
     | {
@@ -3040,6 +3204,7 @@ export interface PeopleSelect<T extends boolean = true> {
   group?: T;
   division?: T;
   portrait?: T;
+  oneLiner?: T;
   bio?: T;
   linkedin?: T;
   order?: T;
@@ -3169,6 +3334,9 @@ export interface LeadsSelect<T extends boolean = true> {
   company?: T;
   email?: T;
   phone?: T;
+  project?: T;
+  profile?: T;
+  visitDate?: T;
   message?: T;
   notes?:
     | T
@@ -4106,6 +4274,58 @@ export interface UiString {
     services: string;
     caseStudy: string;
   };
+  project: {
+    /**
+     * The breadcrumb’s first step.
+     */
+    home: string;
+    /**
+     * The breadcrumb’s second step.
+     */
+    portfolio: string;
+    atAGlance: string;
+    overview: string;
+    closerLook: string;
+    gallery: string;
+    /**
+     * Beside the gallery’s title.
+     */
+    galleryCount: string;
+    galleryRegion: string;
+    previousImage: string;
+    nextImage: string;
+    /**
+     * Under a slider.
+     */
+    counter: string;
+    /**
+     * The hero’s RERA line.
+     */
+    rera: string;
+    downloadBrochure: string;
+    disclaimer: string;
+    nextProject: string;
+    viewProject: string;
+    /**
+     * The Portfolio’s first tab.
+     */
+    all: string;
+    /**
+     * A Portfolio tab with its count.
+     */
+    tab: string;
+    cityResidences: string;
+    secondHomes: string;
+    workplaces: string;
+    /**
+     * On a card without a photo.
+     */
+    renderToFollow: string;
+    /**
+     * Screen-reader name of the tabs.
+     */
+    filters: string;
+  };
   notFound: {
     label: string;
     title: string;
@@ -4600,6 +4820,33 @@ export interface UiStringsSelect<T extends boolean = true> {
         location?: T;
         services?: T;
         caseStudy?: T;
+      };
+  project?:
+    | T
+    | {
+        home?: T;
+        portfolio?: T;
+        atAGlance?: T;
+        overview?: T;
+        closerLook?: T;
+        gallery?: T;
+        galleryCount?: T;
+        galleryRegion?: T;
+        previousImage?: T;
+        nextImage?: T;
+        counter?: T;
+        rera?: T;
+        downloadBrochure?: T;
+        disclaimer?: T;
+        nextProject?: T;
+        viewProject?: T;
+        all?: T;
+        tab?: T;
+        cityResidences?: T;
+        secondHomes?: T;
+        workplaces?: T;
+        renderToFollow?: T;
+        filters?: T;
       };
   notFound?:
     | T

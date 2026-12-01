@@ -38,5 +38,9 @@ describe('searchSync', () => {
       title: 'Tower A',
       excerpt: 'A campus.',
     })
+    // A SILA Properties project has a tagline where sila-web's has a summary.
+    expect(
+      await sync('projects', { name: 'Shubham', tagline: 'New homes.', slug: 'shubham' }),
+    ).toMatchObject({ title: 'Shubham', excerpt: 'New homes.' })
   })
 })

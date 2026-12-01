@@ -35,6 +35,11 @@ export const MILESTONES: Milestone[] = [
   ['2026', 'The family offices of Godrej, JSW, Lodha and Sattva invested in SILA.'],
 ].map(([year, text], i) => ({ id: i + 1, year: year!, text: text!, order: i + 1, ...stamp }))
 
+const ONE_LINERS: Record<string, string> = {
+  'Sahil Vora': 'Building a platform anchored in long-term value.',
+  'Rushabh Vora': 'Global finance experience, applied at scale.',
+}
+
 /** People: the founders, then the Properties team, in the design's order. */
 export const LEADERS: Person[] = (
   [
@@ -65,6 +70,8 @@ export const LEADERS: Person[] = (
   name,
   title,
   group,
+  // The founders' line under their names (reference/v7 d-people-1).
+  oneLiner: ONE_LINERS[name] ?? null,
   bio,
   portrait: null,
   order: i + 1,

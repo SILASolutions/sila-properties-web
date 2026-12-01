@@ -248,6 +248,7 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5â
 - 0001: Engine adopted from sila-web at `eb4129e` (written in M0).
 - 0002: The design system: tokens, type, themes, buttons, nav and footer (M1).
 - 0003: Motion: the design's ease, the section entrance, the slider, the fixed nav, effects off by default (M2).
+- 0004: The content model: projects as the design shows them, leads, people, strings (M3).
 
 ## Don'ts
 

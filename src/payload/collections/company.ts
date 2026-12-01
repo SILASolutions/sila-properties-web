@@ -142,6 +142,12 @@ export const People: CollectionConfig = withReview({
       relationTo: 'media',
       admin: { description: 'Leave empty to show the "portrait to come" placeholder.' },
     },
+    {
+      name: 'oneLiner',
+      type: 'text',
+      localized: true,
+      admin: { description: 'A founder’s line under the name (the People page).' },
+    },
     { name: 'bio', type: 'textarea', localized: true },
     { name: 'linkedin', type: 'text', label: 'LinkedIn URL' },
     { name: 'order', type: 'number', defaultValue: 0, admin: { position: 'sidebar' } },
