@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { roleAccess } from '../../access/roles'
 import { notesField, stampNotes, utmField } from '../../fields/crm'
 import { exportLeadsCsv } from './export-csv'
+import { leadFromAnswers } from './from-answers'
 import { emitLeadEvents, setSource } from './hooks'
 
 /**
@@ -31,7 +32,7 @@ export const Leads: CollectionConfig = {
   defaultSort: '-createdAt',
   endpoints: [{ path: '/export.csv', method: 'get', handler: exportLeadsCsv }],
   hooks: {
-    beforeChange: [stampNotes, setSource],
+    beforeChange: [stampNotes, setSource, leadFromAnswers],
     afterChange: [emitLeadEvents],
   },
   fields: [

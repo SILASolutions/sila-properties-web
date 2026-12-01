@@ -23,9 +23,19 @@ export const routingField: Field = {
   access: { read: salesField },
   admin: {
     description:
-      'Each enquiry is emailed to the inboxes of the first rule that matches the option chosen in the form’s division field, or else to the default inboxes.',
+      'Each enquiry is emailed to the inboxes of the first rule that matches the option chosen in the form’s routing field (division, unless set below), or else to the default inboxes.',
   },
   fields: [
+    {
+      name: 'field',
+      type: 'text',
+      defaultValue: 'division',
+      label: 'Route on the field',
+      admin: {
+        description:
+          'The name of the form field whose choice picks the rule, e.g. "division" or "project".',
+      },
+    },
     {
       name: 'rules',
       type: 'array',
@@ -40,7 +50,7 @@ export const routingField: Field = {
               required: true,
               admin: {
                 width: '35%',
-                description: 'An option’s value in the division field, such as facilities.',
+                description: 'An option’s value in that field, such as facilities or inner-circle.',
               },
             },
             {

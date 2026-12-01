@@ -83,7 +83,9 @@ export const notifyLeadTask: TaskConfig<{
       : null
 
     if (input.to === 'team') {
-      const option = (lead.answers as Record<string, unknown> | null)?.division
+      // The answer the form routes on: its routing field, or the division (ADR-0006).
+      const field = form?.routing?.field || 'division'
+      const option = (lead.answers as Record<string, unknown> | null)?.[field]
       const to = recipientsFor(form?.routing, typeof option === 'string' ? option : undefined)
       if (!to.length) {
         payload.logger.warn(`Lead ${lead.id}: its form routes it to no inbox.`)
