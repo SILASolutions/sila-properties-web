@@ -2,19 +2,19 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
 /**
- * M13 acceptance, accessibility (BLUEPRINT §11: WCAG 2.2 AA). axe on every route at both frames,
- * on the cookie banner, and on the kitchen sink's blocks in all three themes; then the keyboard
- * through the skip link, the nav's dropdown, the phone menu, the custom select, the leaders'
- * slider and the project map, with a visible focus at each step. (The snap scroller's keys are
- * scroll.e2e.spec.ts's.)
+ * M11 acceptance, accessibility (BLUEPRINT §10: WCAG 2.2 AA; ADR-0010). axe on every route of
+ * this site at both frames (1920 and 390), on the cookie banner, and on the kitchen sink's
+ * blocks in all three themes; then the keyboard through the skip link, the nav's Portfolio
+ * dropdown, the phone menu, the enquiry form's select, the team's slider and the Portfolio's
+ * tabs, with a visible focus at each step.
  */
 test.describe.configure({ timeout: 180_000 })
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
 /**
- * The one accepted exception (ADR-0003 §1): the reference's small orange index numerals (3.1:1
- * on cotton), kept orange and hidden from screen readers. Only those hidden ones are skipped.
+ * The one accepted exception (sila-web ADR-0003 §1, kept here): small Fired Clay index numerals,
+ * hidden from screen readers as decoration. Only those hidden ones are skipped.
  */
 const DECORATIVE_NUMERALS = [
   '.ix[aria-hidden="true"]',
@@ -23,28 +23,27 @@ const DECORATIVE_NUMERALS = [
   '.cyc .sqb[aria-hidden="true"]',
 ]
 
-/** The colour of a form field's top rule once it holds the focus (the reference's indicator). */
-const INK = 'rgb(46, 2, 0)'
+/** The colour of a form field's rule once it holds the focus (Deep Burgundy, the design's). */
+const BURGUNDY = 'rgb(46, 2, 0)'
 const ROUTES = [
   '/',
   '/about',
-  '/services',
-  '/services/facilities',
-  '/services/advisory',
-  '/services/equipment',
-  '/services/food',
-  '/approach',
   '/people',
-  '/clients',
-  '/contact',
+  '/portfolio',
+  '/projects/30-little-gibbs',
+  '/projects/inner-circle',
+  '/projects/shubham',
+  '/projects/sila-tower',
+  '/projects/nine-kemps-corner',
+  '/projects/the-collective',
   '/careers',
-  '/careers/facility-manager-mumbai',
-  '/insights',
-  '/projects',
-  '/projects/altimus-mumbai',
-  '/search?q=campus',
+  '/send-your-cv',
+  '/contact',
+  '/thank-you',
+  '/search?q=inner',
   '/privacy',
   '/terms',
+  '/disclaimer',
   '/no-such-page',
 ]
 
@@ -64,7 +63,7 @@ async function violations(page: Page, include?: string) {
   )
 }
 
-/** The focused element draws the reference's orange focus outline. */
+/** The focused element draws the design's Fired Clay focus outline. */
 async function expectFocusVisible(page: Page) {
   const outline = await page.evaluate(() => {
     const element = document.activeElement as HTMLElement | null
@@ -76,7 +75,7 @@ async function expectFocusVisible(page: Page) {
 }
 
 for (const [width, height] of [
-  [1440, 900],
+  [1920, 1080],
   [390, 844],
 ] as const) {
   test(`axe finds nothing on any route at ${width}`, async ({ page }) => {
@@ -111,7 +110,7 @@ test.describe('the cookie banner', () => {
 test('the kitchen sink’s blocks pass axe in all three themes', async ({ page }) => {
   test.skip(Boolean(process.env.PREVIEW_URL), 'The kitchen sink is development only.')
   test.setTimeout(600_000)
-  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.setViewportSize({ width: 1920, height: 1080 })
   await page.goto('/_kitchen-sink/blocks?still', { timeout: 180_000 })
   // Each block shows three times, once per theme, so ids repeat by design on this page alone.
   const found = (await violations(page)).filter((line) => !line.startsWith('duplicate-id'))
@@ -131,20 +130,20 @@ test.describe('the keyboard', () => {
   })
 
   test('the nav’s dropdown opens, is walked and closes from the keyboard', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.setViewportSize({ width: 1920, height: 1080 })
     await page.goto(still('/about'))
-    const services = page.locator('header.nav').getByRole('button', { name: /^Services/ })
-    await services.focus()
+    const portfolio = page.locator('header.nav').getByRole('button', { name: /^Portfolio/ })
+    await portfolio.focus()
     await expectFocusVisible(page)
     await page.keyboard.press('Enter')
-    await expect(services).toHaveAttribute('aria-expanded', 'true')
-    const panel = page.getByRole('region', { name: 'Services' })
+    await expect(portfolio).toHaveAttribute('aria-expanded', 'true')
+    const panel = page.getByRole('region', { name: 'Portfolio' })
     await page.keyboard.press('Tab')
     expect(await panel.evaluate((element) => element.contains(document.activeElement))).toBe(true)
     await expectFocusVisible(page)
     await page.keyboard.press('Escape')
-    await expect(services).toHaveAttribute('aria-expanded', 'false')
-    await expect(services).toBeFocused()
+    await expect(portfolio).toHaveAttribute('aria-expanded', 'false')
+    await expect(portfolio).toBeFocused()
   })
 
   test('the phone menu keeps the keyboard inside, and Escape returns it', async ({ page }) => {
@@ -170,44 +169,46 @@ test.describe('the keyboard', () => {
     await expect(menu).toBeFocused()
   })
 
-  test('the custom select is chosen from the keyboard', async ({ page }) => {
+  test('the enquiry form’s select is chosen from the keyboard', async ({ page }) => {
     await page.goto(still('/contact'))
-    const form = page.locator('form.cf')
-    const select = form.getByRole('button', { name: /Division of Interest/ })
-    // A form field shows the focus as the reference does: its top rule turns from a hairline to ink.
+    const form = page.locator('form.qf')
+    const select = form.getByRole('button', { name: /^I am a/ })
+    // A field shows the focus as the design does: its rule turns Deep Burgundy.
     const field = select.locator('..')
-    await expect(field).not.toHaveCSS('border-top-color', INK)
+    await expect(field).not.toHaveCSS('border-bottom-color', BURGUNDY)
     await select.focus()
-    await expect(field).toHaveCSS('border-top-color', INK)
+    await expect(field).toHaveCSS('border-bottom-color', BURGUNDY)
     await page.keyboard.press('ArrowDown')
     await expect(select).toHaveAttribute('aria-expanded', 'true')
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
     await expect(select).toHaveAttribute('aria-expanded', 'false')
     await expect(select).toBeFocused()
-    await expect(form.locator('.sel-btn .sv')).not.toHaveClass(/ph-t/)
+    await expect(form.locator('input[name="iAm"]')).not.toHaveValue('')
   })
 
-  test('the leaders’ slider moves with the arrow keys', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto(still('/about'))
-    const slider = page.getByRole('region', { name: /Leadership team/ })
-    await slider.focus()
+  test('the team’s slider moves with the arrow keys', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto(still('/people'))
+    const slider = page.locator('.sl').first()
+    const window = slider.locator('.sl-win')
+    await window.focus()
     await expectFocusVisible(page)
-    const before = await slider.evaluate((element) => element.scrollLeft)
+    const count = slider.locator('.sl-count')
+    const before = await count.textContent()
     await page.keyboard.press('ArrowRight')
-    await expect
-      .poll(() => slider.evaluate((element) => element.scrollLeft))
-      .toBeGreaterThan(before)
+    await expect(count).not.toHaveText(before ?? '')
   })
 
-  test('a city on the project map is chosen from the keyboard', async ({ page }) => {
-    await page.goto(still('/projects'))
-    const mumbai = page.getByRole('button', { name: /^Projects in Mumbai/ })
-    await mumbai.focus()
+  test('the Portfolio’s tabs are chosen from the keyboard', async ({ page }) => {
+    await page.goto(still('/portfolio'))
+    const tab = page
+      .getByRole('group', { name: 'Filter the portfolio' })
+      .getByRole('button', { name: /^Second Homes/ })
+    await tab.focus()
     await expectFocusVisible(page)
     await page.keyboard.press('Enter')
-    await expect(mumbai).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('.pcount')).toHaveText(/^14 of /)
+    await expect(tab).toHaveAttribute('aria-pressed', 'true')
+    await expect(page).toHaveURL(/category=second-homes/)
   })
 })

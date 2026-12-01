@@ -467,10 +467,17 @@
   }
   .fdr-c > h3 {
     margin-top: calc(50 * var(--k));
+  }
+  /* Drawn on Deep Burgundy: the names in white, the roles in Fired Clay. On a light ground they
+     take Burgundy and Terracotta, as the other labels do (M11, axe). */
+  .dark .fdr-c > h3 {
     color: var(--white);
   }
   .fdr-r {
     margin-top: calc(14 * var(--k));
+    color: var(--terracotta);
+  }
+  .dark .fdr-r {
     color: var(--clay);
   }
   .fdr-c > .t28 {
@@ -502,7 +509,7 @@
     background: var(--ivory);
     font-family: var(--font-display);
     font-size: calc(96 * var(--k));
-    color: var(--champagne);
+    color: var(--text-3);
   }
   .tm-c > h3 {
     margin-top: calc(24 * var(--k));
@@ -614,8 +621,12 @@
   .ty > h2 {
     margin-top: calc(64 * var(--k));
     font-size: max(var(--min-text), calc(168 * var(--k)));
-    color: var(--white);
     text-wrap: balance;
+  }
+  /* White on Deep Burgundy, as drawn; the ground's own text colour elsewhere. */
+  .ty.dark > h1,
+  .ty.dark > h2 {
+    color: var(--white);
   }
   /* The 404 (no design) adds a label between the square and the title. */
   .ty > .ty-l {

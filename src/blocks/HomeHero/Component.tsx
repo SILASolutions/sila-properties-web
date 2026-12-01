@@ -30,7 +30,9 @@ export async function HomeHeroBlock({
   const phone = mediaImage(mobileImage)
 
   return (
-    <Section {...sectionProps(section)} grid className="hh">
+    // Always on its photo fading to Burgundy, so always the dark ground's colours, whatever theme
+    // the section is given (as the project hero).
+    <Section {...sectionProps(section)} theme="burgundy" grid className="hh">
       {photo ? (
         <Media image={photo} mobileImage={phone} className="hh-ph" priority sizes="100vw" />
       ) : null}

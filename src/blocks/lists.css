@@ -297,6 +297,24 @@
     border-color: var(--burgundy);
     background: var(--limestone);
   }
+  /* The design draws the journey on Deep Burgundy. On a light ground the year is Terracotta and
+     the milestones fade less, so each still reads at 4.5:1 (M11, axe; ADR-0010). */
+  .limestone .jy-y,
+  .ivory .jy-y {
+    color: var(--terracotta);
+  }
+  .limestone .jy-l li,
+  .ivory .jy-l li {
+    opacity: 0.65;
+  }
+  .limestone .jy-l li.past,
+  .ivory .jy-l li.past {
+    opacity: 0.82;
+  }
+  .limestone .jy-l li.on,
+  .ivory .jy-l li.on {
+    opacity: 1;
+  }
 
   @media (max-width: 760px) {
     .jy {
