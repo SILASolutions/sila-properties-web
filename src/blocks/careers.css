@@ -249,7 +249,11 @@
     position: relative;
     margin-left: calc(820 * var(--k));
     height: calc(560 * var(--k));
-    background: url('/patterns/pattern-lattice-champagne.jpg') 0 0 / calc(1085 * var(--k)) auto;
+    background: image-set(
+        url('/patterns/pattern-lattice-champagne.webp') type('image/webp'),
+        url('/patterns/pattern-lattice-champagne.jpg') type('image/jpeg')
+      )
+      0 0 / calc(1085 * var(--k)) auto;
   }
   .ofm-m iframe {
     position: absolute;

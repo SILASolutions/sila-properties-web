@@ -38,7 +38,9 @@ const geist = localFont({
  * --font-display, so the licensed face drops in there. Served from this site.
  */
 const marcellus = localFont({
-  src: [{ path: '../../../design/fonts/Marcellus-Regular.ttf', weight: '400', style: 'normal' }],
+  // WOFF of the same font (every glyph kept): 22 KB where the TTF is 46 (M11). The TTF stays for
+  // the share card, which reads TTF.
+  src: [{ path: '../../../design/fonts/Marcellus-Regular.woff', weight: '400', style: 'normal' }],
   variable: '--font-marcellus',
   display: 'swap',
 })

@@ -374,7 +374,11 @@
     background: var(--ivory);
   }
   .qb-strip::after {
-    background: url('/patterns/pattern-maze-ivory.jpg') 0 0 / calc(1085 * var(--k)) auto repeat;
+    background: image-set(
+        url('/patterns/pattern-maze-ivory.webp') type('image/webp'),
+        url('/patterns/pattern-maze-ivory.jpg') type('image/jpeg')
+      )
+      0 0 / calc(1085 * var(--k)) auto repeat;
     opacity: 0.42;
   }
   .qb figure {

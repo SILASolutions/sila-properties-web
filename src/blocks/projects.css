@@ -311,7 +311,11 @@
   }
   .pfg-tbc {
     position: relative;
-    background: url('/patterns/pattern-lattice-champagne.jpg') 0 0 / calc(1085 * var(--k)) auto;
+    background: image-set(
+        url('/patterns/pattern-lattice-champagne.webp') type('image/webp'),
+        url('/patterns/pattern-lattice-champagne.jpg') type('image/jpeg')
+      )
+      0 0 / calc(1085 * var(--k)) auto;
   }
   .pfg-tbc .cap {
     position: absolute;
