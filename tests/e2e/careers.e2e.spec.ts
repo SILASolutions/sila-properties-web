@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type { Payload } from 'payload'
 
+import { endOfDayInIndia } from '../../src/lib/careers/job-posting'
 import type { Application, Job, User } from '../../src/payload-types'
 import { minimalPdf } from '../fixtures/minimal-pdf'
 import { freshIp } from '../fixtures/test-ip'
@@ -9,10 +10,11 @@ import { fromTheSite } from './from-the-site'
 import { MAILPIT_URL } from './mailpit'
 
 /**
- * M9 acceptance: the careers pages show the open roles (pnpm seed's three samples) and filter
- * them; a job's page carries valid JobPosting data; an application with a CV goes through end to
- * end, and its confirmation arrives (Mailpit); the CV's address answers HR only; HR sees the
- * pipeline.
+ * M7 acceptance (ADR-0007): /careers draws an open role as the design's row, and its Apply leads
+ * to the role's form; a role's page carries valid JobPosting data; an application with a CV goes
+ * through end to end, and its confirmation arrives (Mailpit); the CV's address answers HR only;
+ * HR sees the pipeline. The seed has no roles (none are invented), so the spec opens its own and
+ * removes it after.
  */
 test.describe.configure({ mode: 'serial', timeout: 120_000 })
 
@@ -20,17 +22,71 @@ const MAILPIT = MAILPIT_URL
 const RUN = Date.now().toString(36)
 const PASSWORD = `E2e-${RUN}-pass!`
 const APPLICANT = `e2e-applicant-${RUN}@example.test`
-const SLUG = 'facility-manager-mumbai'
+const SLUG = `e2e-role-${RUN}`
+const TITLE = `Project manager ${RUN}`
+// Open for another 90 days, through the end of that day in India.
+const CLOSES = new Date(Date.now() + 90 * 86_400_000).toISOString().slice(0, 10)
 
 let cms: Payload
 let job: Job
+
+/** Writes from this process don't reach the site's cache: ask the site to refresh it. */
+async function refreshSite(baseURL: string | undefined) {
+  const response = await fetch(new URL('/api/site/revalidate', baseURL), {
+    method: 'POST',
+    headers: { authorization: `Bearer ${process.env.CRON_SECRET}` },
+  })
+  expect(response.ok, 'POST /api/site/revalidate (CRON_SECRET)').toBe(true)
+}
 const users: Record<'hr' | 'editor', User | undefined> = { hr: undefined, editor: undefined }
 
-test.beforeAll(async () => {
+test.beforeAll(async ({ baseURL }) => {
   test.setTimeout(120_000)
   cms = await localPayload()
-  job = (await cms.find({ collection: 'jobs', where: { slug: { equals: SLUG } } })).docs[0]!
-  expect(job, 'the sample jobs (pnpm seed)').toBeTruthy()
+  job = await cms.create({
+    collection: 'jobs',
+    data: {
+      title: TITLE,
+      team: 'Projects',
+      city: 'Mumbai',
+      type: 'full-time',
+      experience: '8 to 12 years',
+      status: 'open',
+      closingDate: `${CLOSES}T00:00:00.000Z`,
+      slug: SLUG,
+      description: {
+        root: {
+          type: 'root',
+          version: 1,
+          direction: 'ltr',
+          format: '',
+          indent: 0,
+          children: [
+            {
+              type: 'paragraph',
+              version: 1,
+              direction: 'ltr',
+              format: '',
+              indent: 0,
+              textFormat: 0,
+              children: [
+                {
+                  type: 'text',
+                  version: 1,
+                  text: 'Lead a residential project from design to handover.',
+                  format: 0,
+                  detail: 0,
+                  mode: 'normal',
+                  style: '',
+                },
+              ],
+            },
+          ],
+        },
+      },
+    },
+  })
+  await refreshSite(baseURL)
   for (const role of ['hr', 'editor'] as const) {
     users[role] = await cms.create({
       collection: 'users',
@@ -45,7 +101,7 @@ test.beforeAll(async () => {
   }
 })
 
-test.afterAll(async () => {
+test.afterAll(async ({ baseURL }) => {
   if (!cms) return
   const { docs } = await cms.find({
     collection: 'applications',
@@ -60,35 +116,42 @@ test.afterAll(async () => {
   for (const user of Object.values(users)) {
     if (user) await cms.delete({ collection: 'users', id: user.id }).catch(() => {})
   }
+  if (job) {
+    await cms.delete({ collection: 'jobs', id: job.id }).catch(() => {})
+    await refreshSite(baseURL).catch(() => {})
+  }
 })
 
-test('/careers lists the open roles and filters them', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
+test('/careers draws the open role as the design’s row; Apply leads to its form', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1920, height: 1080 })
   await page.goto('/careers?still')
-  const rows = page.locator('.jr:not([hidden])')
-  await expect(rows).toHaveCount(3)
-  await page.getByRole('button', { name: /^Division/ }).click()
-  await page.getByRole('option', { name: 'FFS Food Services' }).click()
-  await expect(rows).toHaveCount(1)
-  await expect(rows.first()).toContainText('Catering Supervisor')
-  await page.getByRole('button', { name: /^Type/ }).click()
-  await page.getByRole('option', { name: 'Full time' }).click()
-  await expect(rows).toHaveCount(0)
-  await expect(page.getByRole('status')).toHaveText('No roles match these filters.')
+  const row = page.locator('.jr', { hasText: TITLE })
+  await expect(row).toBeVisible()
+  await expect(row.locator('.jr-t')).toHaveText('Projects')
+  await expect(row.locator('.jr-m > span')).toHaveText(['Mumbai', 'Full time'])
+  // The design draws no filters.
+  await expect(page.locator('.jf')).toHaveCount(0)
+  await row.getByRole('link', { name: 'Apply' }).click()
+  await expect(page).toHaveURL(new RegExp(`/careers/${SLUG}#apply$`))
+  await expect(page.locator('form.ap')).toBeVisible()
 })
 
-test('a job’s page has its details and JobPosting data Google requires', async ({ page }) => {
+test('a role’s page has its details and JobPosting data Google requires', async ({ page }) => {
   await page.goto(`/careers/${SLUG}?still`)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Facility Manager')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(TITLE)
+  const crumbs = page.locator('nav.bc')
+  await expect(crumbs.getByRole('link')).toHaveText(['Home', 'Careers'])
   const data = JSON.parse(
     (await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}',
   ) as Record<string, unknown>
   expect(data).toMatchObject({
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
-    title: 'Facility Manager',
+    title: TITLE,
     employmentType: 'FULL_TIME',
-    validThrough: '2027-03-31T23:59:59+05:30',
+    validThrough: endOfDayInIndia(`${CLOSES}T00:00:00.000Z`),
     directApply: true,
     hiringOrganization: { '@type': 'Organization' },
     jobLocation: { '@type': 'Place', address: { addressLocality: 'Mumbai', addressCountry: 'IN' } },
@@ -103,18 +166,18 @@ test('an application with a CV goes through, and its confirmation arrives', asyn
   const page = await context.newPage()
   await page.goto(`/careers/${SLUG}?still`)
   const form = page.locator('form.ap')
-  await form.getByLabel('Name').fill('Asha E2E')
-  await form.getByLabel('Email').fill(APPLICANT)
-  await form.getByLabel('Current role').fill('Assistant Facility Manager')
-  await form.getByRole('button', { name: /Send Application/ }).click()
+  await form.getByLabel('Full name').fill('Asha E2E')
+  await form.getByLabel('Email address').fill(APPLICANT)
+  await form.getByLabel('Current role').fill('Assistant project manager')
+  await form.getByRole('button', { name: /Send application/ }).click()
   await expect(form.locator('.err-t')).toHaveText('Please attach your CV.')
-  await form.getByLabel('CV', { exact: true }).setInputFiles({
+  await form.getByLabel('Attach your CV').setInputFiles({
     name: 'Asha CV.pdf',
     mimeType: 'application/pdf',
     buffer: Buffer.from(minimalPdf()),
   })
   await form.getByRole('checkbox').check()
-  await form.getByRole('button', { name: /Send Application/ }).click()
+  await form.getByRole('button', { name: /Send application/ }).click()
   await expect(form.getByRole('status')).toHaveText(
     'Thank you, Asha. We have received your application.',
     { timeout: 30_000 },

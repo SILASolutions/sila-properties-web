@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+
 import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
 import { revealDelay } from '@/design/primitives/RowList'
@@ -13,8 +15,8 @@ import { applyContext } from './apply-context'
 import { ApplyForm } from './Component.client'
 
 /**
- * The careers application on a band (M9): the title and copy on five columns, the form on six,
- * as the enquiry band lays them out (`.enq`).
+ * The careers application on a band (M7): the enquiry band's layout (`.enq`), the heading
+ * centred over the form, three fields to a row. The form's words are Module Strings' (Careers).
  */
 export async function CareersApplyBlock({
   label,
@@ -38,11 +40,16 @@ export async function CareersApplyBlock({
     >
       <div className="el">
         {label ? <Label className="rv">{text(label)}</Label> : null}
-        <BlockTitle isFirst={isFirst} className="t48 lead48 rv" style={rd(1)}>
-          <HeadlineText text={lines(text(title)).join(' ')} />
+        <BlockTitle isFirst={isFirst} className="t88 rv" style={rd(1)}>
+          {lines(text(title)).map((line, i) => (
+            <Fragment key={i}>
+              {i ? <br /> : null}
+              <HeadlineText text={line} />
+            </Fragment>
+          ))}
         </BlockTitle>
         {body ? (
-          <p className="b14 m rv" style={rd(2)}>
+          <p className="b24 rv" style={rd(2)}>
             {text(body)}
           </p>
         ) : null}

@@ -10,6 +10,8 @@ import * as migration_20261130_135945_m4_careers_contact_blocks from './20261130
 import * as migration_20261130_140425_m4_thank_you from './20261130_140425_m4_thank_you';
 import * as migration_20261130_141414_m5_gallery_strings from './20261130_141414_m5_gallery_strings';
 import * as migration_20261130_142050_m6_routing_field from './20261130_142050_m6_routing_field';
+import * as migration_20261130_143522_m7a_careers_drops from './20261130_143522_m7a_careers_drops';
+import * as migration_20261130_143538_m7b_careers_adds from './20261130_143538_m7b_careers_adds';
 
 export const migrations = [
   {
@@ -70,6 +72,16 @@ export const migrations = [
   {
     up: migration_20261130_142050_m6_routing_field.up,
     down: migration_20261130_142050_m6_routing_field.down,
-    name: '20261130_142050_m6_routing_field'
+    name: '20261130_142050_m6_routing_field',
+  },
+  {
+    up: migration_20261130_143522_m7a_careers_drops.up,
+    down: migration_20261130_143522_m7a_careers_drops.down,
+    name: '20261130_143522_m7a_careers_drops',
+  },
+  {
+    up: migration_20261130_143538_m7b_careers_adds.up,
+    down: migration_20261130_143538_m7b_careers_adds.down,
+    name: '20261130_143538_m7b_careers_adds'
   },
 ];

@@ -1321,6 +1321,10 @@ export interface Form {
 export interface Job {
   id: number;
   title: string;
+  /**
+   * The team the role sits in, as the list of open roles shows it.
+   */
+  team?: string | null;
   division?: (number | null) | Division;
   city?: string | null;
   type?: ('full-time' | 'contract' | 'internship') | null;
@@ -2022,11 +2026,11 @@ export interface InsightsGridBlock {
  */
 export interface JobsListBlock {
   header?: BlockHeader;
-  /**
-   * Only this division’s jobs. Empty: all.
-   */
-  division?: (number | null) | Division;
   limit?: number | null;
+  /**
+   * Team, city and type filters over the roles. The design shows none; turn them on when there are many roles.
+   */
+  filters?: boolean | null;
   /**
    * Shown on a panel when there is nothing to list.
    */
@@ -2138,6 +2142,9 @@ export interface CareersBandBlock {
  */
 export interface CareersApplyBlock {
   label?: string | null;
+  /**
+   * In capitals; a new line starts a new line.
+   */
   title: string;
   body?: string | null;
   section?: SectionSettings;
@@ -3371,8 +3378,8 @@ export interface InsightsGridBlockSelect<T extends boolean = true> {
  */
 export interface JobsListBlockSelect<T extends boolean = true> {
   header?: T | BlockHeaderSelect<T>;
-  division?: T;
   limit?: T;
+  filters?: T;
   emptyText?: T;
   emptyCta?: T | CtaFieldSelect<T>;
   moreText?: T;
@@ -3806,6 +3813,7 @@ export interface ClientsSelect<T extends boolean = true> {
  */
 export interface JobsSelect<T extends boolean = true> {
   title?: T;
+  team?: T;
   division?: T;
   city?: T;
   type?: T;
@@ -4932,36 +4940,43 @@ export interface UiString {
 export interface ModuleString {
   id: number;
   careers: {
-    filterDivision: string;
+    filterTeam: string;
     filterCity: string;
     filterType: string;
-    allDivisions: string;
+    allTeams: string;
     allCities: string;
     allTypes: string;
     fullTime: string;
     contract: string;
     internship: string;
     noMatch: string;
-    viewRole: string;
+    /**
+     * The button on each open role.
+     */
+    apply: string;
+    /**
+     * A role’s breadcrumb, between Home and the role.
+     */
+    careers: string;
     experience: string;
     openings: string;
     closes: string;
-    allRoles: string;
     applyLabel: string;
+    /**
+     * A role’s form heading; a new line starts a new line.
+     */
     applyTitle: string;
     applyLede: string;
     name: string;
-    namePlaceholder: string;
     email: string;
-    emailPlaceholder: string;
     phone: string;
+    /**
+     * The hint at the right of the phone field.
+     */
     phonePlaceholder: string;
     city: string;
-    cityPlaceholder: string;
     currentRole: string;
-    currentRolePlaceholder: string;
     cv: string;
-    cvPlaceholder: string;
     cvHint: string;
     coverNote: string;
     coverNotePlaceholder: string;
@@ -5463,36 +5478,31 @@ export interface ModuleStringsSelect<T extends boolean = true> {
   careers?:
     | T
     | {
-        filterDivision?: T;
+        filterTeam?: T;
         filterCity?: T;
         filterType?: T;
-        allDivisions?: T;
+        allTeams?: T;
         allCities?: T;
         allTypes?: T;
         fullTime?: T;
         contract?: T;
         internship?: T;
         noMatch?: T;
-        viewRole?: T;
+        apply?: T;
+        careers?: T;
         experience?: T;
         openings?: T;
         closes?: T;
-        allRoles?: T;
         applyLabel?: T;
         applyTitle?: T;
         applyLede?: T;
         name?: T;
-        namePlaceholder?: T;
         email?: T;
-        emailPlaceholder?: T;
         phone?: T;
         phonePlaceholder?: T;
         city?: T;
-        cityPlaceholder?: T;
         currentRole?: T;
-        currentRolePlaceholder?: T;
         cv?: T;
-        cvPlaceholder?: T;
         cvHint?: T;
         coverNote?: T;
         coverNotePlaceholder?: T;

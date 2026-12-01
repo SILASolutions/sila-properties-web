@@ -160,31 +160,23 @@
     color: var(--clay);
   }
 
-  /* On ink and navy grounds. */
-  .dark .pgr b,
-  .navy .pgr b {
+  /* On a dark ground. */
+  .dark .pgr b {
     background: var(--dark-grid);
   }
-  .dark .pgr b.l,
-  .navy .pgr b.l {
+  .dark .pgr b.l {
     background: var(--limestone);
   }
   .dark .pmc,
-  .navy .pmc,
   .dark .pclr,
-  .navy .pclr,
-  .dark .pcd .pct,
-  .navy .pcd .pct {
+  .dark .pcd .pct {
     color: var(--on-dark-2);
   }
   .dark .pmc.on,
-  .navy .pmc.on,
-  .dark .pmc:hover,
-  .navy .pmc:hover {
+  .dark .pmc:hover {
     color: var(--limestone);
   }
-  .dark .pcd,
-  .navy .pcd {
+  .dark .pcd {
     border-color: var(--rule-dark);
   }
 

@@ -7,7 +7,6 @@ import { track } from '@/analytics/track'
 import { Button } from '@/design/primitives/Button'
 import type { ApplyResult } from '@/lib/careers/apply'
 import { CV_ACCEPT, checkCvFile, type CvError } from '@/lib/careers/cv'
-import { cx } from '@/lib/cx'
 import { messageFor, thanksFor } from '@/lib/forms/messages'
 import { checkField, type FieldError, type InputField } from '@/lib/forms/rules'
 import { useTurnstile } from '@/lib/forms/turnstile-client'
@@ -15,10 +14,11 @@ import { useTurnstile } from '@/lib/forms/turnstile-client'
 import type { ApplyContext } from './apply-context'
 
 /**
- * The careers application (M9, BLUEPRINT §8.2), in the enquiry forms' styling and behaviour:
- * the first field that's wrong is marked, focused and explained, then the form posts its fields
- * and CV to /api/careers/apply and gives way to the thank-you. The CV's size and type are
- * checked here first; the server checks them again, with the file's own bytes.
+ * The careers application (M7), in the enquiry form's look and behaviour: each label sits in its
+ * field's row and rises once it's filled, three fields to a row; the first field that's wrong is
+ * marked, focused and explained; then the form posts its fields and CV to /api/careers/apply and
+ * gives way to the thank-you. The CV's size and type are checked here first; the server checks
+ * them again, with the file's own bytes.
  */
 const RULES: InputField[] = [
   { blockType: 'text', name: 'name', required: true },
@@ -83,9 +83,10 @@ export function ApplyForm({
     const root = form.current
     if (!root) return
     root.querySelectorAll('.f.err').forEach((el) => el.classList.remove('err'))
-    root.querySelectorAll('[aria-invalid]').forEach((el) => {
+    root.querySelectorAll<HTMLElement>('[aria-invalid]').forEach((el) => {
       el.removeAttribute('aria-invalid')
-      el.removeAttribute('aria-describedby')
+      if (el.dataset.hint) el.setAttribute('aria-describedby', el.dataset.hint)
+      else el.removeAttribute('aria-describedby')
     })
     if (!field) return
     const control = [...root.querySelectorAll<HTMLElement>('[name]')].find(
@@ -93,7 +94,10 @@ export function ApplyForm({
     )
     control?.closest('.f')?.classList.add('err')
     control?.setAttribute('aria-invalid', 'true')
-    control?.setAttribute('aria-describedby', errorId)
+    control?.setAttribute(
+      'aria-describedby',
+      [errorId, control.dataset.hint].filter(Boolean).join(' '),
+    )
     control?.focus()
   }
 
@@ -166,16 +170,17 @@ export function ApplyForm({
 
   const field = (
     key: 'name' | 'email' | 'phone' | 'city' | 'currentRole',
-    options: { wide?: boolean; type?: string; autoComplete?: string; required?: boolean } = {},
+    options: { type?: string; autoComplete?: string; required?: boolean; hint?: string } = {},
   ) => (
-    <div className={cx('f', options.wide && 'w')}>
+    <div className="f" data-required={options.required ? '' : undefined}>
       <label htmlFor={`${id}-${key}`}>{careers[key]}</label>
       <input
         id={`${id}-${key}`}
         name={key}
         type={options.type ?? 'text'}
         autoComplete={options.autoComplete}
-        placeholder={careers[`${key}Placeholder`]}
+        // A space keeps the label in the row until the field is filled (forms.css).
+        placeholder={options.hint ?? ' '}
         required={options.required}
       />
     </div>
@@ -193,25 +198,27 @@ export function ApplyForm({
     >
       {field('name', { autoComplete: 'name', required: true })}
       {field('email', { type: 'email', autoComplete: 'email', required: true })}
-      {field('phone', { type: 'tel', autoComplete: 'tel' })}
+      {field('phone', { type: 'tel', autoComplete: 'tel', hint: careers.phonePlaceholder })}
       {field('city', { autoComplete: 'address-level2' })}
-      {field('currentRole', { wide: true, autoComplete: 'organization-title' })}
-      <div className="f w file">
+      {field('currentRole', { autoComplete: 'organization-title' })}
+      <div className="f file" data-required="" data-filled={file ? '' : undefined}>
         <label htmlFor={`${id}-cv`}>{careers.cv}</label>
-        <span className="fv">
-          <input
-            id={`${id}-cv`}
-            name="cv"
-            type="file"
-            accept={CV_ACCEPT}
-            required
-            onChange={pick}
-          />
-          <span className={cx('fn', !file && 'ph-t')} aria-hidden="true">
-            {file || careers.cvPlaceholder}
-          </span>
+        <input
+          id={`${id}-cv`}
+          name="cv"
+          type="file"
+          accept={CV_ACCEPT}
+          required
+          onChange={pick}
+          aria-describedby={`${id}-cv-hint`}
+          data-hint={`${id}-cv-hint`}
+        />
+        <span className="fn" aria-hidden="true">
+          {file}
         </span>
-        <span className="b12 m">{careers.cvHint}</span>
+        <span className="fh" id={`${id}-cv-hint`}>
+          {careers.cvHint}
+        </span>
       </div>
       <div className="f w">
         <label htmlFor={`${id}-coverNote`}>{careers.coverNote}</label>

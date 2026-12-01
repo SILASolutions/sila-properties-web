@@ -35,8 +35,7 @@
     padding-top: calc(16 * var(--k));
     margin-bottom: calc(28 * var(--k));
   }
-  .dark .ni,
-  .navy .ni {
+  .dark .ni {
     border-top-color: var(--rule-dark);
   }
   .ni .nf {

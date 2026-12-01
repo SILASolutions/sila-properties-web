@@ -41,8 +41,7 @@
   .srow:last-child {
     border-bottom: 1px solid var(--rule);
   }
-  .dark .srow,
-  .navy .srow {
+  .dark .srow {
     border-color: var(--rule-dark);
   }
   .srow .l {
@@ -109,12 +108,10 @@
     color: var(--limestone);
     border-color: var(--burgundy);
   }
-  .dark .lsl .arw button,
-  .navy .lsl .arw button {
+  .dark .lsl .arw button {
     border-color: var(--rule-dark);
   }
-  .dark .lsl .arw button:hover:not(:disabled),
-  .navy .lsl .arw button:hover:not(:disabled) {
+  .dark .lsl .arw button:hover:not(:disabled) {
     background: var(--limestone);
     color: var(--burgundy);
     border-color: var(--limestone);
@@ -163,8 +160,7 @@
     align-items: flex-end;
     padding: 14px;
   }
-  .dark .pt,
-  .navy .pt {
+  .dark .pt {
     background: var(--dark-ph);
   }
   .ldr h3 {
@@ -194,12 +190,10 @@
       left 0.4s var(--ease),
       width 0.4s var(--ease);
   }
-  .dark .lsl .bar,
-  .navy .lsl .bar {
+  .dark .lsl .bar {
     background: var(--rule-dark);
   }
-  .dark .lsl .bar i,
-  .navy .lsl .bar i {
+  .dark .lsl .bar i {
     background: var(--limestone);
   }
 

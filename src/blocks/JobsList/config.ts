@@ -5,24 +5,21 @@ import { blockIntro } from '@/payload/fields/block-intro'
 import { ctaField } from '@/payload/fields/cta'
 import { sectionSettingsWith } from '@/payload/fields/section-settings'
 
-/** Open jobs with filters and a "no openings" state (BLUEPRINT §6.4, block 32). Completed in M9; until then it lists open jobs. */
+/**
+ * Open roles (reference/v7 d-careers-1, M7): a row per open job, from Jobs; a panel when there
+ * are none; a line under the list. Filters only when asked for (the design draws none).
+ */
 export const JobsListBlock: Block = {
   slug: 'jobsList',
   interfaceName: 'JobsListBlock',
   labels: { singular: 'Jobs list', plural: 'Jobs lists' },
   admin: { group: 'Collections' },
   fields: [
-    blockIntro('Open jobs, from Jobs, with filters and a message when there are none.'),
+    blockIntro('Open roles, from Jobs, with a panel when there are none.'),
     blockHeader('stacked'),
     {
       type: 'row',
       fields: [
-        {
-          name: 'division',
-          type: 'relationship',
-          relationTo: 'divisions',
-          admin: { width: '50%', description: 'Only this division’s jobs. Empty: all.' },
-        },
         {
           name: 'limit',
           type: 'number',
@@ -30,6 +27,17 @@ export const JobsListBlock: Block = {
           max: 50,
           defaultValue: 10,
           admin: { width: '50%' },
+        },
+        {
+          name: 'filters',
+          type: 'checkbox',
+          label: 'Show filters',
+          defaultValue: false,
+          admin: {
+            width: '50%',
+            description:
+              'Team, city and type filters over the roles. The design shows none; turn them on when there are many roles.',
+          },
         },
       ],
     },

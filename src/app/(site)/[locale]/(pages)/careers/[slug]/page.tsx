@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { cache } from 'react'
+import { Fragment, cache } from 'react'
 
+import { lines } from '@/blocks/content'
 import { applyContext } from '@/blocks/CareersApply/apply-context'
 import { ApplyForm } from '@/blocks/CareersApply/Component.client'
-import { ArrowLink } from '@/design/primitives/ArrowLink'
+import { Button } from '@/design/primitives/Button'
 import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
 import { Prose } from '@/design/primitives/Prose'
 import { Section } from '@/design/primitives/Section'
+import { SmartLink } from '@/design/primitives/SmartLink'
 import { isLocale, type Locale } from '@/i18n/config'
 import { jobPostingLd, ldJson } from '@/lib/careers/job-posting'
 import { plainText } from '@/lib/careers/plain-text'
@@ -17,12 +19,11 @@ import { getServerSideURL } from '@/lib/get-url'
 import { localizePath } from '@/lib/links'
 import { docMetadata } from '@/lib/seo/metadata'
 import { decodeSegment, PayloadRedirects } from '@/lib/redirects/PayloadRedirects'
-import type { Division } from '@/payload-types'
 import { StaffBar } from '@/visual-editor/StaffBar'
 
 type Args = { params: Promise<{ locale: string; slug: string }> }
 
-/** A job type's words, from UI Strings. */
+/** A job type's words, from Module Strings. */
 const TYPE_STRING = {
   'full-time': 'fullTime',
   contract: 'contract',
@@ -33,7 +34,7 @@ const TYPE_STRING = {
 const jobBySlug = cache(async (slug: string, locale: Locale) => {
   const [job] = await getCollection('jobs', locale, {
     where: { slug: { equals: decodeURIComponent(slug) } },
-    depth: 1,
+    depth: 0,
   })
   return job ?? null
 })
@@ -41,9 +42,13 @@ const jobBySlug = cache(async (slug: string, locale: Locale) => {
 const pathOf = (slug: string) => `/careers/${slug}`
 
 /**
- * A job's page (M9, BLUEPRINT §8.2): the role and its facts, the description, and the
- * application form on the enquiry band's layout; JobPosting structured data for Google for Jobs.
- * No reference design: built from the site's blocks, primitives and tokens (ADR-0001).
+ * A role's page (M7). The design draws none, so it's built from the design's own parts
+ * (ADR-0007):
+ * - the page hero's layout (`.pgh`): the breadcrumb, the team as its label, the title in
+ *   capitals, city and type as the sub-label, and the facts with Apply at the copy column;
+ * - the description in the reading column;
+ * - the application on the enquiry band's layout.
+ * JobPosting structured data for Google for Jobs.
  */
 export default async function JobPage({ params }: Args) {
   const { locale, slug } = await params
@@ -52,14 +57,14 @@ export default async function JobPage({ params }: Args) {
   // Not (or no longer) here: an address moved in Admin → Redirects goes on, the rest is a 404.
   if (!job) return <PayloadRedirects url={`/careers/${decodeSegment(slug)}`} />
 
-  const [strings, settings, stats, context] = await Promise.all([
+  const [strings, ui, settings, stats, context] = await Promise.all([
     getGlobal('module-strings', locale),
+    getGlobal('ui-strings', locale),
     getGlobal('site-settings', locale),
     getStatValues(locale),
     applyContext(locale),
   ])
   const words = strings.careers
-  const division = typeof job.division === 'object' ? (job.division as Division | null) : null
   const site = getServerSideURL()
   const date = (value: string) =>
     new Intl.DateTimeFormat('en-IN', {
@@ -68,14 +73,16 @@ export default async function JobPage({ params }: Args) {
       year: 'numeric',
       timeZone: 'Asia/Kolkata',
     }).format(new Date(value))
-  const facts = [
-    job.city ? [words.city, job.city] : null,
+  const type =
     job.type && job.type in TYPE_STRING
-      ? [words.filterType, words[TYPE_STRING[job.type as keyof typeof TYPE_STRING]]]
-      : null,
+      ? words[TYPE_STRING[job.type as keyof typeof TYPE_STRING]]
+      : ''
+  const where = [job.city, type].filter(Boolean).join(' · ')
+  const facts = [
     job.experience ? [words.experience, job.experience] : null,
     job.openings ? [words.openings, String(job.openings)] : null,
   ].filter((fact): fact is [string, string] => Boolean(fact))
+  const closes = job.closingDate ? words.closes.replaceAll('{date}', date(job.closingDate)) : ''
 
   return (
     <main id="main">
@@ -92,36 +99,51 @@ export default async function JobPage({ params }: Args) {
           ),
         }}
       />
-      <Section grid className="jh" spacingBottom={80}>
-        <p className="back">
-          <ArrowLink href={localizePath('/careers', locale)}>{words.allRoles}</ArrowLink>
-        </p>
-        {division ? <Label className="lb">{division.name}</Label> : null}
-        <h1 className="t78 jt">
+      <Section grid className="pgh jh" spacingTop="none" spacingBottom="none">
+        <nav className="lbl bc" aria-label={ui.general.breadcrumb}>
+          <SmartLink href={localizePath('/', locale)}>{ui.project.home}</SmartLink>
+          <SmartLink href={localizePath('/careers', locale)}>{words.careers}</SmartLink>
+          <span aria-current="page">{job.title}</span>
+        </nav>
+        {job.team ? <Label className="pgh-l">{job.team}</Label> : null}
+        <h1 className="t88">
           <HeadlineText text={job.title} />
         </h1>
-        <dl className="jm">
-          {facts.map(([term, value]) => (
-            <div key={term}>
-              <dt className="cap">{term}</dt>
-              <dd className="b24">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        {job.closingDate ? (
-          <p className="b14 m jc">{words.closes.replaceAll('{date}', date(job.closingDate))}</p>
-        ) : null}
+        {where ? <p className="sub hs">{where}</p> : null}
+        <div className="r">
+          {facts.length ? (
+            <dl className="jm">
+              {facts.map(([term, value]) => (
+                <div key={term}>
+                  <dt className="sub">{term}</dt>
+                  <dd className="b18">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          <div className="btns">
+            <Button href="#apply">{words.apply}</Button>
+            {closes ? <p className="b15 jc">{closes}</p> : null}
+          </div>
+        </div>
       </Section>
-      <Section grid className="jd" spacingTop="none">
-        <Prose className="b20 full prose" data={job.description} stats={stats} locale={locale} />
-      </Section>
+      {job.description ? (
+        <Section grid className="jd" spacingBottom={120}>
+          <Prose className="b18" data={job.description} stats={stats} locale={locale} />
+        </Section>
+      ) : null}
       <Section theme="ivory" grid className="enq" anchor="apply" label={words.applyLabel}>
         <div className="el">
           <Label>{words.applyLabel}</Label>
-          <h2 className="t48 lead48">
-            <HeadlineText text={words.applyTitle} />
+          <h2 className="t88">
+            {lines(words.applyTitle).map((line, i) => (
+              <Fragment key={i}>
+                {i ? <br /> : null}
+                <HeadlineText text={line} />
+              </Fragment>
+            ))}
           </h2>
-          <p className="b14 m">{words.applyLede}</p>
+          <p className="b24">{words.applyLede}</p>
         </div>
         <ApplyForm context={context} locale={locale} job={job.id} />
       </Section>

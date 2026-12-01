@@ -108,7 +108,7 @@
     margin-top: calc(19 * var(--k));
   }
 
-  /* The CTA band; its colours come from the section theme (navy by default). */
+  /* The CTA band; its colours come from the section theme (Burgundy by default). */
   .ctab {
     min-height: calc(420 * var(--k));
     padding-top: calc(120 * var(--k));
@@ -166,8 +166,10 @@
     .split > h2 {
       margin-top: calc(34 * var(--k));
     }
-    .split > .hs {
-      margin-top: calc(20 * var(--k));
+    /* The sub-label 39.5 under the title's capitals, as every phone screen draws it. */
+    .split > .hs,
+    .shd > .hs {
+      margin-top: calc(28 * var(--k));
     }
     .split .r {
       grid-row: 4;
