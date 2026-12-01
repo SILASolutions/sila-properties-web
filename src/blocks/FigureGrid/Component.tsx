@@ -30,7 +30,7 @@ export async function FigureGridBlock({
   const figureSize = (size ?? 'f96') as FigureSize
 
   return (
-    <Section {...settings} grid className={cx(headerClass(header), withField && 'fband')}>
+    <Section {...settings} grid className={cx(headerClass(header), 'fgs', withField && 'fband')}>
       {withField ? (
         <Field
           pattern={Number(pattern) as PatternId}

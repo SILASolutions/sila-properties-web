@@ -45,7 +45,7 @@ const values: ItemGridBlock = {
       text: 'We build lasting partnerships. We listen to the communities around each project and bring the right expertise together, so each place earns the trust of the people who use it.',
     },
   ],
-  section: { theme: 'ivory', spacingTop: '160', spacingBottom: '120' },
+  section: { theme: 'ivory', spacingTop: '160', spacingBottom: '160' },
 }
 
 const approach: SplitBlock = {
@@ -55,7 +55,7 @@ const approach: SplitBlock = {
     label: 'Our approach',
     title: 'BUILT FROM\nTHE INSIDE OUT',
     sub: 'An operator’s discipline, in four stages',
-    body: 'Operating real estate at scale shows us what makes a building succeed or fail over its working life. Our operating teams review layouts, systems and amenities before contracts are awarded, so each building is planned to keep long-term cost and risk down for the people who own and occupy it.',
+    lede: 'Operating real estate at scale shows us what makes a building succeed or fail over its working life. Our operating teams review layouts, systems and amenities before contracts are awarded, so each building is planned to keep long-term cost and risk down for the people who own and occupy it.',
   },
   pictures: 'wide',
   images: [{ image: refImage('about-craft', 'A welder at work on a steel frame'), height: 600 }],
@@ -110,7 +110,7 @@ const group: FigureGridBlock = {
   items: ['group-sqft', 'group-cities', 'group-professionals', 'group-deals'].map((key) => ({
     stat: statDoc(key),
   })),
-  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '120' },
+  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }
 
 /**

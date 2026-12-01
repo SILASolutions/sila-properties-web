@@ -15,19 +15,11 @@ const routes = process.env.ROUTES
   : [
       '/',
       '/about',
-      '/services',
-      '/services/facilities',
-      '/services/advisory',
-      '/services/equipment',
-      '/services/food',
-      '/approach',
       '/people',
-      '/clients',
-      '/contact',
+      '/portfolio',
+      '/projects/inner-circle',
       '/careers',
-      '/insights',
-      '/projects',
-      '/projects/altimus-mumbai',
+      '/contact',
       '/privacy',
     ]
 const port = 9333

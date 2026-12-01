@@ -130,3 +130,32 @@
     }
   }
 }
+
+/*
+ * The figures, measured on reference/v7 d-home-1 ("At a glance") and d-about-3 ("SILA Group") in
+ * M11's parity: each number 24 under its rule, its label 21 under the number; under a split
+ * heading the figures' rule 97 below it; under a label alone the rule 87 under its capitals, and
+ * the section 140 above and below (the design's own, between the steps' 120 and 160). Desktop.
+ */
+@layer components {
+  @media (min-width: 761px) {
+    .fg {
+      padding-top: calc(21 * var(--k));
+    }
+    .fg .l {
+      margin-top: calc(20 * var(--k));
+    }
+    .fgs.split > .figs {
+      margin-top: calc(97 * var(--k));
+    }
+    .fgs > .shd {
+      margin-bottom: calc(71 * var(--k));
+    }
+    .fgs.ptv:has(> .shd) {
+      padding-top: calc((var(--pt) + 20) * var(--k));
+    }
+    .fgs.pbv:has(> .shd) {
+      padding-bottom: calc((var(--pb) + 20) * var(--k));
+    }
+  }
+}

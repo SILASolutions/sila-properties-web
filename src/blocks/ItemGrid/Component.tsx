@@ -26,8 +26,9 @@ export async function ItemGridBlock({
   const cols = columns ?? 3
   // Photo items (`.ei`) keep their frame while a photo is still to come.
   const withPhotos = Boolean(photos) || (items ?? []).some((item) => mediaImage(item.image))
-  // The design's spacing: 24 frame px under a caption, 96 under a split heading.
-  const top = header?.layout === 'caption' ? 24 : header?.layout === 'none' ? 0 : 96
+  // The design's spacing: 24 frame px under a caption, 85 under a split heading (About's values,
+  // Careers' "Why SILA"; measured in M11's parity).
+  const top = header?.layout === 'caption' ? 24 : header?.layout === 'none' ? 0 : 85
 
   return (
     <Section {...sectionProps(section)} grid className={headerClass(header)}>

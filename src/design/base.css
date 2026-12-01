@@ -115,12 +115,18 @@
   }
 
   .ivory::before {
-    background-image: url('/patterns/pattern-maze-ivory.jpg');
+    background-image: image-set(
+      url('/patterns/pattern-maze-ivory.webp') type('image/webp'),
+      url('/patterns/pattern-maze-ivory.jpg') type('image/jpeg')
+    );
     opacity: 0.42;
   }
 
   .dark::before {
-    background-image: url('/patterns/pattern-checker-burgundy.jpg');
+    background-image: image-set(
+      url('/patterns/pattern-checker-burgundy.webp') type('image/webp'),
+      url('/patterns/pattern-checker-burgundy.jpg') type('image/jpeg')
+    );
     opacity: 0.6;
   }
 

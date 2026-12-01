@@ -284,6 +284,30 @@
   .pfg-t button[aria-pressed='true'] {
     color: var(--burgundy);
   }
+  /* The tabs' words, measured on reference/v7 d-portfolio-1 in M11's parity (70, 194, 185 and
+     228 wide). Desktop. */
+  @media (min-width: 761px) {
+    .pfg-t {
+      padding-top: calc(24 * var(--k));
+    }
+    .pfg-t button {
+      font-size: calc(20 * var(--k));
+      letter-spacing: 0.01em;
+      line-height: 1.5;
+    }
+    /* A card's name is 32, as drawn (210 wide for 30 Little Gibbs). */
+    .pfg-c > h2 {
+      margin-top: calc(19 * var(--k));
+      font-size: calc(32 * var(--k));
+      line-height: 1.25;
+    }
+    .pfg-k {
+      margin-top: calc(20 * var(--k));
+    }
+    .pfg-c > .b15 {
+      margin-top: calc(20 * var(--k));
+    }
+  }
   .pfg-t button[aria-pressed='true']::after {
     content: '';
     position: absolute;
@@ -311,7 +335,11 @@
   }
   .pfg-tbc {
     position: relative;
-    background: url('/patterns/pattern-lattice-champagne.jpg') 0 0 / calc(1085 * var(--k)) auto;
+    background: image-set(
+        url('/patterns/pattern-lattice-champagne.webp') type('image/webp'),
+        url('/patterns/pattern-lattice-champagne.jpg') type('image/jpeg')
+      )
+      0 0 / calc(1085 * var(--k)) auto;
   }
   .pfg-tbc .cap {
     position: absolute;
@@ -493,6 +521,54 @@
     grid-row: 1;
     margin-left: calc(1040 * var(--k));
     height: calc(440 * var(--k));
+  }
+
+  /*
+   * The project pages' sections, measured on reference/v7 d-ic-1 and the review page's gallery
+   * data (M11 parity): at a glance's rule at 180, its icons 34 tall at 204 (the glyph fills two
+   * thirds of its box), the values' capitals at 266, the section 413 (453 with two lines); the
+   * overview's line at 228, title at 296, copy at 535; the gallery's title at 218 and its slides
+   * at 344; the disclaimer's text 32 under its label. The next project keeps its 720 without a
+   * photo.
+   */
+  @media (min-width: 761px) {
+    .pjg {
+      padding-bottom: calc(115 * var(--k));
+    }
+    .pjg ul {
+      margin-top: calc(49 * var(--k));
+    }
+    .pjg li {
+      padding-top: calc(14 * var(--k));
+    }
+    .pjg svg {
+      width: calc(50 * var(--k));
+      height: calc(50 * var(--k));
+    }
+    .pjg .t32 {
+      margin-top: calc(14 * var(--k));
+    }
+    .pjo .gl {
+      margin-top: calc(48 * var(--k));
+    }
+    .pjo > h2 {
+      margin-top: calc(43 * var(--k));
+    }
+    .pjo > .b24 {
+      margin-top: calc(42 * var(--k));
+    }
+    .pjy > h2 {
+      margin-top: calc(26 * var(--k));
+    }
+    .pjy .sl {
+      margin-top: calc(48 * var(--k));
+    }
+    .pjd > .b15 {
+      margin-top: calc(11 * var(--k));
+    }
+    .pjn {
+      min-height: calc(720 * var(--k));
+    }
   }
 
   @media (max-width: 760px) {

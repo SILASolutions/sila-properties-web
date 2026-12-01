@@ -62,7 +62,7 @@
     letter-spacing: 0.14em;
     line-height: 1.4;
     color: var(--clay);
-    margin-bottom: calc(24 * var(--k));
+    margin-bottom: calc(19 * var(--k));
   }
   .ei .ph {
     aspect-ratio: 3 / 2;
@@ -252,6 +252,10 @@
     padding-bottom: calc(56 * var(--k));
     opacity: 0.32;
     transition: opacity 0.5s var(--ease);
+  }
+  /* The track ends at the last milestone's words (the review page's data: end 2273). */
+  .jy-l li:last-child {
+    padding-bottom: 0;
   }
   .jy-l li.past {
     opacity: 0.6;

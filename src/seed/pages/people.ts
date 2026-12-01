@@ -24,7 +24,7 @@ const workWithUs: SplitBlock = {
     cta: { label: 'Start a conversation', type: 'external', url: '/contact', style: 'outline' },
   },
   pictures: 'none',
-  section: { theme: 'burgundy', spacingTop: '120', spacingBottom: '120' },
+  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }
 
 /**
