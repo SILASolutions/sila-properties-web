@@ -45,7 +45,7 @@ const values: ItemGridBlock = {
       text: 'We build lasting partnerships. We listen to the communities around each project and bring the right expertise together, so each place earns the trust of the people who use it.',
     },
   ],
-  section: { theme: 'ivory', spacingTop: '160', spacingBottom: '120' },
+  section: { theme: 'ivory', spacingTop: '160', spacingBottom: '160' },
 }
 
 const approach: SplitBlock = {
@@ -110,7 +110,7 @@ const group: FigureGridBlock = {
   items: ['group-sqft', 'group-cities', 'group-professionals', 'group-deals'].map((key) => ({
     stat: statDoc(key),
   })),
-  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '120' },
+  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }
 
 /**

@@ -13,6 +13,12 @@
   .split {
     row-gap: 0;
     align-items: start;
+    /* The title's row takes what taller copy adds, so the title and its sub-label stay together
+       at the copy's foot, as drawn (Careers' "How we work"; M11 parity). */
+    grid-template-rows: auto 1fr auto;
+  }
+  .split:not(:has(> .lbl)) {
+    grid-template-rows: 1fr auto;
   }
   .split .lbl {
     grid-column: 1 / -1;
@@ -24,6 +30,8 @@
     grid-row: 2;
     max-width: calc(1000 * var(--k));
     margin-top: calc(40 * var(--k));
+    /* Beside taller copy, the title keeps to its sub-label at the foot, as drawn (Careers). */
+    align-self: end;
   }
   .split > .hs {
     grid-column: 1 / -1;
@@ -43,7 +51,7 @@
     align-items: flex-start;
   }
   .split .r .btn {
-    margin-top: calc(16 * var(--k));
+    margin-top: 0;
   }
   /* Without a label the heading moves up a row, so what follows can't take the empty one. */
   .split:not(:has(> .lbl)) > h1,

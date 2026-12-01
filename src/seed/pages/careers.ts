@@ -44,7 +44,7 @@ const why: ItemGridBlock = {
       text: 'Join a Group that manages more than 450 million sq ft of real estate across the country.',
     },
   ],
-  section: { theme: 'ivory', spacingTop: '120', spacingBottom: '120' },
+  section: { theme: 'ivory', spacingTop: '160', spacingBottom: '160' },
 }
 
 const howWeWork: SplitBlock = {
@@ -53,11 +53,11 @@ const howWeWork: SplitBlock = {
     layout: 'split',
     title: 'HOW WE WORK',
     sub: 'Right conduct, in practice',
-    body: 'Our name comes from Śīla, meaning right conduct. Three values guide how we work with each other and with everyone we build for: proactiveness, honesty and relationships.',
+    lede: 'Our name comes from Śīla, meaning right conduct. Three values guide how we work with each other and with everyone we build for: proactiveness, honesty and relationships.',
     cta: { label: 'Read about our values', type: 'external', url: '/about', style: 'outline' },
   },
   pictures: 'none',
-  section: { theme: 'burgundy', spacingTop: '120', spacingBottom: '120' },
+  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }
 
 /**

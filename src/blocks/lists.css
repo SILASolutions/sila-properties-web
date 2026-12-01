@@ -62,7 +62,7 @@
     letter-spacing: 0.14em;
     line-height: 1.4;
     color: var(--clay);
-    margin-bottom: calc(24 * var(--k));
+    margin-bottom: calc(19 * var(--k));
   }
   .ei .ph {
     aspect-ratio: 3 / 2;
