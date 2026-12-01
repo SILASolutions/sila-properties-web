@@ -595,6 +595,47 @@
     color: var(--on-dark-2);
   }
 
+  /*
+   * The band's rows, measured on reference/v7 d-careers-2 (M11 parity; the same band closes every
+   * page): label cap at 155, title at 210, the lede at 418, the fields' rules at 573 and 663, the
+   * message's at 799, the consent at 838, the button at 894, the band 1080 tall.
+   */
+  @media (min-width: 761px) {
+    .enq .el {
+      margin-top: calc(-10 * var(--k));
+    }
+    .enq .el > h1,
+    .enq .el > h2 {
+      margin-top: calc(27 * var(--k));
+    }
+    .enq .el > .b24 {
+      margin-top: calc(28 * var(--k));
+    }
+    form.qf {
+      margin-top: calc(30 * var(--k));
+      row-gap: calc(26 * var(--k));
+    }
+    form.qf .f > label {
+      bottom: calc(18 * var(--k));
+    }
+    form.qf .f:has(textarea) {
+      margin-top: calc(23 * var(--k));
+    }
+    form.qf .f textarea {
+      padding-top: calc(10 * var(--k));
+      padding-bottom: calc(17 * var(--k));
+    }
+    form.qf .f.chk {
+      margin-top: 0;
+    }
+    form.qf .send {
+      margin-top: calc(-11 * var(--k));
+    }
+    .enq form.qf {
+      margin-bottom: calc(9 * var(--k));
+    }
+  }
+
   @media (max-width: 760px) {
     /* On phones the band's heading sits at the left, as drawn. */
     .enq {
