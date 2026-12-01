@@ -13,7 +13,7 @@ export const FoundersBlock: Block = {
   slug: 'founders',
   interfaceName: 'FoundersBlock',
   labels: { singular: 'Founders', plural: 'Founders' },
-  admin: { group: 'People' },
+  admin: { group: 'Collections' },
   fields: [
     blockIntro('The founders, each on a large card whose biography opens over the photo.'),
     blockHeader('stacked'),

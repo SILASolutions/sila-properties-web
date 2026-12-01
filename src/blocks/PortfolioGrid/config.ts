@@ -12,7 +12,7 @@ export const PortfolioGridBlock: Block = {
   slug: 'portfolioGrid',
   interfaceName: 'PortfolioGridBlock',
   labels: { singular: 'Portfolio grid', plural: 'Portfolio grids' },
-  admin: { group: 'Projects' },
+  admin: { group: 'Collections' },
   fields: [
     blockIntro('Every project as a card, with tabs to show one category at a time.'),
     {
