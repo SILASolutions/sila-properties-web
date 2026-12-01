@@ -28,6 +28,8 @@ export type PageSeed = {
   metaTitle?: string
   /** The page's meta description. */
   description: string
+  /** Kept out of search engines and the sitemap (a step in a flow, such as the thank-you page). */
+  noindex?: boolean
   /** Hides the footer on desktop (an engine option; no page of this design uses it). */
   hideFooterOnDesktop?: boolean
   /** The sections run left to right on desktops (an engine option; this design scrolls down). */

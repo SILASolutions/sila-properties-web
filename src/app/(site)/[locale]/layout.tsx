@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 }
 
 /** Phones tint their browser's bar with the burgundy of the site's dark grounds. */
-export const viewport: Viewport = { themeColor: OG_COLOURS.ink }
+export const viewport: Viewport = { themeColor: OG_COLOURS.ground }
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))

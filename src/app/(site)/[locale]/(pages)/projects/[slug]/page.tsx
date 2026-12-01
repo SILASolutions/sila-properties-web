@@ -17,6 +17,7 @@ import { getCollection, getGlobal } from '@/lib/cms'
 import { getServerSideURL } from '@/lib/get-url'
 import { localizePath } from '@/lib/links'
 import { docMetadata } from '@/lib/seo/metadata'
+import { projectLd, reraLine, registrationsOf } from '@/blocks/project/project-ld'
 import { breadcrumbLd, ldJson } from '@/lib/seo/structured-data'
 import { decodeSegment, PayloadRedirects } from '@/lib/redirects/PayloadRedirects'
 import type { Download, Project } from '@/payload-types'
@@ -75,6 +76,8 @@ export default async function ProjectPage({ params }: Args) {
   const site = getServerSideURL()
   const url = `${site}${localizePath(pathOf(project.slug!), locale)}`
   const brochure = doc<Download>(project.brochure)
+  const hero = mediaImage(project.heroImage)
+  const absolute = (address: string) => (address.startsWith('/') ? `${site}${address}` : address)
   const gallery = (project.gallery ?? []).flatMap((item) => {
     const image = mediaImage(item.image)
     return image ? [{ image, caption: item.caption, id: item.id }] : []
@@ -86,21 +89,23 @@ export default async function ProjectPage({ params }: Args) {
         type="application/ld+json"
         // Escaped by ldJson, so a name can't close the script.
         dangerouslySetInnerHTML={{
-          __html: ldJson(
+          __html: ldJson([
+            projectLd(project, { url, image: hero ? absolute(hero.url) : null }),
             breadcrumbLd([
               { name: words.home, url: `${site}${localizePath('/', locale)}` },
               { name: words.portfolio, url: `${site}${localizePath('/portfolio', locale)}` },
               { name: project.name, url },
             ]),
-          ),
+          ]),
         }}
       />
       <ProjectHero
         project={project}
         words={words}
         locale={locale}
-        hero={mediaImage(project.heroImage)}
+        hero={hero}
         brochureHref={brochure ? `/api/download/${brochure.id}` : null}
+        breadcrumb={strings.general.breadcrumb}
       />
       <GlanceRow project={project} words={words} />
       <ProjectOverview project={project} words={words} />
@@ -141,11 +146,21 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
     getGlobal('site-settings', locale),
   ])
   if (!project) return { title: settings.siteName }
+  // Its own description, else the tagline and its place (unless the tagline names it); then its
+  // RERA registration, which the law asks every advertisement of a project to carry (ADR-0008),
+  // unless the text already has it.
+  const place = project.city && !project.tagline?.includes(project.city) ? project.city : undefined
+  const text = project.meta?.description || [project.tagline, place].filter(Boolean).join(', ')
+  const rera = reraLine(project)
+  const numbers = registrationsOf(project).map((item) => item.number)
+  const description =
+    rera && !numbers.every((number) => text.includes(number))
+      ? [text, rera].filter(Boolean).join('. ')
+      : text
   return docMetadata({
-    meta: project.meta,
+    meta: { ...project.meta, description },
     title: project.name,
-    // Without a description of its own, the project's tagline and place.
-    description: [project.tagline, project.city].filter(Boolean).join(', '),
+    description,
     siteDescription: settings.seo?.description,
     siteName: settings.siteName,
     paths: pathOf(project.slug!),

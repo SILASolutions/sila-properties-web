@@ -138,14 +138,23 @@ export function FormShell({
     }
 
     if (result?.ok) {
+      const answer = (key: string) => {
+        const value = data[key]
+        return typeof value === 'string' && value.trim() ? value.trim() : undefined
+      }
+      // Counted before anything else: a form with a thank-you page of its own leaves this one.
+      track('lead_submit', {
+        division: answer('division'),
+        project: answer('project'),
+        form: String(formId),
+      })
+      // A preferred visit date makes the enquiry a request for a visit too (ADR-0008).
+      if (answer('visitDate'))
+        track('visit_request', { project: answer('project'), form: String(formId) })
       if (result.redirect) {
         window.location.assign(result.redirect)
         return
       }
-      track('lead_submit', {
-        division: typeof data.division === 'string' && data.division ? data.division : undefined,
-        form: String(formId),
-      })
       setName(typeof data.name === 'string' ? data.name : '')
       setFile(result.download ?? null)
       setStatus('sent')

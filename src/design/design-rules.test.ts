@@ -17,9 +17,12 @@ const filesUnder = (dir: string, ext: RegExp): string[] =>
 
 const TOKENS = path.join(SRC, 'design/tokens.css')
 const designCss = ['design', 'motion'].flatMap((dir) => filesUnder(dir, /\.css$/))
+// The share card is drawn by Satori, which reads no CSS variables, so it holds the tokens' own
+// values; src/lib/seo/og.test.ts keeps each equal to its token (ADR-0008).
+const SATORI_CARD = path.join(SRC, 'design/og-card.tsx')
 const componentCode = ['design', 'blocks', 'motion']
   .flatMap((dir) => filesUnder(dir, /\.tsx?$/))
-  .filter((file) => !/\.test\.tsx?$/.test(file))
+  .filter((file) => !/\.test\.tsx?$/.test(file) && file !== SATORI_CARD)
 
 const COLOUR_LITERAL = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/i
 

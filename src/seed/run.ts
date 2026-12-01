@@ -228,7 +228,11 @@ async function fillPages({ payload, lookups, refs }: Seed) {
         hideFooterOnDesktop: page.hideFooterOnDesktop ?? false,
         sideways: page.sideways ?? false,
         layout: toInput(page.layout, refs),
-        meta: { title: page.metaTitle ?? page.title, description: page.description },
+        meta: {
+          title: page.metaTitle ?? page.title,
+          description: page.description,
+          noindex: page.noindex ?? false,
+        },
         _status: 'published',
       } as never,
     })
