@@ -353,6 +353,12 @@
   .qb .lbl {
     justify-content: center;
   }
+  /* The strip's ground: its own box, so the strip sits at its top edge on a Limestone section
+     too (an unpositioned section drew it at the page's top, behind the hero; M11). */
+  .qb-strip {
+    position: relative;
+    isolation: isolate;
+  }
   .qb-strip::before,
   .qb-strip::after {
     content: '';
