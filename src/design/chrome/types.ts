@@ -52,11 +52,17 @@ export type NavContent = {
 
 export type FooterContent = {
   tagline: string
-  /** Link columns, left to right. */
-  columns: LinkItem[][]
+  /** The button beside the tagline (Register your interest); none when unset. */
+  cta: LinkItem | null
+  /** Link columns, left to right, each under its label. */
+  columns: { label: string; links: LinkItem[] }[]
   office: { label: string; address: string }
   social: { label: string; links: LinkItem[] }
+  legalLabel: string
   legal: LinkItem[]
+  /** The disclaimer line (Site Settings). */
+  disclaimer: string
+  backToTop: string
   copyright: string
   /** The small line at the right end of the bottom bar. */
   signature: string

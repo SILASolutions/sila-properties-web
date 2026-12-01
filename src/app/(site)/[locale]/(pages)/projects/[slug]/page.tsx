@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: Args) {
           ),
         }}
       />
-      <Section grid className="prh" spacingBottom={72}>
+      <Section grid className="prh" spacingBottom={80}>
         <p className="back">
           <ArrowLink href={listing}>{words.allProjects}</ArrowLink>
         </p>
@@ -129,7 +129,7 @@ export default async function ProjectPage({ params }: Args) {
         </Section>
       ) : null}
       {caseStudy ? (
-        <Section grid className="prc" spacingTop={72}>
+        <Section grid className="prc" spacingTop={80}>
           <h2 className="cap ar">{words.caseStudy}</h2>
           <div className="ig full">
             <div className="igc">

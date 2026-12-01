@@ -61,6 +61,6 @@ export const NumberedListBlock: Block = {
         },
       ],
     },
-    sectionSettingsWith({ spacingTop: '150', spacingBottom: 'none' }),
+    sectionSettingsWith({ spacingTop: '160', spacingBottom: 'none' }),
   ],
 }

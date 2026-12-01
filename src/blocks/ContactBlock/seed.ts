@@ -13,7 +13,7 @@ export const contactBlockSeed: ContactBlock = {
   careersLabel: 'Careers',
   careersText: 'Looking to join SILA Properties? See the open roles on the careers page.',
   section: {
-    spacingTop: '150',
+    spacingTop: '160',
     spacingBottom: 'custom',
     customSpacing: { bottomDesktop: 183, bottomMobile: 72 },
   },

@@ -10,15 +10,15 @@ vi.mock('@/lib/cms', () => ({ getStatValues: async () => ({}) }))
 afterEach(cleanup)
 
 describe('CTABand block', () => {
-  it('sets the headline and a light button on navy', async () => {
+  it('sets the headline and an outline button on burgundy', async () => {
     const { container } = render(
       await CTABandBlock({ ...ctaBandSeed, locale: 'en', isFirst: false }),
     )
     const section = container.querySelector('section')!
-    expect(section.className).toContain('navy')
+    expect(section.className).toContain('dark')
     expect(section.className).toContain('ctab')
     expect(container.querySelector('p.t48.lead48')?.textContent).toBe(ctaBandSeed.headline)
-    const button = container.querySelector('a.btn.light')
+    const button = container.querySelector('a.btn:not(.clay)')
     expect(button?.getAttribute('href')).toBe('/contact')
     expect(container.querySelector('h1, h2')).toBeNull()
     expectOnlyFieldText(container, ctaBandSeed)

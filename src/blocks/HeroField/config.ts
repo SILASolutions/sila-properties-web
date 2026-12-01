@@ -67,6 +67,6 @@ export const HeroFieldBlock: Block = {
         },
       ],
     },
-    sectionSettingsWith({ theme: 'ink', spacingTop: 'none', spacingBottom: 'none' }),
+    sectionSettingsWith({ theme: 'burgundy', spacingTop: 'none', spacingBottom: 'none' }),
   ],
 }

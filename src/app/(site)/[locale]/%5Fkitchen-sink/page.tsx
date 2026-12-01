@@ -25,6 +25,7 @@ import {
   NAV,
   ROWS,
   STAGES,
+  PALETTE,
   TYPE_LADDER,
 } from './fixtures'
 import { HydrationMarker } from './HydrationMarker'
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
 
 /**
  * Every design primitive, type class and motion effect in the three section themes (M1, M2).
- * Development only: production builds answer 404 unless built with KITCHEN_SINK=1. Open it at 1440×900 and 390×844 to check both frames.
+ * Development only: production builds answer 404 unless built with KITCHEN_SINK=1. Open it at 1920×1080 and 390×844 to check both frames.
  */
 export default function KitchenSink() {
   // KITCHEN_SINK=1 at build time keeps it in a production build, to measure performance and
@@ -48,21 +49,31 @@ export default function KitchenSink() {
   return (
     // A long reference sheet, not a page: it scrolls freely (snapping is shown at ./scroll).
     <main data-snap-page="off">
-      {/* The nav as it sits on a dark hero, as on the reference's About page. */}
-      <div className="dark relative h-[220px]" data-parity="nav">
-        <Nav content={NAV} tone="dark" layout="inline" currentPath="/about" />
+      {/* The nav as drawn (reference/v7/nav-about): white, over a Limestone page. */}
+      <div className="limestone relative h-[220px]" data-parity="nav">
+        <Nav content={NAV} layout="inline" currentPath="/about" />
         <Grid12 className="absolute inset-x-0 bottom-0 pb-24">
           <Label className="full">{'Kitchen sink · M1 design system'}</Label>
         </Grid12>
       </div>
 
       <Heading title="Nav states" />
-      <NavFrame theme="cotton" caption="Light tone, transparent" />
-      <NavFrame theme="cotton" caption="Light tone, solid" solid />
-      <NavFrame theme="ink" caption="Dark tone, solid" solid />
+      <NavFrame theme="limestone" caption="Over Limestone: white, with its shadow" />
+      <NavFrame theme="burgundy" caption="Over Burgundy: white, without the shadow" />
+
+      <Heading title="Palette" />
+      <Section theme="limestone" spacingTop={80} spacingBottom={80} grid>
+        {PALETTE.map(([token, name, value]) => (
+          <div key={token} className="col-span-6 mt-24 d:col-span-3">
+            <div className="h-120 border border-rule" style={{ background: `var(--${token})` }} />
+            <p className="b15 mt-8">{name}</p>
+            <p className="cap m">{`--${token} · ${value}`}</p>
+          </div>
+        ))}
+      </Section>
 
       <Heading title="Mobile menu (open)" />
-      <Section theme="cotton" spacingTop={72} spacingBottom={72}>
+      <Section theme="limestone" spacingTop={80} spacingBottom={80}>
         {/* The 390 × 844 frame, as the menu fills the phone screen. */}
         <div className="relative h-[844px] w-[390px] max-w-full" data-parity="menu">
           <MobileMenu content={NAV.mobileMenu} home={NAV.home} open preview />
@@ -75,7 +86,7 @@ export default function KitchenSink() {
        */}
       <Heading title="Type ladder" />
       {THEMES.map((theme) => (
-        <ThemeBand key={theme} theme={theme} parity={theme === 'cotton' ? 'type' : undefined}>
+        <ThemeBand key={theme} theme={theme} parity={theme === 'limestone' ? 'type' : undefined}>
           {TYPE_LADDER.map(({ cls, text }) => (
             <div key={cls} className="full" style={mt(24)}>
               <p className="cap m">{cls}</p>
@@ -87,24 +98,16 @@ export default function KitchenSink() {
 
       <Heading title="Labels, buttons and links" />
       {THEMES.map((theme) => (
-        <ThemeBand key={theme} theme={theme} parity={theme === 'cotton' ? 'buttons' : undefined}>
+        <ThemeBand key={theme} theme={theme} parity={theme === 'limestone' ? 'buttons' : undefined}>
           <div className="full" style={stack(24)}>
             <Label>{LABELS.plain}</Label>
             <Label index={LABELS.indexed.index}>{LABELS.indexed.text}</Label>
             <ButtonGroup>
-              {theme === 'cotton' ? (
-                <Button href="/contact">{BUTTONS.primary}</Button>
-              ) : (
-                <>
-                  <Button href="/contact" variant="light">
-                    {BUTTONS.primary}
-                  </Button>
-                  <Button href="/contact" variant="ghost">
-                    {BUTTONS.secondary}
-                  </Button>
-                </>
-              )}
-              <Button type="button">{BUTTONS.secondary}</Button>
+              <Button href="/contact" variant="clay">
+                {BUTTONS.primary}
+              </Button>
+              <Button href="/contact">{BUTTONS.secondary}</Button>
+              <Button type="button">{BUTTONS.arrow}</Button>
             </ButtonGroup>
             <ArrowLink href="/portfolio">{BUTTONS.arrow}</ArrowLink>
           </div>
@@ -125,7 +128,7 @@ export default function KitchenSink() {
 
       <Heading title="Numbered list, rows and figures" />
       {THEMES.map((theme) => (
-        <ThemeBand key={theme} theme={theme} parity={theme === 'cotton' ? 'lists' : undefined}>
+        <ThemeBand key={theme} theme={theme} parity={theme === 'limestone' ? 'lists' : undefined}>
           <NumberedList className="full" items={STAGES} columns={2} />
           <NumberedList className="full" style={mt(48)} items={STAGES.slice(0, 2)} size="t40" />
           <RowList style={mt(48)} rows={ROWS} />
@@ -162,16 +165,16 @@ export default function KitchenSink() {
       ))}
 
       <Heading title="Grid12 and section spacing" />
-      <Section theme="cotton" spacingTop={72} spacingBottom={72} grid>
+      <Section theme="limestone" spacingTop={80} spacingBottom={80} grid>
         {Array.from({ length: 12 }, (_, i) => (
           <div key={i} className="h-120 border-x border-rule">
             <p className="cap m p-8">{String(i + 1)}</p>
           </div>
         ))}
       </Section>
-      {([72, 96, 150] as const).map((space, i) => (
+      {([80, 120, 160] as const).map((space, i) => (
         <Section key={space} theme={THEMES[i % 3]} spacingTop={space} spacingBottom={space} grid>
-          <Label className="full">{`spacingTop / spacingBottom = ${space} (72 on the 390 frame)`}</Label>
+          <Label className="full">{`spacingTop / spacingBottom = ${space} (its own value on the 390 frame)`}</Label>
         </Section>
       ))}
 
@@ -183,25 +186,16 @@ export default function KitchenSink() {
   )
 }
 
-function NavFrame({
-  theme,
-  caption,
-  solid = false,
-}: {
-  theme: SectionTheme
-  caption: string
-  solid?: boolean
-}) {
+function NavFrame({ theme, caption }: { theme: SectionTheme; caption: string }) {
   return (
-    <Section theme={theme} spacingTop={72} spacingBottom={72}>
+    <Section theme={theme} spacingTop={80} spacingBottom={80}>
       <Grid12>
         <p className="cap m full">{caption}</p>
       </Grid12>
-      <div className="relative mt-16 h-[72px]">
+      <div className="relative mt-16 h-64 d:h-112">
         <Nav
           content={NAV}
-          tone={theme === 'cotton' ? 'light' : 'dark'}
-          solid={solid}
+          tone={theme === 'limestone' ? 'light' : 'dark'}
           layout="inline"
           currentPath="/projects/30-little-gibbs"
         />

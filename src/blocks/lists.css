@@ -9,12 +9,12 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--g);
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--burgundy);
     padding: calc(20 * var(--k)) 0 calc(56 * var(--k));
   }
   .dark .grp,
   .navy .grp {
-    border-color: var(--cotton);
+    border-color: var(--limestone);
   }
   .grp .gh {
     grid-column: 1 / 5;
@@ -24,11 +24,11 @@
     align-items: flex-start;
   }
   .grp .gh .cap {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .dark .grp .gh .cap,
   .navy .grp .gh .cap {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .grp .nl {
     grid-column: 5 / 13;
@@ -52,7 +52,7 @@
   }
   .dark .it,
   .navy .it {
-    border-top-color: var(--c-rule);
+    border-top-color: var(--rule-dark);
   }
   .it p {
     margin-top: calc(12 * var(--k));
@@ -62,7 +62,7 @@
     display: block;
     font-size: 11px;
     letter-spacing: 0.08em;
-    color: var(--orange);
+    color: var(--clay);
     margin-bottom: calc(15 * var(--k));
   }
   .ei .ph {
@@ -94,10 +94,10 @@
   }
   /* Value glyphs: ink parts follow the text colour, the accent is orange on every ground. */
   .vg .o {
-    fill: var(--orange);
+    fill: var(--clay);
   }
   .vg .os {
-    stroke: var(--orange);
+    stroke: var(--clay);
   }
 
   @media (min-width: 761px) and (max-width: 1100px) {
@@ -141,7 +141,7 @@
     }
     .dark .items .it:last-child,
     .navy .items .it:last-child {
-      border-bottom-color: var(--c-rule);
+      border-bottom-color: var(--rule-dark);
     }
     .items .b24 {
       font-size: calc(18 * var(--k));

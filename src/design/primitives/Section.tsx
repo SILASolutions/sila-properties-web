@@ -1,15 +1,16 @@
 import type { CSSProperties, ReactNode } from 'react'
 
+import { DEFAULT_THEME, type SectionTheme, spacingOf, THEME_CLASS } from '@/design/sections'
 import { cssVars } from '@/lib/css-vars'
 import { cx } from '@/lib/cx'
 
-export type SectionTheme = 'cotton' | 'ink' | 'navy'
+export type { SectionTheme } from '@/design/sections'
 
 /**
- * Space above or below the section in frame px: a desktop preset (the 390 frame then uses 72, as
- * the reference's `.ptv`/`.pbv` do) or explicit values for both frames.
+ * Space above or below the section in frame px: one of the design's steps (src/design/sections.ts,
+ * with its own 390-frame value) or explicit values for both frames.
  */
-export type SectionSpacing = 'none' | 72 | 96 | 150 | { desktop: number; mobile: number }
+export type SectionSpacing = 'none' | 80 | 120 | 160 | { desktop: number; mobile: number }
 
 export type SnapMode = 'auto' | 'start' | 'off'
 
@@ -35,21 +36,19 @@ export type SectionProps = {
   children?: ReactNode
 }
 
-const THEME_CLASS: Record<SectionTheme, string> = { cotton: 'cotton', ink: 'dark', navy: 'navy' }
-
 type Resolved = { desktop: number; mobile?: number } | null
 
 const resolve = (spacing: SectionSpacing): Resolved => {
   if (spacing === 'none') return null
-  if (typeof spacing === 'number') return { desktop: spacing }
+  if (typeof spacing === 'number') return spacingOf(String(spacing)) ?? { desktop: spacing }
   return spacing
 }
 
 /** Every top-level block renders inside a Section (CLAUDE.md scroll rules). */
 export function Section({
-  theme = 'cotton',
-  spacingTop = 150,
-  spacingBottom = 150,
+  theme = DEFAULT_THEME,
+  spacingTop = 160,
+  spacingBottom = 160,
   snap = 'auto',
   anchor,
   hideOn,
@@ -73,7 +72,7 @@ export function Section({
       data-motion={motion}
       data-sila-section={editId}
       className={cx(
-        THEME_CLASS[theme],
+        THEME_CLASS[theme] ?? THEME_CLASS[DEFAULT_THEME],
         grid && 'g12',
         top && 'ptv',
         bottom && 'pbv',

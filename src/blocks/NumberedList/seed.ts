@@ -8,14 +8,14 @@ export const numberedListSeed: NumberedListBlock = {
     label: 'The conduct behind the craft',
     title: 'OUR VALUES.',
     titleWidth: 668,
-    cta: { type: 'external', url: '/careers', label: 'Careers at SILA Properties', style: 'arrow' },
+    cta: { type: 'external', url: '/careers', label: 'Careers at SILA Properties', style: 'link' },
   },
   source: 'manual',
   items: ['Proactiveness', 'Honesty', 'Relationships'].map((text) => ({ text })),
   columns: 2,
   rows: 2,
   size: 'b22',
-  section: { theme: 'ink', spacingTop: '150', spacingBottom: '150' },
+  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }
 
 /** Portfolio (reference/v7 pf-d-all): the three kinds of address, large type, under a label. */
@@ -27,5 +27,5 @@ export const numberedListLargeSeed: NumberedListBlock = {
   columns: 2,
   rows: 2,
   size: 't40',
-  section: { spacingTop: '150', spacingBottom: 'none' },
+  section: { spacingTop: '160', spacingBottom: 'none' },
 }

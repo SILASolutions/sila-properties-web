@@ -38,17 +38,17 @@
     transform: scale(0);
   }
   .cmp b.o {
-    background: var(--orange);
+    background: var(--clay);
   }
   .cmp .seg span {
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .dark .cmp .seg span,
   .navy .cmp .seg span {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
 
   /* ---------- step path: squares joined by a line that draws across ---------- */
@@ -67,7 +67,7 @@
     right: 0;
     top: calc(11 * var(--k));
     height: 1px;
-    background: var(--ink);
+    background: var(--burgundy);
     transform-origin: left;
     transition: transform 1.8s var(--ease);
   }
@@ -76,7 +76,7 @@
   }
   .dark .path::before,
   .navy .path::before {
-    background: var(--cotton);
+    background: var(--limestone);
   }
   .path .st {
     position: relative;
@@ -99,7 +99,7 @@
     top: calc(-40 * var(--k));
     width: calc(22 * var(--k));
     height: calc(22 * var(--k));
-    background: var(--ink);
+    background: var(--burgundy);
     transition: transform 0.5s var(--ease) var(--d);
   }
   .motion .path:not(.in) .st::before {
@@ -107,10 +107,10 @@
   }
   .dark .path .st::before,
   .navy .path .st::before {
-    background: var(--cotton);
+    background: var(--limestone);
   }
   .path .st.o::before {
-    background: var(--orange);
+    background: var(--clay);
   }
   .path .st .q {
     display: flex;
@@ -120,7 +120,7 @@
   .path .st .q b {
     width: calc(14 * var(--k));
     height: calc(14 * var(--k));
-    background: var(--orange);
+    background: var(--clay);
   }
 
   /* ---------- cycle: monitor, benchmark, act and back again ---------- */
@@ -143,7 +143,7 @@
   }
   .cyc svg path {
     fill: none;
-    stroke: var(--ink);
+    stroke: var(--burgundy);
     stroke-width: 1;
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
@@ -153,7 +153,7 @@
     stroke-dashoffset: 1;
   }
   .cyc svg path.o {
-    stroke: var(--orange);
+    stroke: var(--clay);
     transition-delay: 1.2s;
   }
   .cyc .nd {
@@ -170,15 +170,15 @@
     top: calc(36 * var(--k));
     width: calc(48 * var(--k));
     height: calc(48 * var(--k));
-    background: var(--ink);
+    background: var(--burgundy);
     display: grid;
     place-items: center;
-    color: var(--cotton);
+    color: var(--limestone);
     font-size: 11px;
     letter-spacing: 0.08em;
   }
   .cyc .nd:nth-child(4) .sqb {
-    background: var(--orange);
+    background: var(--clay);
   }
   .cyc .nd h3 {
     margin-bottom: calc(10 * var(--k));
@@ -186,12 +186,12 @@
   /* theme */
   .dark .cyc svg path:not(.o),
   .navy .cyc svg path:not(.o) {
-    stroke: var(--cotton);
+    stroke: var(--limestone);
   }
   .dark .cyc .nd:not(:nth-child(4)) .sqb,
   .navy .cyc .nd:not(:nth-child(4)) .sqb {
-    background: var(--cotton);
-    color: var(--ink);
+    background: var(--limestone);
+    color: var(--burgundy);
   }
 
   /* ---------- meters for percentage results ---------- */
@@ -212,14 +212,14 @@
     top: 0;
     bottom: 0;
     width: var(--w);
-    background: var(--ink);
+    background: var(--burgundy);
     transform-origin: left;
     transition: transform 1.6s var(--ease) var(--d, 0ms);
   }
   .mtr .tr i.o {
     left: var(--l);
     width: var(--w);
-    background: var(--orange);
+    background: var(--clay);
     transform-origin: left;
     transition-delay: calc(var(--d, 0ms) + 1.2s);
   }
@@ -234,11 +234,11 @@
   /* The reference draws meters on dark grounds; light grounds use the ink pair (theme). */
   .dark .mtr .tr,
   .navy .mtr .tr {
-    background: var(--c-track);
+    background: var(--dark-track);
   }
   .dark .mtr .tr i:not(.o),
   .navy .mtr .tr i:not(.o) {
-    background: var(--cotton);
+    background: var(--limestone);
   }
 
   /* ---------- 2 × 2 model ---------- */
@@ -265,11 +265,11 @@
     transform: scale(0.9);
   }
   .m4 > div:first-child {
-    background: var(--ink);
-    color: var(--cotton);
+    background: var(--burgundy);
+    color: var(--limestone);
   }
   .m4 > div:first-child .m {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .m4 .mm {
     font-family: var(--font-display);
@@ -279,16 +279,16 @@
     letter-spacing: -0.05em;
   }
   .m4 .mm span {
-    color: var(--orange);
+    color: var(--clay);
   }
   /* On dark grounds the ivory cells keep their ink text (theme). */
   .dark .m4 > div:not(:first-child),
   .navy .m4 > div:not(:first-child) {
-    color: var(--ink);
+    color: var(--burgundy);
   }
   .dark .m4 > div:not(:first-child) .m,
   .navy .m4 > div:not(:first-child) .m {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
 
   /* ---------- two-option cards ---------- */
@@ -300,7 +300,7 @@
     margin-top: calc(72 * var(--k));
   }
   .opt > div {
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--burgundy);
     padding-top: calc(18 * var(--k));
     display: grid;
     grid-template-columns: auto 1fr;
@@ -316,21 +316,21 @@
   .opt .ic b {
     width: calc(36 * var(--k));
     height: calc(36 * var(--k));
-    background: var(--ink);
+    background: var(--burgundy);
   }
   /* theme */
   .dark .opt > div,
   .navy .opt > div {
-    border-top-color: var(--cotton);
+    border-top-color: var(--limestone);
   }
   .dark .opt .ic b,
   .navy .opt .ic b {
-    background: var(--cotton);
+    background: var(--limestone);
   }
   .opt .ic b.o,
   .dark .opt .ic b.o,
   .navy .opt .ic b.o {
-    background: var(--orange);
+    background: var(--clay);
   }
   .opt .ic b.x,
   .dark .opt .ic b.x,
@@ -341,7 +341,7 @@
   }
   .dark .opt .ic b.x,
   .navy .opt .ic b.x {
-    outline-color: var(--c-rule);
+    outline-color: var(--rule-dark);
   }
 
   /* ---------- price scale ---------- */
@@ -361,7 +361,7 @@
     top: -1px;
     height: 3px;
     width: 100%;
-    background: var(--ink);
+    background: var(--burgundy);
     transform-origin: left;
     transition: transform 1.6s var(--ease) 0.2s;
   }
@@ -373,7 +373,7 @@
     top: calc(-6 * var(--k));
     width: calc(13 * var(--k));
     height: calc(13 * var(--k));
-    background: var(--orange);
+    background: var(--clay);
   }
   .scale .ends {
     display: flex;
@@ -382,11 +382,11 @@
   /* theme */
   .dark .scale .bar,
   .navy .scale .bar {
-    background: var(--c-rule);
+    background: var(--rule-dark);
   }
   .dark .scale .bar i,
   .navy .scale .bar i {
-    background: var(--cotton);
+    background: var(--limestone);
   }
 
   /* ---------- output model ---------- */
@@ -415,18 +415,18 @@
     transform: translateY(14px);
   }
   .om > div:nth-child(5) {
-    background: var(--ink);
-    color: var(--cotton);
-    border-color: var(--ink);
+    background: var(--burgundy);
+    color: var(--limestone);
+    border-color: var(--burgundy);
   }
   .om > div:nth-child(5) .m {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .om i {
     display: block;
     width: calc(56 * var(--k));
     height: 1px;
-    background: var(--ink);
+    background: var(--burgundy);
     position: relative;
     transform-origin: left;
     transition: transform 0.7s var(--ease) var(--d);
@@ -441,7 +441,7 @@
     top: -3px;
     width: 7px;
     height: 7px;
-    background: var(--orange);
+    background: var(--clay);
   }
   .om .sc {
     display: flex;
@@ -452,33 +452,33 @@
   .om .sc b {
     width: calc(10 * var(--k));
     height: calc(10 * var(--k));
-    background: var(--cotton);
+    background: var(--limestone);
   }
   .om .sc b.x {
-    background: var(--c-off-2);
+    background: var(--dark-off-2);
   }
   /* theme: on dark grounds the scorecard box turns cotton */
   .dark .om > div,
   .navy .om > div {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .dark .om i,
   .navy .om i {
-    background: var(--cotton);
+    background: var(--limestone);
   }
   .dark .om > div:nth-child(5),
   .navy .om > div:nth-child(5) {
-    background: var(--cotton);
-    color: var(--ink);
-    border-color: var(--cotton);
+    background: var(--limestone);
+    color: var(--burgundy);
+    border-color: var(--limestone);
   }
   .dark .om > div:nth-child(5) .m,
   .navy .om > div:nth-child(5) .m {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .dark .om .sc b,
   .navy .om .sc b {
-    background: var(--ink);
+    background: var(--burgundy);
   }
   .dark .om .sc b.x,
   .navy .om .sc b.x {
@@ -530,19 +530,19 @@
   }
   .tly .yq b {
     height: calc(16 * var(--k));
-    background: var(--c-off);
+    background: var(--dark-off);
     transition: background 0.4s;
   }
   .tly .yq b.on {
-    background: var(--cotton);
+    background: var(--limestone);
   }
   .tly .yq b.now {
-    background: var(--orange);
+    background: var(--clay);
   }
   .tly .yc {
     display: flex;
     justify-content: space-between;
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .tll {
     grid-column: 7 / 13;
@@ -558,7 +558,7 @@
     top: 0;
     bottom: 0;
     width: 1px;
-    background: var(--c-rule);
+    background: var(--rule-dark);
   }
   /* Progress line. The reference uses an <i> inside the <ol>; a pseudo-element keeps the list
      valid (an <ol> may only contain <li>). */
@@ -569,7 +569,7 @@
     top: 0;
     width: 1px;
     height: var(--p, 0px);
-    background: var(--orange);
+    background: var(--clay);
     transition: height 0.5s var(--ease);
   }
   /* The reference dims to .32 and .6; .6 and .8 keep every milestone's text at WCAG AA
@@ -593,8 +593,8 @@
     top: calc(12 * var(--k));
     width: calc(13 * var(--k));
     height: calc(13 * var(--k));
-    background: var(--navy);
-    outline: 1px solid var(--c-2);
+    background: var(--terracotta);
+    outline: 1px solid var(--on-dark-2);
     outline-offset: -1px;
     transition:
       background 0.4s,
@@ -602,8 +602,8 @@
   }
   .tll li.past::before,
   .tll li.act::before {
-    background: var(--cotton);
-    outline-color: var(--cotton);
+    background: var(--limestone);
+    outline-color: var(--limestone);
   }
   .tll .y {
     display: block;
@@ -614,33 +614,33 @@
   }
   /* theme: the reference sets the timeline on navy; ink and cotton grounds swap accordingly */
   .dark .tll li:not(.past):not(.act)::before {
-    background: var(--ink);
+    background: var(--burgundy);
   }
-  .cotton .tly .yq b {
+  .limestone .tly .yq b {
     background: var(--rule);
   }
-  .cotton .tly .yq b.on {
-    background: var(--ink);
+  .limestone .tly .yq b.on {
+    background: var(--burgundy);
   }
-  .cotton .tly .yc {
-    color: var(--ink-2);
+  .limestone .tly .yc {
+    color: var(--text-3);
   }
-  .cotton .tll::before {
+  .limestone .tll::before {
     background: var(--rule);
   }
-  .cotton .tll li::before {
-    background: var(--cotton);
-    outline-color: var(--ink-2);
+  .limestone .tll li::before {
+    background: var(--limestone);
+    outline-color: var(--text-3);
   }
-  .cotton .tll li.past::before,
-  .cotton .tll li.act::before {
-    background: var(--ink);
-    outline-color: var(--ink);
+  .limestone .tll li.past::before,
+  .limestone .tll li.act::before {
+    background: var(--burgundy);
+    outline-color: var(--burgundy);
   }
   .tll li.act::before,
-  .cotton .tll li.act::before {
-    background: var(--orange);
-    outline-color: var(--orange);
+  .limestone .tll li.act::before {
+    background: var(--clay);
+    outline-color: var(--clay);
   }
 
   /* ---------- tablets ---------- */
@@ -755,7 +755,7 @@
       grid-column: 1 / -1;
       top: 64px;
       z-index: 3;
-      background: var(--navy);
+      background: var(--terracotta);
       padding: calc(14 * var(--k)) 0;
       margin: 0 calc(-1 * var(--m));
       padding-left: var(--m);
@@ -764,13 +764,13 @@
       flex-direction: row;
       align-items: center;
       flex-wrap: wrap;
-      border-bottom: 1px solid var(--c-rule);
+      border-bottom: 1px solid var(--rule-dark);
     }
     .dark .tly {
-      background: var(--ink);
+      background: var(--burgundy);
     }
-    .cotton .tly {
-      background: var(--cotton);
+    .limestone .tly {
+      background: var(--limestone);
       border-bottom-color: var(--rule);
     }
     .tly .yr {

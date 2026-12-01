@@ -1,14 +1,14 @@
 /*
- * Element defaults and section themes, ported from the reference's reset (lines ~22–32). Tailwind's
- * preflight runs first; these rules restore the reference's choices on top of it.
+ * Element defaults and the section grounds (docs/DESIGN_INVENTORY.md). Tailwind's preflight runs
+ * first; these rules restore the design's choices on top of it.
  */
 @layer base {
   body {
     margin: 0;
-    background: var(--cotton);
-    color: var(--ink);
+    background: var(--limestone);
+    color: var(--burgundy);
     font-family: var(--sans);
-    font-size: 14px;
+    font-size: max(var(--min-text), calc(18 * var(--k)));
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -29,13 +29,13 @@
   }
 
   :focus-visible {
-    outline: 1.5px solid var(--orange);
+    outline: 1.5px solid var(--clay);
     outline-offset: 4px;
   }
 
   ::selection {
-    background: var(--orange);
-    color: var(--white);
+    background: var(--burgundy);
+    color: var(--limestone);
   }
 
   p,
@@ -58,7 +58,7 @@
     padding: 0;
   }
 
-  /* Reduced motion and the `?still` review mode (the `still` class arrives with M2's tiers). */
+  /* Reduced motion and the `?still` review mode. */
   .still *,
   .still *::before,
   .still *::after {
@@ -74,34 +74,67 @@
   }
 }
 
-/* Section themes: cotton (default), ink (`.dark`) and navy. Class names follow the reference. */
+/*
+ * Section grounds (src/design/sections.ts): limestone (default), ivory with the maze pattern and
+ * burgundy (`.dark`) with the checker. The patterns are the brand's tiles drawn as the design
+ * draws them: at 56.5% of their size (a 1085 frame px tile) and faded into their ground, behind
+ * the section's content.
+ */
 @layer components {
-  .cotton {
-    background: var(--cotton);
-    color: var(--ink);
+  .limestone {
+    background: var(--limestone);
+    color: var(--burgundy);
+  }
+
+  .ivory,
+  .dark {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ivory {
+    background: var(--ivory);
+    color: var(--burgundy);
   }
 
   .dark {
-    background: var(--ink);
-    color: var(--cotton);
+    background: var(--burgundy);
+    color: var(--limestone);
   }
 
-  .navy {
-    background: var(--navy);
-    color: var(--cotton);
+  .ivory::before,
+  .dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: repeat;
+    background-position: 0 0;
+    background-size: calc(1085 * var(--k)) auto;
   }
 
+  .ivory::before {
+    background-image: url('/patterns/pattern-maze-ivory.jpg');
+    opacity: 0.42;
+  }
+
+  .dark::before {
+    background-image: url('/patterns/pattern-checker-burgundy.jpg');
+    opacity: 0.6;
+  }
+
+  /* Muted text: captions, counters, the disclaimer */
   .m {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
 
-  .dark .m,
-  .navy .m {
-    color: var(--c-2);
+  .dark .m {
+    color: var(--on-dark-2);
   }
 
-  /* Words for search engines and screen readers only, such as a headline drawn as a logo. The
-     visual editor leaves them alone: they can't be typed over where they can't be seen. */
+  /* Words for search engines and screen readers only. The visual editor leaves them alone: they
+     can't be typed over where they can't be seen. */
   .visually-hidden {
     position: absolute;
     width: 1px;
@@ -114,7 +147,7 @@
     border: 0;
   }
 
-  /* Visibility per frame: hidden on the 390 frame, or hidden on the 1440 frame. */
+  /* Visibility per frame: hidden on the 390 frame, or hidden on the desktop frame. */
   @media (max-width: 760px) {
     .hide-m {
       display: none !important;

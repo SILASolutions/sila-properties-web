@@ -12,8 +12,8 @@ export const careersBandSeed: CareersBandBlock = {
       type: 'external',
       url: '/about',
       label: 'Read about our values',
-      style: 'light',
+      style: 'outline',
     },
   },
-  section: { theme: 'ink', spacingTop: 'none', spacingBottom: 'none' },
+  section: { theme: 'burgundy', spacingTop: 'none', spacingBottom: 'none' },
 }

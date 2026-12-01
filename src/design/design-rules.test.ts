@@ -4,8 +4,8 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 /**
- * Static checks for the CLAUDE.md design rules: colours only from tokens.css, no shadows outside
- * dropdowns, no rounded corners or gradients, and no class names that Tailwind also defines.
+ * Static checks for the CLAUDE.md design rules: colours only from tokens.css, no shadows but the
+ * dropdown's and the nav's tokens, no rounded corners, no gradient but the signature one, and no class names that Tailwind also defines.
  */
 const SRC = path.resolve(__dirname, '..')
 const read = (file: string) => readFileSync(file, 'utf8')
@@ -28,21 +28,23 @@ describe('design tokens', () => {
 
   it('defines every token CLAUDE.md lists', () => {
     const names = [
-      ...['cotton', 'ivory', 'ink', 'navy', 'navy-2', 'orange', 'white', 'sage'],
-      ...['ink-2', 'rule', 'c-2', 'c-rule', 'navy-3', 'navy-4', 'c-grid', 'c-track'],
-      ...['c-off', 'c-off-2', 'c-ph', 'cotton-line', 'cotton-hover', 'drop-shadow'],
-      ...['ease', 'k', 'm', 'g', 'font-display'],
+      ...['burgundy', 'terracotta', 'clay', 'champagne', 'ivory', 'limestone', 'white'],
+      ...['grad-1', 'grad-2', 'grad-3', 'text-2', 'text-3', 'on-dark', 'on-dark-2', 'on-dark-3'],
+      ...['rule', 'rule-dark', 'drop-shadow', 'nav-shadow', 'min-text'],
+      ...['ease', 'k', 'm', 'mc', 'g', 'font-display'],
     ]
     for (const name of names) expect(tokens).toMatch(new RegExp(`--${name}:`))
   })
 
   it('uses the SILA Properties palette for the core colours', () => {
-    expect(tokens).toMatch(/--cotton: #f7f6f2;/i) // Limestone
+    expect(tokens).toMatch(/--limestone: #f7f6f2;/i) // Limestone
     expect(tokens).toMatch(/--ivory: #e0dcd4;/i) // Ivory Stone
-    expect(tokens).toMatch(/--ink: #2e0200;/i) // Deep Burgundy
-    expect(tokens).toMatch(/--navy: #701f1e;/i) // Terracotta
-    expect(tokens).toMatch(/--orange: #d97843;/i) // Fired Clay
-    expect(tokens).toMatch(/--sage: #c8b7a5;/i) // Champagne
+    expect(tokens).toMatch(/--burgundy: #2e0200;/i) // Deep Burgundy
+    expect(tokens).toMatch(/--terracotta: #701f1e;/i) // Terracotta
+    expect(tokens).toMatch(/--clay: #d97843;/i) // Fired Clay
+    expect(tokens).toMatch(/--champagne: #c8b7a5;/i) // Champagne
+    // The 1920 desktop frame (ADR-0001).
+    expect(tokens).toContain('--k: min(calc(100vw / 1920)')
   })
 })
 
@@ -54,12 +56,17 @@ describe('design rules', () => {
     expect(offenders).toEqual([])
   })
 
-  it('has no rounded corners, gradients or shadows besides the dropdown token', () => {
+  it('has no rounded corners, no gradient but the signature one, no shadow but the tokens', () => {
     for (const file of designCss) {
       const css = read(file).replace(/\/\*[\s\S]*?\*\//g, '')
-      expect(css, file).not.toMatch(/border-radius|gradient\(/)
+      expect(css, file).not.toMatch(/border-radius/)
+      // The one gradient the brand allows: the signature gradient (--grad-*), on the square and
+      // the line only.
+      for (const line of css.split('\n').filter((l) => l.includes('gradient(')))
+        expect(line, file).toMatch(/var\(--grad-[123]\)/)
       const shadows = css.match(/box-shadow:[^;]+;/g) ?? []
-      for (const shadow of shadows) expect(shadow, file).toMatch(/var\(--drop-shadow\)/)
+      for (const shadow of shadows)
+        expect(shadow, file).toMatch(/var\(--(drop|nav)-shadow\)|: none;/)
     }
   })
 

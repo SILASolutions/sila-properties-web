@@ -1,7 +1,7 @@
 import { cx } from '@/lib/cx'
 
 type RuleProps = {
-  /** The full-strength line that heads a group (ink on light, cotton on dark). */
+  /** The full-strength line that heads a group (burgundy on light, limestone on dark). */
   strong?: boolean
   className?: string
 }

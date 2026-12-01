@@ -109,16 +109,10 @@ export function ConsentBanner({ content }: { content: ConsentContent }) {
         </fieldset>
       ) : null}
       <div className="cbb">
-        <Button variant="light" onClick={() => choose(NONE)}>
-          {content.rejectAll}
-        </Button>
-        <Button variant="light" onClick={() => choose(allShown(content))}>
-          {content.acceptAll}
-        </Button>
+        <Button onClick={() => choose(NONE)}>{content.rejectAll}</Button>
+        <Button onClick={() => choose(allShown(content))}>{content.acceptAll}</Button>
         {settings ? (
-          <Button variant="ghost" onClick={() => choose(current)}>
-            {content.save}
-          </Button>
+          <Button onClick={() => choose(current)}>{content.save}</Button>
         ) : (
           <button type="button" className="cap cbm" onClick={() => setSettings(true)}>
             {content.manage}

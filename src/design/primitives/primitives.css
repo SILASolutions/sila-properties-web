@@ -1,6 +1,6 @@
 /*
- * Primitive styles, ported from the reference with its class names (lines ~56–200 and the mobile
- * block at ~717–801), so its markup and these components can be compared rule by rule.
+ * Primitive styles: the grid, section spacing, links, buttons, rules, media and lists. Class names
+ * are the engine's; the looks are the SILA Properties design's (docs/DESIGN_INVENTORY.md).
  */
 @layer components {
   /* ---------- grid and sections ---------- */
@@ -15,7 +15,7 @@
     grid-column: 1 / -1;
   }
 
-  /* Section spacing: desktop value in --pt/--pb, mobile value in --mp/--mb (72 by default). */
+  /* Section spacing: desktop value in --pt/--pb, mobile value in --mp/--mb (src/design/sections.ts). */
   .ptv {
     padding-top: calc(var(--pt) * var(--k));
   }
@@ -55,89 +55,124 @@
     transform: scaleX(1);
   }
 
+  /*
+   * The design's buttons (docs/DESIGN_INVENTORY.md, "Components"). The outline button (the default)
+   * takes its ground's colour, with the copper square before its label; `clay` is filled Fired
+   * Clay, its label burgundy, with the arrow in a burgundy box at its right end (the element the
+   * engine's button draws as a line).
+   */
   .btn {
-    font: inherit;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    background: var(--ink);
-    color: var(--cotton);
-    border: 0;
-    height: 47px;
-    padding: 0 24px;
-    cursor: pointer;
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    transition: background 0.3s;
+    gap: calc(16 * var(--k));
+    height: max(40px, calc(56 * var(--k)));
+    padding: 0 calc(24 * var(--k));
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: max(var(--min-text), calc(14 * var(--k)));
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
     white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease);
+  }
+  .btn::before {
+    content: '';
+    flex: none;
+    width: max(6px, calc(10 * var(--k)));
+    height: max(6px, calc(10 * var(--k)));
+    background: linear-gradient(135deg, var(--grad-3), var(--grad-2));
   }
   .btn:hover {
-    background: var(--navy);
+    background: color-mix(in srgb, currentColor 7%, transparent);
   }
-  .btn i {
-    display: inline-block;
-    width: 22px;
-    height: 1px;
-    background: currentColor;
-    transition: width 0.45s var(--ease);
+  .btn > i {
+    display: none;
   }
-  .btn:hover i {
-    width: 36px;
+
+  /* Measured: the label is tracked 0.1em, not the outline button's 0.26em (nav-*, the footer). */
+  .btn.clay {
+    height: max(44px, calc(64 * var(--k)));
+    padding: 0 calc(8 * var(--k)) 0 calc(28 * var(--k));
+    gap: calc(20 * var(--k));
+    letter-spacing: 0.1em;
+    border-color: var(--clay);
+    background: var(--clay);
+    color: var(--burgundy);
   }
-  .btn.light {
-    background: var(--cotton);
-    color: var(--ink);
+  .btn.clay::before {
+    content: none;
   }
-  .btn.light:hover {
-    background: var(--white);
+  .btn.clay:hover {
+    background: var(--clay);
   }
-  /*
-   * The reference draws the ghost line with an inset box-shadow; a 1px border with 1px less side
-   * padding looks identical (ADR-0001).
-   */
-  .btn.ghost {
-    background: transparent;
-    color: var(--cotton);
-    border: 1px solid var(--cotton-line);
-    padding: 0 23px;
+  .btn.clay > i {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: max(32px, calc(48 * var(--k)));
+    height: max(32px, calc(48 * var(--k)));
+    background: var(--burgundy);
+    color: var(--white);
+    transition: transform 0.45s var(--ease);
   }
-  .btn.ghost:hover {
-    background: var(--cotton-hover);
+  .btn.clay > i::after {
+    content: '→';
+    font-style: normal;
+    font-size: max(var(--min-text), calc(16 * var(--k)));
+    letter-spacing: 0;
   }
+  .btn.clay:hover > i {
+    transform: translateX(calc(4 * var(--k)));
+  }
+
   .btns {
     display: flex;
-    gap: 12px;
+    gap: calc(12 * var(--k));
     flex-wrap: wrap;
   }
 
+  /* The text link (READ BIO, SEND YOUR CV): small tracked capitals over a Fired Clay hairline. */
   .al {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    gap: calc(10 * var(--k));
+    padding-bottom: calc(8 * var(--k));
+    font-size: max(var(--min-text), calc(13 * var(--k)));
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     line-height: 1.4;
   }
-  /* Touch screens: a taller target for a thumb, the layout unchanged (ADR-0017). */
+  .al::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: calc(-28 * var(--k));
+    bottom: 0;
+    height: 1px;
+    background: var(--clay);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+  .al:hover::after,
+  a:hover .al::after {
+    transform: scaleX(1.15);
+  }
+  .al > i {
+    display: none;
+  }
+  /* Touch screens: a taller target for a thumb, the layout unchanged. */
   @media (pointer: coarse) {
     .al {
-      padding-block: 8px;
-      margin-block: -8px;
+      padding-top: 8px;
+      margin-top: -8px;
     }
-  }
-  .al i {
-    display: inline-block;
-    width: 24px;
-    height: 1px;
-    background: currentColor;
-    transition: width 0.45s var(--ease);
-    flex: none;
-  }
-  .al:hover i,
-  a:hover .al i {
-    width: 44px;
   }
 
   /* ---------- rules ---------- */
@@ -148,17 +183,15 @@
     border: 0;
     border-top: 1px solid var(--rule);
   }
-  .dark .rule,
-  .navy .rule {
-    border-top-color: var(--c-rule);
+  .dark .rule {
+    border-top-color: var(--rule-dark);
   }
   /* The strong rule heads a group, as the reference's grouped service lists do. */
   .rule.strong {
-    border-top-color: var(--ink);
+    border-top-color: var(--burgundy);
   }
-  .dark .rule.strong,
-  .navy .rule.strong {
-    border-top-color: var(--cotton);
+  .dark .rule.strong {
+    border-top-color: var(--limestone);
   }
 
   /* ---------- media ---------- */
@@ -170,7 +203,7 @@
   }
   .dark .ph,
   .navy .ph {
-    background: var(--navy-2);
+    background: var(--dark-ph);
   }
   .ph > img,
   .ph > picture > img {
@@ -203,12 +236,12 @@
     left: 14px;
     bottom: 12px;
     font-size: 11px;
-    color: var(--ink-2);
+    color: var(--text-3);
   }
-  /* The reference keeps --ink-2 here, which is unreadable on the navy placeholder (ADR-0003). */
+  /* The reference keeps --text-3 here, which is unreadable on the navy placeholder (ADR-0003). */
   .dark .ph figcaption,
   .navy .ph figcaption {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .ph.has-img figcaption {
     display: none;
@@ -236,7 +269,7 @@
   }
   .dark .row,
   .navy .row {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .row h3 {
     grid-column: 1 / 5;
@@ -271,7 +304,7 @@
   }
   .dark .nl li,
   .navy .nl li {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .nl .n {
     width: calc(40 * var(--k));
@@ -280,11 +313,11 @@
     padding-top: calc(5 * var(--k));
     font-size: 11px;
     letter-spacing: 0.08em;
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .dark .nl .n,
   .navy .nl .n {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .nl .x {
     padding-right: calc(20 * var(--k));
@@ -308,7 +341,7 @@
   }
   .dark .fg,
   .navy .fg {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .fg .l {
     margin-top: calc(10 * var(--k));
@@ -327,10 +360,10 @@
   /* ---------- the 390 frame ---------- */
   @media (max-width: 760px) {
     .ptv {
-      padding-top: calc(var(--mp, 72) * var(--k));
+      padding-top: calc(var(--mp, 80) * var(--k));
     }
     .pbv {
-      padding-bottom: calc(var(--mb, 72) * var(--k));
+      padding-bottom: calc(var(--mb, 80) * var(--k));
     }
     .mtv {
       margin-top: calc(var(--mm, 40) * var(--k));
@@ -373,7 +406,7 @@
     }
     .dark .nl li:last-child,
     .navy .nl li:last-child {
-      border-bottom-color: var(--c-rule);
+      border-bottom-color: var(--rule-dark);
     }
     .nl .n {
       width: calc(34 * var(--k));
@@ -441,6 +474,6 @@
     transition: color 0.3s var(--ease);
   }
   .prose a:hover {
-    color: var(--orange);
+    color: var(--clay);
   }
 }

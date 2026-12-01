@@ -42,6 +42,6 @@ export const DownloadsListBlock: Block = {
       localized: true,
       admin: { description: 'Shown when there is nothing to list.' },
     },
-    sectionSettingsWith({ spacingTop: '150', spacingBottom: '150' }),
+    sectionSettingsWith({ spacingTop: '160', spacingBottom: '160' }),
   ],
 }

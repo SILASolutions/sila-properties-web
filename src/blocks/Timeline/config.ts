@@ -16,6 +16,6 @@ export const TimelineBlock: Block = {
   fields: [
     blockIntro('The milestones, from Milestones, with the year rolling as visitors scroll.'),
     blockHeader('split'),
-    sectionSettingsWith({ theme: 'navy', spacingTop: '150', spacingBottom: '150' }),
+    sectionSettingsWith({ theme: 'burgundy', spacingTop: '160', spacingBottom: '160' }),
   ],
 }

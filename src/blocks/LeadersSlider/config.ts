@@ -22,6 +22,6 @@ export const LeadersSliderBlock: Block = {
       localized: true,
       admin: { description: 'Only people in this group, e.g. "Leadership". Empty: everyone.' },
     },
-    sectionSettingsWith({ spacingTop: '150', spacingBottom: '150' }),
+    sectionSettingsWith({ spacingTop: '160', spacingBottom: '160' }),
   ],
 }

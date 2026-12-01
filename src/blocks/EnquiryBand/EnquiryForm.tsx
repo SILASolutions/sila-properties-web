@@ -1,3 +1,4 @@
+import type { ButtonVariant } from '@/design/buttons'
 import { type ReactNode, useId } from 'react'
 
 import { Prose } from '@/design/primitives/Prose'
@@ -172,7 +173,7 @@ export function EnquiryForm({
   locale,
   preselect,
   buttonLabel,
-  buttonVariant = 'ink',
+  buttonVariant = 'outline',
   intro,
   download,
 }: {
@@ -182,7 +183,7 @@ export function EnquiryForm({
   locale: Locale
   preselect?: string
   buttonLabel?: string | null
-  buttonVariant?: 'ink' | 'light'
+  buttonVariant?: ButtonVariant
   /** The contact form's label and intro, above the fields. */
   intro?: ReactNode
   /** A gated download the form unlocks. */

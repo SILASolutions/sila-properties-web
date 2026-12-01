@@ -50,7 +50,7 @@ export async function EnquiryBandBlock({
           locale={locale}
           preselect={division ?? undefined}
           buttonLabel={text(buttonLabel)}
-          buttonVariant={settings.theme === 'cotton' ? 'ink' : 'light'}
+          buttonVariant="outline"
         />
       ) : null}
     </Section>

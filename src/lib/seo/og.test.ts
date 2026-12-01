@@ -9,12 +9,12 @@ describe('the share image’s colours', () => {
     const tokens = readFileSync('src/design/tokens.css', 'utf8')
     const token = (name: string) =>
       tokens.match(new RegExp(String.raw`--${name}:\s*([^;]+);`))?.[1]?.trim()
-    expect(OG_COLOURS.ink).toBe(token('ink'))
-    expect(OG_COLOURS.cotton).toBe(token('cotton'))
-    expect(OG_COLOURS.orange).toBe(token('orange'))
+    expect(OG_COLOURS.ink).toBe(token('burgundy'))
+    expect(OG_COLOURS.cotton).toBe(token('limestone'))
+    expect(OG_COLOURS.orange).toBe(token('clay'))
     // Muted text on dark.
-    expect(OG_COLOURS.muted).toBe(token('sage'))
-    expect(OG_COLOURS.rule).toBe(token('c-rule'))
+    expect(OG_COLOURS.muted).toBe(token('champagne'))
+    expect(OG_COLOURS.rule).toBe(token('rule-dark'))
   })
 })
 

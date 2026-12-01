@@ -6,5 +6,5 @@ export const downloadsListSeed: DownloadsListBlock = {
   header: { layout: 'stacked', label: 'Downloads', title: 'BROCHURES.' },
   type: 'all',
   emptyText: 'Brochures will appear here as they are added.',
-  section: { spacingTop: '150', spacingBottom: '150' },
+  section: { spacingTop: '160', spacingBottom: '160' },
 }

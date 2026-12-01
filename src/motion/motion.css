@@ -27,7 +27,7 @@
   }
   .dark .rl,
   .navy .rl {
-    --rl: var(--c-rule);
+    --rl: var(--rule-dark);
   }
   .motion .rl {
     position: relative;
@@ -76,7 +76,7 @@
   .tm {
     position: relative;
     overflow: hidden;
-    background: var(--ink);
+    background: var(--burgundy);
   }
   .tm i {
     position: absolute;
@@ -88,7 +88,7 @@
     transform: scale(0);
   }
   .tm i.acc {
-    background: var(--orange) !important;
+    background: var(--clay) !important;
   }
   /* In place, the tiles around a mouse cursor shrink apart (ADR-0018). While the cursor is over
      the photo, TileMosaic draws them on one canvas over the tiles, which it hides (ADR-0029). */
@@ -129,11 +129,11 @@
     display: grid;
     grid-template-columns: repeat(var(--cc), var(--q));
     gap: var(--qg);
-    color: var(--ink);
+    color: var(--burgundy);
   }
   .dark .gl,
   .navy .gl {
-    color: var(--cotton);
+    color: var(--limestone);
   }
   .gl b {
     display: block;
@@ -149,7 +149,7 @@
     opacity: 0.16;
   }
   .gl b.o {
-    background: var(--orange);
+    background: var(--clay);
   }
 
   /* ---------- overlays: the page veil and the preloader ---------- */
@@ -166,7 +166,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: var(--ink);
+    background: var(--burgundy);
     display: none;
     place-items: center;
   }
@@ -186,7 +186,7 @@
     position: absolute;
     left: max(var(--m), env(safe-area-inset-left, 0px));
     bottom: calc(var(--m) + env(safe-area-inset-bottom, 0px));
-    color: var(--c-2);
+    color: var(--on-dark-2);
     font-size: 11px;
     letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;

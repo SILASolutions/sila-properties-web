@@ -110,7 +110,7 @@ export default async function InsightPage({ params }: Args) {
           ]),
         }}
       />
-      <Section grid className="ah" spacingBottom={72}>
+      <Section grid className="ah" spacingBottom={80}>
         <p className="back">
           <ArrowLink href={listing}>{words.allInsights}</ArrowLink>
         </p>
@@ -126,7 +126,7 @@ export default async function InsightPage({ params }: Args) {
         <InsightBody blocks={insight.body ?? []} stats={stats} locale={locale} />
       </Section>
       {others.length ? (
-        <Section grid className="arel" spacingTop={72}>
+        <Section grid className="arel" spacingTop={80}>
           <h2 className="cap ar">{words.related}</h2>
           <div className="ig full">
             {others.map((other) => (

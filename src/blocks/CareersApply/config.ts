@@ -18,6 +18,6 @@ export const CareersApplyBlock: Block = {
     { name: 'label', type: 'text', localized: true, defaultValue: 'Open application' },
     { name: 'title', type: 'textarea', localized: true, required: true },
     { name: 'body', type: 'textarea', localized: true },
-    sectionSettingsWith({ theme: 'navy', spacingTop: '150', spacingBottom: '150' }),
+    sectionSettingsWith({ theme: 'ivory', spacingTop: '160', spacingBottom: '160' }),
   ],
 }

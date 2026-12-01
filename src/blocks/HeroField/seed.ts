@@ -1,6 +1,6 @@
 import type { HeroFieldBlock } from '@/payload-types'
 
-const section = { theme: 'ink', spacingTop: 'none', spacingBottom: 'none' } as const
+const section = { theme: 'burgundy', spacingTop: 'none', spacingBottom: 'none' } as const
 
 /** About (reference/v7 d-about-1): a two-line title, smaller on phones. */
 export const heroFieldSeed: HeroFieldBlock = {

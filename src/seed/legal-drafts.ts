@@ -34,9 +34,9 @@ function layoutOf(markdown: string, heroTitle: string, pattern: HeroFieldBlock['
       title: section.title,
       body: section.body as RichTextBlock['body'],
       section: {
-        theme: 'cotton',
-        spacingTop: i === 0 ? '150' : '72',
-        spacingBottom: i === sections.length - 1 ? '150' : 'none',
+        theme: 'limestone',
+        spacingTop: i === 0 ? '160' : '80',
+        spacingBottom: i === sections.length - 1 ? '160' : 'none',
       },
     })),
   ]

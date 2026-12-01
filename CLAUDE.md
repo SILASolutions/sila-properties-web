@@ -64,6 +64,12 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
 
 ## Non-negotiable brand rules (the `sila-properties-brand` skill; follow it exactly)
 
+**Where the design departs from these rules, the design wins** (owner, ADR-0002), and only there:
+- filled Fired Clay buttons (Enquire, Register your interest);
+- Marcellus text not in upper case: names, the founder quote, item titles, at-a-glance text and statements;
+- thin outline icons in Fired Clay (Material Symbols Sharp, unfilled) on the project pages;
+- the soft shadow under the white nav (`--nav-shadow`), besides the dropdown's (`--drop-shadow`).
+
 1. **Colours from tokens only** (`src/design/tokens.css`).
    - **The palette:**
      - Deep Burgundy `#2E0200` (`--burgundy`): the anchor, all text on light grounds;
@@ -75,7 +81,8 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
      - White `#FFFFFF`.
    - Burgundy dominates (~60% burgundy or limestone, ~30% stone neutrals and terracotta).
    - Text: burgundy on light; white headlines and champagne secondary on dark. **Never grey or black text.**
-   - Never add a colour; a new tint needs an ADR and a token.
+   - Never add a colour; a new tint needs an ADR and a token (so far `--on-dark-3`, Champagne at 80%, the footer's disclaimer: ADR-0002).
+   - The other text tokens: `--text-2` and `--text-3` (burgundy at 88% and 66%) on light; `--on-dark` and `--on-dark-2` on dark. Rules: `--rule` and `--rule-dark`.
 2. **The signature gradient** (`#270200 → #701F1E → #D97843`; on light grounds `#701F1E → #D97843`) appears **only** on the brand square and the gradient line. Never on backgrounds, text, buttons or shapes. Copper foil is print only; never simulate it on screen.
 3. **Type.**
    - **Headlines and display numbers:** Partner Serif Light, **always upper case**, tight leading (≈0.9). Emphasis switches one word or phrase to **Regular** (the `*word*` syntax), never bold, italic or colour. Numerals are lining (`font-variant-numeric: lining-nums`).
@@ -96,7 +103,7 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
    - **Handling:** scale proportionally only; keep 1.5 L clear space (L = the cap height of the "L"); no effects.
    - **The copper square:** never rotated, rounded, outlined, recoloured or butted against the wordmark, and keeps clear space equal to its own width.
 7. **SILA is always in capitals,** and "SILA Properties" is the name in running text. The company's name comes only from Site Settings and the logo files, never from code.
-8. **Icons:** only the brand's 24 filled icons, from the skill's `assets/icons/`: enquire, residences, concept, interiors, customer-profile, highlights, project-timeline, specifications, connectivity, project-film, commercial, business-centre, area-space, parking, milestones, views, wellness, new-launches, location, virtual-tour, book-a-visit, architecture, signage, handover. Burgundy on light, white on dark, optionally on an Ivory Stone square tile. **No emoji, no other icon set, no illustrations.**
+8. **Icons:** only the brand's 24 filled icons, from the skill's `assets/icons/`: enquire, residences, concept, interiors, customer-profile, highlights, project-timeline, specifications, connectivity, project-film, commercial, business-centre, area-space, parking, milestones, views, wellness, new-launches, location, virtual-tour, book-a-visit, architecture, signage, handover. Burgundy on light, white on dark, optionally on an Ivory Stone square tile. **No emoji, no other icon set, no illustrations** (the one exception: the project pages' outline icons, above).
 9. **Graphic devices:** the gradient line, Vision into Place (outline square, then line, then filled square), squares as layout and as image windows, the Fired Clay square marker, the patterns (checker burgundy, maze ivory, lattice champagne) at full bleed behind nothing text-heavy.
 10. **Photography:** warm light, honest materials, architecture with depth, natural portraits of Indian people that aren't staged. **Never cold, blue, oversaturated, obviously stock or clip-art.** The skill's eight concept photos are for drafts only and are never presented as a SILA project. `photo-04` reads as Mumbai, so it's only for Mumbai.
 11. **Voice:**
@@ -107,8 +114,9 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
 ## Non-negotiable design rules
 
 1. **Match the reference.** When unsure how something should look, match `reference/v7`. Compare screenshots at the desktop frame (1920 wide, confirmed by the owner) and at 390×844.
-2. **Frame pixels:** sizes are design-frame values times `--k`. Tailwind spacing maps to `--k`, so `mt-150` means 150 frame px. Mobile-first: unprefixed classes are the 390 frame, `d:` the desktop frame. Copy numbers from the inventory; don't invent them.
-3. **Themes:** every block renders correctly in every section theme. The set is defined in M1 from the design's grounds: probably limestone, ivory, champagne, burgundy, terracotta.
+2. **Frame pixels:** sizes are design-frame values times `--k`. Tailwind spacing maps to `--k`, so `mt-150` means 150 frame px. Mobile-first: unprefixed classes are the 390 frame, `d:` the desktop frame. Copy numbers from the inventory; don't invent them, and measure the reference when the inventory is silent.
+   - **No text is smaller than 12px:** every font size is `max(var(--min-text), calc(N * var(--k)))` (owner, ADR-0002).
+3. **Themes:** every block renders correctly in every section theme: `limestone`, `ivory` (with the maze) and `burgundy` (with the checker). Spacing steps are `none`, `80`, `120` and `160` (mobile 48, 64 and 80). Both lists live in `src/design/sections.ts`, and the button styles (`outline`, `clay`, `link`) in `src/design/buttons.ts`; the engine reads them from there (ADR-0002).
 4. **Screens the reference doesn't cover** are built from existing blocks, primitives and tokens, and the owner approves screenshots before they ship.
 5. **Never change the visual design to make the code easier;** ask instead.
 6. **Never edit anything in `reference/`.**
@@ -232,6 +240,7 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5�
 ## ADR index
 
 - 0001: Engine adopted from sila-web at `eb4129e` (written in M0).
+- 0002: The design system: tokens, type, themes, buttons, nav and footer (M1).
 
 ## Don'ts
 

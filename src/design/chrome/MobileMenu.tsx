@@ -92,7 +92,7 @@ export function MobileMenu({ id, content, home, open, onClose, preview = false }
           <MenuEntry key={item.href} item={item} onNavigate={close} />
         ))}
       </nav>
-      <Button href={content.cta.href} variant="light">
+      <Button href={content.cta.href} variant="clay">
         {content.cta.label}
       </Button>
       <p className="addr">{content.address}</p>
@@ -113,7 +113,7 @@ function MenuEntry({
         {item.label}
       </SmartLink>
       {item.children?.length ? (
-        <div className="sub">
+        <div className="kids">
           {item.children.map((child) => (
             <SmartLink key={child.href} href={child.href} onClick={onNavigate}>
               {child.label}

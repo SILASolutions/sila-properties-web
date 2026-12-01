@@ -46,7 +46,7 @@ export async function NumberedListBlock({
         <Cta
           cta={header.cta}
           locale={locale}
-          variant="arrow"
+          variant="link"
           className="full"
           style={{ marginTop: 'calc(48 * var(--k))' }}
         />

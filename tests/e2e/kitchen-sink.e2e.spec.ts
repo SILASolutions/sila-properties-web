@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-/** The kitchen sink's top nav: the live one, placed over a dark band. */
+/** The kitchen sink's top nav: the live one, placed over a Limestone band. */
 const nav = (page: Page) => page.locator('[data-parity="nav"] header.nav')
 
 async function open(page: Page) {
@@ -19,16 +19,16 @@ async function open(page: Page) {
   return errors
 }
 
-test.describe('kitchen sink at 1440', () => {
-  test.use({ viewport: { width: 1440, height: 900 } })
+test.describe('kitchen sink at 1920', () => {
+  test.use({ viewport: { width: 1920, height: 1080 } })
 
   test('renders without errors and draws the brand marks from their files', async ({ page }) => {
     const errors = await open(page)
     await expect(page.locator('footer.foot')).toBeVisible()
     // Each mark's file loads (the <use> reference resolves to a drawn shape).
     const box = await nav(page).locator('.home svg').boundingBox()
-    // The nav's wordmark, drawn at the lock-up's own proportions (public/brand, ADR-0001).
-    expect(box?.width).toBe(204)
+    // The nav's lock-up, 387 wide in the 1920 frame, at its own proportions (ADR-0001, ADR-0002).
+    expect(box?.width).toBeCloseTo(387, 0)
     expect((box?.width ?? 0) / (box?.height ?? 1)).toBeCloseTo(3001.7 / 202.48, 1)
     const brandFiles = await page.evaluate(() =>
       performance
@@ -50,9 +50,9 @@ test.describe('kitchen sink at 1440', () => {
     const panel = nav(page).locator('.drop')
     await button.hover()
     await expect(panel).toBeVisible()
-    // The panel lines up 24px left of the button.
+    // The panel's links line up with the button's label (the panel's 40 inset, in the 1920 frame).
     const [b, p] = await Promise.all([button.boundingBox(), panel.boundingBox()])
-    expect(Math.round(p!.x)).toBe(Math.round(Math.max(16, b!.x - 24)))
+    expect(Math.round(p!.x)).toBe(Math.round(Math.max(16, b!.x - 40)))
     // Moving from the button into the panel keeps it open.
     await panel.getByRole('link', { name: 'All projects' }).hover()
     await expect(panel).toBeVisible()

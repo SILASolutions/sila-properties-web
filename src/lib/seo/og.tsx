@@ -9,7 +9,7 @@ export const OG_COLOURS = {
   cotton: '#f7f6f2',
   orange: '#d97843',
   muted: '#c8b7a5',
-  rule: 'rgba(255, 255, 255, 0.12)',
+  rule: 'rgba(247, 246, 242, 0.18)',
 } as const
 
 export const OG_SIZE = { width: 1200, height: 630 }
@@ -33,7 +33,7 @@ export function ogMark(file: string): OgMark | null {
   if (!width || !height) return null
   const drawn = shapes
     .replaceAll('currentColor', OG_COLOURS.cotton)
-    .replace(/var\(--orange[^)]*\)/g, OG_COLOURS.orange)
+    .replace(/var\(--clay[^)]*\)/g, OG_COLOURS.orange)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${width}" height="${height}">${drawn}</svg>`
   return {
     src: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,

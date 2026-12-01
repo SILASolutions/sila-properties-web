@@ -100,6 +100,6 @@ export const FigureGridBlock: Block = {
         },
       ],
     },
-    sectionSettingsWith({ theme: 'ink', spacingTop: '150', spacingBottom: '150' }),
+    sectionSettingsWith({ theme: 'burgundy', spacingTop: '160', spacingBottom: '160' }),
   ],
 }

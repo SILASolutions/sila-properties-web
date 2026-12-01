@@ -1,11 +1,13 @@
 import type { GroupField } from 'payload'
 
+import { CTA_STYLES, type CtaStyle, DEFAULT_CTA_STYLE } from '@/design/buttons'
+
 import { linkField } from './link'
 
 /** A call to action: a link drawn as one of the design's buttons or as an arrow link. */
 export function ctaField(
   name = 'cta',
-  options: { required?: boolean; defaultStyle?: 'ink' | 'light' | 'ghost' | 'arrow' } = {},
+  options: { required?: boolean; defaultStyle?: CtaStyle } = {},
 ): GroupField {
   const link = linkField({ name: 'link', required: options.required ?? true })
   return {
@@ -17,17 +19,9 @@ export function ctaField(
       {
         name: 'style',
         type: 'select',
-        defaultValue: options.defaultStyle ?? 'ink',
-        options: [
-          { label: 'Button: ink (light sections)', value: 'ink' },
-          { label: 'Button: light (dark sections)', value: 'light' },
-          { label: 'Button: outline (dark sections only)', value: 'ghost' },
-          { label: 'Arrow link', value: 'arrow' },
-        ],
-        admin: {
-          description:
-            'The outline button is light, so use it only on dark (ink or navy) sections.',
-        },
+        // The design's styles (src/design/buttons.ts).
+        defaultValue: options.defaultStyle ?? DEFAULT_CTA_STYLE,
+        options: CTA_STYLES.map((style) => ({ label: style.label, value: style.value })),
       },
     ],
   }

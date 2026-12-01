@@ -18,32 +18,33 @@ describe('Section', () => {
   it('maps themes to the reference classes and marks the snap point', () => {
     const { container } = render(
       <>
-        <Section theme="ink">{null}</Section>
-        <Section theme="navy" snap="start">
+        <Section theme="burgundy">{null}</Section>
+        <Section theme="ivory" snap="start">
           {null}
         </Section>
         <Section>{null}</Section>
       </>,
     )
-    const [ink, navy, cotton] = container.querySelectorAll('section')
-    expect(ink?.className).toContain('dark')
-    expect(ink?.dataset.snap).toBe('auto')
-    expect(navy?.className).toContain('navy')
-    expect(navy?.dataset.snap).toBe('start')
-    expect(cotton?.className).toContain('cotton')
+    const [burgundy, ivory, limestone] = container.querySelectorAll('section')
+    expect(burgundy?.className).toContain('dark')
+    expect(burgundy?.dataset.snap).toBe('auto')
+    expect(ivory?.className).toContain('ivory')
+    expect(ivory?.dataset.snap).toBe('start')
+    expect(limestone?.className).toContain('limestone')
   })
 
   it('sets frame spacing for both frames', () => {
     const { container } = render(
-      <Section spacingTop={96} spacingBottom={{ desktop: 120, mobile: 40 }}>
+      <Section spacingTop={120} spacingBottom={{ desktop: 120, mobile: 40 }}>
         {null}
       </Section>,
     )
     const section = container.querySelector('section')!
     expect(section.className).toMatch(/\bptv\b/)
     expect(section.className).toMatch(/\bpbv\b/)
-    expect(section.style.getPropertyValue('--pt')).toBe('96')
-    expect(section.style.getPropertyValue('--mp')).toBe('')
+    // A step brings its own 390-frame value (src/design/sections.ts).
+    expect(section.style.getPropertyValue('--pt')).toBe('120')
+    expect(section.style.getPropertyValue('--mp')).toBe('64')
     expect(section.style.getPropertyValue('--pb')).toBe('120')
     expect(section.style.getPropertyValue('--mb')).toBe('40')
   })
@@ -64,13 +65,13 @@ describe('Section', () => {
 describe('Button and ArrowLink', () => {
   it('renders a link with the variant class and the animated line', () => {
     const { container } = render(
-      <Button href="/contact" variant="ghost">
-        {'Request a Proposal'}
+      <Button href="/contact" variant="clay">
+        {'Enquire'}
       </Button>,
     )
     const link = container.querySelector('a')!
     expect(link.getAttribute('href')).toBe('/contact')
-    expect(link.className).toBe('btn ghost')
+    expect(link.className).toBe('btn clay')
     expect(link.querySelector('i[aria-hidden="true"]')).not.toBeNull()
   })
 
@@ -109,42 +110,18 @@ describe('Label', () => {
 })
 
 describe('HeadlineText', () => {
-  /** The headline's text, and its marks in the accent, in order. */
-  const marksOf = (text: string) => {
-    const { container } = render(<h1>{<HeadlineText text={text} />}</h1>)
-    const h1 = container.querySelector('h1')!
-    const marks = [...h1.querySelectorAll('.punct')].map((mark) => mark.textContent).join('')
-    return { text: h1.textContent, marks }
-  }
+  const render1 = (text: string) => render(<h1>{<HeadlineText text={text} />}</h1>).container
 
-  it('sets a headline’s closing marks apart for the accent, the words unchanged', () => {
-    expect(marksOf('THE SILA WAY.')).toEqual({ text: 'THE SILA WAY.', marks: '.' })
-    // Commas, apostrophes and ampersands stay in the text (ADR-0029).
-    expect(marksOf('PERFORMANCE, ASSURED.')).toEqual({
-      text: 'PERFORMANCE, ASSURED.',
-      marks: '.',
-    })
-    expect(marksOf('TOGETHER, FROM TODAY TO WHAT’S NEXT.').marks).toBe('.')
-    expect(marksOf('LANDOWNER & DEVELOPER SERVICES.').marks).toBe('.')
-    expect(marksOf('READY TO MOVE FURTHER?').marks).toBe('?')
+  it('sets the words between asterisks in the Regular weight, without the asterisks', () => {
+    const h1 = render1('TURNING VISION INTO *PLACE*').querySelector('h1')!
+    expect(h1.textContent).toBe('TURNING VISION INTO PLACE')
+    expect(h1.querySelector('em')?.textContent).toBe('PLACE')
   })
 
-  it('flags a mark that ends the text, so the page’s accent can prefer it', () => {
-    const { container } = render(
-      <h1>
-        <HeadlineText text="BUILT ON TRUST. DRIVEN BY CARE.”" />
-      </h1>,
-    )
-    const marks = [...container.querySelectorAll('.punct')]
-    expect(marks.map((mark) => mark.hasAttribute('data-end'))).toEqual([false, true])
-  })
-
-  it('leaves a point or comma inside a number, and a headline without marks, alone', () => {
-    expect(marksOf('OVER 1,200 CHILDREN AND 4.5 STARS.')).toEqual({
-      text: 'OVER 1,200 CHILDREN AND 4.5 STARS.',
-      marks: '.',
-    })
-    expect(marksOf('FURTHER TOGETHER')).toEqual({ text: 'FURTHER TOGETHER', marks: '' })
+  it('leaves a headline without emphasis, and its marks, as typed', () => {
+    const h1 = render1('FURTHER TOGETHER.').querySelector('h1')!
+    expect(h1.textContent).toBe('FURTHER TOGETHER.')
+    expect(h1.querySelector('em, span')).toBeNull()
   })
 })
 

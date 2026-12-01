@@ -82,8 +82,8 @@ export function PageVeil({ patterns = {} }: PageVeilProps) {
     const go = async (url: URL) => {
       navigating.current = true
       const root = document.documentElement
-      const navy = readToken('navy')
-      const orange = readToken('orange')
+      const navy = readToken('burgundy')
+      const orange = readToken('clay')
       const pattern = patternsRef.current[url.pathname] ?? 0
       try {
         const grid = await coverVeil(pattern, navy, orange, mode)

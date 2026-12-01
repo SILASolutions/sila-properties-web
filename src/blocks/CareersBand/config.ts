@@ -13,6 +13,6 @@ export const CareersBandBlock: Block = {
   fields: [
     blockIntro('A dark band that invites people to apply, with one button.'),
     blockHeader('split'),
-    sectionSettingsWith({ theme: 'ink', spacingTop: 'none', spacingBottom: 'none' }),
+    sectionSettingsWith({ theme: 'burgundy', spacingTop: 'none', spacingBottom: 'none' }),
   ],
 }

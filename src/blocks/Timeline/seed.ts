@@ -8,5 +8,5 @@ export const timelineSeed: TimelineBlock = {
     label: 'Milestones since 2010',
     title: 'OUR JOURNEY.',
   },
-  section: { theme: 'navy', spacingTop: '150', spacingBottom: '150' },
+  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }

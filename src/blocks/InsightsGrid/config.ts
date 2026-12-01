@@ -68,6 +68,6 @@ export const InsightsGridBlock: Block = {
       localized: true,
       admin: { description: 'Shown when there is nothing to list. Empty: the block hides.' },
     },
-    sectionSettingsWith({ spacingTop: '150', spacingBottom: '150' }),
+    sectionSettingsWith({ spacingTop: '160', spacingBottom: '160' }),
   ],
 }

@@ -66,6 +66,6 @@ export const ItemGridBlock: Block = {
         },
       ],
     },
-    sectionSettingsWith({ spacingTop: '150', spacingBottom: 'none' }),
+    sectionSettingsWith({ spacingTop: '160', spacingBottom: 'none' }),
   ],
 }

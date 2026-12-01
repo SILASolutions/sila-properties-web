@@ -36,7 +36,7 @@ export type PageSeed = {
 }
 
 /** A section spacing: a preset, or [desktop, mobile] frame pixels. */
-type Space = 'none' | '72' | '96' | '150' | [number, number]
+type Space = 'none' | '80' | '120' | '160' | [number, number]
 
 /**
  * A block with its section spacing changed. Where a reference section is followed by a band

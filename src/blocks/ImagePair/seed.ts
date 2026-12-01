@@ -17,7 +17,7 @@ export const imagePairSeed: PicturesBlock = {
       pattern: '3',
     },
   ],
-  section: { spacingTop: '150', spacingBottom: 'none' },
+  section: { spacingTop: '160', spacingBottom: 'none' },
 }
 
 /** The six projects, a square each (reference/v7 pf-d-all). */
@@ -35,5 +35,5 @@ export const photoStripSeed: PicturesBlock = {
   blockType: 'pictures',
   pictures: 'strip',
   images: STRIP.map(([name, alt]) => ({ image: refImage(name, alt) })),
-  section: { spacingTop: '150', spacingBottom: 'none' },
+  section: { spacingTop: '160', spacingBottom: 'none' },
 }

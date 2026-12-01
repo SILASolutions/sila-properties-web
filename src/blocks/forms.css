@@ -21,7 +21,7 @@
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .f input,
   .f textarea,
@@ -30,7 +30,7 @@
     font-size: max(17px, calc(24 * var(--k)));
     letter-spacing: -0.015em;
     line-height: 1.2;
-    color: var(--ink);
+    color: var(--burgundy);
     background: transparent;
     border: 0;
     padding: calc(11 * var(--k)) 0 calc(12 * var(--k));
@@ -48,13 +48,13 @@
   .f input::placeholder,
   .f textarea::placeholder,
   .sel-btn .ph-t {
-    color: var(--ink-2);
+    color: var(--text-3);
   }
   .f:focus-within {
-    border-top-color: var(--ink);
+    border-top-color: var(--burgundy);
   }
   .f.err {
-    border-top-color: var(--orange);
+    border-top-color: var(--clay);
   }
   .sel-btn {
     cursor: pointer;
@@ -85,7 +85,7 @@
   }
   .send .err-t {
     margin-right: auto;
-    color: var(--orange);
+    color: var(--clay);
   }
 
   /* The select's list (the reference's .sel-list): the one place a shadow is allowed. */
@@ -102,7 +102,7 @@
     padding: 6px 0;
     list-style: none;
     background: var(--white);
-    color: var(--ink);
+    color: var(--burgundy);
     box-shadow: var(--drop-shadow);
     border: 1px solid var(--rule);
     clip-path: inset(0 0 100% 0);
@@ -139,11 +139,11 @@
     content: '';
     width: 8px;
     height: 8px;
-    background: var(--orange);
+    background: var(--clay);
   }
   .sel-list li:hover,
   .sel-list li.act {
-    background: var(--cotton);
+    background: var(--limestone);
   }
 
   /* After sending (the reference's .sent): the thank-you replaces the send row. */
@@ -185,7 +185,7 @@
     height: 16px;
     padding: 0;
     margin: 1px 0 0;
-    border: 1px solid var(--ink-2);
+    border: 1px solid var(--text-3);
     background: transparent;
     display: grid;
     place-content: center;
@@ -195,14 +195,14 @@
     content: '';
     width: 8px;
     height: 8px;
-    background: var(--orange);
+    background: var(--clay);
   }
   .f.chk label {
     font-size: 12px;
     line-height: 1.5;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--ink-2);
+    color: var(--text-3);
     cursor: pointer;
   }
   .f.chk label a {
@@ -211,7 +211,7 @@
     text-underline-offset: 2px;
   }
   .f.chk label a:hover {
-    color: var(--orange);
+    color: var(--clay);
   }
   .f.chk .pl {
     margin-left: 0.3em;
@@ -237,27 +237,27 @@
   .dark .send,
   .navy .sent,
   .dark .sent {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .navy form .f.chk input,
   .dark form .f.chk input {
-    border-color: var(--c-2);
+    border-color: var(--on-dark-2);
   }
   .navy .f.chk label,
   .dark .f.chk label {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   /* Marked like any field the reference flags, on every ground. */
   form .f.chk.err input,
   .navy form .f.chk.err input,
   .dark form .f.chk.err input {
-    border-color: var(--orange);
+    border-color: var(--clay);
   }
   .navy .f label,
   .navy .f .lab,
   .dark .f label,
   .dark .f .lab {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .navy .f input,
   .navy .f textarea,
@@ -265,7 +265,7 @@
   .dark .f input,
   .dark .f textarea,
   .dark .sel-btn {
-    color: var(--cotton);
+    color: var(--limestone);
   }
   .navy .f input::placeholder,
   .navy .f textarea::placeholder,
@@ -273,11 +273,11 @@
   .dark .f input::placeholder,
   .dark .f textarea::placeholder,
   .dark .sel-btn .ph-t {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .navy .f:focus-within,
   .dark .f:focus-within {
-    border-top-color: var(--cotton);
+    border-top-color: var(--limestone);
   }
 
   .enq {
@@ -350,7 +350,7 @@
   }
   .dark .c-car,
   .navy .c-car {
-    border-top-color: var(--c-rule);
+    border-top-color: var(--rule-dark);
   }
   .c-car p {
     max-width: calc(437 * var(--k));
@@ -437,7 +437,7 @@
     }
     .careers .r .b24 {
       font-size: 14px;
-      color: var(--c-2);
+      color: var(--on-dark-2);
     }
   }
 }

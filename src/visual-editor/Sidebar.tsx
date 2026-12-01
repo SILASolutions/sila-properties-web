@@ -10,6 +10,7 @@ import type { Section } from './layout-ops'
 import type { SectionInfo } from './protocol'
 import { SectionList } from './SectionList'
 import type { CatalogBlock, MediaInfo } from './server-shared'
+import { DEFAULT_SPACING, DEFAULT_THEME, SPACINGS, THEMES } from '@/design/sections'
 
 /**
  * The visual editor's sidebar (ADR-0024): with a section chosen, its buttons, its background,
@@ -45,18 +46,15 @@ type Props = {
   fits?: Readonly<Record<string, string>>
 }
 
-const BACKGROUNDS = [
-  { value: 'cotton', label: 'Light', swatch: '#f7f6f2' },
-  { value: 'ink', label: 'Dark', swatch: '#2e0200' },
-  { value: 'navy', label: 'Terracotta', swatch: '#701f1e' },
-] as const
+// The design's grounds and spacing steps (src/design/sections.ts); a swatch reads the palette's
+// token, which the admin's stylesheet also defines.
+const BACKGROUNDS = THEMES.map((theme) => ({
+  value: theme.value,
+  label: theme.label,
+  swatch: `var(--${theme.value})`,
+}))
 
-const SPACES = [
-  { value: 'none', label: 'None' },
-  { value: '72', label: 'S' },
-  { value: '96', label: 'M' },
-  { value: '150', label: 'L' },
-] as const
+const SPACES = SPACINGS.map((step) => ({ value: step.value, label: step.label }))
 
 const SHOW_ON = [
   { value: 'none', label: 'Everywhere' },
@@ -209,19 +207,19 @@ export function Sidebar(props: Props) {
       <h3 className="sila-ve-side__heading">Look</h3>
       <Choices
         label="Background"
-        value={settings.theme ?? 'cotton'}
+        value={settings.theme ?? DEFAULT_THEME}
         options={BACKGROUNDS}
         onPick={(v) => props.onSetting(selected, 'theme', v)}
       />
       <Choices
         label="Space above"
-        value={settings.spacingTop ?? '150'}
+        value={settings.spacingTop ?? DEFAULT_SPACING}
         options={SPACES}
         onPick={(v) => props.onSetting(selected, 'spacingTop', v)}
       />
       <Choices
         label="Space below"
-        value={settings.spacingBottom ?? '150'}
+        value={settings.spacingBottom ?? DEFAULT_SPACING}
         options={SPACES}
         onPick={(v) => props.onSetting(selected, 'spacingBottom', v)}
       />

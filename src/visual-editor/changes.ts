@@ -4,6 +4,7 @@ import { imagesOf, setAt, textsOf } from './fields'
 import type { Section } from './layout-ops'
 import { sectionIdOf } from './sections'
 import type { CatalogBlock } from './server-shared'
+import { DEFAULT_SPACING, DEFAULT_THEME, SPACINGS, THEMES } from '@/design/sections'
 
 /**
  * What changed between two versions of a page (ADR-0027), in words: shown before publishing or
@@ -27,12 +28,13 @@ export type Change = {
   text: string
 }
 
-const BACKGROUND: Record<string, string> = { cotton: 'Light', ink: 'Dark', navy: 'Navy' }
+const BACKGROUND: Record<string, string> = Object.fromEntries(
+  THEMES.map((theme) => [theme.value, theme.label]),
+)
 const SPACE: Record<string, string> = {
-  none: 'none',
-  '72': 'S',
-  '96': 'M',
-  '150': 'L',
+  ...Object.fromEntries(
+    SPACINGS.map((step) => [step.value, step.value === 'none' ? 'none' : step.label]),
+  ),
   custom: 'custom',
 }
 const SHOWN: Record<string, string> = {
@@ -41,9 +43,9 @@ const SHOWN: Record<string, string> = {
   desktop: 'on phones only',
 }
 const LOOK = [
-  ['theme', 'background', BACKGROUND, 'cotton'],
-  ['spacingTop', 'space above', SPACE, '150'],
-  ['spacingBottom', 'space below', SPACE, '150'],
+  ['theme', 'background', BACKGROUND, DEFAULT_THEME],
+  ['spacingTop', 'space above', SPACE, DEFAULT_SPACING],
+  ['spacingBottom', 'space below', SPACE, DEFAULT_SPACING],
   ['hideOn', 'shows', SHOWN, 'none'],
 ] as const
 

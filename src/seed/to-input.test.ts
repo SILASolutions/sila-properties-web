@@ -62,8 +62,8 @@ describe('toInput', () => {
 
   it('links seeded pages by reference and keeps other URLs', () => {
     expect(
-      toInput({ type: 'external', url: '/contact', label: 'Go', style: 'arrow' }, refs),
-    ).toEqual({ type: 'internal', page: 501, label: 'Go', style: 'arrow' })
+      toInput({ type: 'external', url: '/contact', label: 'Go', style: 'link' }, refs),
+    ).toEqual({ type: 'internal', page: 501, label: 'Go', style: 'link' })
     expect(toInput({ type: 'external', url: '/about#our-story' }, refs)).toEqual({
       type: 'external',
       url: '/about#our-story',

@@ -59,9 +59,9 @@ export function Preloader() {
 
     const run = async () => {
       if (tier !== 'full') return finish()
-      const cotton = readToken('cotton')
-      const orange = readToken('orange')
-      const ink = readToken('ink')
+      const cotton = readToken('limestone')
+      const orange = readToken('clay')
+      const ink = readToken('burgundy')
       const { w, h, ctx } = fitCanvas(canvas)
       const P = Math.max(4, Math.round(w / 260))
       const ww = Math.min(w * 0.7, 1100)

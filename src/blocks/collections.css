@@ -43,7 +43,7 @@
   }
   .dark .srow,
   .navy .srow {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .srow .l {
     grid-column: 1 / 5;
@@ -105,19 +105,19 @@
       opacity 0.3s;
   }
   .lsl .arw button:hover:not(:disabled) {
-    background: var(--ink);
-    color: var(--cotton);
-    border-color: var(--ink);
+    background: var(--burgundy);
+    color: var(--limestone);
+    border-color: var(--burgundy);
   }
   .dark .lsl .arw button,
   .navy .lsl .arw button {
-    border-color: var(--c-rule);
+    border-color: var(--rule-dark);
   }
   .dark .lsl .arw button:hover:not(:disabled),
   .navy .lsl .arw button:hover:not(:disabled) {
-    background: var(--cotton);
-    color: var(--ink);
-    border-color: var(--cotton);
+    background: var(--limestone);
+    color: var(--burgundy);
+    border-color: var(--limestone);
   }
   .lsl .arw button:disabled {
     opacity: 0.3;
@@ -165,7 +165,7 @@
   }
   .dark .pt,
   .navy .pt {
-    background: var(--navy-2);
+    background: var(--dark-ph);
   }
   .ldr h3 {
     margin-top: calc(16 * var(--k));
@@ -187,7 +187,7 @@
     position: absolute;
     top: -1px;
     height: 3px;
-    background: var(--ink);
+    background: var(--burgundy);
     left: var(--l, 0);
     width: var(--w, 50%);
     transition:
@@ -196,11 +196,11 @@
   }
   .dark .lsl .bar,
   .navy .lsl .bar {
-    background: var(--c-rule);
+    background: var(--rule-dark);
   }
   .dark .lsl .bar i,
   .navy .lsl .bar i {
-    background: var(--cotton);
+    background: var(--limestone);
   }
 
   .cl {
@@ -208,17 +208,17 @@
     margin-top: calc(82 * var(--k));
   }
   .clr {
-    border-top: 1px solid var(--c-rule);
+    border-top: 1px solid var(--rule-dark);
     padding: calc(20 * var(--k)) 0 calc(56 * var(--k));
   }
   .clr:last-child {
-    border-bottom: 1px solid var(--c-rule);
+    border-bottom: 1px solid var(--rule-dark);
   }
   .clr h3,
   .clr .ct .cap,
   .pc .n,
   .pc .c {
-    color: var(--c-2);
+    color: var(--on-dark-2);
   }
   .clr .ct {
     display: flex;
@@ -238,7 +238,7 @@
     margin-top: calc(20 * var(--k));
   }
   .pc {
-    border-top: 1px solid var(--c-rule);
+    border-top: 1px solid var(--rule-dark);
     padding-top: calc(16 * var(--k));
   }
   .pc .n,
@@ -260,15 +260,15 @@
     margin-top: calc(20 * var(--k));
   }
   /* The client list is drawn for a dark band; on cotton it takes the light rules. */
-  .cotton .clr,
-  .cotton .pc {
+  .limestone .clr,
+  .limestone .pc {
     border-color: var(--rule);
   }
-  .cotton .clr h3,
-  .cotton .clr .ct .cap,
-  .cotton .pc .n,
-  .cotton .pc .c {
-    color: var(--ink-2);
+  .limestone .clr h3,
+  .limestone .clr .ct .cap,
+  .limestone .pc .n,
+  .limestone .pc .c {
+    color: var(--text-3);
   }
 
   @media (min-width: 761px) and (max-width: 1100px) {

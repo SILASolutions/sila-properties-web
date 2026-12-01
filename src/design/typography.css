@@ -1,175 +1,183 @@
 /*
- * Type scale, ported 1:1 from the reference (lines ~35–62, ~483–489, and the mobile overrides at
- * ~651 and ~720–724). Desktop sizes are 1440-frame pixels times --k; the max-width:760px block
- * switches to 390-frame values. Headline caps are typed in the content, not set here.
+ * The design's type scale (docs/DESIGN_INVENTORY.md, "Type"). Sizes are frame px times --k: the
+ * 1920 frame on desktop, the 390 frame at 760px and below. No text is ever smaller than
+ * --min-text (12px; owner, ADR-0002). Headlines are typed in capitals in the content; the styles
+ * don't change case.
+ *
+ * Until M4 restyles the engine's blocks, their class names ride on the nearest new style: `t151`
+ * and `t104` on `t128`, `t78` on `t88`, `t48` on `t44`, the `f…` figures on `t64`, `s36` on `t28`,
+ * `lede` on `b24`, `b20` on `b18`, `b14` and `b12` on `b15`. They go as each block moves over.
  */
 @layer components {
-  /* Display faces: headlines and figures read --font-display (Geist today; ADR-0002). */
+  /* ---------- display: Marcellus, standing in for Partner Serif (--font-display) ---------- */
+  .t240,
+  .t128,
   .t151,
   .t104,
+  .t88,
   .t78,
   .t64,
+  .f120,
+  .f104,
+  .f96,
+  .f64,
   .t56,
   .t48,
   .t44,
   .t40,
   .t32,
-  .f96,
-  .f104,
-  .f120,
-  .f64 {
-    font-family: var(--font-display);
-  }
-
-  .t151,
-  .t104,
-  .t78,
-  .t64,
-  .t56,
-  .t48,
-  .t44,
-  .t40,
-  .f96,
-  .f104,
-  .f120,
-  .f64 {
-    font-weight: 300;
-  }
-
-  .t151 {
-    font-size: calc(151 * var(--k));
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-  }
-  .t104 {
-    font-size: calc(104 * var(--k));
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-  }
-  .t78 {
-    font-size: calc(78 * var(--k));
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-  .t64 {
-    font-size: calc(64 * var(--k));
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-  .t56 {
-    font-size: calc(56 * var(--k));
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-  .t48 {
-    font-size: calc(48 * var(--k));
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-  .t44 {
-    font-size: calc(44 * var(--k));
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-  .t40 {
-    font-size: calc(40 * var(--k));
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-  .t32 {
-    font-size: calc(32 * var(--k));
-    font-weight: 300;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-
-  /* Figures */
-  .f96 {
-    font-size: calc(96 * var(--k));
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .f104 {
-    font-size: calc(104 * var(--k));
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    white-space: nowrap;
-  }
-  .f120 {
-    font-size: calc(120 * var(--k));
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    white-space: nowrap;
-  }
-  .f104.f92 {
-    font-size: calc(92 * var(--k));
-  }
-  .f64 {
-    font-size: calc(64 * var(--k));
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    white-space: nowrap;
-  }
-
-  /* Statements and body */
+  .t28,
   .s36 {
-    font-size: calc(36 * var(--k));
-    line-height: 1.14;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* The brand's emphasis: a word in the Regular weight (HeadlineText), never bold, italic or colour. */
+  .t240 em,
+  .t128 em,
+  .t151 em,
+  .t104 em,
+  .t88 em,
+  .t78 em,
+  .t64 em,
+  .t56 em,
+  .t48 em,
+  .t44 em,
+  .t40 em,
+  .t32 em,
+  .t28 em {
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .t240 {
+    font-size: max(var(--min-text), calc(240 * var(--k)));
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .t128,
+  .t151,
+  .t104 {
+    font-size: max(var(--min-text), calc(128 * var(--k)));
+    line-height: 1;
     letter-spacing: -0.02em;
   }
-  .lede {
-    font-size: calc(32 * var(--k));
-    font-weight: 300;
+  .t88,
+  .t78 {
+    font-size: max(var(--min-text), calc(88 * var(--k)));
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .t64,
+  .f120,
+  .f104,
+  .f96,
+  .f64 {
+    font-size: max(var(--min-text), calc(64 * var(--k)));
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .f120,
+  .f104,
+  .f96,
+  .f64 {
+    white-space: nowrap;
+  }
+  .t56 {
+    font-size: max(var(--min-text), calc(56 * var(--k)));
     line-height: 1.12;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
   }
-  .b24 {
-    font-size: max(17px, calc(24 * var(--k)));
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+  .t44,
+  .t48 {
+    font-size: max(var(--min-text), calc(44 * var(--k)));
+    line-height: 1.12;
+    letter-spacing: -0.01em;
   }
-  .b22 {
-    font-size: max(16px, calc(22 * var(--k)));
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+  .t40 {
+    font-size: max(var(--min-text), calc(40 * var(--k)));
+    line-height: 1.1;
+    letter-spacing: -0.01em;
   }
-  .b20 {
-    font-size: max(16px, calc(20 * var(--k)));
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+  .t32 {
+    font-size: max(var(--min-text), calc(32 * var(--k)));
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
-  .b14 {
-    font-size: 14px;
+  .t28,
+  .s36 {
+    font-size: max(var(--min-text), calc(28 * var(--k)));
+    line-height: 1.3;
+  }
+
+  /* ---------- text: Geist ---------- */
+  .b24,
+  .lede {
+    font-size: max(var(--min-text), calc(24 * var(--k)));
+    font-weight: 300;
     line-height: 1.5;
   }
-  .b12 {
-    font-size: 12px;
-    line-height: 1.45;
+  .b22 {
+    font-size: max(var(--min-text), calc(22 * var(--k)));
+    font-weight: 300;
+    line-height: 1.5;
   }
-  .cap {
-    font-size: 11px;
+  .b18,
+  .b20 {
+    font-size: max(var(--min-text), calc(18 * var(--k)));
+    line-height: 1.65;
+  }
+  .b15,
+  .b14,
+  .b12 {
+    font-size: max(var(--min-text), calc(15 * var(--k)));
+    line-height: 1.55;
+  }
+
+  /* Eyebrow label: tracked capitals, with an optional index */
+  .lbl {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--k));
+    font-size: max(var(--min-text), calc(14 * var(--k)));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--burgundy);
+  }
+  .dark .lbl {
+    color: var(--champagne);
+  }
+
+  /* Sub-label under a heading: Terracotta on light grounds, Fired Clay on dark */
+  .sub {
+    font-size: max(var(--min-text), calc(15 * var(--k)));
+    font-weight: 500;
     letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--terracotta);
+  }
+  .dark .sub {
+    color: var(--clay);
+  }
+
+  /* Kickers, footer column labels, small tracked capitals */
+  .cap {
+    font-size: max(var(--min-text), calc(13 * var(--k)));
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     line-height: 1.4;
   }
 
-  /* A headline's closing marks keep the text's colour, but for one on the page: the orange
-     accent, mostly a full stop (HeadlineText and OneAccent, ADR-0022, ADR-0029). It warms in
-     gently once the page has chosen it. */
-  .punct {
-    transition: color 0.6s var(--ease);
+  /* Index numbers (01, 02 …) */
+  .ix {
+    font-variant-numeric: tabular-nums;
+    color: var(--clay);
   }
-  .punct[data-accent] {
-    color: var(--orange);
-  }
-  /* On a phone under 360px wide a lead line is under 24px, where orange lacks the contrast that
-     smaller text needs: its mark keeps the text's colour. */
-  @media (max-width: 359px) {
-    .lead48 .punct[data-accent] {
-      color: inherit;
-    }
+  .lbl .ix {
+    color: inherit;
   }
 
   /* A headline line: masks the line, so it can rise into place after a page change. */
@@ -190,104 +198,66 @@
     transition-delay: 0.16s;
   }
   /* A page change: under the veil the lines drop below their masks at once, then rise as it
-     lifts (PageVeil; the reference's `.page.pre`). */
+     lifts (PageVeil). */
   .motion.pre .line > span {
     transform: translateY(105%);
     transition: none;
   }
 
-  /* Label: caps in the muted colour, with an optional index */
-  .lbl {
-    display: flex;
-    align-items: center;
-    gap: calc(10 * var(--k));
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.4;
-    color: var(--ink-2);
-  }
-  .dark .lbl,
-  .navy .lbl {
-    color: var(--c-2);
-  }
-
-  /* Index numbers (01, 02 …) */
-  .ix {
-    font-variant-numeric: tabular-nums;
-    color: var(--orange);
-  }
-  .lbl .ix {
-    color: var(--ink);
-  }
-  .dark .lbl .ix,
-  .navy .lbl .ix {
-    color: var(--cotton);
-  }
-
+  /* ---------- the 390 frame ---------- */
   @media (max-width: 760px) {
-    .t151 {
-      font-size: calc(64 * var(--k));
+    .t240 {
+      font-size: max(var(--min-text), calc(108 * var(--k)));
     }
+    .t128,
+    .t151,
     .t104 {
-      font-size: calc(42 * var(--k));
+      font-size: max(var(--min-text), calc(56 * var(--k)));
+      line-height: 0.93;
     }
+    .t88,
     .t78,
     .t64,
-    .t56 {
-      font-size: calc(34 * var(--k));
+    .f120,
+    .f104,
+    .f96,
+    .f64 {
+      font-size: max(var(--min-text), calc(40 * var(--k)));
     }
-    .t64.h30,
-    .t48 {
-      font-size: calc(30 * var(--k));
-    }
-    .t44 {
-      font-size: calc(28 * var(--k));
-    }
+    .t56,
+    .t44,
+    .t48,
     .t40 {
-      font-size: calc(26 * var(--k));
-    }
-    .lead48 {
-      font-size: calc(26 * var(--k)) !important;
+      font-size: max(var(--min-text), calc(28 * var(--k)));
     }
     .t32 {
-      font-size: calc(24 * var(--k));
+      font-size: max(var(--min-text), calc(24 * var(--k)));
     }
-    .f96,
-    .f120 {
-      font-size: calc(44 * var(--k));
-    }
-    .f104,
-    .f96.mf40 {
-      font-size: calc(40 * var(--k));
-    }
-    .f104.f92 {
-      font-size: calc(36 * var(--k));
-    }
-    .f64 {
-      font-size: calc(32 * var(--k));
-    }
+    .t28,
     .s36 {
-      font-size: calc(20 * var(--k));
+      font-size: max(var(--min-text), calc(20 * var(--k)));
     }
+    .b24,
     .lede {
-      font-size: calc(20 * var(--k));
+      font-size: max(var(--min-text), calc(18 * var(--k)));
     }
-    .b24 {
-      font-size: calc(18 * var(--k));
-    }
-    .b22 {
-      font-size: calc(17 * var(--k));
-    }
+    .b22,
+    .b18,
     .b20 {
-      font-size: calc(16 * var(--k));
+      font-size: max(var(--min-text), calc(16 * var(--k)));
+      line-height: 1.6;
+    }
+    .b15,
+    .b14,
+    .b12 {
+      font-size: max(var(--min-text), calc(14 * var(--k)));
+    }
+    .lbl,
+    .sub {
+      font-size: max(var(--min-text), calc(13 * var(--k)));
     }
     .cap {
-      font-size: 10px;
-    }
-    .lbl {
-      font-size: 12px;
-      gap: 8px;
+      font-size: max(var(--min-text), calc(12 * var(--k)));
     }
   }
 }

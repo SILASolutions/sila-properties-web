@@ -47,11 +47,7 @@ export async function CareersApplyBlock({
           </p>
         ) : null}
       </div>
-      <ApplyForm
-        context={context}
-        locale={locale}
-        buttonVariant={settings.theme === 'cotton' ? 'ink' : 'light'}
-      />
+      <ApplyForm context={context} locale={locale} buttonVariant="outline" />
     </Section>
   )
 }

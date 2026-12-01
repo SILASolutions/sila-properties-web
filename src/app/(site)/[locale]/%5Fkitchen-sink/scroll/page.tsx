@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const PANEL_THEMES: SectionTheme[] = ['ink', 'cotton', 'navy']
+const PANEL_THEMES: SectionTheme[] = ['burgundy', 'limestone', 'ivory']
 
 /**
  * The scroll engine's demo: snap per section with a sideways story (eight panels, one a screen,
@@ -52,7 +52,7 @@ export default function ScrollDemo() {
           })}
         </HorizontalStory>
 
-        <Section theme="cotton" anchor="who" grid className="min-h-screen">
+        <Section theme="limestone" anchor="who" grid className="min-h-screen">
           <Label className="full">{SECTIONS.who.label}</Label>
           <h2 className="t64 col-span-12 mt-24 d:col-span-7">{SECTIONS.who.title}</h2>
           <div className="col-span-12 mt-24 flex flex-col items-start gap-24 d:col-span-5 d:col-start-8">
@@ -61,18 +61,18 @@ export default function ScrollDemo() {
           </div>
         </Section>
 
-        <Section theme="navy" anchor="tall" grid>
+        <Section theme="burgundy" anchor="tall" grid>
           <Label className="full">{SECTIONS.tall.label}</Label>
           <h2 className="t64 full mt-24">{SECTIONS.tall.title}</h2>
           <RowList className="mt-72" rows={SECTIONS.tall.rows} />
         </Section>
 
-        <Section theme="ink" anchor="cta" spacingTop={72} spacingBottom={72} grid>
+        <Section theme="burgundy" anchor="cta" spacingTop={80} spacingBottom={80} grid>
           <p className="t48 col-span-12 d:col-span-8">{SECTIONS.cta.title}</p>
           <p className="b14 m col-span-12 mt-24 d:col-span-6">{SECTIONS.cta.body}</p>
         </Section>
 
-        <Section theme="cotton" anchor="figures" grid className="min-h-screen">
+        <Section theme="limestone" anchor="figures" grid className="min-h-screen">
           <Label className="full">{SECTIONS.figures.label}</Label>
           <h2 className="t64 full mt-24">{SECTIONS.figures.title}</h2>
           <FigureGrid className="full mt-72">

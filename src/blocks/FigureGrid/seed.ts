@@ -16,7 +16,7 @@ export const figureGridSeed: FigureGridBlock = {
   items: ['group-sqft', 'group-cities', 'group-professionals', 'group-deals'].map((key) => ({
     stat: statDoc(key),
   })),
-  section: { theme: 'ink', spacingTop: '150', spacingBottom: '150' },
+  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }
 
 /**
@@ -30,5 +30,5 @@ export const figureMetersSeed: FigureGridBlock = {
   size: 'f104',
   pattern: '1',
   items: [{ stat: statDoc('gdv') }, { stat: statDoc('area') }, { stat: statDoc('projects') }],
-  section: { theme: 'ink', spacingTop: '150', spacingBottom: '150' },
+  section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }

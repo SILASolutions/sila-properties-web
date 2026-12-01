@@ -24,11 +24,11 @@ vi.mock('@/motion/diagrams/Timeline', () => ({
 afterEach(cleanup)
 
 describe('Timeline block', () => {
-  it('sets the split heading on navy and the milestones in order', async () => {
+  it('sets the split heading on burgundy and the milestones in order', async () => {
     const { container } = render(
       await TimelineBlock({ ...timelineSeed, locale: 'en', isFirst: false }),
     )
-    expect(container.querySelector('section')?.className).toContain('navy')
+    expect(container.querySelector('section')?.className).toContain('dark')
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('OUR JOURNEY.')
     expect(container.querySelectorAll('.tll li')).toHaveLength(MILESTONES.length)
   })

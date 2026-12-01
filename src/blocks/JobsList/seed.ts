@@ -7,5 +7,5 @@ export const jobsListSeed: JobsListBlock = {
   limit: 10,
   emptyText:
     'There are no open roles right now. Send us your CV and we will be in touch when a suitable role opens.',
-  section: { spacingTop: '150', spacingBottom: '150' },
+  section: { spacingTop: '160', spacingBottom: '160' },
 }

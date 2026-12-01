@@ -13,9 +13,9 @@ describe('the site icon', () => {
   const token = (name: string) => tokens.match(new RegExp(`--${name}: (#[0-9a-f]{6});`, 'i'))?.[1]
 
   it('draws the square in the brand gradient on the burgundy ground', () => {
-    expect(icon.toLowerCase()).toContain(`fill="${token('ink')}"`)
-    expect(icon.toLowerCase()).toContain(`stop-color="${token('orange')}"`)
-    expect(icon.toLowerCase()).toContain(`stop-color="${token('navy')}"`)
+    expect(icon.toLowerCase()).toContain(`fill="${token('burgundy')}"`)
+    expect(icon.toLowerCase()).toContain(`stop-color="${token('clay')}"`)
+    expect(icon.toLowerCase()).toContain(`stop-color="${token('terracotta')}"`)
   })
 
   it('leaves the square clear space as wide as itself', () => {

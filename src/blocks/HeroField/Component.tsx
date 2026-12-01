@@ -1,3 +1,4 @@
+import { isDarkTheme } from '@/design/sections'
 import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
 import { Section } from '@/design/primitives/Section'
@@ -41,7 +42,7 @@ export async function HeroFieldBlock({
     <Section {...settings} className="hero">
       <Field
         pattern={Number(pattern ?? 0) as PatternId}
-        colour={settings.theme === 'cotton' ? 'ink' : 'cotton'}
+        colour={isDarkTheme(settings.theme) ? 'limestone' : 'burgundy'}
       />
       {label ? <Label>{text(label)}</Label> : null}
       {sub ? <p className="sub">{text(sub)}</p> : null}
