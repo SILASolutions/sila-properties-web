@@ -18,6 +18,17 @@ import { CareersBandBlock } from './CareersBand/Component'
 import { CTABandBlock } from './CTABand/Component'
 import { FigureGridBlock } from './FigureGrid/Component'
 import { HeroFieldBlock } from './HeroField/Component'
+import { ThankYouBlock } from './ThankYou/Component'
+import { OfficeMapBlock } from './OfficeMap/Component'
+import { PortfolioGridBlock } from './PortfolioGrid/Component'
+import { PartnersGridBlock } from './PartnersGrid/Component'
+import { FoundersBlock } from './Founders/Component'
+import { StatementsBlock } from './Statements/Component'
+import { PageHeroBlock } from './PageHero/Component'
+import { ProjectsShowcaseBlock } from './ProjectsShowcase/Component'
+import { QuoteBandBlock } from './QuoteBand/Component'
+import { StatementBlock } from './Statement/Component'
+import { HomeHeroBlock } from './HomeHero/Component'
 import { ImagePairBlock } from './ImagePair/Component'
 import { IntroBlock } from './Intro/Component'
 import { RichTextBlock } from './RichText/Component'
@@ -38,6 +49,17 @@ const blockComponents: {
 } = {
   heroField: HeroFieldBlock,
   split: SplitBlock,
+  thankYou: ThankYouBlock,
+  officeMap: OfficeMapBlock,
+  portfolioGrid: PortfolioGridBlock,
+  partnersGrid: PartnersGridBlock,
+  founders: FoundersBlock,
+  statements: StatementsBlock,
+  pageHero: PageHeroBlock,
+  projectsShowcase: ProjectsShowcaseBlock,
+  quoteBand: QuoteBandBlock,
+  statement: StatementBlock,
+  homeHero: HomeHeroBlock,
   intro: IntroBlock,
   tileImage: TileImageBlock,
   pictures: ImagePairBlock,

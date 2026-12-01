@@ -6,8 +6,9 @@ export const leadersSliderSeed: LeadersSliderBlock = {
   header: {
     layout: 'split',
     label: 'The Properties team',
-    title: 'THE PEOPLE BEHIND EVERY ADDRESS.',
-    lede: 'Architects, engineers, strategists and sales leaders who bring each SILA address from first sketch to handover.',
+    title: 'THE PEOPLE BEHIND\nEVERY ADDRESS.',
+    body: 'Architects, engineers, strategists and sales leaders who bring each SILA address from first sketch to handover.',
   },
-  section: { spacingTop: '160', spacingBottom: '160' },
+  group: 'Properties team',
+  section: { theme: 'limestone', spacingTop: '160', spacingBottom: '160' },
 }

@@ -5,8 +5,8 @@ export const timelineSeed: TimelineBlock = {
   blockType: 'timeline',
   header: {
     layout: 'split',
-    label: 'Milestones since 2010',
-    title: 'OUR JOURNEY.',
+    title: 'OUR JOURNEY',
+    sub: 'Milestones since 2010',
   },
   section: { theme: 'burgundy', spacingTop: '160', spacingBottom: '160' },
 }

@@ -2,6 +2,7 @@ import type { Block } from 'payload'
 
 import { blockHeader } from '@/payload/fields/block-header'
 import { blockIntro } from '@/payload/fields/block-intro'
+import { ctaField } from '@/payload/fields/cta'
 import { sectionSettingsWith } from '@/payload/fields/section-settings'
 
 /** Open jobs with filters and a "no openings" state (BLUEPRINT §6.4, block 32). Completed in M9; until then it lists open jobs. */
@@ -36,8 +37,16 @@ export const JobsListBlock: Block = {
       name: 'emptyText',
       type: 'text',
       localized: true,
-      admin: { description: 'Shown when there is nothing to list.' },
+      admin: { description: 'Shown on a panel when there is nothing to list.' },
     },
+    ctaField('emptyCta', { required: false, defaultStyle: 'outline' }),
+    {
+      name: 'moreText',
+      type: 'textarea',
+      localized: true,
+      admin: { description: 'A line under the list, e.g. pointing to SILA Group’s careers.' },
+    },
+    ctaField('moreCta', { required: false, defaultStyle: 'outline' }),
     sectionSettingsWith({ spacingTop: '160', spacingBottom: '160' }),
   ],
 }

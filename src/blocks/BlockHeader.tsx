@@ -1,5 +1,6 @@
 import { type CSSProperties, Fragment, type ReactNode } from 'react'
 
+import { HEADING } from '@/design/blocks'
 import { HeadlineText } from '@/design/primitives/HeadlineText'
 import { Label } from '@/design/primitives/Label'
 import { revealDelay } from '@/design/primitives/RowList'
@@ -50,7 +51,7 @@ function Title({
   return (
     <BlockTitle
       isFirst={isFirst}
-      className={cx('t64', header?.compactTitle && 'h30', className)}
+      className={cx(header?.compactTitle ? HEADING.compactTitle : HEADING.title, className)}
       style={style}
     >
       {parts.map((line, i) => (
@@ -77,13 +78,13 @@ export function Body({
   if (!ps.length) return null
   if (ps.length === 1) {
     return (
-      <p className={cx('b14 m', className)} style={style}>
+      <p className={cx(HEADING.body, className)} style={style}>
         {ps[0]}
       </p>
     )
   }
   return (
-    <div className={cx('b14 m paras', className)} style={style}>
+    <div className={cx(HEADING.body, 'paras', className)} style={style}>
       {ps.map((p, i) => (
         <p key={i}>{p}</p>
       ))}
@@ -100,6 +101,9 @@ export function BlockHeader({ header, text, locale, isFirst, aside }: Props) {
   const layout = header?.layout ?? 'split'
   if (!header || layout === 'none') return null
   const label = text(header.label)
+  // The sub-label under the title (the design's sub15), in every layout that has a title.
+  const sub = text(header.sub)
+  const subLine = sub ? <p className={cx(HEADING.sub, 'hs')}>{sub}</p> : null
 
   if (layout === 'caption') return label ? <p className="cap m full">{label}</p> : null
 
@@ -114,6 +118,7 @@ export function BlockHeader({ header, text, locale, isFirst, aside }: Props) {
           className={cx(header.wideTitle && 'wide', 'rv')}
           style={cssVars({ '--rd': revealDelay(0) })}
         />
+        {subLine}
         {aside ? (
           <div {...reveal(1)} className="sx rv">
             {aside}
@@ -139,9 +144,10 @@ export function BlockHeader({ header, text, locale, isFirst, aside }: Props) {
             ...cssVars({ '--rd': revealDelay(0) }),
           }}
         />
+        {sub ? <p className={cx(HEADING.sub, 'hs full')}>{sub}</p> : null}
         {lede ? (
           <p
-            className="b24 full"
+            className={cx(HEADING.lede, 'full')}
             style={{ marginTop: 'calc(24 * var(--k))', maxWidth: 'calc(553 * var(--k))' }}
           >
             {lede}
@@ -158,7 +164,7 @@ export function BlockHeader({ header, text, locale, isFirst, aside }: Props) {
   const next = () => cssVars({ '--rd': revealDelay(index++) })
   const copy = [
     lede ? (
-      <p key="lede" className="b24 rv" style={next()}>
+      <p key="lede" className={cx(HEADING.lede, 'rv')} style={next()}>
         {lede}
       </p>
     ) : null,
@@ -178,6 +184,7 @@ export function BlockHeader({ header, text, locale, isFirst, aside }: Props) {
         className="rv"
         style={cssVars({ '--rd': revealDelay(0) })}
       />
+      {subLine}
       {copy.length ? <div className="r">{copy}</div> : null}
     </>
   )

@@ -38,6 +38,14 @@ export function blockHeader(defaultLayout: HeaderLayout = 'split'): GroupField {
         admin: { description: 'Shown in capitals. A line break here starts a new line.' },
       },
       {
+        name: 'sub',
+        type: 'text',
+        localized: true,
+        admin: {
+          description: 'The small capitals under the title, e.g. "One principle, every project".',
+        },
+      },
+      {
         type: 'row',
         fields: [
           {

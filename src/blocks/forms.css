@@ -441,3 +441,198 @@
     }
   }
 }
+
+/*
+ * ---------- the design's fields and enquiry band (docs/DESIGN_INVENTORY.md, "The enquiry form") ----------
+ * Each field is a row on a 1px underline. Its label (t15) sits in the row and rises above it once
+ * the field is focused or filled; a select shows its label as its text, with the chevron at the
+ * right; a hint (the visit date's DD / MM / YYYY) sits at the right. A required field's label ends
+ * in an asterisk. The band centres its heading over a 1200-wide form, three fields to a row.
+ */
+@layer components {
+  form .f {
+    border-top: 0;
+    border-bottom: 1px solid var(--text-3);
+    padding: 0;
+    min-height: 0;
+    justify-content: flex-end;
+  }
+  form .f:focus-within {
+    border-bottom-color: var(--burgundy);
+  }
+  form .f.err {
+    border-bottom-color: var(--clay);
+  }
+  form .f > label {
+    position: absolute;
+    left: 0;
+    bottom: calc(13 * var(--k));
+    font-size: max(var(--min-text), calc(15 * var(--k)));
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-transform: none;
+    color: var(--text-2);
+    pointer-events: none;
+    transform-origin: left bottom;
+    transition: transform 0.3s var(--ease);
+  }
+  form .f[data-required] > label::after,
+  form .f.sel[data-required] .ph-t::after {
+    content: '*';
+  }
+  form .f:has(input:not([type='checkbox']):focus) > label,
+  form .f:has(input:not([type='checkbox']):not(:placeholder-shown)) > label {
+    transform: translateY(calc(-30 * var(--k))) scale(0.8);
+  }
+  form .f input,
+  form .sel-btn {
+    font-size: max(var(--min-text), calc(15 * var(--k)));
+    letter-spacing: 0;
+    line-height: 1.5;
+    padding: calc(30 * var(--k)) 0 calc(10 * var(--k));
+  }
+  form .f input::placeholder {
+    text-align: right;
+  }
+  form .f.sel > .lab {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  form .sel-btn .sv {
+    color: var(--text-2);
+  }
+  form .sel-btn .chev {
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+  }
+  /* The message: its label stays above, its hint under it. */
+  form .f:has(textarea) > label {
+    position: static;
+  }
+  form .f textarea {
+    font-size: max(var(--min-text), calc(15 * var(--k)));
+    letter-spacing: 0;
+    line-height: 1.5;
+    min-height: calc(46 * var(--k));
+    padding: calc(12 * var(--k)) 0 calc(14 * var(--k));
+  }
+  form .f textarea::placeholder,
+  form .f input::placeholder {
+    color: var(--text-3);
+  }
+  form .f.chk {
+    border: 0;
+    gap: calc(21 * var(--k));
+    padding: 0;
+  }
+  form .f.chk > label {
+    position: static;
+    font-size: max(var(--min-text), calc(15 * var(--k)));
+    color: var(--text-2);
+  }
+  form .f.chk input {
+    border-color: var(--burgundy);
+    margin-top: calc(4 * var(--k));
+  }
+  form .send {
+    border-top: 0;
+    padding-top: 0;
+    flex-direction: column;
+    align-items: center;
+  }
+  form .send .err-t {
+    margin: 0;
+  }
+  form .send .err-t:empty {
+    display: none;
+  }
+
+  .enq {
+    justify-items: center;
+    text-align: center;
+    row-gap: 0;
+  }
+  .enq .el {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 0;
+  }
+  .enq .el .lbl {
+    justify-content: center;
+  }
+  .enq .el > h1,
+  .enq .el > h2 {
+    margin-top: calc(40 * var(--k));
+  }
+  .enq .el > .b24 {
+    margin-top: calc(36 * var(--k));
+    max-width: calc(720 * var(--k));
+  }
+  form.qf {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: min(100%, calc(1200 * var(--k)));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(21 * var(--k));
+    row-gap: calc(32 * var(--k));
+    margin-top: calc(40 * var(--k));
+    text-align: left;
+  }
+  .qf .f {
+    min-height: 0;
+  }
+  .qf textarea {
+    min-height: calc(46 * var(--k)) !important;
+  }
+  form.qf .f.chk {
+    margin-top: calc(4 * var(--k));
+  }
+  form.qf .send {
+    margin-top: calc(-14 * var(--k));
+  }
+
+  .dark form .f {
+    border-bottom-color: var(--on-dark-2);
+  }
+  .dark form .f > label,
+  .dark form .sel-btn .sv {
+    color: var(--on-dark-2);
+  }
+
+  @media (max-width: 760px) {
+    /* On phones the band's heading sits at the left, as drawn. */
+    .enq {
+      justify-items: stretch;
+      text-align: left;
+    }
+    .enq .el {
+      align-items: flex-start;
+    }
+    .enq .el .lbl {
+      justify-content: flex-start;
+    }
+    .enq .el > h1,
+    .enq .el > h2 {
+      margin-top: calc(28 * var(--k));
+    }
+    .enq .el > .b24 {
+      margin-top: calc(20 * var(--k));
+    }
+    form.qf {
+      grid-template-columns: 1fr;
+      row-gap: calc(16 * var(--k));
+      margin-top: calc(32 * var(--k));
+    }
+    form .f input,
+    form .sel-btn {
+      font-size: max(var(--min-text), calc(15 * var(--k)));
+      padding: calc(28 * var(--k)) 0 calc(10 * var(--k));
+    }
+  }
+}

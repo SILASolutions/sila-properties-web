@@ -248,10 +248,13 @@ export const UIStrings: GlobalConfig = withGlobalReview({
     ]),
     group('people', 'People', [
       s('portraitToCome', 'Portrait to come'),
-      s('previous', 'Previous leaders'),
-      s('next', 'Next leaders'),
+      s('previous', 'Previous team member'),
+      s('next', 'Next team member'),
       s('range', '{from} to {to} of {total}'),
-      s('slider', 'Leadership team, scroll sideways'),
+      s('slider', 'The Properties team, use the arrows or swipe to see everyone'),
+      s('readBio', 'Read bio', 'Opens a founder’s biography over the photo.'),
+      s('closeBio', 'Close bio'),
+      s('biography', 'Biography'),
     ]),
     group('forms', 'Forms', [
       s('submit', 'Submit'),
@@ -308,6 +311,7 @@ export const UIStrings: GlobalConfig = withGlobalReview({
       s('closerLook', 'A closer look'),
       s('gallery', 'GALLERY'),
       s('galleryCount', '{count} images · {note}', 'Beside the gallery’s title.'),
+      s('galleryCountOne', '1 image · {note}', 'The same, for a gallery of one.'),
       s('galleryRegion', 'Gallery, use the arrows to move between images'),
       s('previousImage', 'Previous image'),
       s('nextImage', 'Next image'),
@@ -324,6 +328,16 @@ export const UIStrings: GlobalConfig = withGlobalReview({
       s('workplaces', 'Grade A Workplaces'),
       s('renderToFollow', 'Render to follow', 'On a card without a photo.'),
       s('filters', 'Filter the portfolio', 'Screen-reader name of the tabs.'),
+      s(
+        'enquiryLabel',
+        'Register your interest',
+        'Over the enquiry form that ends a project page.',
+      ),
+      s('enquiryTitle', 'TELL US WHAT\nYOU’RE LOOKING FOR'),
+      s(
+        'enquiryBody',
+        'Whether you are looking for a home, a retreat or a workplace, our team will gladly arrange a private walkthrough.',
+      ),
     ]),
     group('notFound', 'Page not found', [
       s('label', 'Error 404'),
@@ -335,6 +349,10 @@ export const UIStrings: GlobalConfig = withGlobalReview({
       s('link', 'Back to the home page'),
     ]),
     group('general', 'General', [
+      s('quote', '“{quote}”', 'How a quote is set: its marks round the words.'),
+      s('breadcrumb', 'Breadcrumb', 'Screen-reader name of the trail above a page title.'),
+      s('showMap', 'Show the map', 'Loads the map, which comes from Google, when asked.'),
+      s('mapTitle', 'Map: {place}', 'The map’s name for screen readers.'),
       s('readMore', 'Read more'),
       s('search', 'Search'),
       s('noResults', 'Nothing matches that yet.'),

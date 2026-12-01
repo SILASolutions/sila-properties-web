@@ -14,14 +14,14 @@ export const ENQUIRY_FORM: Form = {
   id: 1,
   title: 'Enquiry',
   fields: [
-    { blockType: 'text', name: 'name', label: 'Full name', width: 50, required: true },
-    { blockType: 'email', name: 'email', label: 'Email address', width: 50, required: true },
+    { blockType: 'text', name: 'name', label: 'Full name', width: 33, required: true },
+    { blockType: 'email', name: 'email', label: 'Email address', width: 33, required: true },
     {
       blockType: 'text',
       name: 'phone',
       label: 'Phone number',
       placeholder: '+91',
-      width: 50,
+      width: 33,
       required: true,
     },
     {
@@ -29,7 +29,7 @@ export const ENQUIRY_FORM: Form = {
       name: 'iAm',
       label: 'I am a',
       placeholder: 'I am a',
-      width: 50,
+      width: 33,
       required: true,
       options: [
         { label: 'Home buyer', value: 'home-buyer' },
@@ -45,7 +45,7 @@ export const ENQUIRY_FORM: Form = {
       name: 'project',
       label: 'Select your project',
       placeholder: 'Select your project',
-      width: 50,
+      width: 33,
       required: true,
       options: PROJECTS.map((project) => ({ label: project.name, value: project.slug })),
     },
@@ -54,7 +54,7 @@ export const ENQUIRY_FORM: Form = {
       name: 'visitDate',
       label: 'Preferred visit date',
       placeholder: 'DD / MM / YYYY',
-      width: 50,
+      width: 33,
     },
     {
       blockType: 'textarea',
@@ -74,9 +74,10 @@ export const ENQUIRY_FORM: Form = {
     },
   ],
   submitButtonLabel: 'Request a visit',
-  // Empty, so UI Strings' thank-you greets the visitor by name.
   confirmationMessage: null,
-  confirmationType: 'message',
+  // The design's sent state is its own screen (reference/v7 d-sent-1): the thank-you page.
+  confirmationType: 'redirect',
+  redirect: { url: '/thank-you' },
   // Sales adds the inboxes before launch; per-project routing comes in M6.
   routing: { rules: [], to: [] },
   autoReply: {

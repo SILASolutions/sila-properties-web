@@ -67,12 +67,12 @@ function FormField({
   switch (field.blockType) {
     case 'textarea':
       return (
-        <div className={cx('f', wide && 'w')}>
+        <div className={cx('f', wide && 'w')} data-required={field.required ? '' : undefined}>
           <label htmlFor={id}>{label}</label>
           <textarea
             id={id}
             name={field.name}
-            placeholder={placeholder}
+            placeholder={placeholder ?? ' '}
             required={Boolean(field.required)}
           />
         </div>
@@ -88,6 +88,7 @@ function FormField({
           preselect={preselect}
           fromAddress={field.name === 'division' ? 'division' : undefined}
           className={wide ? 'w' : undefined}
+          required={Boolean(field.required)}
         />
       )
     case 'consent':
@@ -103,7 +104,7 @@ function FormField({
     case 'email':
     case 'number':
       return (
-        <div className={cx('f', wide && 'w')}>
+        <div className={cx('f', wide && 'w')} data-required={field.required ? '' : undefined}>
           <label htmlFor={id}>{label}</label>
           <input
             id={id}
@@ -111,7 +112,7 @@ function FormField({
             type={field.blockType === 'email' ? 'email' : field.name === 'phone' ? 'tel' : 'text'}
             inputMode={field.blockType === 'number' ? 'decimal' : undefined}
             autoComplete={AUTOCOMPLETE[field.name]}
-            placeholder={placeholder}
+            placeholder={placeholder ?? ' '}
             required={Boolean(field.required)}
           />
         </div>

@@ -16,6 +16,17 @@ import { CareersBandBlock } from '@/blocks/CareersBand/config'
 import { CTABandBlock } from '@/blocks/CTABand/config'
 import { FigureGridBlock } from '@/blocks/FigureGrid/config'
 import { HeroFieldBlock } from '@/blocks/HeroField/config'
+import { ThankYouBlock } from '@/blocks/ThankYou/config'
+import { OfficeMapBlock } from '@/blocks/OfficeMap/config'
+import { PortfolioGridBlock } from '@/blocks/PortfolioGrid/config'
+import { PartnersGridBlock } from '@/blocks/PartnersGrid/config'
+import { FoundersBlock } from '@/blocks/Founders/config'
+import { StatementsBlock } from '@/blocks/Statements/config'
+import { PageHeroBlock } from '@/blocks/PageHero/config'
+import { ProjectsShowcaseBlock } from '@/blocks/ProjectsShowcase/config'
+import { QuoteBandBlock } from '@/blocks/QuoteBand/config'
+import { StatementBlock } from '@/blocks/Statement/config'
+import { HomeHeroBlock } from '@/blocks/HomeHero/config'
 import { ImagePairBlock } from '@/blocks/ImagePair/config'
 import { IntroBlock } from '@/blocks/Intro/config'
 import { RichTextBlock } from '@/blocks/RichText/config'
@@ -142,8 +153,19 @@ export const Pages: CollectionConfig<'pages'> = withReview(
                 blocks: [
                   // Heroes
                   HeroFieldBlock,
+                  PageHeroBlock,
+                  HomeHeroBlock,
                   // Content
                   SplitBlock,
+                  ThankYouBlock,
+                  OfficeMapBlock,
+                  PortfolioGridBlock,
+                  PartnersGridBlock,
+                  FoundersBlock,
+                  StatementsBlock,
+                  ProjectsShowcaseBlock,
+                  QuoteBandBlock,
+                  StatementBlock,
                   IntroBlock,
                   TileImageBlock,
                   ImagePairBlock,

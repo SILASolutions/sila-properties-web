@@ -113,7 +113,7 @@
       font-size: 12px;
     }
     .f96.mf40 {
-      font-size: calc(40 * var(--k));
+      font-size: calc(30 * var(--k));
     }
     .fdn > .ph {
       grid-column: 1 / -1;

@@ -217,12 +217,16 @@
     }
     .t88,
     .t78,
-    .t64,
+    .t64 {
+      font-size: max(var(--min-text), calc(40 * var(--k)));
+    }
+    /* Figures two across on the 390 frame: 30, wrapping as drawn ("₹3,000 / Cr"). */
     .f120,
     .f104,
     .f96,
     .f64 {
-      font-size: max(var(--min-text), calc(40 * var(--k)));
+      font-size: max(var(--min-text), calc(30 * var(--k)));
+      white-space: normal;
     }
     .t56,
     .t44,

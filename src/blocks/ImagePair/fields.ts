@@ -16,6 +16,7 @@ export function picturesFields({ optional }: { optional: boolean }): Field[] {
         ...(optional ? [{ label: 'None', value: 'none' }] : []),
         { label: 'Image pair', value: 'pair' },
         { label: 'Photo strip (up to eight squares)', value: 'strip' },
+        { label: 'One wide photo, across the content', value: 'wide' },
       ],
     },
     {
@@ -49,7 +50,17 @@ export function picturesFields({ optional }: { optional: boolean }): Field[] {
               type: 'select',
               defaultValue: '0',
               options: ['0', '1', '2', '3'],
-              admin: { width: '50%', description: 'The halftone pattern it reveals through.' },
+              admin: { width: '25%', description: 'The halftone pattern it reveals through.' },
+            },
+            {
+              name: 'height',
+              type: 'number',
+              min: 200,
+              max: 1200,
+              admin: {
+                width: '25%',
+                description: 'One wide photo: its height in frame px (the design: 600 to 636).',
+              },
             },
           ],
         },

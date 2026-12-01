@@ -26,8 +26,8 @@ export async function ItemGridBlock({
   const cols = columns ?? 3
   // Photo items (`.ei`) keep their frame while a photo is still to come.
   const withPhotos = Boolean(photos) || (items ?? []).some((item) => mediaImage(item.image))
-  // The reference's spacing: 24 frame px under a caption, 72 under a split heading.
-  const top = header?.layout === 'caption' ? 24 : header?.layout === 'none' ? 0 : 72
+  // The design's spacing: 24 frame px under a caption, 96 under a split heading.
+  const top = header?.layout === 'caption' ? 24 : header?.layout === 'none' ? 0 : 96
 
   return (
     <Section {...sectionProps(section)} grid className={headerClass(header)}>
@@ -50,8 +50,8 @@ export async function ItemGridBlock({
               <span className="n" aria-hidden="true">
                 {pad2(i + 1)}
               </span>
-              <h3 className="b24">{text(item.title)}</h3>
-              {item.text ? <p className="b14 m">{text(item.text)}</p> : null}
+              <h3 className="t32">{text(item.title)}</h3>
+              {item.text ? <p className={cols >= 4 ? 'b15' : 'b18'}>{text(item.text)}</p> : null}
             </div>
           )
           if (!withPhotos) return body
