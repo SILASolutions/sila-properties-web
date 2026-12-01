@@ -48,7 +48,10 @@ describe('what the public API shows a visitor', () => {
   it('shows a form’s fields but never its inboxes or auto-reply', async () => {
     const [form] = (await payload.find({ collection: 'forms', ...visitor })).docs
     expect(form?.fields?.length).toBeGreaterThan(0)
-    expect(form).not.toHaveProperty('routing')
+    // The routing field is public, so the form can preselect it (ADR-0006); its rules and inboxes
+    // aren't: a hidden array reads as empty, a hidden field isn't there.
+    expect(form?.routing?.rules ?? []).toEqual([])
+    expect(form?.routing ?? {}).not.toHaveProperty('to')
     expect(form).not.toHaveProperty('autoReply')
   })
 
