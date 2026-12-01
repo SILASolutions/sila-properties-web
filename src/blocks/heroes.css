@@ -321,6 +321,9 @@
 @layer components {
   .hh {
     position: relative;
+    /* Its own stacking context: the photo (z-index -1) sits over the section's ground in any
+       theme, not behind it. */
+    isolation: isolate;
     min-height: calc(1080 * var(--k));
     align-content: end;
     padding-bottom: calc(97 * var(--k));
