@@ -1,0 +1,133 @@
+/*
+ * Number blocks, ported from the design reference: the footprint grid (`.glgrid`), "SILA in
+ * numbers" (`.ngrid`), the figures band and the foundation's photo with counted squares (`.fdn`).
+ * Hairlines take the light or dark rule for the section's ground.
+ */
+@layer components {
+  .glgrid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: calc(72 * var(--k));
+    margin-top: calc(84 * var(--k));
+  }
+  .glgrid .gs {
+    border-top: 1px solid var(--c-rule);
+    padding-top: calc(18 * var(--k));
+  }
+  .cotton .glgrid .gs {
+    border-top-color: var(--rule);
+  }
+
+  .ngrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--g);
+    margin-top: calc(56 * var(--k));
+    align-items: start;
+  }
+  .ng h3 {
+    margin-bottom: calc(24 * var(--k));
+  }
+  .ni {
+    border-top: 1px solid var(--rule);
+    padding-top: calc(16 * var(--k));
+    margin-bottom: calc(28 * var(--k));
+  }
+  .dark .ni,
+  .navy .ni {
+    border-top-color: var(--c-rule);
+  }
+  .ni .nf {
+    font-size: calc(40 * var(--k));
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: calc(8 * var(--k));
+  }
+
+  /* A figures band with the pattern field behind (MHE results). */
+  .fband {
+    position: relative;
+  }
+  .fband > canvas.field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fband > :not(canvas) {
+    position: relative;
+  }
+
+  .fdn {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    align-items: stretch;
+  }
+  .fdn > .ph {
+    grid-column: 1 / 7;
+    min-height: calc(400 * var(--k));
+  }
+  .fdn .figs {
+    grid-column: 8 / 13;
+    row-gap: calc(48 * var(--k));
+  }
+
+  @media (max-width: 760px) {
+    .glgrid {
+      grid-template-columns: 1fr;
+      row-gap: calc(40 * var(--k));
+    }
+    .glgrid .gl {
+      --q: calc(6.4 * var(--k));
+      --qg: calc(1.6 * var(--k));
+    }
+    .ngrid {
+      grid-template-columns: 1fr;
+      margin-top: calc(36 * var(--k));
+    }
+    .ng {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--g);
+      margin-bottom: calc(12 * var(--k));
+    }
+    .ng h3 {
+      grid-column: 1 / -1;
+      font-size: calc(20 * var(--k));
+      margin-bottom: calc(16 * var(--k));
+    }
+    .ni {
+      padding-top: calc(12 * var(--k));
+      margin-bottom: calc(24 * var(--k));
+    }
+    .ni .nf {
+      font-size: calc(26 * var(--k));
+      margin-bottom: calc(6 * var(--k));
+    }
+    .ni .b14 {
+      font-size: 12px;
+    }
+    .f96.mf40 {
+      font-size: calc(40 * var(--k));
+    }
+    .fdn > .ph {
+      grid-column: 1 / -1;
+      min-height: 0;
+      aspect-ratio: 3 / 2;
+      margin-bottom: calc(40 * var(--k));
+    }
+    .fdn .figs {
+      grid-column: 1 / -1;
+      row-gap: calc(20 * var(--k));
+    }
+    .fdn .gl {
+      --q: calc(6 * var(--k));
+      --qg: calc(2 * var(--k));
+    }
+  }
+}

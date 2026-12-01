@@ -1,0 +1,28 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@payloadcms/db-postgres@3.93.0'
+  - '@payloadcms/drizzle@3.93.0'
+  - '@payloadcms/email-nodemailer@3.93.0'
+  - '@payloadcms/graphql@3.93.0'
+  - '@payloadcms/live-preview-react@3.93.0'
+  - '@payloadcms/live-preview@3.93.0'
+  - '@payloadcms/next@3.93.0'
+  - '@payloadcms/plugin-cloud-storage@3.93.0'
+  - '@payloadcms/plugin-form-builder@3.93.0'
+  - '@payloadcms/plugin-nested-docs@3.93.0'
+  - '@payloadcms/plugin-redirects@3.93.0'
+  - '@payloadcms/plugin-search@3.93.0'
+  - '@payloadcms/plugin-seo@3.93.0'
+  - '@payloadcms/richtext-lexical@3.93.0'
+  - '@payloadcms/storage-s3@3.93.0'
+  - '@payloadcms/translations@3.93.0'
+  - '@payloadcms/ui@3.93.0'
+  - payload@3.93.0
+# Security fixes in what Payload pulls in (M13, ADR-0015): DOMPurify's sanitiser bypasses, and
+# happy-dom's SSRF (only Lexical's headless DOM entry uses it, and Payload doesn't load that).
+overrides:
+  # cross-env's cross-spawn below 7.1.0: command injection on Windows (GHSA-ghv9-86vm-4v8m).
+  cross-spawn: ^7.1.2
+  dompurify: ^3.4.17
+  happy-dom: ^21.0.4

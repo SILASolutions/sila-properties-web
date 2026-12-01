@@ -1,0 +1,268 @@
+/*
+ * The project directory and a project's page (M11; no reference design, ADR-0001), from the
+ * site's rules, type and tokens: the careers filters' selects, the sites grid's squares as a map
+ * of India, cards parted by 1px rules.
+ */
+@layer components {
+  /* ---------- the directory: filters, then the map beside the list ---------- */
+  .pdir {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    align-items: start;
+    margin-top: calc(72 * var(--k));
+  }
+  .pfl {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    column-gap: var(--g);
+    align-items: end;
+    margin-bottom: calc(48 * var(--k));
+  }
+  .pclr {
+    background: none;
+    border: 0;
+    padding: 0 0 14px;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .pclr:hover {
+    color: var(--ink);
+  }
+  .pclr[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
+  /* The map: square cells over India's extent, the sites grid's squares and twinkle. */
+  /* --cols: the grid's columns (project-map.ts), for placing the labels. */
+  .pmap {
+    --cols: 32;
+    grid-column: 1 / 6;
+    position: sticky;
+    top: calc(96 * var(--k));
+    aspect-ratio: 32 / 36;
+  }
+  .pgr {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--gc), 1fr);
+    align-content: start;
+  }
+  .pgr b {
+    margin: 32.3%;
+    aspect-ratio: 1;
+    background: var(--ivory);
+  }
+  .pgr b.l {
+    background: var(--ink);
+    opacity: 0.47;
+    animation: tw 4.5s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  .still .pgr b.l,
+  .pmap.pick .pgr b.l {
+    animation: none;
+  }
+  .pmap.pick .pgr b.l {
+    opacity: 0.12;
+  }
+  .pmap.pick .pgr b.l.on {
+    opacity: 1;
+  }
+  .pgr b.l.o,
+  .pmap.pick .pgr b.l.o {
+    background: var(--orange);
+    opacity: 1;
+  }
+  .pgr.mob {
+    display: none;
+  }
+  .pmc {
+    position: absolute;
+    left: calc(var(--x) * 1% + (var(--reach) + 1.1) * 100% / var(--cols));
+    /* --dy: a nudge apart from a neighbour's label (Component.client.tsx). */
+    top: calc(var(--y) * 1% + var(--dy, 0px));
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    padding: 4px 0;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .pmc.w {
+    left: auto;
+    right: calc((100 - var(--x)) * 1% + (var(--reach) + 0.5) * 100% / var(--cols));
+  }
+  .pmc:hover,
+  .pmc.on {
+    color: var(--ink);
+  }
+
+  .plist {
+    grid-column: 1 / -1;
+  }
+  .pmap + .plist {
+    grid-column: 7 / -1;
+  }
+  .pcount {
+    margin-bottom: calc(24 * var(--k));
+  }
+  .pgrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: calc(48 * var(--k));
+  }
+  .pmap + .plist .pgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pgi[hidden] {
+    display: none;
+  }
+
+  /* A card: the photo, the city and sector, the name; the whole card opens the project. */
+  .pcd {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(10 * var(--k));
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+  }
+  .pcd .pcm {
+    aspect-ratio: 3 / 2;
+    height: auto;
+    margin-bottom: calc(6 * var(--k));
+  }
+  .pcd .pct {
+    color: var(--ink-2);
+  }
+  .pcd .pcn a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .pcd .pcn a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .pcd:hover .pcn a {
+    color: var(--orange);
+  }
+
+  /* On ink and navy grounds. */
+  .dark .pgr b,
+  .navy .pgr b {
+    background: var(--c-grid);
+  }
+  .dark .pgr b.l,
+  .navy .pgr b.l {
+    background: var(--cotton);
+  }
+  .dark .pmc,
+  .navy .pmc,
+  .dark .pclr,
+  .navy .pclr,
+  .dark .pcd .pct,
+  .navy .pcd .pct {
+    color: var(--c-2);
+  }
+  .dark .pmc.on,
+  .navy .pmc.on,
+  .dark .pmc:hover,
+  .navy .pmc:hover {
+    color: var(--cotton);
+  }
+  .dark .pcd,
+  .navy .pcd {
+    border-color: var(--c-rule);
+  }
+
+  /* ---------- a project's page ---------- */
+  .prh .back {
+    grid-column: 1 / -1;
+    margin-bottom: calc(72 * var(--k));
+  }
+  .prh .lb {
+    grid-column: 1 / -1;
+  }
+  .prh .prt {
+    grid-column: 1 / 11;
+    margin-top: calc(21 * var(--k));
+    text-transform: uppercase;
+  }
+  .prh .jm a {
+    color: inherit;
+  }
+  .prh .jm a:hover {
+    color: var(--orange);
+  }
+  .prb .prp {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+  .prb .prs {
+    grid-column: 1 / 9;
+    margin-top: calc(48 * var(--k));
+  }
+  .prc .ar {
+    grid-column: 1 / -1;
+    color: var(--ink-2);
+  }
+  .prc .ig {
+    margin-top: calc(24 * var(--k));
+  }
+
+  @media (max-width: 760px) {
+    .pfl {
+      grid-template-columns: 1fr;
+      margin-bottom: calc(32 * var(--k));
+    }
+    .pclr {
+      justify-self: start;
+      padding-top: 14px;
+    }
+    .pclr[hidden] {
+      display: none;
+    }
+    .pmap,
+    .pmap + .plist,
+    .plist {
+      grid-column: 1 / -1;
+    }
+    .pmap {
+      --cols: 18;
+      position: relative;
+      top: auto;
+      aspect-ratio: 18 / 20;
+      margin-bottom: calc(48 * var(--k));
+    }
+    .pgr.desk {
+      display: none;
+    }
+    .pgr.mob {
+      display: grid;
+    }
+    .pgrid,
+    .pmap + .plist .pgrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: calc(12 * var(--k));
+      row-gap: calc(32 * var(--k));
+    }
+    .prh .prt,
+    .prb .prs {
+      grid-column: 1 / -1;
+    }
+  }
+}

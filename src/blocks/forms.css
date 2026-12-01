@@ -1,0 +1,443 @@
+/*
+ * Forms and the conversion blocks, ported from the design reference: the enquiry band (`.enq`,
+ * `form.qf`), the contact page (`.c-wrap`, `form.cf`), form fields (`.f`, the select button)
+ * and the careers band. The reference styles every `form`; here only these classes are.
+ */
+@layer components {
+  .f {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    min-height: calc(96 * var(--k));
+    position: relative;
+    min-width: 0;
+  }
+  .f.w {
+    grid-column: 1 / -1;
+  }
+  .f label,
+  .f .lab {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .f input,
+  .f textarea,
+  .sel-btn {
+    font: inherit;
+    font-size: max(17px, calc(24 * var(--k)));
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    padding: calc(11 * var(--k)) 0 calc(12 * var(--k));
+    outline: none;
+    border-radius: 0;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+  }
+  .f textarea {
+    resize: vertical;
+    min-height: calc(140 * var(--k));
+  }
+  /* Placeholders in the muted text tokens, which meet WCAG AA (the reference's were fainter; ADR-0015). */
+  .f input::placeholder,
+  .f textarea::placeholder,
+  .sel-btn .ph-t {
+    color: var(--ink-2);
+  }
+  .f:focus-within {
+    border-top-color: var(--ink);
+  }
+  .f.err {
+    border-top-color: var(--orange);
+  }
+  .sel-btn {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .sel-btn .chev {
+    width: 8px;
+    height: 8px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform 0.35s var(--ease);
+    flex: none;
+    margin-right: 4px;
+  }
+  .send {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--rule);
+    padding-top: calc(24 * var(--k));
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .send .err-t {
+    margin-right: auto;
+    color: var(--orange);
+  }
+
+  /* The select's list (the reference's .sel-list): the one place a shadow is allowed. */
+  .sel[data-open='true'] .sel-btn .chev {
+    transform: rotate(225deg) translateY(-2px);
+  }
+  .sel-list {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: var(--drop-shadow);
+    border: 1px solid var(--rule);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.45s var(--ease),
+      visibility 0s linear 0.45s;
+  }
+  /* Opened upward, where there's no room below it on the screen (SelectControl). */
+  .sel-list.up {
+    top: auto;
+    bottom: 100%;
+    clip-path: inset(100% 0 0 0);
+  }
+  .sel[data-open='true'] .sel-list {
+    clip-path: inset(0);
+    visibility: visible;
+    transition:
+      clip-path 0.45s var(--ease),
+      visibility 0s;
+  }
+  .sel-list:focus {
+    outline: none;
+  }
+  .sel-list li {
+    padding: 11px 16px;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sel-list li[aria-selected='true']::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+  }
+  .sel-list li:hover,
+  .sel-list li.act {
+    background: var(--cotton);
+  }
+
+  /* After sending (the reference's .sent): the thank-you replaces the send row. */
+  .sent {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--rule);
+    padding-top: calc(24 * var(--k));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .sent:focus {
+    outline: none;
+  }
+  .sent .dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /*
+   * The consent box (M8; the reference has none, ADR-0010): a 1px square that fills with an
+   * orange square when ticked, as the select marks its choice.
+   */
+  form .f.chk {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 0;
+    padding: 14px 0 calc(24 * var(--k));
+  }
+  form .f.chk input {
+    appearance: none;
+    box-sizing: border-box;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 1px 0 0;
+    border: 1px solid var(--ink-2);
+    background: transparent;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+  }
+  .f.chk input:checked::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+  }
+  .f.chk label {
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .f.chk label a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .f.chk label a:hover {
+    color: var(--orange);
+  }
+  .f.chk .pl {
+    margin-left: 0.3em;
+  }
+
+  /* The honeypot (off screen, hidden from screen readers) and the bot check's slot. */
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ts {
+    grid-column: 1 / -1;
+  }
+  .ts:empty {
+    display: none;
+  }
+  .navy .f,
+  .dark .f,
+  .navy .send,
+  .dark .send,
+  .navy .sent,
+  .dark .sent {
+    border-color: var(--c-rule);
+  }
+  .navy form .f.chk input,
+  .dark form .f.chk input {
+    border-color: var(--c-2);
+  }
+  .navy .f.chk label,
+  .dark .f.chk label {
+    color: var(--c-2);
+  }
+  /* Marked like any field the reference flags, on every ground. */
+  form .f.chk.err input,
+  .navy form .f.chk.err input,
+  .dark form .f.chk.err input {
+    border-color: var(--orange);
+  }
+  .navy .f label,
+  .navy .f .lab,
+  .dark .f label,
+  .dark .f .lab {
+    color: var(--c-2);
+  }
+  .navy .f input,
+  .navy .f textarea,
+  .navy .sel-btn,
+  .dark .f input,
+  .dark .f textarea,
+  .dark .sel-btn {
+    color: var(--cotton);
+  }
+  .navy .f input::placeholder,
+  .navy .f textarea::placeholder,
+  .navy .sel-btn .ph-t,
+  .dark .f input::placeholder,
+  .dark .f textarea::placeholder,
+  .dark .sel-btn .ph-t {
+    color: var(--c-2);
+  }
+  .navy .f:focus-within,
+  .dark .f:focus-within {
+    border-top-color: var(--cotton);
+  }
+
+  .enq {
+    row-gap: calc(36 * var(--k));
+    align-items: start;
+  }
+  .enq .el {
+    grid-row: 1;
+    grid-column: 1 / 6;
+    display: flex;
+    flex-direction: column;
+    gap: calc(21 * var(--k));
+    align-items: flex-start;
+  }
+  .enq .el .b14 {
+    max-width: calc(380 * var(--k));
+  }
+  form.qf {
+    grid-row: 1;
+    grid-column: 7 / 13;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--g);
+    align-content: start;
+  }
+  .qf .f {
+    min-height: calc(84 * var(--k));
+  }
+  .qf textarea {
+    min-height: calc(64 * var(--k)) !important;
+  }
+
+  .c-wrap {
+    grid-template-rows: auto 1fr;
+  }
+  .c-l {
+    grid-column: 1 / 6;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .c-l .t40 {
+    margin-top: calc(36 * var(--k));
+  }
+  form.cf {
+    grid-column: 7 / 13;
+    grid-row: 1 / 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--g);
+    align-content: start;
+  }
+  form.cf .lbl,
+  form.cf .intro {
+    grid-column: 1 / -1;
+  }
+  form.cf .intro {
+    margin: calc(36 * var(--k)) 0 calc(26 * var(--k));
+  }
+  .c-car {
+    grid-column: 1 / 6;
+    grid-row: 2;
+    align-self: start;
+    margin-top: calc(147 * var(--k));
+    border-top: 1px solid var(--rule);
+    padding-top: calc(20 * var(--k));
+    display: flex;
+    flex-direction: column;
+    gap: calc(17 * var(--k));
+  }
+  .dark .c-car,
+  .navy .c-car {
+    border-top-color: var(--c-rule);
+  }
+  .c-car p {
+    max-width: calc(437 * var(--k));
+  }
+
+  .careers {
+    min-height: calc(460 * var(--k));
+    padding-top: calc(110 * var(--k));
+    padding-bottom: calc(80 * var(--k));
+    row-gap: calc(36 * var(--k));
+    align-content: start;
+  }
+  .careers > h1,
+  .careers > h2 {
+    grid-column: 1 / 8;
+  }
+
+  @media (max-width: 760px) {
+    .f {
+      min-height: calc(84 * var(--k));
+    }
+    .f input,
+    .f textarea,
+    .sel-btn {
+      font-size: calc(18 * var(--k));
+      padding: calc(8 * var(--k)) 0 calc(14 * var(--k));
+    }
+    .send {
+      justify-content: flex-start;
+      padding-top: calc(22 * var(--k));
+    }
+    .enq {
+      row-gap: 0;
+    }
+    .enq .el,
+    form.qf {
+      grid-column: 1 / -1;
+    }
+    form.qf {
+      grid-row: 2;
+      grid-template-columns: 1fr;
+      margin-top: calc(32 * var(--k));
+    }
+    .c-wrap {
+      display: flex !important;
+      flex-direction: column;
+    }
+    .c-l,
+    form.cf {
+      grid-column: 1 / -1;
+    }
+    .c-l .t40 {
+      margin-top: calc(14 * var(--k));
+    }
+    form.cf {
+      margin-top: calc(56 * var(--k));
+      grid-template-columns: 1fr;
+    }
+    form.cf .intro {
+      margin: calc(14 * var(--k)) 0 calc(24 * var(--k));
+    }
+    .c-car {
+      margin-top: calc(64 * var(--k));
+      border: 0;
+      padding: 0;
+      gap: calc(14 * var(--k));
+    }
+    .c-car p {
+      max-width: none;
+    }
+    .careers {
+      min-height: 0;
+      padding-top: calc(64 * var(--k));
+      padding-bottom: calc(64 * var(--k));
+      row-gap: 0;
+    }
+    .careers > h1,
+    .careers > h2 {
+      grid-column: 1 / -1;
+      margin-top: calc(14 * var(--k));
+    }
+    .careers .r {
+      margin-top: calc(14 * var(--k)) !important;
+    }
+    .careers .r .b24 {
+      font-size: 14px;
+      color: var(--c-2);
+    }
+  }
+}

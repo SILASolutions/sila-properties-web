@@ -1,0 +1,39 @@
+name: E2E on Vercel preview
+
+# Dormant until Vercel (Pro) is connected to this repo. Vercel then sends a repository_dispatch
+# event when a deployment succeeds, and the Playwright suite runs against its URL.
+# Vercel protects previews by default: add the project's "Protection Bypass for Automation"
+# secret to this repo as VERCEL_AUTOMATION_BYPASS_SECRET.
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Playwright against the preview
+    if: github.event.client_payload.environment == 'preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      PREVIEW_URL: ${{ github.event.client_payload.url }}
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      # BLUEPRINT §11–12: Lighthouse's mobile budgets on the main routes (scripts/lighthouse-audit.mjs).
+      - run: pnpm audit:lighthouse
+        env:
+          BASE_URL: ${{ github.event.client_payload.url }}

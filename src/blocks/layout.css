@@ -1,0 +1,194 @@
+/*
+ * Section layouts shared by the blocks, ported from the design reference: the split header
+ * (title left, copy right), the stacked header (`.shd`), division intros, the CTA band, the
+ * image pair and the photo strip. Themes come from the Section primitive, not these rules.
+ */
+@layer components {
+  .split {
+    row-gap: calc(21 * var(--k));
+    align-items: start;
+  }
+  .split .lbl {
+    grid-column: 1 / -1;
+  }
+  .split > h1,
+  .split > h2 {
+    grid-column: 1 / 7;
+  }
+  .split .r {
+    grid-column: 8 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: calc(20 * var(--k));
+    align-items: flex-start;
+  }
+  .split .r .btn {
+    margin-top: calc(8 * var(--k));
+  }
+  .split .r > p.b24:first-child {
+    font-size: calc(28 * var(--k));
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .paras p + p {
+    margin-top: 1em;
+  }
+
+  .shd {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: calc(21 * var(--k));
+    align-items: start;
+    margin-bottom: calc(84 * var(--k));
+  }
+  .shd .lbl {
+    grid-column: 1 / -1;
+  }
+  .shd h1,
+  .shd h2 {
+    grid-column: 1 / 7;
+  }
+  .shd h1.wide,
+  .shd h2.wide {
+    grid-column: 1 / -1;
+  }
+  .shd .sx {
+    grid-column: 8 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: calc(20 * var(--k));
+    align-items: flex-start;
+  }
+
+  .intro {
+    row-gap: calc(21 * var(--k));
+  }
+  .intro .lbl {
+    grid-column: 1 / -1;
+  }
+  .intro .lead {
+    grid-column: 1 / 11;
+  }
+  .intro .bd {
+    grid-column: 7 / 12;
+    margin-top: calc(19 * var(--k));
+  }
+
+  /* The CTA band; its colours come from the section theme (navy by default). */
+  .ctab {
+    min-height: calc(420 * var(--k));
+    padding-top: calc(120 * var(--k));
+    padding-bottom: calc(80 * var(--k));
+    align-content: start;
+  }
+  .ctab p {
+    grid-column: 1 / 9;
+  }
+  .ctab div {
+    grid-column: 1 / -1;
+    margin-top: calc(36 * var(--k));
+  }
+
+  .pics {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    margin-top: calc(92 * var(--k));
+  }
+  .pics .ph {
+    height: calc(547 * var(--k));
+  }
+  .strip {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: calc(6 * var(--k));
+    margin-top: calc(72 * var(--k));
+  }
+  .strip > * {
+    aspect-ratio: 1;
+  }
+
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .split > h1,
+    .split > h2 {
+      grid-column: 1 / 8;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .split,
+    .intro {
+      row-gap: 0;
+    }
+    .split > h1,
+    .split > h2,
+    .split .r,
+    .intro .lead,
+    .intro .bd {
+      grid-column: 1 / -1;
+    }
+    .split > h1,
+    .split > h2 {
+      margin-top: calc(14 * var(--k));
+    }
+    .split .r {
+      margin-top: calc(20 * var(--k));
+      gap: calc(16 * var(--k));
+    }
+    .split .r > p.b24:first-child {
+      font-size: calc(20 * var(--k));
+    }
+    .shd {
+      margin-bottom: calc(32 * var(--k));
+      row-gap: 0;
+    }
+    .shd h1,
+    .shd h2,
+    .shd .sx {
+      grid-column: 1 / -1;
+    }
+    .shd h1,
+    .shd h2 {
+      margin-top: calc(14 * var(--k));
+    }
+    .shd .sx {
+      margin-top: calc(20 * var(--k));
+      gap: calc(16 * var(--k));
+    }
+    .intro .lead {
+      margin-top: calc(14 * var(--k));
+    }
+    .intro .bd {
+      margin-top: calc(18 * var(--k));
+    }
+    .ctab {
+      min-height: 0;
+      padding-top: calc(64 * var(--k));
+      padding-bottom: calc(64 * var(--k));
+    }
+    .ctab p {
+      grid-column: 1 / -1;
+    }
+    .ctab div {
+      margin-top: calc(24 * var(--k));
+    }
+    .pics {
+      margin-top: calc(40 * var(--k));
+    }
+    .pics .ph:first-child {
+      display: none;
+    }
+    .pics .ph {
+      grid-column: 1 / -1 !important;
+      height: calc(260 * var(--k));
+    }
+    .strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

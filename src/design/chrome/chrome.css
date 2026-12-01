@@ -1,0 +1,574 @@
+/*
+ * Nav, services dropdown, mobile menu and footer, ported from the reference (lines ~83–124 and
+ * ~207–221, with the mobile rules at ~709 and ~719, ~758–763).
+ */
+@layer components {
+  /* ---------- nav ---------- */
+  .nav {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: env(safe-area-inset-top, 0px) max(40px, env(safe-area-inset-right, 0px)) 0
+      max(40px, env(safe-area-inset-left, 0px));
+    color: var(--ink);
+    transition:
+      transform 0.55s var(--ease),
+      color 0.35s;
+    border-bottom: 1px solid transparent;
+  }
+  /*
+   * The bar's fill and bottom rule. In the reference they're on the bar itself and the dropdown
+   * is a later sibling stacked beneath it. Here the dropdown sits inside the nav (after its
+   * button, in tab order), so the fill moves to this layer and the dropdown goes under it.
+   */
+  .nav::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -1px;
+    z-index: -1;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.35s,
+      border-color 0.35s;
+  }
+  .nav.in-place {
+    position: absolute;
+  }
+  /*
+   * The engine's logo width; the SILA Properties lock-up B is 14.82:1. M1 sizes it to the
+   * design's nav.
+   */
+  .nav .home {
+    display: block;
+    width: 204px;
+  }
+  /* Touch screens: the logo and the footer's links get taller targets, the layout unchanged. */
+  @media (pointer: coarse) {
+    .nav .home {
+      padding-block: 12px;
+      margin-block: -12px;
+    }
+    .foot a.u {
+      padding-block: 4px;
+      margin-block: -4px;
+    }
+  }
+  .nav .links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+  .nav .links > a,
+  .nav .links .dd-btn {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* Groups the services button with its panel for focus handling; adds no box of its own. */
+  .dd {
+    display: contents;
+  }
+  .dd-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dd-btn .chev {
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.35s var(--ease);
+  }
+  .dd-btn[aria-expanded='true'] .chev {
+    transform: translateY(1px) rotate(225deg);
+  }
+  .nav .cta {
+    height: 37px;
+    padding: 0 16px;
+  }
+  .nav.dark-nav {
+    color: var(--cotton);
+  }
+  .nav .cta {
+    background: var(--ink);
+    color: var(--cotton);
+  }
+  .nav.dark-nav .cta {
+    background: var(--cotton);
+    color: var(--ink);
+  }
+  .nav.hide {
+    transform: translateY(-100%);
+  }
+  .nav.solid::before {
+    background: var(--cotton);
+    border-bottom-color: var(--rule);
+  }
+  .nav.solid.dark-nav::before {
+    background: var(--ink);
+    border-bottom-color: var(--c-rule);
+  }
+  .menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 6px 0;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- services dropdown ---------- */
+  .drop {
+    position: fixed;
+    z-index: -2;
+    top: 64px;
+    left: 0;
+    width: 300px;
+    background: var(--navy);
+    color: var(--cotton);
+    border: 1px solid var(--c-rule);
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.45s var(--ease),
+      visibility 0s linear 0.45s;
+  }
+  .drop[data-open='true'] {
+    clip-path: inset(0);
+    visibility: visible;
+    transition:
+      clip-path 0.45s var(--ease),
+      visibility 0s;
+  }
+  .drop .cap {
+    color: var(--c-2);
+  }
+  .drop a {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .drop a:hover {
+    color: var(--white);
+  }
+  .drop a.sub {
+    padding-left: 14px;
+    color: var(--c-2);
+    margin-top: -8px;
+  }
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 28;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .scrim[data-open='true'] {
+    pointer-events: auto;
+  }
+
+  /* ---------- mobile menu ---------- */
+  .mmenu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--ink);
+    color: var(--cotton);
+    overflow-y: auto;
+    padding: calc(25px + env(safe-area-inset-top, 0px)) 20px
+      calc(36px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.6s var(--ease),
+      visibility 0s linear 0.6s;
+  }
+  .mmenu[data-open='true'] {
+    clip-path: inset(0);
+    visibility: visible;
+    transition:
+      clip-path 0.6s var(--ease),
+      visibility 0s;
+  }
+  .mmenu.in-place {
+    position: absolute;
+  }
+  .mmenu .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mmenu .top .home {
+    display: block;
+    width: 166px;
+  }
+  .mmenu .close {
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 0;
+  }
+  .mmenu nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 70px;
+  }
+  .mmenu nav > a {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    padding: 7px 0 8px;
+  }
+  .mmenu .sub {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 0 10px 18px;
+  }
+  .mmenu .sub a {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--c-2);
+    padding: 1px 0;
+  }
+  .mmenu .btn {
+    margin-top: 32px;
+    align-self: flex-start;
+  }
+  .mmenu .addr {
+    margin-top: auto;
+    padding-top: 48px;
+    font-size: 12px;
+    color: var(--c-2);
+    max-width: 350px;
+  }
+
+  /* ---------- footer: 1440 × 640 ---------- */
+  .foot {
+    position: relative;
+    height: calc(640 * var(--k));
+    min-height: 470px;
+    background: var(--ink);
+    color: var(--cotton);
+    padding: calc(120 * var(--k)) var(--m) 0;
+  }
+  /* A page that ends on its own last panel on desktop (Pages: "Hide the footer on desktop"),
+     as the reference's home ends on its story's contact panel. */
+  @media (min-width: 761px) {
+    main[data-footer='hide-desktop'] ~ .foot {
+      display: none;
+    }
+  }
+  .foot .ft {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+  }
+  .foot .ft > p {
+    grid-column: 1 / 6;
+  }
+  .foot .fl {
+    grid-column: 7 / 10;
+    display: grid;
+    grid-template-columns: calc(180 * var(--k)) 1fr;
+    padding-top: 6px;
+  }
+  .foot .fl div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .foot .fo {
+    grid-column: 10 / 13;
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .foot .fo .cap {
+    color: var(--c-2);
+  }
+  .foot .fo .so-l {
+    margin-top: 14px;
+  }
+  .so {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  .foot .big {
+    position: absolute;
+    left: var(--m);
+    right: var(--m);
+    bottom: calc(94 * var(--k));
+  }
+  .foot .bar {
+    position: absolute;
+    left: var(--m);
+    right: var(--m);
+    bottom: calc(37 * var(--k));
+    border-top: 1px solid var(--c-rule);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12px;
+  }
+  /* The bar's own spans (the reference's span:first-child/last-child), not the switcher's. */
+  .foot .bar > span:first-child {
+    color: var(--c-2);
+  }
+  .foot .bar .lg {
+    display: flex;
+    gap: 24px;
+    margin-right: auto;
+    margin-left: 24px;
+  }
+  .foot .bar .lg a {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* "Cookie settings": a button, dressed as the legal links beside it (M12). */
+  .foot .bar .lg button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* ---------- the cookie banner (M12; no reference design, ADR-0001) ---------- */
+  .cb {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Over the page and the nav (30), under the phone menu (40) and the page veil. */
+    z-index: 35;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: calc(20 * var(--k));
+    align-items: end;
+    padding: calc(24 * var(--k)) var(--m);
+    background: var(--ink);
+    color: var(--cotton);
+    border-top: 1px solid var(--c-rule);
+  }
+  .cb:focus {
+    outline: none;
+  }
+  .cbt {
+    grid-column: 1 / 8;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cb .cap,
+  .cb .m {
+    color: var(--c-2);
+  }
+  .cb .u {
+    color: var(--cotton);
+    margin-left: 0.3em;
+  }
+  /*
+   * The buttons never wrap on hover: a button's line grows when pointed at, and a row that
+   * re-wrapped would move it from under the pointer, and back, without end.
+   */
+  .cbb {
+    grid-column: 8 / -1;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .cbm {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--c-2);
+    cursor: pointer;
+  }
+  .cbm:hover {
+    color: var(--cotton);
+  }
+  .cbc {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--g);
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  /* A category: the forms' consent square, its name and what it's for, under a 1px rule. */
+  .cbo {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    row-gap: 4px;
+    border-top: 1px solid var(--c-rule);
+    padding-top: 10px;
+    cursor: pointer;
+  }
+  .cbo input {
+    appearance: none;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    margin: 1px 0 0;
+    border: 1px solid var(--c-2);
+    background: transparent;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+  }
+  .cbo input:checked::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+  }
+  .cbo input:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+  .cbo .b12 {
+    grid-column: 2;
+  }
+  .cbc + .cbb {
+    grid-row: 3;
+  }
+
+  /*
+   * Over the horizontal story each part of the nav can take the tone of the band right under it
+   * (src/scroll/useNavState.ts, ADR-0016), so a light panel beside a dark one never leaves
+   * white on white.
+   */
+  .nav [data-tone='dark'] {
+    color: var(--cotton);
+  }
+  .nav [data-tone='light'] {
+    color: var(--ink);
+  }
+  .nav .cta[data-tone='dark'] {
+    background: var(--cotton);
+    color: var(--ink);
+  }
+  .nav .cta[data-tone='light'] {
+    background: var(--ink);
+    color: var(--cotton);
+  }
+
+  /* ---------- tablets and phones: the menu replaces the links ---------- */
+  @media (max-width: 1100px) {
+    .cbt,
+    .cbb {
+      grid-column: 1 / -1;
+    }
+    .cbb {
+      justify-content: flex-start;
+    }
+    .nav .links {
+      display: none;
+    }
+    .menu-btn {
+      display: block;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cbt,
+    .cbb,
+    .cbc {
+      grid-column: 1 / -1;
+    }
+    .cbc {
+      grid-template-columns: 1fr;
+    }
+    .cbb {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cbb .btn {
+      justify-content: space-between;
+    }
+    .cbm {
+      align-self: flex-start;
+    }
+    .nav {
+      height: 64px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .nav .home {
+      width: 166px;
+    }
+
+    .foot {
+      height: calc(560 * var(--k));
+      min-height: 520px;
+      padding: calc(64 * var(--k)) var(--m) 0;
+    }
+    .foot .ft {
+      display: block;
+    }
+    .foot .fl {
+      display: grid;
+      grid-template-columns: calc(170 * var(--k)) 1fr;
+      margin-top: calc(33 * var(--k));
+      padding: 0;
+    }
+    .foot .fo {
+      margin-top: calc(26 * var(--k));
+      padding: 0;
+      gap: 6px;
+    }
+    .foot .big {
+      bottom: calc(60 * var(--k));
+    }
+    .foot .bar {
+      bottom: calc(23 * var(--k));
+      font-size: 10px;
+    }
+    .foot .bar > span:last-child {
+      display: none;
+    }
+    .foot .bar .lg {
+      margin-left: auto;
+      margin-right: 0;
+      gap: 16px;
+    }
+  }
+}

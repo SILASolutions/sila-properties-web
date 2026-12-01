@@ -1,0 +1,411 @@
+/*
+ * Sideways pages (ADR-0021): on laptops and desktops a page's sections run left to right in the
+ * horizontal story's pinned tracks (src/scroll/SidewaysBlocks.tsx), a screen each. Sizes fit
+ * the screen's height as well as its width, so a section drawn for the 1440×900 frame fits any
+ * screen, its parts kept together at the top as on a stacked page.
+ *
+ * A section that would be taller than a screen runs on to the right instead (§3): its heading
+ * in a column, its content beside it, the items of a list side by side, so a list of any length
+ * fits the screen's height. The photo under a hero fills its screen. The timeline and long text
+ * run down the page between the tracks, as on any page.
+ *
+ * The page stays as it was, stacked:
+ * - on touch screens of any width, as on phones;
+ * - on the off tier (`still`): with reduced motion, since a page sliding sideways is motion; in
+ *   the `?still` review mode; and if the app's JavaScript never starts, which the track needs.
+ * HorizontalStory stacks to match.
+ */
+@layer components {
+  .still .hwrap.sideways {
+    height: auto !important;
+  }
+  .still .sideways .hsticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .still .sideways .track {
+    display: block;
+    height: auto;
+    transform: none !important;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .hwrap.sideways {
+      height: auto !important;
+    }
+    .sideways .hsticky {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+    .sideways .track {
+      display: block;
+      height: auto;
+      transform: none !important;
+    }
+  }
+
+  @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+    :root:not(.still) .sideways .track {
+      /* The frame pixel fits the screen both ways here: a section must fit its height too. */
+      --k: min(calc(100vw / 1440), calc(100vh / 900), 1.4px);
+      --m: calc(40 * var(--k));
+      --g: calc(24 * var(--k));
+    }
+    :root:not(.still) .sideways .track > * {
+      flex: none;
+      width: 100vw;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      overflow: clip;
+    }
+    :root:not(.still) .sideways .track > .hero {
+      min-height: 0;
+    }
+    /*
+     * Body copy follows the frame here too, down to 12px: at 14px on a short laptop screen, where
+     * the frame shrinks to fit the height, a column of copy would outgrow its section.
+     */
+    :root:not(.still) .sideways .track .b14 {
+      font-size: max(12px, calc(14 * var(--k)));
+    }
+    /* A section's parts stay together at the top, as stacked, the spare height below them. */
+    :root:not(.still) .sideways .track > .g12 {
+      align-content: start;
+    }
+
+    /* ---------- the photo under a hero: its screen, below the nav ---------- */
+    :root:not(.still) .sideways .track > :has(> .imgb) {
+      /* The nav's height (chrome.css). */
+      padding-top: 72px;
+    }
+    :root:not(.still) .sideways .track > * > .imgb {
+      height: 100%;
+    }
+
+    /* ---------- a heading column, and the content running on to the right ---------- */
+    /*
+     * The sections that run on: pictures under a split heading, the leaders, rows, the divisions,
+     * the foundation, items with photos, the clients, service groups, the open roles, insights
+     * and the project directory. The heading's parts take the first column, 520 frame px wide;
+     * the content follows 120 further on, in a column of its own (or one per service group).
+     */
+    :root:not(.still)
+      .sideways
+      .track
+      > :has(
+        > :is(.pics, .lsl, .rows, .svc, .fdn, .cl, .grp, .jobs, .insights, .pdir),
+        > .items .ei
+      ) {
+      width: max-content;
+      grid-template-columns: calc(616 * var(--k));
+      grid-template-rows: auto auto 1fr;
+      grid-auto-columns: max-content;
+      grid-auto-flow: column;
+      column-gap: var(--g);
+      min-width: 100vw;
+      padding-right: calc(160 * var(--k));
+      padding-bottom: calc(72 * var(--k));
+    }
+    /* Without a heading (the directory, all insights), the content starts the section. */
+    :root:not(.still)
+      .sideways
+      .track
+      > :has(
+        > :is(.pics, .lsl, .rows, .svc, .fdn, .cl, .grp, .jobs, .insights, .pdir),
+        > .items .ei
+      ):not(:has(> :is(.lbl, .shd))) {
+      grid-template-columns: none;
+    }
+    :root:not(.still)
+      .sideways
+      .track
+      > :has(
+        > :is(.pics, .lsl, .rows, .svc, .fdn, .cl, .grp, .jobs, .insights, .pdir),
+        > .items .ei
+      )
+      > :is(.lbl, h1, h2, .r, .shd) {
+      grid-column: 1;
+      max-width: calc(520 * var(--k));
+    }
+    :root:not(.still)
+      .sideways
+      .track
+      > :has(
+        > :is(.pics, .lsl, .rows, .svc, .fdn, .cl, .grp, .jobs, .insights, .pdir),
+        > .items .ei
+      )
+      > :is(h1, h2) {
+      grid-row: 2;
+    }
+    :root:not(.still)
+      .sideways
+      .track
+      > :has(
+        > :is(.pics, .lsl, .rows, .svc, .fdn, .cl, .grp, .jobs, .insights, .pdir),
+        > .items .ei
+      )
+      > .r {
+      grid-row: 3;
+    }
+    /* A stacked heading: label, title and copy down the column. */
+    :root:not(.still) .sideways .track > * > .shd {
+      grid-row: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(21 * var(--k));
+      margin: 0;
+    }
+    :root:not(.still)
+      .sideways
+      .track
+      > *
+      > :is(.pics, .lsl, .rows, .svc, .fdn, .cl, .grp, .jobs, .insights, .pdir, .items:has(.ei)) {
+      grid-column: auto;
+      grid-row: 1 / -1;
+      align-self: start;
+      margin: 0;
+    }
+
+    /*
+     * A split heading over pictures (About's "who we are"): its copy, the longest of any heading,
+     * takes a column of its own beside the heading, its full height, as the copy sits beside the
+     * title when stacked; the pictures follow.
+     */
+    :root:not(.still) .sideways .track > :has(> .pics .ph) > .r {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      max-width: none;
+      width: calc(600 * var(--k));
+      margin-right: calc(96 * var(--k));
+    }
+
+    /* The image pair: the frame's 12 columns at their 1440 widths, each picture on its own. */
+    :root:not(.still) .sideways .track .pics {
+      grid-template-columns: repeat(12, calc((1360 * var(--k) - 11 * var(--g)) / 12));
+      align-self: center;
+    }
+
+    /* The leaders: every portrait in a row; the track itself is the slider here. */
+    :root:not(.still) .sideways .track .lsl :is(.ctl, .bar) {
+      display: none;
+    }
+    :root:not(.still) .sideways .track .leaders {
+      grid-auto-columns: calc(253 * var(--k));
+      overflow: visible;
+      cursor: auto;
+    }
+
+    /*
+     * Rows: two to a column, each under its rule as an item grid's items, the columns filling top
+     * to bottom as a numbered list's do.
+     */
+    :root:not(.still) .sideways .track .rows {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-columns: calc(360 * var(--k));
+      column-gap: var(--g);
+      row-gap: calc(48 * var(--k));
+    }
+    :root:not(.still) .sideways .track .row {
+      display: block;
+      padding-right: calc(20 * var(--k));
+    }
+    :root:not(.still) .sideways .track .row:last-child {
+      border-bottom: 0;
+    }
+    :root:not(.still) .sideways .track .row p {
+      padding-top: 0;
+    }
+
+    /* Service groups: a column each, the services listed down it. */
+    :root:not(.still) .sideways .track .grp {
+      display: block;
+      width: calc(400 * var(--k));
+      padding-bottom: 0;
+    }
+    :root:not(.still) .sideways .track .grp .nl {
+      grid-auto-flow: row;
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: calc(32 * var(--k));
+    }
+
+    /*
+     * The divisions: a column each, the mark and name, the photo, then the lines and the link,
+     * the photos level across the columns (a subgrid shares the rows).
+     */
+    :root:not(.still) .sideways .track .svc {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(3, auto);
+      grid-auto-columns: calc(480 * var(--k));
+      gap: calc(16 * var(--k)) var(--g);
+    }
+    :root:not(.still) .sideways .track .srow {
+      grid-row: span 3;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      padding-bottom: 0;
+    }
+    :root:not(.still) .sideways .track .srow > * {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    :root:not(.still) .sideways .track .srow:last-child {
+      border-bottom: 0;
+    }
+    :root:not(.still) .sideways .track .srow .l {
+      gap: calc(20 * var(--k));
+    }
+    :root:not(.still) .sideways .track .srow .ph {
+      height: calc(180 * var(--k));
+    }
+    :root:not(.still) .sideways .track .srow .d {
+      height: auto;
+      justify-content: flex-start;
+      gap: calc(16 * var(--k));
+    }
+
+    /* The foundation: its photo and counted figures beside the heading, at their 1440 widths. */
+    :root:not(.still) .sideways .track .fdn {
+      width: calc(1360 * var(--k));
+    }
+
+    /* Items with photos: side by side. */
+    :root:not(.still) .sideways .track .items:has(.ei) {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(400 * var(--k));
+    }
+
+    /*
+     * The clients: their groups down a column until it's full, then on in the next. The list is
+     * laid out in a vertical writing mode, so it grows sideways with its columns; each group
+     * reads as usual. Its height is the screen's, less the section's top and bottom spacing.
+     */
+    :root:not(.still) .sideways .track .cl {
+      writing-mode: vertical-lr;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      height: calc(100vh - 222 * var(--k));
+    }
+    :root:not(.still) .sideways .track .clr {
+      writing-mode: horizontal-tb;
+      width: calc(460 * var(--k));
+      margin-right: calc(48 * var(--k));
+    }
+    :root:not(.still) .sideways .track .clr:last-child {
+      border-bottom: 0;
+    }
+    :root:not(.still) .sideways .track .pj {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: calc(16 * var(--k));
+    }
+
+    /*
+     * The open roles: the filters down the heading's column, as the directory's are, then a
+     * column per role. The list's box gives way, so its filters and roles take the section's
+     * columns.
+     */
+    :root:not(.still) .sideways .track .jobs {
+      display: contents;
+    }
+    :root:not(.still) .sideways .track > :has(> .jobs) > .shd {
+      grid-row: 1;
+    }
+    :root:not(.still) .sideways .track .jf {
+      grid-column: 1;
+      grid-row: 2 / -1;
+      align-self: start;
+      max-width: calc(520 * var(--k));
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: calc(24 * var(--k));
+      margin: calc(72 * var(--k)) 0 0;
+    }
+    :root:not(.still) .sideways .track .jobs > :is(.jl, .nm) {
+      grid-row: 1 / -1;
+      align-self: start;
+      margin: 0;
+    }
+    :root:not(.still) .sideways .track .jl {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(400 * var(--k));
+      column-gap: var(--g);
+    }
+    :root:not(.still) .sideways .track .jr {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(16 * var(--k));
+      padding-right: calc(20 * var(--k));
+    }
+    :root:not(.still) .sideways .track .jr[hidden] {
+      display: none;
+    }
+    :root:not(.still) .sideways .track .jr:last-child {
+      border-bottom: 0;
+    }
+
+    /*
+     * Insights: the tabs, then a column per card, its photo 3:2 so a long title fits the screen.
+     * A featured card is first and says so, one column wide here.
+     */
+    :root:not(.still) .sideways .track .insights {
+      display: grid;
+      align-content: start;
+    }
+    :root:not(.still) .sideways .track .ig {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(330 * var(--k));
+    }
+    :root:not(.still) .sideways .track .igc.ft {
+      grid-column: auto;
+    }
+    :root:not(.still) .sideways .track .icd .icm {
+      aspect-ratio: 3 / 2;
+    }
+    :root:not(.still) .sideways .track .itabs {
+      margin-bottom: calc(32 * var(--k));
+    }
+
+    /* The project directory: the filters down a column, the map, then the cards in two rows. */
+    :root:not(.still) .sideways .track .pdir {
+      display: flex;
+      align-items: flex-start;
+      column-gap: calc(96 * var(--k));
+    }
+    :root:not(.still) .sideways .track .pfl {
+      flex: none;
+      width: calc(400 * var(--k));
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: calc(24 * var(--k));
+      margin: 0;
+    }
+    :root:not(.still) .sideways .track .pclr {
+      justify-self: start;
+    }
+    :root:not(.still) .sideways .track .pmap {
+      flex: none;
+      width: calc(480 * var(--k));
+      position: relative;
+      top: 0;
+    }
+    :root:not(.still) .sideways .track .plist {
+      flex: none;
+    }
+    :root:not(.still) .sideways .track .plist .pgrid {
+      grid-template-columns: none;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: calc(220 * var(--k));
+      row-gap: calc(40 * var(--k));
+    }
+  }
+}

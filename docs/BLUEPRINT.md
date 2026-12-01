@@ -20,8 +20,8 @@ This is how the SILA Properties website is built: **on the same engine as the SI
 
 1. **Same stack as sila-web, same versions:** Next.js 16.4.5, Payload 3.93.0, React 19.2, TypeScript strict, Tailwind v4, Postgres 17 (Supabase in the cloud), Supabase Storage via `@payloadcms/storage-s3`, Zod 4, Vitest 4, Playwright 1.63, pnpm 12.16.1, Node 24, Vercel (region `bom1`), Sentry 11, `payload-oauth2` 1.0.21.
 2. **The engine is copied, not re-implemented** (Phase 0, §3). This repository starts with fresh git history; ADR-0001 records the source commit.
-3. **Brand:** the `sila-properties-brand` skill, followed exactly. Partner Serif is never served as a web font until SILA holds a **web** licence from Sudtipos; **Bellefair** (OFL) stands in, through `--font-display`.
-4. **Design:** `reference/v6/` is the source of truth, with desktop `d-*` and mobile `m-*` screens. Reproduce it exactly; never invent design. Screens it doesn't cover are built from existing blocks and tokens, and the owner approves them on screenshots.
+3. **Brand:** the `sila-properties-brand` skill, followed exactly. Partner Serif is never served as a web font until SILA holds a **web** licence from Sudtipos; **Marcellus** (OFL), the face the design's exports are set in, stands in through `--font-display` (owner, 2026-11-30; ADR-0001).
+4. **Design:** `reference/v7/` (Round 5, the set `reference/index.html` loads) is the source of truth, with desktop `d-*` (1920 frame) and mobile `m-*` (390 frame) screens. Reproduce it exactly; never invent design. Screens it doesn't cover are built from existing blocks and tokens, and the owner approves them on screenshots. Earlier rounds (`v6/`, `s/`) stay on the owner's computer, git-ignored.
 5. **Every word and photo is editable** in the admin and the visual editor.
 6. **English only** (as sila-web, ADR-0017), with fields kept localized so a language can be added later.
 7. **Namespace kept as `sila`**: cookie, attribute and class names such as `sila-consent`, `data-sila-section` and `sila-ve-*` stay identical, so engine code stays identical between the two sites. Cookies are per-domain, so there's no clash.
@@ -30,9 +30,12 @@ This is how the SILA Properties website is built: **on the same engine as the SI
 
 ### 0.3 Open decisions (ask the owner, by quiz)
 
-- **Partner Serif:** has SILA bought the web licence? Until then, Bellefair.
-- **Which engine modules this site uses.** Insights and search, the project map, gated downloads and the sideways pages exist in the engine but may not be in the design. Default: keep them in code, and leave them off the nav and out of the seed until the owner wants them.
-- **The page frame widths:** the screens are 1920 wide (desktop) and 390 (mobile). Confirm the design frame is 1920 rather than 1440 drawn at 1920; this sets `--k` (§4.2).
+Decided on 2026-11-30 (ADR-0001):
+- **Partner Serif:** no web licence yet. Marcellus stands in.
+- **Engine modules:** insights and search, the project map, gated downloads, sideways pages and snap scrolling stay in code, switched off (Site Settings `snap` off, none in the nav or the seed) until the owner wants them.
+- **The page frame widths:** 1920 (desktop) and 390 (mobile); `--k` follows (§4.2).
+
+Still open:
 - **Each project's enquiry routing:** which sales team's inbox each project's leads go to.
 - **Real figures and RERA numbers.** Brand mock-up numbers are placeholders; never publish them as fact.
 
@@ -71,7 +74,7 @@ GA4 + Clarity + Vercel Analytics/Speed Insights — only after cookie consent
 docs/               BLUEPRINT.md (this), RUNBOOK.md, ADMIN_GUIDE.md, LAUNCH_CHECKLIST.md, adr/, legal/, approvals/
 public/             brand/ (Properties lock-ups, symbol), admin-icons/ (the brand's 24 icons), admin-help/,
                     block-thumbnails/, fonts/ (admin fonts), samples/
-reference/          the Properties design (read-only): index.html review page, v6/ (d-* desktop, m-* mobile), s/
+reference/          the Properties design (read-only): index.html review page, v7/ (d-* desktop, m-* mobile)
 scripts/            block-thumbnails.mjs, help-screenshots.ts, lighthouse-audit.mjs
 src/app/            (site)/[locale]/ public routes · (payload)/ admin + REST · api/ custom routes · robots, sitemap, manifest, icons
 src/blocks/         one folder per block + shared parts (RenderBlocks, BlockHeader, BlockTitle, Cta, section-props, …)
@@ -170,7 +173,7 @@ Delete the copied migrations (already excluded in §3.1). After §3.3 compiles, 
 pnpm payload generate:types
 pnpm payload migrate:create initial
 ```
-Commit both. Each schema change after that gets its own migration (named after the milestone, e.g. `m3_projects`).
+Then add ``await db.execute(sql`CREATE SCHEMA IF NOT EXISTS "payload";`)`` at the top of its `up()`, as sila-web's first migration does: Drizzle doesn't create the schema, so on a fresh database the migration fails without it (§16). Commit both. Each schema change after that gets its own migration (named after the milestone, e.g. `m3_projects`).
 
 ### 3.5 Prove it works
 
@@ -197,7 +200,7 @@ Then sign in to the admin (the first user becomes super admin), make one page fr
 
 ### 4.1 Start with a design inventory
 
-Before writing CSS, write `docs/DESIGN_INVENTORY.md` from `reference/` (open `reference/index.html` in a browser and read `v6/`). It lists:
+Before writing CSS, write `docs/DESIGN_INVENTORY.md` from `reference/` (open `reference/index.html` in a browser and read `v7/`). It lists:
 - **Every page and state:** Home, About, People (and the founders panel `founders-open`), Portfolio (filter states `pf-*-all`, `city`, `second`, `work`), the project pages `ic`, `lg`, `nk`, `sh`, `tc`, `tw` with their galleries `gal-*`, Careers, Contact, the enquiry form and its sent state, the disclaimer, the navigation per section (`nav-*`), the mobile nav and the footer.
 - **Each page's sections,** top to bottom, desktop and mobile. Give each a name, the block it maps to (§7) and its ground colour.
 - **Measurements:** the frame widths, margins, gutters, type sizes, line heights, letter spacing, colours (sampled), image ratios and spacing scale.
@@ -217,9 +220,9 @@ The engine keeps the mechanism: tokens on `:root`, Tailwind `@theme inline` clea
 | Limestone (default page ground) | `--limestone` | `#F7F6F2` |
 | White (text on dark) | `--white` | `#FFFFFF` |
 | Gradient stops (only on the square and the line) | `--grad-1`, `--grad-2`, `--grad-3` | `#270200`, `#701F1E`, `#D97843`, plus `#A34A30` for charts |
-| Display font | `--font-display` | `Bellefair` (self-hosted OFL), with `"Partner Serif Light"` added only once a web licence exists |
+| Display font | `--font-display` | `Marcellus` (self-hosted OFL; the design's exports are set in it), with `"Partner Serif Light"` added only once a web licence exists |
 | Body font | `--sans` | Geist 300/400/500 (`next/font/local`, `src/design/fonts/`) |
-| Frame unit | `--k` | `min(100vw / <desktop frame>, …)`, and `min(100vw/390, …)` at ≤760px. The desktop frame comes from §0.3. |
+| Frame unit | `--k` | `min(100vw / 1920, …)`, and `min(100vw/390, …)` at ≤760px (§0.3). |
 | Easing | `--ease` | Keep `cubic-bezier(.2,.75,.1,1)` unless the design's motion says otherwise |
 
 - Rename the engine's token *uses* in one sweep (`--ink` → `--burgundy`, `--cotton` → `--limestone`, and so on), and update `design-rules.test.ts` to the new token list.
@@ -242,7 +245,7 @@ Every block must render correctly in every theme.
 
 - **`typography.css`:** port the design's scale as classes, in the same naming style as the engine (`.t<size>` display, `.b<size>` body, `.lbl`, `.cap`, `.lede`).
 - **Display text:**
-  - Bellefair (later Partner Serif Light), upper case, leading about 0.9.
+  - Marcellus (later Partner Serif Light), upper case, leading about 0.9.
   - **Emphasis switches one word to the Regular weight**, never bold, italic or colour. Port this as an `<em>` or `HeadlineText` emphasis syntax: `*word*` in a field becomes Regular.
   - Numbers use `font-variant-numeric: lining-nums`.
   - The ₹ sign comes from Geist (a font-stack or `unicode-range` fallback).
@@ -480,7 +483,7 @@ Rewrite `docs/RUNBOOK.md`, `docs/ADMIN_GUIDE.md` and `docs/LAUNCH_CHECKLIST.md` 
 - **Unit** (`pnpm test`, jsdom): one test per block, design rules, lib, motion, payload, seed and the visual editor.
 - **Integration** (`pnpm test:int`, real Postgres, seeded first): API visibility, workflow (editors never publish; scheduled publish; restore), forms, careers (private CVs), hardening (the concurrent rate limit, the jobs lock, CV fuzzing), media in use, the seed's idempotence.
 - **End to end** (`pnpm e2e`, Playwright): smoke, kitchen sink, every block in every theme, pages, CMS flows, admin and help, the visual editor, leads (Mailpit), careers, redirects, SEO and consent, accessibility (axe), motion and idle.
-- **Visual parity** (`pnpm e2e:visual`): each section screenshotted at the desktop frame and at 390, compared with the matching `reference/v6/d-*` and `m-*` images, with listed, reasoned deviations. The owner approves screenshots per milestone in `docs/approvals/`.
+- **Visual parity** (`pnpm e2e:visual`): each section screenshotted at the desktop frame and at 390, compared with the matching `reference/v7/d-*` and `m-*` images, with listed, reasoned deviations. The owner approves screenshots per milestone in `docs/approvals/`.
 - **CI** (`.github/workflows/ci.yml`): install, `next typegen && tsc`, lint, format check, `pnpm audit --prod --audit-level high`, unit tests, migrate, **seed**, integration tests, build.
 
 ---
@@ -503,7 +506,7 @@ Each milestone:
 | **M2** | Motion and scroll (§5) | Every effect the design shows works in all tiers, `off` shows final states, nothing runs at rest; tests |
 | **M3** | Content model (§6) | Projects, leads and people adapted, any new collections, migrations, access tests, seed records |
 | **M4** | Blocks, part 1: kept blocks restyled | Every kept block in every theme, matching the reference where used; tests and thumbnails |
-| **M5** | Blocks, part 2: the design's new blocks, plus page seeds and parity | Every page in `reference/v6` rebuilt from the CMS at both frames, within the parity allowance; approved |
+| **M5** | Blocks, part 2: the design's new blocks, plus page seeds and parity | Every page in `reference/v7` rebuilt from the CMS at both frames, within the parity allowance; approved |
 | **M6** | Leads, enquiries and site visits (§9) | Forms end to end with Mailpit, routing per project, spam gates, consent, gated brochures, the sent state |
 | **M7** | Careers | Jobs, apply with CV, pipeline, JobPosting, closing |
 | **M8** | SEO, analytics and consent | Metadata, structured data per page and project, RERA display, sitemap and robots, consent gating, events |
@@ -560,6 +563,8 @@ Each milestone:
     - the uptime monitor is `POST projects/<org>/<project>/uptime/`.
 11. **Secrets:** never echo them. Read them from the env file inside a script, pass them through stdin, and scrub logs.
 12. **The design reference is read-only;** never "fix" it to make the code easier.
+13. **A fresh database and the `payload` schema** (found in M0): Drizzle doesn't create the schema, so the first migration must (§3.4). Payload's CLI commands (`generate:types`, `migrate:create`) start Payload in dev mode and push the schema into the local database, so a migration that "works" there can still fail on an empty one: test it on a scratch database with `CI=true` (`pnpm migrate && pnpm seed && pnpm test:int`).
+14. **Icons:** Next's icon handling refuses a `favicon.ico` whose PNGs aren't RGBA, and the whole site errors (found in M0).
 
 ---
 

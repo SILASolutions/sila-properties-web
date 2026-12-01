@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* The design reference is read-only source material, not app code. */
+@source not '../../reference';
+
+@import './tokens.css';
+@import './base.css';
+@import './typography.css';
+@import './primitives/primitives.css';
+@import './chrome/chrome.css';
+@import './chrome/staff-bar.css';
+@import '../motion/motion.css';
+@import '../motion/diagrams/diagrams.css';
+@import '../scroll/story.css';
+@import '../blocks/blocks.css';
+@import '../scroll/sideways.css';
+
+/*
+ * Tailwind reads the design tokens and nothing else. Its default palette, fonts, sizes, shadows,
+ * radii and easings are cleared, so a utility can only produce an on-brand value.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-cotton: var(--cotton);
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-navy-3: var(--navy-3);
+  --color-navy-4: var(--navy-4);
+  --color-orange: var(--orange);
+  --color-white: var(--white);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-c-2: var(--c-2);
+  --color-sage: var(--sage);
+  --color-c-rule: var(--c-rule);
+  --color-c-grid: var(--c-grid);
+  --color-c-track: var(--c-track);
+  --color-c-off: var(--c-off);
+  --color-c-off-2: var(--c-off-2);
+  --color-c-ph: var(--c-ph);
+  --color-cotton-line: var(--cotton-line);
+  --color-cotton-hover: var(--cotton-hover);
+
+  /* Type classes (typography.css) set the faces; --font-display stays a plain token there. */
+  --font-*: initial;
+  --font-sans: var(--sans);
+
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --shadow-drop: var(--drop-shadow);
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --animate-*: initial;
+
+  --ease-*: initial;
+  --ease-brand: var(--ease);
+  --default-transition-timing-function: var(--ease);
+
+  /* One spacing step is one frame pixel: `mt-150` is 150 px of the 1440 (or 390) frame. */
+  --spacing: var(--k);
+
+  /* Mobile-first: unprefixed is the 390 frame, `d:` the 1440 frame, `h:` allows the horizontal home. */
+  --breakpoint-*: initial;
+  --breakpoint-d: 761px;
+  --breakpoint-h: 901px;
+}
+
+/* `t:` is the tablet band, where the desktop composition is kept but loosened. */
+@custom-variant t (@media (min-width: 761px) and (max-width: 1100px));

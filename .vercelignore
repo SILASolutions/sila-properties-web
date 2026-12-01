@@ -1,0 +1,14 @@
+# What the Vercel build doesn't need: local settings (never uploaded), the design reference and
+# docs. The seed scripts that read reference/ and docs/ run on a computer, not on Vercel. Tests
+# stay: the build type-checks them, and unit tests import their fixtures.
+.env*.local
+reference/
+docs/
+test-results/
+playwright-report/
+.next/
+node_modules/
+# The migrations' schema snapshots: read only when a new migration is made, never by the build.
+src/migrations/*.json
+# Photos uploaded on a computer without S3; on Vercel, Media is in Supabase Storage.
+public/media/

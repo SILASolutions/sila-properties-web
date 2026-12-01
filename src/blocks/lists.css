@@ -1,0 +1,168 @@
+/*
+ * List blocks, ported from the design reference: grouped services (`.grp`), item grids
+ * (`.items`, `.it`, `.ei`) and values (`.vals`). Rules take the light or dark hairline for
+ * the section's ground.
+ */
+@layer components {
+  .grp {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    border-top: 1px solid var(--ink);
+    padding: calc(20 * var(--k)) 0 calc(56 * var(--k));
+  }
+  .dark .grp,
+  .navy .grp {
+    border-color: var(--cotton);
+  }
+  .grp .gh {
+    grid-column: 1 / 5;
+    display: flex;
+    flex-direction: column;
+    gap: calc(14 * var(--k));
+    align-items: flex-start;
+  }
+  .grp .gh .cap {
+    color: var(--ink-2);
+  }
+  .dark .grp .gh .cap,
+  .navy .grp .gh .cap {
+    color: var(--c-2);
+  }
+  .grp .nl {
+    grid-column: 5 / 13;
+  }
+  .grp .nl li {
+    min-height: calc(64 * var(--k));
+  }
+  .grp .nl li:nth-last-child(-n + 1) {
+    border-bottom: 0;
+  }
+
+  .items {
+    display: grid;
+    grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr));
+    column-gap: var(--g);
+  }
+  .it {
+    border-top: 1px solid var(--rule);
+    padding-top: calc(18 * var(--k));
+    padding-right: calc(20 * var(--k));
+  }
+  .dark .it,
+  .navy .it {
+    border-top-color: var(--c-rule);
+  }
+  .it p {
+    margin-top: calc(12 * var(--k));
+  }
+  /* The item's number, as the reference numbers every item outside the values (`.it .n`). */
+  .it .n {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--orange);
+    margin-bottom: calc(15 * var(--k));
+  }
+  .ei .ph {
+    aspect-ratio: 3 / 2;
+    margin-bottom: calc(24 * var(--k));
+  }
+
+  .vals {
+    grid-column: 1 / -1;
+    margin-top: calc(72 * var(--k));
+    --c: 3;
+  }
+  .vals .it {
+    padding-top: calc(28 * var(--k));
+  }
+  .vals svg {
+    width: 75px;
+    height: 75px;
+    display: block;
+    margin-bottom: calc(25 * var(--k));
+  }
+  .vals p {
+    margin-top: calc(9 * var(--k));
+  }
+  .dg svg {
+    width: calc(120 * var(--k));
+    height: calc(120 * var(--k));
+    display: block;
+  }
+  /* Value glyphs: ink parts follow the text colour, the accent is orange on every ground. */
+  .vg .o {
+    fill: var(--orange);
+  }
+  .vg .os {
+    stroke: var(--orange);
+  }
+
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .items.c5 {
+      --c: 3 !important;
+      row-gap: 28px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .grp {
+      padding: calc(16 * var(--k)) 0 calc(32 * var(--k));
+    }
+    .grp .gh,
+    .grp .nl {
+      grid-column: 1 / -1;
+    }
+    .grp .nl {
+      margin-top: calc(16 * var(--k));
+    }
+    .grp .nl li:last-child {
+      border-bottom: 0;
+    }
+    .items {
+      --c: 1 !important;
+    }
+    .it {
+      padding-top: calc(14 * var(--k));
+      padding-bottom: calc(22 * var(--k));
+      padding-right: 0;
+    }
+    .it .n {
+      font-size: 10px;
+      margin-bottom: calc(8 * var(--k));
+    }
+    .it p {
+      margin-top: calc(6 * var(--k));
+    }
+    .items .it:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+    .dark .items .it:last-child,
+    .navy .items .it:last-child {
+      border-bottom-color: var(--c-rule);
+    }
+    .items .b24 {
+      font-size: calc(18 * var(--k));
+    }
+    .ei .ph {
+      margin-bottom: calc(16 * var(--k));
+    }
+    .items .ei .it {
+      border-bottom: 0 !important;
+    }
+    .items .ei:last-child .it {
+      border-bottom: 1px solid var(--rule) !important;
+    }
+    .vals {
+      margin-top: calc(40 * var(--k));
+    }
+    .vals svg {
+      display: none;
+    }
+    .vals .it {
+      padding-top: calc(14 * var(--k));
+    }
+  }
+}

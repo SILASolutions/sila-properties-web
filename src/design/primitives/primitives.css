@@ -1,0 +1,446 @@
+/*
+ * Primitive styles, ported from the reference with its class names (lines ~56–200 and the mobile
+ * block at ~717–801), so its markup and these components can be compared rule by rule.
+ */
+@layer components {
+  /* ---------- grid and sections ---------- */
+  .g12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    padding-left: var(--m);
+    padding-right: var(--m);
+  }
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  /* Section spacing: desktop value in --pt/--pb, mobile value in --mp/--mb (72 by default). */
+  .ptv {
+    padding-top: calc(var(--pt) * var(--k));
+  }
+  .pbv {
+    padding-bottom: calc(var(--pb) * var(--k));
+  }
+  .mtv {
+    margin-top: calc(var(--mt) * var(--k));
+  }
+
+  /* ---------- brand marks (shapes live in public/brand; see src/design/brand.ts) ---------- */
+  .wm {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: currentColor;
+  }
+
+  /* ---------- links and buttons ---------- */
+  .u {
+    position: relative;
+  }
+  .u::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+  .u:hover::after,
+  .u[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .btn {
+    font: inherit;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--cotton);
+    border: 0;
+    height: 47px;
+    padding: 0 24px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    transition: background 0.3s;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    background: var(--navy);
+  }
+  .btn i {
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.45s var(--ease);
+  }
+  .btn:hover i {
+    width: 36px;
+  }
+  .btn.light {
+    background: var(--cotton);
+    color: var(--ink);
+  }
+  .btn.light:hover {
+    background: var(--white);
+  }
+  /*
+   * The reference draws the ghost line with an inset box-shadow; a 1px border with 1px less side
+   * padding looks identical (ADR-0001).
+   */
+  .btn.ghost {
+    background: transparent;
+    color: var(--cotton);
+    border: 1px solid var(--cotton-line);
+    padding: 0 23px;
+  }
+  .btn.ghost:hover {
+    background: var(--cotton-hover);
+  }
+  .btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .al {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  /* Touch screens: a taller target for a thumb, the layout unchanged (ADR-0017). */
+  @media (pointer: coarse) {
+    .al {
+      padding-block: 8px;
+      margin-block: -8px;
+    }
+  }
+  .al i {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.45s var(--ease);
+    flex: none;
+  }
+  .al:hover i,
+  a:hover .al i {
+    width: 44px;
+  }
+
+  /* ---------- rules ---------- */
+  .rule {
+    display: block;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .dark .rule,
+  .navy .rule {
+    border-top-color: var(--c-rule);
+  }
+  /* The strong rule heads a group, as the reference's grouped service lists do. */
+  .rule.strong {
+    border-top-color: var(--ink);
+  }
+  .dark .rule.strong,
+  .navy .rule.strong {
+    border-top-color: var(--cotton);
+  }
+
+  /* ---------- media ---------- */
+  .ph {
+    position: relative;
+    overflow: hidden;
+    background: var(--ivory);
+    min-width: 0;
+  }
+  .dark .ph,
+  .navy .ph {
+    background: var(--navy-2);
+  }
+  .ph > img,
+  .ph > picture > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    max-width: none;
+    transition: transform 1.2s var(--ease);
+  }
+  /* A frame with a photo for phones (Media's mobileImage): each crops around its own focus. */
+  .ph.art > picture > img {
+    object-position: var(--fp);
+  }
+  @media (max-width: 760px) {
+    .ph.art > picture > img {
+      object-position: var(--fp-m);
+    }
+  }
+  .ph canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .ph figcaption {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  /* The reference keeps --ink-2 here, which is unreadable on the navy placeholder (ADR-0003). */
+  .dark .ph figcaption,
+  .navy .ph figcaption {
+    color: var(--c-2);
+  }
+  .ph.has-img figcaption {
+    display: none;
+  }
+  a:hover .ph > img,
+  a:hover .ph > picture > img {
+    transform: scale(1.035);
+  }
+  .imgb {
+    height: calc(640 * var(--k));
+  }
+
+  /* ---------- row list: title left, copy right ---------- */
+  .rows {
+    grid-column: 1 / -1;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--g);
+    border-top: 1px solid var(--rule);
+  }
+  .row:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .dark .row,
+  .navy .row {
+    border-color: var(--c-rule);
+  }
+  .row h3 {
+    grid-column: 1 / 5;
+    padding: calc(16 * var(--k)) 0 calc(24 * var(--k));
+    transition: transform 0.5s var(--ease);
+  }
+  .row p {
+    grid-column: 5 / 11;
+    padding: calc(20 * var(--k)) 0;
+  }
+  .row.solo h3 {
+    padding-bottom: calc(37 * var(--k));
+  }
+  .rix {
+    display: block;
+    margin-bottom: calc(10 * var(--k));
+  }
+
+  /* ---------- numbered list: columns fill top to bottom ---------- */
+  .nl {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--r, 5), auto);
+    grid-template-columns: repeat(var(--c, 1), minmax(0, 1fr));
+    column-gap: var(--g);
+  }
+  .nl li {
+    display: flex;
+    border-top: 1px solid var(--rule);
+    min-height: calc(76 * var(--k));
+    padding: calc(13 * var(--k)) 0 calc(12 * var(--k));
+  }
+  .dark .nl li,
+  .navy .nl li {
+    border-color: var(--c-rule);
+  }
+  .nl .n {
+    width: calc(40 * var(--k));
+    min-width: 28px;
+    flex: none;
+    padding-top: calc(5 * var(--k));
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+  }
+  .dark .nl .n,
+  .navy .nl .n {
+    color: var(--c-2);
+  }
+  .nl .x {
+    padding-right: calc(20 * var(--k));
+    transition: transform 0.5s var(--ease);
+  }
+  .nl li:hover .x {
+    transform: translateX(6px);
+  }
+
+  /* ---------- figures ---------- */
+  .figs {
+    display: grid;
+    grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr));
+    column-gap: var(--g);
+    row-gap: calc(111 * var(--k));
+  }
+  .fg {
+    border-top: 1px solid var(--rule);
+    padding-top: calc(16 * var(--k));
+    min-width: 0;
+  }
+  .dark .fg,
+  .navy .fg {
+    border-color: var(--c-rule);
+  }
+  .fg .l {
+    margin-top: calc(10 * var(--k));
+  }
+  .figs.w4 {
+    grid-template-columns: repeat(2, calc(437 * var(--k)));
+  }
+
+  /* ---------- tablets: keep the desktop composition, stop small columns crushing ---------- */
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .row p {
+      grid-column: 5 / 13;
+    }
+  }
+
+  /* ---------- the 390 frame ---------- */
+  @media (max-width: 760px) {
+    .ptv {
+      padding-top: calc(var(--mp, 72) * var(--k));
+    }
+    .pbv {
+      padding-bottom: calc(var(--mb, 72) * var(--k));
+    }
+    .mtv {
+      margin-top: calc(var(--mm, 40) * var(--k));
+    }
+
+    .btns {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .imgb {
+      height: calc(300 * var(--k));
+    }
+
+    .row h3,
+    .row p {
+      grid-column: 1 / -1;
+    }
+    .row h3 {
+      padding: calc(14 * var(--k)) 0 0;
+    }
+    .row p {
+      padding: calc(6 * var(--k)) 0 calc(22 * var(--k));
+    }
+    .row.solo h3 {
+      padding: calc(14 * var(--k)) 0 calc(12 * var(--k));
+    }
+
+    .nl {
+      grid-auto-flow: row;
+      grid-template-columns: 1fr !important;
+      grid-template-rows: none !important;
+    }
+    .nl li {
+      min-height: calc(48 * var(--k));
+      padding: calc(12 * var(--k)) 0 calc(10 * var(--k));
+    }
+    .nl li:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+    .dark .nl li:last-child,
+    .navy .nl li:last-child {
+      border-bottom-color: var(--c-rule);
+    }
+    .nl .n {
+      width: calc(34 * var(--k));
+      min-width: 0;
+      padding-top: calc(4 * var(--k));
+      font-size: 10px;
+    }
+    .nl .x {
+      padding-right: 0;
+    }
+
+    .figs.w4 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .figs {
+      --c: 2 !important;
+      row-gap: calc(20 * var(--k));
+      column-gap: calc(16 * var(--k));
+    }
+    .fg {
+      padding-top: calc(12 * var(--k));
+    }
+    .fg .l {
+      margin-top: calc(6 * var(--k));
+      font-size: 12px;
+    }
+  }
+
+  /* Rich text (Prose): long-form copy in the body type. No reference design (ADR-0001): built
+     from the system's rules: 1px lines, squares, orange only on hover. */
+  .prose {
+    line-height: 1.5;
+  }
+  .prose > * + * {
+    margin-top: calc(24 * var(--k));
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: calc(28 * var(--k));
+  }
+  .prose li + li {
+    margin-top: calc(12 * var(--k));
+  }
+  .prose ul > li {
+    position: relative;
+    list-style: none;
+  }
+  .prose ul > li::before {
+    content: '';
+    position: absolute;
+    left: calc(-28 * var(--k));
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+  }
+  .prose ol > li {
+    list-style: decimal-leading-zero;
+  }
+  .prose strong {
+    font-weight: 500;
+  }
+  .prose a {
+    border-bottom: 1px solid currentColor;
+    transition: color 0.3s var(--ease);
+  }
+  .prose a:hover {
+    color: var(--orange);
+  }
+}
