@@ -1,12 +1,108 @@
 # Production runbook
 
-> **Template from sila-web, not yet rewritten for SILA Properties.** It's rewritten in M9, staging (BLUEPRINT §12). Until then, read it for the procedures only: its staging addresses, account names, ids and monitors are SILA Solutions’ and don’t apply here.
+> **SILA Properties runs on Azure** (ADR-0011): the "Azure" sections below are this site's. From "The pieces (sila-web)" on, the page is sila-web's Vercel and Supabase runbook, kept for its procedures only: its addresses, account names and monitors are SILA Solutions'.
 
-How to deploy, roll back, restore and rotate secrets for the SILA website. It's written for whoever runs the site: SILA's developer or an agency.
+How to set up, deploy, roll back, restore and rotate secrets for the SILA Properties website. It's written for whoever runs the site: SILA's developer or an agency. Until each step has been practised on staging, it's the plan (`docs/LAUNCH_CHECKLIST.md`).
 
-Until Vercel Pro and the production Supabase project are set up, every step here is the plan, not yet practised. Practise each one on staging before launch (`docs/LAUNCH_CHECKLIST.md`).
+## Azure: the pieces
 
-## The pieces
+| Piece | Where | Notes |
+|---|---|---|
+| Site and admin | Azure Container Apps `silap-stg-web` / `silap-prod-web`, Central India | One copy, always on; each release is a new revision. It runs the jobs queue every minute itself |
+| Database | Azure Database for PostgreSQL `silap-<env>-pg` (17, B1ms) | Payload's tables in the `payload` schema. Point-in-time restore: 7 days (staging), 35 (production) |
+| Files | Blob Storage (`silap<env>…`): containers `media` (public read) and `private` (never public) | Versioning and soft delete keep any file for 30 days |
+| Settings | Key Vault `silap-<env>-kv-…` | One secret per setting, tagged `app`, `build` or `ops` (ADR-0011) |
+| Images | Container Registry (`silap<env>…`), tag `<commit>-<env>` | |
+| Logs | Log Analytics `silap-<env>-logs` | Container Apps > the app > Log stream, or Logs |
+| CI and releases | Azure DevOps: pipelines `sila-properties-web-ci`, `-deploy`, `-seed` | Code and pull requests on GitHub |
+
+Resource groups: `rg-sila-properties-staging` and `rg-sila-properties-production`. `<env>` is `stg` or `prod`.
+
+## Azure: first setup (once per environment)
+
+1. **Azure CLI** on the computer with `.env.staging.local`: `winget install Microsoft.AzureCLI`, then `az login` and `az account set --subscription <name>`.
+2. **Azure DevOps** (dev.azure.com): an organisation and a project, `sila-properties`.
+   - **Free pipeline minutes:** private projects get one Microsoft-hosted job only after asking, at https://aka.ms/azpipelines-parallelism-request (2–3 working days). Or buy one parallel job.
+   - **Service connection** (Project settings > Service connections > Azure Resource Manager > Workload identity federation, automatic):
+     - name it `sila-properties-azure`;
+     - scope it to the subscription;
+     - note its service principal's **object id** (Microsoft Entra ID > Enterprise applications).
+3. **The environment's resources:** `node scripts/azure/setup.mjs staging --pipeline-principal <that object id>`.
+   - It creates the resource group, then `infra/core.bicep` (5–10 minutes the first time).
+   - It writes every setting from the file into Key Vault. The Postgres password is made on the first run and kept in the file.
+   - It prints names and addresses only, never a value.
+4. **Pipelines** (Pipelines > New pipeline > GitHub > `SILASolutions/sila-properties-web` > Existing YAML), installing the Azure Pipelines app on the repository when asked:
+   - `azure-pipelines/ci.yml`, named **`sila-properties-web-ci`** (the deploy pipeline finds it by this name);
+   - `azure-pipelines/deploy.yml`, as `sila-properties-web-deploy`;
+   - `azure-pipelines/seed.yml`, as `sila-properties-web-seed`.
+5. **Environments** (Pipelines > Environments): `sila-properties-staging` and `sila-properties-production`. Production gets an approval check, from the owner.
+6. **First release:** run the deploy pipeline (or merge to main), then the seed pipeline for staging. The site's address is printed at the end of the release, and was printed by `setup.mjs`.
+7. **On GitHub:** once the CI pipeline has passed, make its check the required one on `main` (Settings > Branches). Then remove `.github/workflows/ci.yml`, `e2e-preview.yml` and `backup-storage.yml` (ADR-0011).
+
+## Azure: deploy
+
+- **Staging:** automatic. When CI passes on `main`, `sila-properties-web-deploy` releases it (`azure-pipelines/templates/release.yml`):
+  1. settings from Key Vault;
+  2. `pnpm migrate`;
+  3. the image, built with the environment's settings and pushed;
+  4. `infra/app.bicep`, a new revision;
+  5. `/api/health`, then the cache refresh.
+- **Production:** run `sila-properties-web-deploy` by hand with "Release to production" ticked. It releases staging first, then waits for the owner's approval.
+- **The seed:** `sila-properties-web-seed`, choosing the environment. It's safe to rerun. It also sets the admin's password from `ADMIN_EMAIL` and `ADMIN_PASSWORD` (Key Vault, `ops`): on staging, the `STAGING_ADMIN_*` values from `.env.staging.local`.
+- **A setting changed** (a key rotated, SMTP added):
+  1. edit `.env.<env>.local`;
+  2. run `setup.mjs <env>` again;
+  3. release, so the build and a new revision pick it up.
+- **An infrastructure change** (`infra/core.bicep`): run `setup.mjs <env>` again. `infra/app.bicep` goes out with every release.
+- **Scripts against staging or production** (migrate, seed, `payload run`) always set `PAYLOAD_DISABLE_PUSH=1`: the pipelines do. Otherwise Payload pushes its dev schema and the next migrate stops to ask.
+
+## Azure: roll back
+
+**The code only** (the bad release added no migration): point the app at the previous image, which takes seconds.
+
+```bash
+az acr repository show-tags -n <registry> --repository sila-properties-web --orderby time_desc -o tsv | head
+az containerapp update -g rg-sila-properties-<staging|production> -n silap-<stg|prod>-web \
+  --image <registry>.azurecr.io/sila-properties-web:<previous commit>-<staging|production>
+```
+
+The next release from `main` replaces it. Revert the bad commit first, so that release isn't the bad one again.
+
+**With a migration:**
+1. Release a fix forward: a new migration that undoes it, through the pipeline.
+2. If data was lost, restore the database (below), then roll the code back.
+
+## Azure: restore
+
+- **The database** (point in time): Azure portal > the Postgres server > Restore.
+  1. Choose the moment, into a **new** server.
+  2. Check it; then either point `database-url` at it (`setup.mjs` with that address, then a release), or copy the rows needed back with `pg_dump` / `pg_restore`.
+  3. Practise into a scratch server before launch.
+- **A file:** Storage account > Containers > the container.
+  - **Deleted:** show deleted blobs, then Undelete (within 30 days).
+  - **Overwritten:** the file's Versions, then make the earlier one current.
+  - **A whole container:** restore it from Deleted containers within 30 days.
+
+## Azure: rotate a secret
+
+1. Make the new value: in Azure for the storage key or the Postgres password; at Google, Sentry or Cloudflare for theirs; or `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` for `PAYLOAD_SECRET`, `CRON_SECRET` and `PREVIEW_SECRET`.
+2. Put it in `.env.<env>.local` and run `setup.mjs <env>`.
+   - **The storage key:** rotate it in the storage account, then rerun `setup.mjs` (core.bicep reads the current key).
+   - **The Postgres password:** change `AZURE_PG_ADMIN_PASSWORD` in the file and rerun `setup.mjs`. It sets the server's password and `database-url` together.
+3. Release, so a new revision reads it.
+
+Changing `PAYLOAD_SECRET` signs everyone out.
+
+## Azure: monitoring
+
+- **Logs:** Container Apps > the app > Log stream (live), or Logs (`ContainerAppConsoleLogs_CL`).
+- **Health:** `/api/health` (200 when the site reaches its database). The app's probes restart it after three failures.
+- **Sentry** (to set up, BLUEPRINT §11):
+  - errors;
+  - the `jobs-queue` monitor, which on Azure expects a run every minute, so a silent monitor means the site is down;
+  - an uptime check on `/api/health`.
+
+## The pieces (sila-web)
 
 | Piece | Where | Notes |
 |---|---|---|

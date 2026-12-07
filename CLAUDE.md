@@ -19,23 +19,25 @@ The owner's standing instruction: **standardise; don't rework what's already sol
 
 - **Framework:** Next.js 16.4.5, App Router; TypeScript strict; React 19.2. This Next.js has breaking changes, so read `node_modules/next/dist/docs/` before writing Next code. `src/proxy.ts` replaces middleware.
 - **CMS:** Payload CMS 3.93.0, embedded at `/admin`, with GraphQL off.
-  - Plugins: form-builder, nested-docs, redirects, search, seo, storage-s3, `payload-oauth2` 1.0.21.
+  - Plugins: form-builder, nested-docs, redirects, search, seo, storage-azure (storage-s3 kept for sila-web), `payload-oauth2` 1.0.21.
   - Rich text: Lexical (paragraph, bold, italic, lists, link).
-- **Database:** Postgres 17 (Docker locally, Supabase in the cloud), schema `payload`.
-- **Files:** Supabase Storage through `@payloadcms/storage-s3`.
-  - Public media bucket, with photos served from its public address (`S3_MEDIA_PUBLIC_URL`).
-  - Private bucket for CVs and gated files (signed 10-minute links).
+- **Database:** Postgres 17 (Docker locally, Azure Database for PostgreSQL in the cloud), schema `payload`.
+- **Files:** Azure Blob Storage through `@payloadcms/storage-azure` (Azurite locally; ADR-0011). The engine also takes Supabase's S3 (sila-web), whichever variables are set.
+  - Public `media` container, with photos served from its public address (`AZURE_MEDIA_PUBLIC_URL`).
+  - Private `private` container for CVs and gated files, streamed after Payload's access check (release links last 10 minutes).
 - **Styling:** Tailwind v4, mapped to design tokens only; `--k` frame scaling.
 - **Libraries:** Zod 4 for every input; Google Workspace SMTP via `@payloadcms/email-nodemailer` (Mailpit locally); Cloudflare Turnstile.
-- **Monitoring:** Sentry 11 (org `silagroup`, EU region, lazy browser SDK); Vercel Analytics and Speed Insights after consent.
+- **Monitoring:** Sentry 11 (org `silagroup`, EU region, lazy browser SDK); Log Analytics for the platform. Vercel Analytics only runs on Vercel, so it's off here; GA4 and Clarity after consent (M12).
 - **Tests:** Vitest 4 (unit and int), Playwright 1.63 (e2e, motion, visual, axe), k6 load tests, Lighthouse budgets.
 - **Tooling:** pnpm 12.16.1, Node 24.
-- **Hosting:** Vercel, region `bom1`, build `pnpm migrate && pnpm build`, cron `/api/jobs/run`.
+- **Hosting:** Azure Container Apps, Central India (ADR-0011): the Docker image (`Dockerfile`, Next.js standalone), one copy always on, which runs `/api/jobs/run` every minute itself. Settings in Key Vault; images in Azure Container Registry; infrastructure as Bicep (`infra/`).
+- **CI/CD:** Azure Pipelines (`azure-pipelines/`): CI on every pull request; staging on every green `main`; production by hand with an approval. Code and pull requests stay on GitHub.
 
 ## Commands
 
 ```bash
-docker compose up -d        # Postgres + Mailpit (http://localhost:8025, or 8026 if remapped)
+docker compose up -d        # Postgres + Mailpit (http://localhost:8026) + Azurite (Blob Storage, :10000)
+docker compose --profile app up --build  # the production image on http://localhost:3020
 pnpm dev -p 3010            # site + admin on :3010 (3000 = another app; 3001-3002 = sila-web)
 pnpm build && pnpm start
 pnpm lint && pnpm typecheck # typecheck = next typegen && tsc --noEmit
@@ -173,7 +175,7 @@ pnpm audit:lighthouse       # Lighthouse budgets (BASE_URL; production build)
 - **Scripts against staging or production** (`payload run`, the seed) **must set `PAYLOAD_DISABLE_PUSH=1`**, or a dev-mode push breaks the next deploy's migrate.
 - **Schema changes:** generate types, create a migration, and commit both.
 - **Storage:** the storage plugins keep `alwaysInsertFields: true`, so the schema is the same with or without S3.
-- **Supabase:** Payload's tables live in the `payload` Postgres schema. **Never use Supabase client libraries or send Supabase keys to the browser.**
+- **Postgres:** Payload's tables live in the `payload` schema. **Never use a database or storage provider's client libraries in the site, or send their keys to the browser** (Supabase's for sila-web; Azure's storage key stays on the server).
 - **Internal fields** (review notes, sources, internal ids) use `signedInField`/`superAdminField`, so they stay out of the public API.
 
 ## API rules
@@ -204,7 +206,7 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5â
   - The `motion` project depends on `e2e`, so run a motion spec with `--project=motion --no-deps <file>`.
   - `E2E_PORT=3010` reuses a running dev server.
 - **Screenshots, visual parity and performance measurements:** only when the look changed and the owner wants to see it, before a milestone approval, or when asked.
-- **CI** checks everything on every pull request (lint, types, unit, migrations, seed, integration, build). Don't duplicate it locally.
+- **CI** (Azure Pipelines) checks everything on every pull request (lint, types, unit, migrations, seed, integration with Azurite, build). Don't duplicate it locally.
 - **On Windows:** run Vitest from a path with a capital drive letter (`C:\â€¦`), or it finds no tests.
 - **Report results honestly:** failures with their output, skipped checks said plainly.
 
@@ -236,11 +238,11 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5â
 
 ## Environments and deploy (BLUEPRINT Â§11â€“12)
 
-- **Local:** Docker Postgres and Mailpit, `.env.local` from `.env.example`.
-- **Staging and production:** Vercel (bom1) and Supabase (Mumbai).
-  - Migrations and the seed run from a computer with `.env.staging.local` and `PAYLOAD_DISABLE_PUSH=1`; the session pooler (5432) for the seed, the transaction pooler (6543) for the rest.
-  - `vercel deploy --prod`, then `POST /api/site/revalidate`.
-  - Roll back with `vercel rollback`, then `vercel promote`.
+- **Local:** Docker Postgres, Mailpit and Azurite, `.env.local` from `.env.example`.
+- **Staging and production:** Azure, Central India (ADR-0011; `docs/RUNBOOK.md`, the Azure sections).
+  - Set up once per environment with `node scripts/azure/setup.mjs <env>`, from the computer holding `.env.<env>.local`. It writes the settings to Key Vault and never prints a value.
+  - Releases, migrations and the seed run in Azure Pipelines (`deploy`, `seed`), always with `PAYLOAD_DISABLE_PUSH=1`.
+  - Roll back by pointing the Container App at the previous image (`az containerapp update --image â€¦`).
 - **Never** run destructive SQL directly; change data through Payload scripts.
 
 ## ADR index
@@ -255,12 +257,13 @@ The owner's rule (2026-11-30), the same as sila-web's: browser test runs take 5â
 - 0008: SEO, analytics and consent: projects as places with their RERA, the share card from the skin, leads counted before a redirect (M8).
 - 0009: Admin polish: switched-off modules out of the admin, the help and tours for this site, the legal pages and 404 from the design's parts (M10).
 - 0010: Hardening: axe clean at both frames, the parity test against reference/v7, the Burgundy-drawn blocks on light grounds, lighter patterns and font (M11).
+- 0011: Hosting on Azure: Container Apps, Postgres, Blob Storage and Key Vault in Central India; CI/CD on Azure Pipelines; the engine stores on Azure or S3 (M9).
 
 ## Don'ts
 
 - Don't edit `reference/`.
 - Don't add dependencies without a one-line reason in the pull request.
-- Don't commit secrets; use `.env.local` and Vercel environment variables (see `.env.example`).
+- Don't commit secrets; use `.env.local`, and Key Vault for staging and production (see `.env.example`).
 - Don't change the visual design to make the code easier; ask instead.
 - Don't copy SILA Solutions' brand, colours, logos, fonts choice (Hypertext/Geist display), orange accents, division marks, content or reference into this project.
 - Don't re-implement an engine feature that sila-web already has; copy it (BLUEPRINT Â§3) and keep it identical.
