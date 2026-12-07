@@ -8,8 +8,10 @@ import vercel from '../../vercel.json'
  * - **The schedule** is vercel.json's, so the two can't drift apart.
  * - **The margin:** on Vercel's Hobby plan a daily cron fires any time within its hour, so a daily
  *   schedule gets the hour. A run every minute (Pro) gets two minutes.
- * - **Only on Vercel:** a computer's server runs the queue every minute itself (local-cron.ts),
- *   which isn't the schedule, so it doesn't check in.
+ * - **On Azure Container Apps** (ADR-0011 in SILA Properties) the always-on server runs the queue
+ *   every minute itself (local-cron.ts), so the monitor watches that minute, with two minutes'
+ *   margin: a silent monitor means the site's server is down.
+ * - **Not on a computer:** its server runs the queue the same way, but nothing watches it.
  */
 export const JOBS_MONITOR = 'jobs-queue'
 
@@ -35,15 +37,27 @@ const crons: Cron[] = vercel.crons ?? []
 const schedule = crons.find((cron) => cron.path === JOBS_PATH)?.schedule
 export const jobsMonitorConfig = schedule ? monitorConfigFor(schedule) : null
 
-/** Runs the queue, checking in with Sentry when Vercel Cron's run should be watched. */
+/** Every minute: the always-on server's own timer (local-cron.ts). */
+export const EVERY_MINUTE = '* * * * *'
+
+/** The monitor's settings where the queue's runs are watched, or null where they aren't. */
+export function watchedConfig(env: NodeJS.ProcessEnv): ReturnType<typeof monitorConfigFor> | null {
+  if (env.VERCEL) return jobsMonitorConfig
+  // Azure Container Apps names every app's containers with this variable.
+  if (env.CONTAINER_APP_NAME) return monitorConfigFor(EVERY_MINUTE)
+  return null
+}
+
+/** Runs the queue, checking in with Sentry where its runs should be watched. */
 export async function monitoredRun<T>(
   run: () => Promise<T>,
   env: NodeJS.ProcessEnv = process.env,
 ): Promise<T> {
-  if (!env.VERCEL || !env.SENTRY_DSN || !jobsMonitorConfig) return run()
+  const config = watchedConfig(env)
+  if (!env.SENTRY_DSN || !config) return run()
   const Sentry = await import('@sentry/nextjs')
   try {
-    return await Sentry.withMonitor(JOBS_MONITOR, run, jobsMonitorConfig)
+    return await Sentry.withMonitor(JOBS_MONITOR, run, config)
   } finally {
     // A serverless function may stop once it answers: send the check-ins first.
     await Sentry.flush(2000)
