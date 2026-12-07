@@ -1,0 +1,67 @@
+# The seed on Azure (ADR-0011), run by hand: Azure DevOps > Pipelines > sila-properties-web-seed >
+# Run, choosing the environment. It upserts the whole site from the reference content (safe to
+# rerun), its photos into that environment's Blob Storage, the super admins (SEED_SUPER_ADMINS),
+# then one admin's password (ADMIN_EMAIL, ADMIN_PASSWORD), and refreshes the site.
+#
+# Production: at launch only, after the owner's content sign-off (BLUEPRINT §14, M12).
+
+trigger: none
+pr: none
+
+parameters:
+  - name: environmentName
+    displayName: Environment
+    type: string
+    default: staging
+    values: [staging, production]
+
+pool:
+  vmImage: ubuntu-24.04
+
+jobs:
+  - deployment: seed
+    displayName: Seed ${{ parameters.environmentName }}
+    timeoutInMinutes: 45
+    environment: sila-properties-${{ parameters.environmentName }}
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - checkout: self
+              fetchDepth: 1
+
+            - task: UseNode@1
+              displayName: Node 24
+              inputs:
+                version: 24.x
+
+            - script: |
+                corepack enable
+                pnpm install --frozen-lockfile
+              displayName: Install
+
+            - task: AzureCLI@2
+              displayName: Settings from Key Vault
+              inputs:
+                azureSubscription: sila-properties-azure
+                scriptType: bash
+                scriptLocation: scriptPath
+                scriptPath: scripts/azure/settings.sh
+                arguments: ${{ parameters.environmentName }} app,ops "$(Agent.TempDirectory)/seed.env"
+
+            # Scripts against staging and production set PAYLOAD_DISABLE_PUSH=1 (CLAUDE.md).
+            - script: |
+                set -euo pipefail
+                set -a; . "$(Agent.TempDirectory)/seed.env"; set +a
+                export SEED_SITE_URL="$NEXT_PUBLIC_SERVER_URL"
+                pnpm seed
+                pnpm payload run scripts/azure/set-admin-password.ts
+              displayName: Seed and the admin's password
+              env:
+                CI: 'true'
+                PAYLOAD_DISABLE_PUSH: '1'
+                NODE_OPTIONS: --no-deprecation
+
+            - script: rm -f "$(Agent.TempDirectory)/seed.env" "$(Agent.TempDirectory)/seed.env.names.json"
+              displayName: Remove the settings file
+              condition: always()
