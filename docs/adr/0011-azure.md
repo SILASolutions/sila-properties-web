@@ -10,7 +10,13 @@
 
 ## Context
 
-BLUEPRINT §11 planned staging and production on Vercel (Mumbai) and Supabase (Mumbai), deployed from a computer, with CI on GitHub Actions. Nothing was created there: staging was held on Supabase's free-plan limit (2026-12-01). So there is no data to move, only the plan and the code to change.
+BLUEPRINT §11 planned staging and production on Vercel (Mumbai) and Supabase (Mumbai), deployed from a computer, with CI on GitHub Actions.
+
+The site is already live there:
+- **Vercel:** the project `sila-properties-web`, at https://silaproperties.tech-web.site (deployed around 2026-12-03);
+- **Database:** `sila_properties` (role `silap_app`) on **sila-web's free Supabase server**.
+
+Sharing that server (0.5 GB of memory) slows both sites: queries stall for 15–35 seconds (measured 2026-12-07). So the move also carries the live site's database and its files across (open item 7).
 
 ## Decisions
 
@@ -142,3 +148,9 @@ Azure DevOps:
    - production's resources (`setup.mjs production`);
    - a restore drill (point-in-time restore into a new server) and a rollback drill.
 6. **sila-web:** port the engine commits; it can move the same way later.
+7. **Move the live site's data:**
+   1. the `sila_properties` database's `payload` schema, with `pg_dump` / `pg_restore`, into Azure's Postgres;
+   2. its files, from its Supabase Storage buckets into the `media` and `private` containers, under the same names;
+   3. then point silaproperties.tech-web.site at the Container App, and retire the Vercel project and the `sila_properties` database.
+   
+   Do it once staging on Azure is proven, in a quiet hour, with the admin frozen for edits meanwhile.
