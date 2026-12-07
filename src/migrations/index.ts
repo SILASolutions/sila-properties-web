@@ -12,6 +12,7 @@ import * as migration_20261130_141414_m5_gallery_strings from './20261130_141414
 import * as migration_20261130_142050_m6_routing_field from './20261130_142050_m6_routing_field';
 import * as migration_20261130_143522_m7a_careers_drops from './20261130_143522_m7a_careers_drops';
 import * as migration_20261130_143538_m7b_careers_adds from './20261130_143538_m7b_careers_adds';
+import * as migration_20261207_070030_m10_strings_defaults from './20261207_070030_m10_strings_defaults';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261130_143538_m7b_careers_adds.up,
     down: migration_20261130_143538_m7b_careers_adds.down,
-    name: '20261130_143538_m7b_careers_adds'
+    name: '20261130_143538_m7b_careers_adds',
+  },
+  {
+    up: migration_20261207_070030_m10_strings_defaults.up,
+    down: migration_20261207_070030_m10_strings_defaults.down,
+    name: '20261207_070030_m10_strings_defaults'
   },
 ];
