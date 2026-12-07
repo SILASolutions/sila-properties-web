@@ -52,6 +52,7 @@ describe('getStorageConfig', () => {
 
   it('returns the Supabase Storage settings when all are set', () => {
     expect(getStorageConfig(s3)).toEqual({
+      provider: 's3',
       endpoint: s3.S3_ENDPOINT,
       region: 'ap-south-1',
       accessKeyId: 'key-id',
@@ -86,6 +87,59 @@ describe('getStorageConfig', () => {
 
   it('never puts a value in the error message', () => {
     const message = thrownMessage(() => getStorageConfig({ ...s3, S3_ENDPOINT: 'not a url' }))
+    expect(message).not.toContain(SECRET)
+  })
+})
+
+describe('getStorageConfig with Azure Blob Storage', () => {
+  const connection = `DefaultEndpointsProtocol=https;AccountName=silap;AccountKey=${SECRET};EndpointSuffix=core.windows.net`
+  const azure = {
+    AZURE_STORAGE_CONNECTION_STRING: connection,
+    AZURE_STORAGE_ACCOUNT_URL: 'https://silap.blob.core.windows.net/',
+    AZURE_MEDIA_CONTAINER: 'media',
+    AZURE_PRIVATE_CONTAINER: 'private',
+  }
+
+  it('returns the Azure settings when all are set', () => {
+    expect(getStorageConfig(azure)).toEqual({
+      provider: 'azure',
+      connectionString: connection,
+      accountURL: 'https://silap.blob.core.windows.net',
+      mediaContainer: 'media',
+      privateContainer: 'private',
+      mediaPublicURL: null,
+    })
+  })
+
+  it("reads the media container's public address", () => {
+    const url = 'https://silap.blob.core.windows.net/media'
+    expect(getStorageConfig({ ...azure, AZURE_MEDIA_PUBLIC_URL: url })?.mediaPublicURL).toBe(url)
+  })
+
+  it("accepts Azurite's connection string for local Docker", () => {
+    const local = {
+      ...azure,
+      AZURE_STORAGE_CONNECTION_STRING: 'UseDevelopmentStorage=true',
+      AZURE_STORAGE_ACCOUNT_URL: 'http://127.0.0.1:10000/devstoreaccount1',
+    }
+    expect(getStorageConfig(local)?.provider).toBe('azure')
+  })
+
+  it('rejects a partial setup, a bad container name and both providers at once', () => {
+    expect(() => getStorageConfig({ AZURE_MEDIA_CONTAINER: 'media' })).toThrow(
+      /Set all AZURE_STORAGE variables or none/,
+    )
+    expect(() => getStorageConfig({ ...azure, AZURE_MEDIA_CONTAINER: 'Media_Files' })).toThrow(
+      /AZURE_MEDIA_CONTAINER/,
+    )
+    expect(() => getStorageConfig({ ...azure, ...s3 })).toThrow(/not both/)
+  })
+
+  it('never puts the account key in the error message', () => {
+    const message = thrownMessage(() =>
+      getStorageConfig({ ...azure, AZURE_STORAGE_ACCOUNT_URL: 'not a url' }),
+    )
+    expect(message).toMatch(/AZURE_STORAGE_ACCOUNT_URL/)
     expect(message).not.toContain(SECRET)
   })
 })

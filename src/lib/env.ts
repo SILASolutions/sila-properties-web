@@ -71,7 +71,8 @@ const s3Schema = z.object({
   S3_PRIVATE_BUCKET: z.string().min(1),
 })
 
-export type StorageConfig = {
+export type S3StorageConfig = {
+  provider: 's3'
   endpoint: string
   region: string
   accessKeyId: string
@@ -82,44 +83,113 @@ export type StorageConfig = {
   mediaPublicURL: string | null
 }
 
+export type AzureStorageConfig = {
+  provider: 'azure'
+  connectionString: string
+  /** The storage account's blob address, e.g. https://<account>.blob.core.windows.net. */
+  accountURL: string
+  mediaContainer: string
+  privateContainer: string
+  /** The media container's public address, which photos load from directly, or null. */
+  mediaPublicURL: string | null
+}
+
+/** Where uploads go: one of the two providers, or null for local disk. */
+export type StorageConfig = S3StorageConfig | AzureStorageConfig
+
+const AZURE_KEYS = [
+  'AZURE_STORAGE_CONNECTION_STRING',
+  'AZURE_STORAGE_ACCOUNT_URL',
+  'AZURE_MEDIA_CONTAINER',
+  'AZURE_PRIVATE_CONTAINER',
+] as const
+
+// Container names: 3-63 lower-case letters, digits and single hyphens (Azure's rule).
+const containerName = z
+  .string()
+  .regex(/^(?!-)(?!.*--)[a-z0-9-]{3,63}(?<!-)$/, 'not a container name')
+
+const azureSchema = z.object({
+  // An account key's connection string, or Azurite's (local Docker).
+  AZURE_STORAGE_CONNECTION_STRING: z
+    .string()
+    .regex(/AccountName=[^;]+;.*AccountKey=|UseDevelopmentStorage=true/, 'not a connection string'),
+  AZURE_STORAGE_ACCOUNT_URL: z.url().transform((value) => value.replace(/\/+$/, '')),
+  AZURE_MEDIA_CONTAINER: containerName,
+  AZURE_PRIVATE_CONTAINER: containerName,
+})
+
 const publicURLSchema = z
   .url({ protocol: /^https$/ })
   .transform((value) => value.replace(/\/+$/, ''))
 
+/** The variable that holds each provider's public media address. */
+export const MEDIA_PUBLIC_URL_KEYS = ['S3_MEDIA_PUBLIC_URL', 'AZURE_MEDIA_PUBLIC_URL'] as const
+
 /**
- * The public media bucket's own address (`S3_MEDIA_PUBLIC_URL`), without a trailing slash, or null
- * when it isn't set. Photos then load straight from storage's CDN rather than through Payload's
- * file route, which streams them through a server function (ADR-0028).
+ * The public media storage's own address (`S3_MEDIA_PUBLIC_URL` or `AZURE_MEDIA_PUBLIC_URL`),
+ * without a trailing slash, or null when it isn't set. Photos then load straight from storage
+ * rather than through Payload's file route, which streams them through the server (ADR-0028).
  */
-export function getMediaPublicURL(env: EnvSource): string | null {
-  const value = env.S3_MEDIA_PUBLIC_URL
+export function getMediaPublicURL(
+  env: EnvSource,
+  key: (typeof MEDIA_PUBLIC_URL_KEYS)[number] = 'S3_MEDIA_PUBLIC_URL',
+): string | null {
+  const value = env[key]
   if (!value) return null
   const parsed = publicURLSchema.safeParse(value)
-  if (!parsed.success) {
-    throw new EnvError(`Invalid S3_MEDIA_PUBLIC_URL: ${describeIssues(parsed.error)}`)
-  }
+  if (!parsed.success) throw new EnvError(`Invalid ${key}: ${describeIssues(parsed.error)}`)
   return parsed.data
 }
 
-/**
- * Supabase Storage through its S3-compatible API (ADR-0001). Returns null when no S3 variable is
- * set, in which case uploads stay on local disk.
- */
-export function getStorageConfig(env: EnvSource): StorageConfig | null {
+function getS3Config(env: EnvSource): S3StorageConfig | null {
   const values = pickGroup(env, S3_KEYS, 'S3')
   if (!values) return null
   const parsed = s3Schema.safeParse(values)
   if (!parsed.success) throw new EnvError(`Invalid S3 settings: ${describeIssues(parsed.error)}`)
   const s3 = parsed.data
   return {
+    provider: 's3',
     endpoint: s3.S3_ENDPOINT,
     region: s3.S3_REGION,
     accessKeyId: s3.S3_ACCESS_KEY_ID,
     secretAccessKey: s3.S3_SECRET_ACCESS_KEY,
     mediaBucket: s3.S3_MEDIA_BUCKET,
     privateBucket: s3.S3_PRIVATE_BUCKET,
-    mediaPublicURL: getMediaPublicURL(env),
+    mediaPublicURL: getMediaPublicURL(env, 'S3_MEDIA_PUBLIC_URL'),
   }
+}
+
+function getAzureConfig(env: EnvSource): AzureStorageConfig | null {
+  const values = pickGroup(env, AZURE_KEYS, 'AZURE_STORAGE')
+  if (!values) return null
+  const parsed = azureSchema.safeParse(values)
+  if (!parsed.success) {
+    throw new EnvError(`Invalid Azure Storage settings: ${describeIssues(parsed.error)}`)
+  }
+  const azure = parsed.data
+  return {
+    provider: 'azure',
+    connectionString: azure.AZURE_STORAGE_CONNECTION_STRING,
+    accountURL: azure.AZURE_STORAGE_ACCOUNT_URL,
+    mediaContainer: azure.AZURE_MEDIA_CONTAINER,
+    privateContainer: azure.AZURE_PRIVATE_CONTAINER,
+    mediaPublicURL: getMediaPublicURL(env, 'AZURE_MEDIA_PUBLIC_URL'),
+  }
+}
+
+/**
+ * Where uploads go (ADR-0001; Azure in SILA Properties' ADR-0011): Supabase Storage through its
+ * S3-compatible API, or Azure Blob Storage, whichever group of variables is set. Null when neither
+ * is, so uploads stay on local disk. Both at once is a mistake, so it throws.
+ */
+export function getStorageConfig(env: EnvSource): StorageConfig | null {
+  const s3 = getS3Config(env)
+  const azure = getAzureConfig(env)
+  if (s3 && azure) {
+    throw new EnvError('Set the S3 variables or the AZURE_STORAGE ones, not both.')
+  }
+  return s3 ?? azure
 }
 
 const SMTP_KEYS = [

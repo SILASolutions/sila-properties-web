@@ -6,19 +6,23 @@ import { fileURLToPath } from 'url'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const serverURL = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : process.env.__NEXT_PRIVATE_ORIGIN || 'http://localhost:3000'
+// The site's own address: set on a long-running host such as Azure (ADR-0011 in SILA
+// Properties), given by Vercel there, or the development server's.
+const serverURL =
+  process.env.NEXT_PUBLIC_SERVER_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.__NEXT_PRIVATE_ORIGIN || 'http://localhost:3000')
 
 const isProduction = process.env.NODE_ENV === 'production'
 
 /**
- * The public media bucket's address, when photos load straight from storage (ADR-0028): pages
- * may show images from it, and the image optimiser may fetch them. Checked in `src/lib/env.ts`.
+ * The public media storage's address, when photos load straight from storage (ADR-0028): pages
+ * may show images from it, and the image optimiser may fetch them. Supabase's bucket or Azure's
+ * container, whichever is set; checked in `src/lib/env.ts`.
  */
-const mediaPublicURL = process.env.S3_MEDIA_PUBLIC_URL
-  ? new URL(process.env.S3_MEDIA_PUBLIC_URL.replace(/\/+$/, ''))
-  : null
+const mediaPublicAddress = process.env.S3_MEDIA_PUBLIC_URL || process.env.AZURE_MEDIA_PUBLIC_URL
+const mediaPublicURL = mediaPublicAddress ? new URL(mediaPublicAddress.replace(/\/+$/, '')) : null
 const MEDIA_ORIGIN = mediaPublicURL ? ` ${mediaPublicURL.origin}` : ''
 
 /**
@@ -92,6 +96,9 @@ const nextConfig: NextConfig = {
       api,
     ]
   },
+  // A self-contained server for the Docker image (Dockerfile, ADR-0011 in SILA Properties); Vercel
+  // builds without it.
+  output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   // The share image route reads Geist from disk (src/app/api/og); keep the file in its bundle.
   outputFileTracingIncludes: {
     '/api/og': ['./src/design/fonts/Geist-Light.ttf'],
