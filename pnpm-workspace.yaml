@@ -24,5 +24,9 @@ minimumReleaseAgeExclude:
 overrides:
   # cross-env's cross-spawn below 7.1.0: command injection on Windows (GHSA-ghv9-86vm-4v8m).
   cross-spawn: ^7.1.2
-  dompurify: ^3.4.17
+  # DOMPurify below 3.5.0: SAFE_FOR_TEMPLATES bypass (GHSA-hrxw-jjj6-2g2j).
+  dompurify: ^3.5.1
   happy-dom: ^21.0.4
+  # ws 8 below 8.23.0: memory exhaustion through automatic pong replies (GHSA-37g9-w4hg-h9qr).
+  # Payload's ws 8 only; ws 7 isn't affected.
+  'ws@^8': ^8.23.1

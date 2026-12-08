@@ -51,7 +51,9 @@ export function withReview(
     },
     versions: {
       drafts: {
-        autosave: options.autosave ? { interval: 100 } : false,
+        // Every 2 seconds of quiet, not every 100 ms: each autosave writes the whole page with all
+        // its sections and refreshes the preview, which froze a small database while editing.
+        autosave: options.autosave ? { interval: 2000 } : false,
         schedulePublish: options.schedule ?? false,
       },
       maxPerDoc: 50,
