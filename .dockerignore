@@ -1,0 +1,24 @@
+# What the image's build doesn't need (Dockerfile, ADR-0011). Settings never enter the build
+# context: the build takes them as a BuildKit secret.
+.env
+.env*.local
+.env.sentry-build-plugin
+.git/
+.github/
+.claude/
+.vercel/
+.next/
+node_modules/
+.uploads/
+reference/
+docs/
+infra/
+azure-pipelines/
+test-results/
+playwright-report/
+coverage/
+# The migrations' schema snapshots: read only when a new migration is made, never by the build.
+src/migrations/*.json
+# Photos uploaded on a computer without storage settings.
+public/media/
+docker/

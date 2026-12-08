@@ -449,6 +449,8 @@ Every block, new or kept, follows the engine's per-block convention (`CLAUDE.md`
 
 ## 11. Accounts and infrastructure (M9: staging)
 
+> **Superseded by ADR-0011 (2026-12-07):** SILA Properties runs on Azure (Container Apps, Database for PostgreSQL, Blob Storage, Key Vault; Central India), with CI/CD on Azure Pipelines and the code on GitHub. The Vercel, Supabase and Cloudflare R2 rows below no longer apply; Google sign-in and email (Google Workspace), Turnstile and Sentry still do. `docs/RUNBOOK.md` has the Azure setup.
+
 Create these with the owner, one by one. Secrets go into `.env.staging.local` (never chat or commits); agents read them from there without printing them.
 
 | Service | What to create | Notes |
@@ -466,6 +468,8 @@ Create these with the owner, one by one. Secrets go into `.env.staging.local` (n
 ---
 
 ## 12. Deploy and operations (from sila-web's RUNBOOK)
+
+> **On Azure (ADR-0011):** releases, migrations and the seed run in Azure Pipelines; roll back by pointing the Container App at the previous image; restore from Postgres's point-in-time restore and Blob Storage's versions. The Azure sections of `docs/RUNBOOK.md` replace steps 1-4 below.
 
 1. **Migrations and the seed** run from a computer with `.env.staging.local`, through a helper that loads it, with **`PAYLOAD_DISABLE_PUSH=1`** (otherwise a dev push leaves a `dev` marker that stops the next deploy's migrate).
 2. **`vercel deploy --prod`**, then refresh the cache: `POST /api/site/revalidate` with the `CRON_SECRET` bearer. The data cache outlives deploys.

@@ -11,6 +11,11 @@ declare global {
       CRON_SECRET?: string
       SENTRY_DSN?: string
       NEXT_PUBLIC_SENTRY_DSN?: string
+      // Azure (ADR-0011 in SILA Properties): `staging` keeps crawlers out; the platform sets
+      // CONTAINER_APP_NAME in every container it runs.
+      SITE_ENVIRONMENT?: 'staging' | 'production'
+      CONTAINER_APP_NAME?: string
+      AZURE_MEDIA_PUBLIC_URL?: string
     }
   }
 }

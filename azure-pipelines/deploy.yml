@@ -1,0 +1,60 @@
+# Releases on Azure Pipelines (ADR-0011): when CI passes on main, the site goes to staging.
+# Production is a manual run of this pipeline with "Release to production" ticked, and waits for
+# the approval set on the sila-properties-production environment in Azure DevOps. A release:
+# migrations, the image (built per environment), a new revision on Azure Container Apps, and a
+# health check (templates/release.yml). Roll back in docs/RUNBOOK.md ("Azure").
+
+trigger: none
+pr: none
+
+parameters:
+  - name: production
+    displayName: Release to production (after staging)
+    type: boolean
+    default: false
+
+resources:
+  pipelines:
+    # The CI pipeline (azure-pipelines/ci.yml), as it's named in Azure DevOps.
+    - pipeline: ci
+      source: sila-properties-web-ci
+      trigger:
+        branches:
+          include: [main]
+
+pool:
+  vmImage: ubuntu-24.04
+
+stages:
+  - stage: staging
+    displayName: Staging
+    jobs:
+      - deployment: release
+        displayName: Release to staging
+        timeoutInMinutes: 45
+        environment: sila-properties-staging
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - template: templates/release.yml
+                  parameters:
+                    environmentName: staging
+
+  - ${{ if eq(parameters.production, true) }}:
+      - stage: production
+        displayName: Production
+        dependsOn: staging
+        jobs:
+          - deployment: release
+            displayName: Release to production
+            timeoutInMinutes: 45
+            # Waits for the approval set on this environment in Azure DevOps.
+            environment: sila-properties-production
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - template: templates/release.yml
+                      parameters:
+                        environmentName: production

@@ -1,0 +1,105 @@
+# CI on Azure Pipelines (ADR-0011): every pull request to main, and main itself. The same checks
+# GitHub Actions ran (BLUEPRINT §13): install, types, lint, format, audit, unit tests, migrations,
+# the seed, integration tests (now with Azurite, so Azure storage is tested too) and the build.
+# The code stays on GitHub; the Azure Pipelines app reports this run on the pull request.
+
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+  autoCancel: true
+
+pool:
+  vmImage: ubuntu-24.04
+
+resources:
+  containers:
+    - container: postgres
+      image: postgres:17-alpine
+      env:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres
+        POSTGRES_DB: sila
+      ports:
+        - 5432:5432
+    - container: azurite
+      image: mcr.microsoft.com/azure-storage/azurite:3.34.0
+      command: azurite-blob --blobHost 0.0.0.0 --blobPort 10000 --skipApiVersionCheck
+      ports:
+        - 10000:10000
+
+variables:
+  # CI=true turns off Payload's dev schema push: the schema comes only from the committed
+  # migrations, as in staging and production.
+  CI: 'true'
+  DATABASE_URL: postgres://postgres:postgres@localhost:5432/sila
+  PAYLOAD_SECRET: ci-only-not-a-real-secret
+  NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+  PREVIEW_SECRET: ci-only-not-a-real-secret
+  CRON_SECRET: ci-only-not-a-real-secret
+  NEXT_TELEMETRY_DISABLED: '1'
+  # The Azure storage test must not skip here (tests/int/storage-azure.int.spec.ts).
+  REQUIRE_AZURITE: '1'
+  PNPM_STORE: $(Pipeline.Workspace)/.pnpm-store
+
+jobs:
+  - job: checks
+    displayName: Typecheck, lint, test and build
+    timeoutInMinutes: 30
+    services:
+      postgres: postgres
+      azurite: azurite
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - task: UseNode@1
+        displayName: Node 24
+        inputs:
+          version: 24.x
+
+      # pnpm at package.json's version (packageManager), through corepack.
+      - script: |
+          corepack enable
+          pnpm --version
+          pnpm config set store-dir "$(PNPM_STORE)"
+        displayName: pnpm
+
+      - task: Cache@2
+        displayName: pnpm store
+        inputs:
+          key: pnpm | "$(Agent.OS)" | pnpm-lock.yaml
+          restoreKeys: pnpm | "$(Agent.OS)"
+          path: $(PNPM_STORE)
+
+      - script: pnpm install --frozen-lockfile
+        displayName: Install
+      - script: pnpm typecheck
+        displayName: Typecheck
+      - script: pnpm lint
+        displayName: Lint
+      - script: pnpm format:check
+        displayName: Format
+      # BLUEPRINT §11: no known high or critical advisory in what the site ships.
+      - script: pnpm audit --prod --audit-level high
+        displayName: Audit
+      - script: pnpm test
+        displayName: Unit tests
+
+      - script: |
+          for i in $(seq 1 30); do pg_isready -h localhost -p 5432 -U postgres && exit 0; sleep 2; done
+          exit 1
+        displayName: Wait for Postgres
+      - script: pnpm migrate
+        displayName: Apply migrations
+      # The integration tests read the reference site's content, which a fresh database lacks.
+      # The seed's uploads stay on the agent's disk: no storage settings here.
+      - script: pnpm seed
+        displayName: Seed the reference site
+      - script: pnpm test:int
+        displayName: Integration tests
+      - script: pnpm build
+        displayName: Build

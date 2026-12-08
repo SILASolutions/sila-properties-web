@@ -1,0 +1,105 @@
+# One release of the site to one environment (ADR-0011, docs/RUNBOOK.md "Azure"):
+#
+# 1. its settings from Key Vault into a file the job deletes at the end;
+# 2. the committed migrations, against its database;
+# 3. its image: built with those settings (the build pre-renders the pages from the database and
+#    bakes the NEXT_PUBLIC_* values in), tagged <commit>-<environment> and pushed to its registry;
+# 4. app.bicep: a new revision of the web app on that image;
+# 5. the site answers /api/health, and its caches are refreshed.
+#
+# Scripts against staging and production set PAYLOAD_DISABLE_PUSH=1 (CLAUDE.md).
+
+parameters:
+  - name: environmentName
+    type: string
+  - name: serviceConnection
+    type: string
+    default: sila-properties-azure
+
+steps:
+  - checkout: self
+    fetchDepth: 1
+
+  - task: UseNode@1
+    displayName: Node 24
+    inputs:
+      version: 24.x
+
+  - script: |
+      corepack enable
+      pnpm install --frozen-lockfile
+    displayName: Install
+
+  - task: AzureCLI@2
+    displayName: Settings from Key Vault
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      scriptType: bash
+      scriptLocation: scriptPath
+      scriptPath: scripts/azure/settings.sh
+      arguments: ${{ parameters.environmentName }} app,build "$(Agent.TempDirectory)/release.env"
+
+  - script: |
+      set -euo pipefail
+      set -a; . "$(Agent.TempDirectory)/release.env"; set +a
+      pnpm migrate
+    displayName: Apply migrations
+    env:
+      CI: 'true'
+      PAYLOAD_DISABLE_PUSH: '1'
+
+  - task: AzureCLI@2
+    displayName: Build and push the image
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -euo pipefail
+        image="$(REGISTRY_SERVER)/sila-properties-web:$(Build.SourceVersion)-${{ parameters.environmentName }}"
+        az acr login --name "$(REGISTRY_NAME)"
+        DOCKER_BUILDKIT=1 docker build \
+          --secret id=env,src="$(Agent.TempDirectory)/release.env" \
+          --label org.opencontainers.image.revision="$(Build.SourceVersion)" \
+          -t "$image" .
+        docker push "$image"
+        echo "##vso[task.setvariable variable=IMAGE]$image"
+
+  - task: AzureCLI@2
+    displayName: Release (app.bicep)
+    inputs:
+      azureSubscription: ${{ parameters.serviceConnection }}
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -euo pipefail
+        group="rg-sila-properties-${{ parameters.environmentName }}"
+        fqdn=$(az deployment group create \
+          --resource-group "$group" --name "web-$(Build.BuildId)" \
+          --template-file infra/app.bicep \
+          --parameters environmentName=${{ parameters.environmentName }} \
+            image="$(IMAGE)" \
+            appEnvironmentId="$(APP_ENVIRONMENT_ID)" \
+            identityId="$(IDENTITY_ID)" \
+            keyVaultUri="$(KEY_VAULT_URI)" \
+            registryLoginServer="$(REGISTRY_SERVER)" \
+            secretNames="$(APP_SECRET_NAMES)" \
+          --query properties.outputs.fqdn.value -o tsv)
+        echo "##vso[task.setvariable variable=APP_FQDN]$fqdn"
+
+  - script: |
+      set -euo pipefail
+      set -a; . "$(Agent.TempDirectory)/release.env"; set +a
+      site="${NEXT_PUBLIC_SERVER_URL:-https://$(APP_FQDN)}"
+      for i in $(seq 1 60); do
+        if curl -fsS "$site/api/health" > /dev/null; then break; fi
+        if [ "$i" = 60 ]; then echo "The site didn't answer /api/health in 5 minutes."; exit 1; fi
+        sleep 5
+      done
+      curl -fsS -X POST -H "authorization: Bearer $CRON_SECRET" "$site/api/site/revalidate" > /dev/null
+      echo "Released: $site"
+    displayName: Health and cache refresh
+
+  - script: rm -f "$(Agent.TempDirectory)/release.env" "$(Agent.TempDirectory)/release.env.names.json"
+    displayName: Remove the settings file
+    condition: always()

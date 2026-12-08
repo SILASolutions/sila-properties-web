@@ -1,6 +1,7 @@
-# Local services for development: Postgres (Supabase runs Postgres 17 in staging and
-# production) and Mailpit, a test mailbox that catches every email the app sends (M8).
-# The app itself runs on the host with `pnpm dev -p 3010`.
+# Local services for development: Postgres (Azure Database for PostgreSQL runs 17 in staging and
+# production), Mailpit, a test mailbox that catches every email the app sends (M8), and Azurite,
+# Azure Blob Storage's emulator (ADR-0011). The app itself runs on the host with `pnpm dev -p 3010`;
+# `docker compose --profile app up --build` runs the production image instead (Dockerfile).
 #
 # The host ports differ from sila-web's (5432, 1025, 8025), so both sites' services can run on
 # the same computer: Postgres on 5433, Mailpit's SMTP on 1026 and its inbox on 8026.
@@ -34,5 +35,41 @@ services:
       - '1026:1025'
       - '8026:8025'
 
+  # Azure Blob Storage's emulator on 10000, for the Azure storage path (ADR-0011). Off unless the
+  # AZURE_STORAGE_* variables point at it (.env.example); the site creates its two containers.
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.34.0
+    restart: unless-stopped
+    command: azurite-blob --blobHost 0.0.0.0 --blobPort 10000 --location /data --skipApiVersionCheck
+    ports:
+      - '10000:10000'
+    volumes:
+      - azurite:/data
+
+  # The production image, as Azure Container Apps runs it, against the services above: build and
+  # start it with `docker compose --profile app up --build`, then open http://localhost:3020. Its
+  # local-only settings are in docker/ (no secrets).
+  app:
+    profiles: ['app']
+    build:
+      context: .
+      secrets:
+        - env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      azurite:
+        condition: service_started
+      mailpit:
+        condition: service_started
+    env_file: docker/app.env
+    ports:
+      - '3020:3000'
+
+secrets:
+  env:
+    file: docker/build.env
+
 volumes:
   pgdata:
+  azurite:
